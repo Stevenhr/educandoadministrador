@@ -9,13 +9,13 @@
         "fideloper/proxy": "~3.3",
         "laravel/framework": "5.5.*",
         "laravel/tinker": "~1.0",
-        "laravelcollective/html":"^5.4.0",
+        "laravelcollective/html": "^5.4.0",
         "laravolt/avatar": "^1.8",
         "maatwebsite/excel": "~2.1.0",
         "styde/html": "~1.4",
         "zizaco/entrust": "1.9.0-beta1",
         "idartes/usuarios": "dev-master",
-        "doctrine/dbal": "v2.4.2",
+        "doctrine/dbal": "^2.5",
         "yajra/laravel-datatables-oracle": "8.*"
     },
     "require-dev": {
@@ -42,8 +42,7 @@
     },
     "extra": {
         "laravel": {
-            "dont-discover": [
-            ]
+            "dont-discover": []
         }
     },
     "scripts": {

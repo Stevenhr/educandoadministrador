@@ -28,7 +28,7 @@ class CreateUsersTable extends Migration
             $table->integer('i_fk_genero')->unsigned();
             $table->integer('i_fk_etnia')->unsigned();
             $table->integer('i_fk_eps')->unsigned();
-            $table->string('vc_rh', 50);
+            $table->integer('vc_rh')->unsigned();
             $table->string('vc_telefono', 50);
             $table->string('vc_celular', 50);
             $table->string('vc_direccion', 50);

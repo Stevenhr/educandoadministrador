@@ -19,7 +19,7 @@ class ChangeEmailFieldToTblUsers extends Migration
             $table->string('i_cedula')->change();
             $table->tinyInteger('i_tipo_persona')->nullable()->comment('1: Contratista, 2: Funcionario');
             $table->integer('i_fk_ciudad')->nullable()->change();    
-            $table->integer('vc_rh')->nullable()->change();  
+            
         });
     }
 
