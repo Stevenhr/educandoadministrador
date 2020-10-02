@@ -16,4 +16,4 @@
 <link href="{{ asset('assets/layouts/layout2/css/layout.min.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{ asset('css/general.css?v=2020-04-07') }}" rel="stylesheet" type="text/css" />
 {{-- END THEME LAYOUT STYLES --}}
-<link rel="shortcut icon" href="{{ asset('assets/pages/img/login/icono.ico') }}" />
+<link rel="shortcut icon" href="{{ asset('assets/pages/img/login/pesta.png') }}" />

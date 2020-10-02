@@ -42,7 +42,7 @@
 |
 |
 --}}
-@section('page-title', 'PANDORA')
+@section('page-title', 'Educando')
 {{--
 |--------------------------------------------------------------------------
 | Page Description
@@ -56,7 +56,7 @@
 | @section('page-description', 'Título')
 --}}
 
-@section('page-description', 'módulos con permisos para gestiónar procesos.')
+@section('page-description', 'módulos con permisos para gestiónar procesos educativos.')
 
 {{--
 |--------------------------------------------------------------------------

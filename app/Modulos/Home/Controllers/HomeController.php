@@ -185,7 +185,7 @@ class HomeController extends Controller {
 				$actividadTemp['title'] =  $actividad['vc_actividad'];
 				$actividadTemp['icon'] = $actividad['vc_imagen'];
 				$actividadTemp['access'] = true;
-				$actividadTemp['secure']='true';
+				//$actividadTemp['secure']='true';
 				$actividadTemp['url'] = $actividad['vc_redireccion']; 
 				//array_push($array,$actividadTemp);
 				$array[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']] = $actividadTemp;
