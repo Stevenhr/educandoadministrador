@@ -13,7 +13,7 @@ return [
     |
     */
 
-    'name' => 'PANDORA',
+    'name' => 'Educando',
 
     /*
     |--------------------------------------------------------------------------
@@ -25,7 +25,7 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    'description' =>'Sistema de Información para la Planeación y Gestión Institucional.',
+    'description' =>'COLEGIO FINLANDES JUAN PABLO II.',
 
     /*
     |--------------------------------------------------------------------------
@@ -37,7 +37,7 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    'author' => env('APP_AUTHOR', 'IDARTES'),
+    'author' => env('APP_AUTHOR', 'Educando'),
 
 
     /*

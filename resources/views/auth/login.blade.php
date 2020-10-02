@@ -13,7 +13,7 @@
                 <div class="login-bg" style="background-image:url({{ asset('assets/pages/img/login/bg1.jpg') }})">
                     <div class="logo-arriba-izquierda-inicio">
                         <h2>
-                            <br><small>Instituto distrital de las artes - IDARTES</small>
+                            <br><small>Educando para un futuro</small>
                         </h2>                    
                     </div>
                     {{-- <img style="background-color: rgba(0, 0, 0, 0.7);padding: 31px;" src="{{ asset('assets/pages/img/login/logo.png') }}" /> --}}
@@ -21,7 +21,7 @@
             </div>
 
             <div class="col-md-6 login-container bs-reset mt-login-5-bsfix">
-                <div class="col-xs-12" id="logo-inicio" style="background-image:url({{ asset('assets/pages/img/login/logo_pandora.png') }})">
+                <div class="col-xs-12" id="logo-inicio" style="background-image:url({{ asset('assets/pages/img/login/escudo.png') }})">
                     
                 </div>                
                 <div class="clear-fix" >
