@@ -183,6 +183,15 @@ return [
                     'access' => true,
                     'id'=>10,
                     'secure' => 'true'
+                ],
+                'vincularMatricula' => [
+                    'exact' => true,  
+                    'url' => '/matricula/vincular-matricula', 
+                    'icon' => 'fa fa-book',
+                    'title' => 'Vincular Matrícula',
+                    'access' => true,
+                    'id'=>13,
+                    'secure' => 'true'
                 ]                
 
             ],
