@@ -35,6 +35,12 @@ class MatriculaController  extends Controller {
         return view('material.sections.matricula.index',$data);
     }
 
+    public function vincularMatricula()
+    {
+        $acudientes = $this->moduloRepository->obtenerTodo()->pluck( 'vc_modulo','i_pk_id')->toArray();
+        return view('material.sections.matricula.vincularMatricula');
+    }
+
     public function data()
     {
        
