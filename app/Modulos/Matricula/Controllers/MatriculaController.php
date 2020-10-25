@@ -7,7 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use App\Modulos\Matricula\Repository\UsuarioInterface;
+use App\Modulos\Matricula\Repository\MatriculaInterface;
 use App\Modulos\Modulo\Requests\UpdateModuloRequest;
 use App\Modulos\Modulo\Requests\SaveModuloRequest;
 use educando\usuario\Repository\ParametroDetalleRepository;
@@ -17,11 +17,12 @@ use educando\usuario\Estado;
 
 class MatriculaController  extends Controller {
 
-	protected $moduloRepository;
+	protected $matriculaRepository;
     protected $usuarioRepository;
     protected $parametrosRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
+    public function __construct(MatriculaInterface $matriculaRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
+        $this->matriculaRepository=$matriculaRepository;
         $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
     }  
@@ -44,7 +45,7 @@ class MatriculaController  extends Controller {
 
     public function vincularMatricula()
     {
-        $acudientes = $this->moduloRepository->obtenerTodo()->pluck( 'vc_modulo','i_pk_id')->toArray();
+        $acudientes = $this->matriculaRepository->obtenerTodo()->pluck( 'vc_modulo','i_pk_id')->toArray();
         return view('material.sections.matricula.vincularMatricula');
     }
 
