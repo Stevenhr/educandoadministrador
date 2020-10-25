@@ -3,9 +3,9 @@
 Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
 {
    
-    Route::get('/index', [
+    Route::get('/index/{id}', [
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@inicio',
-        'as' => 'costos_municipios'
+        'as' => 'index_matricula'
     ]);
     
     Route::get('/vincular-matricula', [

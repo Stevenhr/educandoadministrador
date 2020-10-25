@@ -28,6 +28,7 @@
         </div>
         @endcomponent
     </div>
+    @if($estudiante)
     <div class="col-md-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'DATOS DEL ESTUDIANTE'])
         <div class="row">
@@ -35,6 +36,7 @@
         </div>
         @endcomponent
     </div>
+    @endif
 @endsection
 
 
