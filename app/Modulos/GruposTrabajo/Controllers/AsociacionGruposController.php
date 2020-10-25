@@ -7,8 +7,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ParametroRequest;
 use App\Modulos\Parametro\Repository\ParametroInterface;
 use App\Modulos\GruposTrabajo\Repository\GrupoTrabajoInterface;
-use idartes\usuario\Repository\UsuarioInterface;
-use idartes\usuario;
+use educando\usuario\Repository\UsuarioInterface;
+use educando\usuario;
 
 class AsociacionGruposController extends Controller
 {

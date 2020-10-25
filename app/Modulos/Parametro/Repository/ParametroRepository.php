@@ -1,8 +1,8 @@
 <?php
 
 namespace App\Modulos\Parametro\Repository;
-use idartes\usuario\Parametro;
-use idartes\usuario\ParametroDetalles;
+use educando\usuario\Parametro;
+use educando\usuario\ParametroDetalles;
 use App\Modulos\Parametro\Repository\ParametroInterface;
 use DB;
 

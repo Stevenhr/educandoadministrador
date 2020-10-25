@@ -2,7 +2,7 @@
 
 namespace App\Modulos\GruposTrabajo\Repository;
 
-use idartes\usuario\GrupoTrabajo;
+use educando\usuario\GrupoTrabajo;
 use App\Modulos\GruposTrabajo\Repository\GrupoTrabajoInterface;
 use DB;
 

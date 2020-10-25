@@ -3,7 +3,7 @@
 namespace App\Modulos\Auditoria\Repository; 
 use App\Modulos\Auditoria\AuditoriaAdministracion;
 use App\Modulos\Auditoria\Repository\AuditoriaInterface;
-use idartes\usuario\LogLogin;
+use educando\usuario\LogLogin;
 
 class AuditoriaRepository implements AuditoriaInterface{
 

@@ -3,7 +3,7 @@
 namespace App\Http\Middleware;
 
 use Closure;
-use idartes\usuario\Actividad;
+use educando\usuario\Actividad;
 class ValidarPermisosMenu
 {
     /**

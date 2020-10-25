@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Modulos\Actividad\Repository;
-use idartes\usuario\Actividad;
+use educando\usuario\Actividad;
 use App\Modulos\Actividad\Repository\ActividadesInterface;
 use DB;
 

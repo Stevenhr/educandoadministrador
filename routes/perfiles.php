@@ -3,7 +3,7 @@
 Route::group(['middleware' => 'auth'], function(){
 
     //$controller = "\\App\\Modulos\\GestionPerfiles\\Controllers\\";
-    $controller = "\\idartes\\usuario\\GestionPerfiles\\Controllers\\";
+    $controller = "\\educando\\usuario\\GestionPerfiles\\Controllers\\";
 
     Route::resource('perfiles', $controller .'GestionPerfilesController');   
 

@@ -151,7 +151,7 @@ class HomeController extends Controller {
 		}
  
 		if ($_SESSION['Usuario'] == '')
-			return redirect()->away('http://www.idartes.gov.co');
+			return redirect()->away('http://www.educandoparaunfuturo.gov.co');
 
 		return redirect('/welcome');
 	}

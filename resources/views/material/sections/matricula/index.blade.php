@@ -22,10 +22,10 @@
 
 @section('content')
     <div class="col-md-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de Matrícula'])
-        
-           
-         
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'DATOS DEL ESTUDIANTE'])
+        <div class="row">
+            @include('material.sections.matricula.form.formRegistro')
+        </div>
         @endcomponent
     </div>
 @endsection

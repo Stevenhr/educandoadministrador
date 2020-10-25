@@ -9,11 +9,11 @@ return array(
   'prefijo_ruta' => 'personas', 
   'prefijo_ruta_modulo' => 'actividad', 
  
-  'modelo_user' => 'idartes\usuario\User',
-  'modelo_tipo' => 'idartes\usuario\Tipo', 
-  'modelo_darametrodetalles' => 'idartes\usuario\ParametroDetalles', 
-  'modelo_actividad' => 'idartes\usuario\Actividad',  
-  'modelo_modulo' => 'idartes\usuario\Modulo', 
+  'modelo_user' => 'educando\usuario\User',
+  'modelo_tipo' => 'educando\usuario\Tipo', 
+  'modelo_darametrodetalles' => 'educando\usuario\ParametroDetalles', 
+  'modelo_actividad' => 'educando\usuario\Actividad',  
+  'modelo_modulo' => 'educando\usuario\Modulo', 
   
    
   //vistas que carga las vistas 

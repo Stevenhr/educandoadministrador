@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Modulos\Seminario\Repository;
-//use idartes\usuario\Seminario;
+//use educando\usuario\Seminario;
 use App\Modulos\Seminario\Repository\SeminarioInterface;
 use DB;
 

@@ -2,7 +2,7 @@
 
 namespace App\Modulos\Actividad\Repository;
 
-use idartes\usuario\Repository\CRUDInterface;
+use educando\usuario\Repository\CRUDInterface;
 
 interface ActividadesInterface extends CRUDInterface{
 

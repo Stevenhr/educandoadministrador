@@ -27,21 +27,21 @@ Route::group(['prefix' => 'perfil', 'middleware' => 'auth' ], function () {
 Route::group(['prefix' => 'tipo-actividad', 'middleware' => 'auth' ], function () {
     Route::get('', [
         'as' => 'tipo.actividad.index',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoActividadController@index'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoActividadController@index'
     ]);
     Route::post('/store-tipo-actividad', [
         'as' => 'tipo.actividad.show',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoActividadController@show'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoActividadController@show'
     ]);
 
     Route::get('add/{id_act}/{id_tipo}', [
         'as' => 'tipo.actividad.add',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoActividadController@add'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoActividadController@add'
     ]);
 
     Route::get('remove/{id_act}/{id_tipo}', [
         'as' => 'tipo.actividad.add',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoActividadController@remove'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoActividadController@remove'
     ]);
  
 });
@@ -50,26 +50,26 @@ Route::group(['prefix' => 'tipo-actividad', 'middleware' => 'auth' ], function (
 Route::group(['prefix' => 'usuario-actividad', 'middleware' => 'auth' ], function () {
     Route::get('', [
         'as' => 'tipo.actividad.index',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@index'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@index'
     ]);
 
     Route::get('/cargos', [
         'as' => 'tipo.actividad.indexCargos',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@cargos'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@cargos'
     ]);    
     Route::post('/store-tipopersona-usuario', [
         'as' => 'tipopersona.usuario.show',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@show'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@show'
     ]);
 
     Route::get('add/{id_tipo_persona}/{id_usuario_hiden}', [
         'as' => 'tipo.actividad.add',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@add'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@add'
     ]);
 
     Route::get('remove/{id_tipo_persona}/{id_usuario_hiden}', [
         'as' => 'tipo.actividad.add',
-        'uses' => '\idartes\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@remove'
+        'uses' => '\educando\usuario\GestionPerfiles\Controllers\TipoPersonaUsuarioController@remove'
     ]);
  
 });

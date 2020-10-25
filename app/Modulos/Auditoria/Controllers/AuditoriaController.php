@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Auditoria\Repository\AuditoriaInterface;
-use idartes\usuario\Repository\UsuarioInterface;
+use educando\usuario\Repository\UsuarioInterface;
 use Illuminate\Support\Facades\Crypt;
 class AuditoriaController extends Controller
 {

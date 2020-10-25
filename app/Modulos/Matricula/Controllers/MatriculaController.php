@@ -22,7 +22,17 @@ class MatriculaController  extends Controller {
 
 	public function inicio()
     {
-        return view('material.sections.matricula.index');
+        
+        $data = [
+            'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
+            'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
+            'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),
+            'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
+            'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
+            'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
+            
+        ];
+        return view('material.sections.matricula.index',$data);
     }
 
     public function data()
