@@ -30,8 +30,9 @@ class MatriculaController  extends Controller {
 
 	public function inicio()
     {
-        
+        $id =Auth::id();
         $data = [
+            'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
             'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
             'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
             'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),
@@ -40,12 +41,13 @@ class MatriculaController  extends Controller {
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
             
         ];
+        
         return view('material.sections.matricula.index',$data);
     }
 
     public function vincularMatricula()
     {
-        $acudientes = $this->matriculaRepository->obtenerTodo()->pluck( 'vc_modulo','i_pk_id')->toArray();
+        $acudientes = $this->matriculaRepository->obtenerMisMatriculas()->pluck( 'vc_modulo','i_pk_id')->toArray();
         return view('material.sections.matricula.vincularMatricula');
     }
 

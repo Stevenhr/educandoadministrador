@@ -13,5 +13,10 @@ class Matricula extends Model
     ];
     public $timestamps = true;
 
+    public function usuario()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
+    }
+
 
 }

@@ -22,6 +22,13 @@
 
 @section('content')
     <div class="col-md-12">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MATRICULAS ADQUIRIDAS'])
+        <div class="row">
+            @include('material.sections.matricula.form.misMatriculas')
+        </div>
+        @endcomponent
+    </div>
+    <div class="col-md-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'DATOS DEL ESTUDIANTE'])
         <div class="row">
             @include('material.sections.matricula.form.formRegistro')
