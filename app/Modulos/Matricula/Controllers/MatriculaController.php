@@ -7,18 +7,25 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-use App\Modulos\Modulo\ModuloInterface;
+use App\Modulos\Matricula\Repository\UsuarioInterface;
 use App\Modulos\Modulo\Requests\UpdateModuloRequest;
 use App\Modulos\Modulo\Requests\SaveModuloRequest;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use educando\usuario\Repository\UsuarioInterface;
+use educando\usuario\Requests\ActualizarUsuarioRequest; 
+use educando\usuario\Estado;
 
 class MatriculaController  extends Controller {
 
 	protected $moduloRepository;
+    protected $usuarioRepository;
+    protected $parametrosRepository;
 
-	public function __construct(ModuloInterface $school)
-	{
-		$this->moduloRepository = $school;
-	}
+    public function __construct(ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
+        $this->parametrosRepository=$configuracion;
+        $this->usuarioRepository=$usuarioRepository;
+    }  
+
 
 	public function inicio()
     {
