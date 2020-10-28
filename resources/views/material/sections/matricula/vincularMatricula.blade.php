@@ -17,20 +17,33 @@
 
 @section('page-title', 'Vinculación Matrícula')
 
-
 @section('page-description', 'Realizar vinculación de matrícula')
 
 @section('content')
     <div class="col-md-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Vinculación de Matrícula'])
-            <div class="col-md-4">
-                <div class="form-group form-md-line-input has-info"> 
-                    <label for="form_control_1">Acudiente</label>
-                    {!!Form::select('i_fk_id_user',$acudiente,null,[
-                        'class'=>'selectpicker form-control',
-                        'data-live-search'=>'true',
-                        'id'=>'name',                                
-                        'data-live-search'=>'true'])!!}
+            <div class="row">
+                <div class="content" id="main" class="row" data-url="{{ url('/') }}" ></div>
+                <div class="col-md-6 col-md-offset-3">
+                    <div class="form-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <div class="col-md-12 form-group form-md-line-input has-success">
+                                    <div class="input-icon">
+                                        <label for="form_control_1">Acudiente:</label>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 form-group form-md-line-input has-success">
+                                    <div class="input-icon">
+                                        <label for="form_control_1">Grado:</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-actions text-right">
+                        {{ Form::submit('Vincular Matrìcula', ['class' => 'btn green', 'id' => 'btn_edit']) }}
+                    </div>
                 </div>
             </div>
         @endcomponent
