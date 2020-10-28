@@ -33,7 +33,7 @@ class MatriculaController  extends Controller {
         $id =Auth::id();
         $data = [
             'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
-            'estudiante'=>($cod_metricula>1)?$this->matriculaRepository->obtener($id):null,
+            'matricula'=>($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null,
             'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
             'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
             'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),
