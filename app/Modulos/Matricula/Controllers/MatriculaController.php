@@ -42,6 +42,8 @@ class MatriculaController  extends Controller {
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
             
         ];
+
+        
         
         return view('material.sections.matricula.index',$data);
     }

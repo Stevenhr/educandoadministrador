@@ -152,7 +152,7 @@
  </div> 
  <div class="row mb-3"></div>
  <div class="form-actions noborder">
-     {{ Form::submit('Guardar', ['class' => 'form-control btn green']) }}
+     {{ Form::submit('Guardar Datos Estudiante', ['class' => 'form-control btn green']) }}
  </div>     
  <div class="row mb-3"></div>        
 </div>     

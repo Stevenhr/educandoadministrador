@@ -45,39 +45,42 @@
             </div>
         </div>
         <div class="row">
+                
+                    <div class="col-sm-12">
+                                    <div class="form-group ">
+                                        <strong>Imagen:</strong>
+                                        <input type="file" name="urlfoto">
+                                    </div>
+                    </div>
                 <div class="tabbable-custom nav-justified">
                     <ul class="nav nav-tabs nav-justified">
                         <li class="active">
-                            <a href="#tab_1_1_1" data-toggle="tab"> <b>  <i class="fa fa-remove"></i>     DATOS DEL ESTUDIENTE</b> </a>
+                            <a href="#tab_1_1_1" data-toggle="tab"> <b>  <i class="fa fa-remove"></i>   DATOS DEL ESTUDIANTE</b> </a>
                         </li>
                         <li>
                             <a href="#tab_1_1_2" data-toggle="tab"> <b> <i class="fa fa-remove"></i>    HISTORIA ACADÉMICA</b></a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>    INFORMACION ADIONAL </b> </a>
+                            <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>    INFORMACIÓN ADIONAL </b> </a>
                         </li>
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane active" id="tab_1_1_1">
+                            <br><br>
                             <div  class="row">
                                 @include('material.sections.matricula.form.formRegistro')
                             </div>
                         </div>
                         <div class="tab-pane" id="tab_1_1_2">
-                            <p> Howdy, I'm in Section 2. </p>
-                            <p> Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie
-                                consequat. Ut wisi enim ad minim veniam, quis nostrud exerci tation. </p>
-                            <p>
-                                <a class="btn green" href="ui_tabs_accordions_navs.html#tab_1_1_2" target="_blank"> Activate this tab via URL </a>
-                            </p>
+                        <br><br>
+                            <div  class="row">
+                                @include('material.sections.matricula.form.historialAcademico')
+                            </div>
                         </div>
                         <div class="tab-pane" id="tab_1_1_3">
-                            <p> Howdy, I'm in Section 3. </p>
-                            <p> Duis autem vel eum iriure dolor in hendrerit in vulputate. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel
-                                eum iriure dolor in hendrerit in vulputate velit esse molestie consequat </p>
-                            <p>
-                                <a class="btn yellow" href="ui_tabs_accordions_navs.html#tab_1_1_3" target="_blank"> Activate this tab via URL </a>
-                            </p>
+                            <div  class="row">
+                                @include('material.sections.matricula.form.informacionAdicional')
+                            </div>
                         </div>
                     </div>
                 </div>
