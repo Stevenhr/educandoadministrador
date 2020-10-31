@@ -14,6 +14,9 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use educando\usuario\Repository\UsuarioInterface;
 use educando\usuario\Requests\ActualizarUsuarioRequest; 
 use educando\usuario\Estado;
+use App\Modulos\Matricula\Matricula;
+use App\Modulos\Usuario\User;
+use App\Modulos\Configuracion\Configuracion;
 
 class MatriculaController  extends Controller {
 
@@ -43,15 +46,19 @@ class MatriculaController  extends Controller {
             
         ];
 
-        
-        
         return view('material.sections.matricula.index',$data);
     }
 
     public function vincularMatricula()
-    {
-        //$acudientes = $this->matriculaRepository->obtenerMisMatriculas()->pluck( 'vc_modulo','i_pk_id')->toArray();
-        return view('material.sections.matricula.vincularMatricula');
+    {   
+        $usuarios = User::where('i_fk_area',Configuracion::ACUDIENTE)->get();
+        
+        $data =[
+            'usuarios'=>$usuarios->pluck('full_name','id')->toArray(),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADO),
+        ];
+        
+        return view('material.sections.matricula.vincularMatricula',$data);
     }
 
     public function data()

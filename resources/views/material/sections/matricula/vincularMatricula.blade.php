@@ -25,25 +25,27 @@
             <div class="row">
                 <div class="content" id="main" class="row" data-url="{{ url('/') }}" ></div>
                 <div class="col-md-6 col-md-offset-3">
+                {{ Form::open(['class' => 'horizontal-form', 'novalidate' => 'novalidate', 'id' => 'tipo_actividad', 'method' => 'POST' , 'url' => route('tipo.actividad.show') ]) }}    
                     <div class="form-body">
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-12">
                                 <div class="col-md-12 form-group form-md-line-input has-success">
                                     <div class="input-icon">
-                                        <label for="form_control_1">Acudiente:</label>
+                                        {!! Field::select('i_usuario', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario','label' => 'Usuario','data-live-search'=>'true']) !!}                               
                                     </div>
                                 </div>
                                 <div class="col-md-12 form-group form-md-line-input has-success">
                                     <div class="input-icon">
-                                        <label for="form_control_1">Grado:</label>
+                                        {!! Field::select('i_grados', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_grados','label' => 'Grados','data-live-search'=>'true']) !!}                               
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <div class="form-actions text-right">
-                        {{ Form::submit('Vincular Matrìcula', ['class' => 'btn green', 'id' => 'btn_edit']) }}
+                        {{ Form::submit('Vincular Matrìcula', ['class' => 'btn green', 'id' => 'btn_create']) }}
                     </div>
+                    {{ Form::close() }}
                 </div>
             </div>
         @endcomponent
