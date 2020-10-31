@@ -13,4 +13,9 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'vincular-matricula'
     ]);
 
+    Route::post('/index/servicio/registroImg', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@registroImg',
+        'as' => 'registro_img'
+    ]);
+
 });

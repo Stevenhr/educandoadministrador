@@ -76,4 +76,20 @@ class MatriculaController  extends Controller {
        
     }
 
+
+    public function registroImg(Request $request)
+    {
+        $file = $request->file('photo');
+        $extension = $file->getClientOriginalExtension();
+        $nombre = $this->generateRandomString(20).".".$extension;
+	        //$plan->vc_imagen=$nombre;
+        \Storage::disk('perfilMatricula')->put($nombre,  \File::get($file));
+            
+        return response()->json(['success'=>true]); 
+    }
+
+    public function generateRandomString($length = 10) { 
+	    return substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+	} 
+
 }

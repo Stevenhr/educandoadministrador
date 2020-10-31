@@ -12,6 +12,9 @@
     <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet" type="text/css" />
 <!-- Toaster Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+<!-- BEGIN PAGE LEVEL PLUGINS -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
+<!-- END PAGE LEVEL PLUGINS -->
 
 @endpush
 
@@ -21,6 +24,7 @@
 @section('page-description', 'ver, crear, modificar y eliminar datos matrícula')
 
 @section('content')
+    <div class="content" id="main" class="row" data-url="servicio" ></div>
     <div class="col-xs-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MATRICULAS ADQUIRIDAS'])
         <div class="row">
@@ -37,7 +41,7 @@
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
-        <div class="row">
+        <div class="row" >
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
                 <p>Se habilita el registro del alumno con registro de matricula numero: {{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} <b>Siga los siguientes pasos: </b></p>
@@ -46,22 +50,42 @@
         </div>
         <div class="row">
                 
-                    <div class="col-sm-12">
-                                    <div class="form-group ">
-                                        <strong>Imagen:</strong>
-                                        <input type="file" name="urlfoto">
-                                    </div>
+                <div class="col-md-12">
+                    <div class="form-group ">
+                        <div class="col-md-12 text-center" >
+                            <label class="control-label">Foto Estudiante</label>
+                        </div>
+                        <div class="col-md-12 text-center" >
+                            <div class="fileinput fileinput-new" data-provides="fileinput">
+                                <div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> </div>
+                                <div>
+                                    <form method="POST" enctype="multipart/form-data" id="upload_image_form" action="javascript:void(0)" >
+                                        <span class="btn red btn-outline btn-file">
+                                            <span class="fileinput-new"> Selecionar imagen </span>
+                                            <span class="fileinput-exists"> cambiar </span>  
+                                            <input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>
+                                        <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>
+                                        <button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
                     </div>
+                    <div class="col-md-12 text-center" >
+                        <br><br><br><br>
+                    </div>
+                </div>
+
                 <div class="tabbable-custom nav-justified">
                     <ul class="nav nav-tabs nav-justified">
                         <li class="active">
-                            <a href="#tab_1_1_1" data-toggle="tab"> <b>  <i class="fa fa-remove"></i>   DATOS DEL ESTUDIANTE</b> </a>
+                            <a href="#tab_1_1_1" data-toggle="tab"> <b>  <i class="fa fa-remove"></i>  1.  DATOS DEL ESTUDIANTE</b> </a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_2" data-toggle="tab"> <b> <i class="fa fa-remove"></i>    HISTORIA ACADÉMICA</b></a>
+                            <a href="#tab_1_1_2" data-toggle="tab"> <b> <i class="fa fa-remove"></i>   2.  HISTORIA ACADÉMICA</b></a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>    INFORMACIÓN ADIONAL </b> </a>
+                            <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>  3.  INFORMACIÓN ADIONAL </b> </a>
                         </li>
                     </ul>
                     <div class="tab-content">
@@ -118,13 +142,36 @@
 <!-- Select2 Script -->
     <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
+<!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}" type="text/javascript"></script>
+<!-- END PAGE LEVEL PLUGINS -->
 @endpush
 
 
 @push('functions')
 <script>
     jQuery(document).ready(function () {
+        vURL = $('#main').data('url');
 
+        $('#upload_image_form').submit(function(e) {
+
+            e.preventDefault();
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: vURL+'/registroImg',
+                method: 'post',
+                data: formData,
+                processData: false,
+                contentType: false
+            }).done(function (data) {
+                if (data.success)
+                alert('La imagen subida !!');
+            }).fail(function () {
+                alert('La imagen subida no tiene un formato correcto');
+            });
+        });
    
     });
 </script>
