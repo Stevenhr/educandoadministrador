@@ -95,7 +95,6 @@ class MatriculaController  extends Controller {
     
     public function crearVincularMatricula(Request $request)
     {
-    
         if($request['i_pk_id']==0){
             if ($this->matriculaRepository->crearVinculacion($request->all()))
             {
@@ -110,6 +109,7 @@ class MatriculaController  extends Controller {
                 ], 422);
             }
         }else{
+            //dd($request->all());
             if ($this->matriculaRepository->actualizarVinculacion($request->all(),$request['i_pk_id']))
             {
                 return response()->json([
@@ -127,7 +127,7 @@ class MatriculaController  extends Controller {
 
     public function obtenerVinculacion()
     {
-        return $this->matriculaRepository->obtenerVinculacion(['usuario','grados','years']); 
+        return $this->matriculaRepository->obtenerVinculacion(['usuario']); 
     }
 
 

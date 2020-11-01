@@ -2,6 +2,7 @@
 
 namespace App\Modulos\Matricula\Repository;
 
+use educando\usuario\ParametroDetalles;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use Illuminate\Support\Facades\Cache;
@@ -99,7 +100,7 @@ class MatriculaRepository implements MatriculaInterface
 		return $this->procesarVinculacion($modulo, $data);
 	}
 
-	public function actualizarVinculacion()
+	public function actualizarVinculacion($request, $id)
 	{
 		$modulo = Matricula::find($request['i_pk_id']);
 		return $this->procesarVinculacion($modulo, $request);
@@ -112,6 +113,7 @@ class MatriculaRepository implements MatriculaInterface
 		$modulo->vc_year = $request['i_year'];
 		$modulo->i_id_user_action = Auth::user()->id;
 		$modulo->vc_codigo_matricula = substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 10);
+		$modulo->i_estado = $request['i_estado'];
 		$modulo->save();
 
         return $modulo;
@@ -119,17 +121,17 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function dataTableVin($relaciones=[])
     {	
-
+		
 		foreach (Matricula::cursor() as $matricula) {
-                $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-nombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-grado="'.$matricula->vc_grado.'" data-imagen="'.$matricula->vc_codigo_matricula.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
-                $table[] = [
+                $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+				$table[] = [
                     'i_pk_id' => $matricula->i_pk_id,
-                    'i_fk_id_user' => $matricula->i_fk_id_user,
-                    'vc_grado' => $matricula->vc_grado,
-					'vc_year' => $matricula->vc_year,
+					'i_fk_id_user' => $matricula->usuario->fullname,
+					'vc_grado' => ParametroDetalles::find($matricula->vc_grado)->vc_parametro_detalle,
+					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
-                    'i_estado' => Configuracion::estado($matricula->i_estado),
-                    'link' => $actions
+					'i_estado' => Configuracion::estado($matricula->i_estado),
+					'link' => $actions
                 ];
                 $actions = null;
             }
@@ -139,50 +141,23 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function obtenerVinculacion($relaciones = [])
 	{
-		/*$vinculaciones = Matricula::all();
-		$array  = $vinculaciones->pluck('i_fk_id_user')->toArray();
-		
-		$matriculas = 	Matricula::with($relaciones)
-						->whereIn('i_fk_id_user',$array)
-						->where('i_estado','>=',1)
-						->get();
-        //dd($matriculas);         
-		 $table=[];
-            foreach ($matriculas as $matricula) {
-				//dd($matricula->usuario);
-				foreach ($matricula->usuario as $value) {
-					dd($value);
-					$table[] = [
-                        'i_pk_id'               => $matricula->i_pk_id,
-                        //'i_fk_id_user'          => $value->full_name,
-                        'vc_grado'              => $matricula->vc_grado,
-						'vc_year'               => $matricula->vc_year,
-						'vc_codigo_matricula'   => $matricula->vc_codigo_matricula,
-                        //'link'                  => $actions
-					];
-					
-				}
-				dd($table);
-                $actions = null;
-            }
-            
-		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);*/
+
 		$vinculaciones = Matricula::all();
 		$array  = $vinculaciones->pluck('i_fk_id_user')->toArray();
-		
+	
 		$matriculas = 	Matricula::with($relaciones)
 						->whereIn('i_fk_id_user',$array)
 						->where('i_estado','>=',1)
 						->get();
-
+					
 			foreach ($matriculas as $key => $matricula) {
-				dd($matricula);
-				$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-nombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-grado="'.$matricula->vc_grado.'" data-imagen="'.$matricula->vc_codigo_matricula.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+
+				$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 				$table[] = [
 					'i_pk_id' => $matricula->i_pk_id,
 					'i_fk_id_user' => $matricula->usuario->fullname,
-					'vc_grado' => $matricula->vc_grado,
-					'vc_year' => $matricula->vc_year,
+					'vc_grado' => ParametroDetalles::find($matricula->vc_grado)->vc_parametro_detalle,
+					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
 					'i_estado' => Configuracion::estado($matricula->i_estado),
 					'link' => $actions
