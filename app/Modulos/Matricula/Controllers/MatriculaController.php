@@ -56,14 +56,15 @@ class MatriculaController  extends Controller {
         $data =[
             'usuarios'=>$usuarios->pluck('full_name','id')->toArray(),
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADO),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
         ];
-        
+
         return view('material.sections.matricula.vincularMatricula',$data);
     }
 
     public function data()
     {
-       
+        return $this->matriculaRepository->dataTableVin();
     }
 
     public function actualizar(UpdateModuloRequest $request)
@@ -90,6 +91,44 @@ class MatriculaController  extends Controller {
 
     public function generateRandomString($length = 10) { 
 	    return substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
-	} 
+    } 
+    
+    public function crearVincularMatricula(Request $request)
+    {
+    
+        if($request['i_pk_id']==0){
+            if ($this->matriculaRepository->crearVinculacion($request->all()))
+            {
+                return response()->json([
+                    'title'     => '¡Bien hecho!',
+                    'message'   => 'Datos creados correctamente.',
+                ], 200);
+            } else {
+                return response()->json([
+                    'title'     => 'Lo sentimos',
+                    'message'   => 'No se pudo completar tu solicitud.',
+                ], 422);
+            }
+        }else{
+            if ($this->matriculaRepository->actualizarVinculacion($request->all(),$request['i_pk_id']))
+            {
+                return response()->json([
+                    'title'     => '¡Bien hecho!',
+                    'message'   => 'Datos actualizados correctamente.',
+                ], 200);
+            } else {
+                return response()->json([
+                    'title'     => 'Lo sentimos',
+                    'message'   => 'No se pudo completar tu solicitud.',
+                ], 422);
+            }
+        }
+    }
+
+    public function obtenerVinculacion()
+    {
+        return $this->matriculaRepository->obtenerVinculacion(['usuario','grados','years']); 
+    }
+
 
 }

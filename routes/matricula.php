@@ -18,4 +18,15 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'registro_img'
     ]);
 
+    Route::post('/crear-vincular-matricula', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@crearVincularMatricula',
+        'as' => 'crear_vincular_matricula'
+    ]);
+
+    Route::get('/data_vinculacion_matricula', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@obtenerVinculacion',
+        'as' => 'table_vinculacion_matricula'
+    ]);
+
+
 });
