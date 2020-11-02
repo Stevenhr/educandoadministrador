@@ -14,7 +14,7 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
     ]);
 
     Route::post('/index/servicio/registroImg', [
-        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@registroImg',
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@registroImg',
         'as' => 'registro_img'
     ]);
 

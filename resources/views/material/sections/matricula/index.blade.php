@@ -15,6 +15,7 @@
 <!-- BEGIN PAGE LEVEL PLUGINS -->
     <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
 <!-- END PAGE LEVEL PLUGINS -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css') }}" rel="stylesheet" type="text/css" />
 
 @endpush
 
@@ -53,11 +54,18 @@
                 <div class="col-md-12">
                     <div class="form-group ">
                         <div class="col-md-12 text-center" >
-                            <label class="control-label">Foto Estudiante</label>
+                            <label class="control-label">Foto Estudiante 3x4</label>
                         </div>
                         <div class="col-md-12 text-center" >
                             <div class="fileinput fileinput-new" data-provides="fileinput">
-                                <div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> </div>
+                                <div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> 
+                                    @if($matriculaDatos)
+                                    @php    
+                                        $img =  \Storage::path('public/assets/perfilMatricula/').$matriculaDatos->vc_imagen_foto;
+                                    @endphp
+                                    <img src="{{ $img }}">
+                                    @endif
+                                </div>
                                 <div>
                                     <form method="POST" enctype="multipart/form-data" id="upload_image_form" action="javascript:void(0)" >
                                         <span class="btn red btn-outline btn-file">
@@ -65,6 +73,7 @@
                                             <span class="fileinput-exists"> cambiar </span>  
                                             <input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>
                                         <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>
+                                        <input type="hidden" name="id_matricula" value="{{$matricula['i_pk_id']}}">
                                         <button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>
                                     </form>
                                 </div>
@@ -145,6 +154,8 @@
 <!-- BEGIN PAGE LEVEL PLUGINS -->
     <script src="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}" type="text/javascript"></script>
 <!-- END PAGE LEVEL PLUGINS -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js') }}" type="text/javascript"></script>
 @endpush
 
 
@@ -152,6 +163,7 @@
 <script>
     jQuery(document).ready(function () {
         vURL = $('#main').data('url');
+        $('.datepicker').datepicker();
 
         $('#upload_image_form').submit(function(e) {
 
