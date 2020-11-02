@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
+use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use App\Modulos\Modulo\Requests\UpdateModuloRequest;
 use App\Modulos\Modulo\Requests\SaveModuloRequest;
 use educando\usuario\Repository\ParametroDetalleRepository;
@@ -21,11 +22,13 @@ use App\Modulos\Configuracion\Configuracion;
 class MatriculaController  extends Controller {
 
 	protected $matriculaRepository;
+    protected $matriculaDatosRepository;
     protected $usuarioRepository;
     protected $parametrosRepository;
 
-    public function __construct(MatriculaInterface $matriculaRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
+    public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
         $this->matriculaRepository=$matriculaRepository;
+        $this->matriculaDatosRepository=$matriculaDatosRepository;
         $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
     }  
@@ -37,6 +40,7 @@ class MatriculaController  extends Controller {
         $data = [
             'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
             'matricula'=>($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null,
+            'matriculaDatos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula):null,
             'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
             'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
             'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),
@@ -77,21 +81,6 @@ class MatriculaController  extends Controller {
        
     }
 
-
-    public function registroImg(Request $request)
-    {
-        $file = $request->file('photo');
-        $extension = $file->getClientOriginalExtension();
-        $nombre = $this->generateRandomString(20).".".$extension;
-	        //$plan->vc_imagen=$nombre;
-        \Storage::disk('perfilMatricula')->put($nombre,  \File::get($file));
-            
-        return response()->json(['success'=>true]); 
-    }
-
-    public function generateRandomString($length = 10) { 
-	    return substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
-    } 
     
     public function crearVincularMatricula(Request $request)
     {

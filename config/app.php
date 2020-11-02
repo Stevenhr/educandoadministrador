@@ -217,6 +217,7 @@ return [
         App\Modulos\Seminario\Providers\SeminarioServiceProvider::class,
         App\Modulos\GruposTrabajo\Providers\GrupoTrabajoServiceProvider::class,
         App\Modulos\Matricula\Providers\MatriculaServiceProvider::class,
+        App\Modulos\Matricula\Providers\MatriculaDatosServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
 
 
