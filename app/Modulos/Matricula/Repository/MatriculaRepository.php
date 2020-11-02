@@ -108,11 +108,11 @@ class MatriculaRepository implements MatriculaInterface
 
 	private function procesarVinculacion($modulo, $request)
 	{
-        $modulo->i_fk_id_user = $request['i_usuario'];
+		$modulo->i_fk_id_user = $request['i_usuario'];
         $modulo->vc_grado = $request['i_grados'];
 		$modulo->vc_year = $request['i_year'];
 		$modulo->i_id_user_action = Auth::user()->id;
-		$modulo->vc_codigo_matricula = substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 10);
+		$modulo->vc_codigo_matricula = isset($modulo->vc_codigo_matricula) ? $modulo->vc_codigo_matricula : substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 10);
 		$modulo->i_estado = $request['i_estado'];
 		$modulo->save();
 
