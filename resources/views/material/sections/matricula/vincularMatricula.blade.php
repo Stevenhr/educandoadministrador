@@ -33,7 +33,7 @@
             @endcomponent
 
             {{-- Modal Crear --}}
-            @component('themes.bootstrap.components.modal', ['id' => 'create-asignado', 'title' => 'Asignación de usuario al rubro.'])
+            @component('themes.bootstrap.components.modal', ['id' => 'create-asignado', 'title' => 'Vinculación de Matrícula.'])
                     @slot('body')
                     <div class="row">
                         <div class="col-md-6 col-md-offset-3">
@@ -49,6 +49,7 @@
                                 {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_estado', [0 => 'Inactivo', 1 => 'Activo', 2 => 'Eliminar'],['label' => 'Estado', 'id' => 'i_estado']) !!}
+
                             </div>
                             <div class="form-actions">
                                 {{ Form::button('Cancelar', ['class' => 'btn red', 'data-dismiss' =>"modal", 'id' => 'btn_cancel_create']) }}
@@ -158,11 +159,11 @@
             
             $('#i_pk_id').val($(this).data('id'));
 
-            $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('iduser')).trigger('change');
+            $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombre')).trigger('change');
 
-            $('#i_grados').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idrubro')).trigger('change');
+            $('#i_grados').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idgrado')).trigger('change');
 
-            $('#i_year').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idrubro')).trigger('change');
+            $('#i_year').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idyear')).trigger('change');
 
             $('#i_estado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estado')).trigger('change');
 
@@ -178,10 +179,10 @@
                     var data = new FormData();
                     data.append('_method', 'PUT')
                     data.append("i_pk_id", $('#id').val());
-                    data.append("i_tipo_gasto", $('#i_tipo_gasto').val());
-                    data.append("i_componente_gasto", $('#i_componente_gasto').val());
-                    data.append("vc_nombre", $('#vc_nombre').val());
-                    data.append("vc_codigo", $('#vc_codigo').val());
+                    data.append("i_usuario", $('#i_usuario').val());
+                    data.append("i_grados", $('#i_grados').val());
+                    data.append("i_year", $('#i_year').val());
+                    data.append("vc_codigo_matricula", $('#vc_codigo_matricula').val());
                     data.append("i_estado", $('#i_estado').val());
                     
                     $('#btn_cancel_create').attr('disabled', 'disabled');
@@ -204,10 +205,10 @@
        //Create a record
         $('#btn_create').unbind('click').click(function (e) {
             e.preventDefault();
-            console.log('evento click');
+            
             var validateForm = $('#form-create-relacion');
             FormValidationMd.init(validateForm, validateRules, false, false);
-            console.log(validateForm);
+            
             if(validateForm.valid()) {
                 $('.progress').show();
                 $('#btn_cancel_create').attr('disabled', 'disabled');

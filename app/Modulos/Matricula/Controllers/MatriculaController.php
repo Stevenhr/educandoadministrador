@@ -47,6 +47,9 @@ class MatriculaController  extends Controller {
             'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
+            'tipoInstitucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
+            'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
+            'exepcional'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EXEPCIONAL),
             
         ];
 
@@ -84,7 +87,6 @@ class MatriculaController  extends Controller {
     
     public function crearVincularMatricula(Request $request)
     {
-    
         if($request['i_pk_id']==0){
             if ($this->matriculaRepository->crearVinculacion($request->all()))
             {
@@ -99,6 +101,7 @@ class MatriculaController  extends Controller {
                 ], 422);
             }
         }else{
+            //dd($request->all());
             if ($this->matriculaRepository->actualizarVinculacion($request->all(),$request['i_pk_id']))
             {
                 return response()->json([
@@ -116,7 +119,7 @@ class MatriculaController  extends Controller {
 
     public function obtenerVinculacion()
     {
-        return $this->matriculaRepository->obtenerVinculacion(['usuario','grados','years']); 
+        return $this->matriculaRepository->obtenerVinculacion(['usuario']); 
     }
 
 
