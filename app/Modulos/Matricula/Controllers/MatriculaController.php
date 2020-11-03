@@ -48,6 +48,8 @@ class MatriculaController  extends Controller {
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
             'tipoInstitucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
+            'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
+            'exepcional'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EXEPCIONAL),
             
         ];
 

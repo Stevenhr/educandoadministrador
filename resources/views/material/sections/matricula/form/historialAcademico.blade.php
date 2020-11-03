@@ -1,3 +1,4 @@
+
 <div class="col-xs-12">
  <div class="row">
      <div class="col-md-3">
@@ -424,22 +425,36 @@
     </div>                                                   
 </div>
 <div class="row">
-    <div class="col-md-3">
+    <div class="col-md-6">
         <div class="form-group form-md-line-input has-info">
-            {!!Form::select('i_fk_tipoi_gradoonce',$tipoInstitucion, null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione tipo de instituciòn'])!!}                                
-            <span class="help-block"></span>
+            {!!Form::select('i_limitaciones[]',$limitaciones, null,['class'=>'selectpicker form-control','data-live-search'=>'true','id'=>'i_limitaciones','multiple'=>'multiple','data-actions-box'=>'true','data-deselect-all-text'=>'Ninguno','data-select-all-text'=>'Todos','data-live-search'=>'true','title'=>'Seleccione Limitaciones','data-size'=>'4'])!!} 
         </div>                                   
     </div> 
-    <div class="col-md-3">
+    <div class="col-md-6">
         <div class="form-group form-md-line-input has-info">
-            {!!Form::select('i_fk_tipoi_gradoonce',$tipoInstitucion, null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione tipo de instituciòn'])!!}                                
+            {!!Form::select('i_exepcional[]',$exepcional, null,['class'=>'selectpicker form-control','data-live-search'=>'true','id'=>'i_exepcional','multiple'=>'multiple','data-actions-box'=>'true','data-deselect-all-text'=>'Ninguno','data-select-all-text'=>'Todos','data-live-search'=>'true','title'=>'Seleccione Capacidades Excepcionales','data-size'=>'4'])!!} 
             <span class="help-block"></span>
         </div>                                   
     </div>                                                   
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group form-md-line-input @if ($errors->has('i_puntaje')) has-error @else has-info @endif">
+            <div class="input-icon">    
+                {!!Form::number('i_puntaje',null,['class'=>'form-control','placeholder'=>'Ingrese Puntaje Coeficiente Intelectual'])!!} 
+                <label for="i_puntaje">PUNTAJE DEL COEFICIENTE INTELECTUAL</label>                                                            
+                <span class="help-block @if ($errors->has('i_puntaje')) help-block-error @endif">@if ($errors->has('i_puntaje')) {{ $errors->first('i_puntaje')}}  @endif</span>
+            </div>
+        </div>                                          
+    </div>                                           
 </div>
  <div class="row mb-3"></div>
  <div class="form-actions noborder">
      {{ Form::submit('Guardar Datos Estudiante', ['class' => 'form-control btn yellow']) }}
  </div>     
  <div class="row mb-3"></div>        
-</div>     
+</div>
+ 
+
+
+
