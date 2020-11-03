@@ -15,6 +15,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 
 	public function crear($data)
 	{
+		
 		$modulo = new MatriculaDatos;
 		return $this->procesar($modulo, $data);
 	}
@@ -84,29 +85,64 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 
 	private function procesar($modulo, $request)
 	{
-        $modulo->vc_modulo = $request['vc_nombre'];
-        $modulo->vc_redireccion = $request['vc_redireccion'];
-        $modulo->vc_imagen = $request['vc_imagen'];
-        $modulo->i_estado = $request['vc_estado'];
-        $modulo->save();
-
+		
+    
+		$modulo->i_fk_id_user = Auth::id();
+        $modulo->i_fk_id_matricula = $request['id_matricula'];
+        $modulo->i_fk_tipo_documento = $request['i_fk_tipo_documento'];
+        $modulo->vc_num_documento = $request['vc_num_documento'];
+        $modulo->i_fk_departamento = $request['i_fk_departamento'];
+        $modulo->i_fk_municipio = $request['i_fk_municipio'];
+        $modulo->name = $request['name'];
+        $modulo->vc_segundo_nombre = $request['vc_segundo_nombre'];
+        $modulo->vc_primer_apellido = $request['vc_primer_apellido'];
+        $modulo->vc_segundo_apellido = $request['vc_segundo_apellido'];
+        $modulo->i_fk_genero = $request['i_fk_genero'];
+        $modulo->dt_fecha_nacimiento = $request['dt_fecha_nacimiento'];
+        $modulo->i_fk_departamento_naci = $request['i_fk_departamento_naci'];
+        $modulo->i_fk_municipio_naci = $request['i_fk_municipio_naci'];
+        $modulo->vc_direccion = $request['vc_direccion'];
+        $modulo->i_fk_departamento_resi =  $request['i_fk_departamento_resi'];
+        $modulo->i_fk_municipio_resi = $request['i_fk_municipio_resi'];
+        $modulo->vc_barrio = $request['vc_barrio'];
+        $modulo->vc_zona = $request['vc_zona'];
+        $modulo->vc_telefono = $request['vc_telefono'];
+        $modulo->i_fk_id_eps = $request['i_fk_id_eps'];
+        $modulo->vc_ips = $request['vc_ips'];
+        $modulo->vc_ars = $request['vc_ars'];
+        $modulo->i_fk_id_tipo_sangre = $request['i_fk_id_tipo_sangre'];
+        $modulo->i_poblacion_victima = $request['i_poblacion_victima'];
+        $modulo->dt_fecha_expulsion = $request['dt_fecha_expulsion'];
+        $modulo->i_fk_departamento_expul = $request['i_fk_departamento_expul'];
+        $modulo->i_fk_municipio_expul = $request['i_fk_municipio_expul'];
+        $modulo->i_sisben = $request['i_sisben'];
+        $modulo->vc_num_sisben = $request['vc_num_sisben'];
+        $modulo->vc_num_carnet_sisben = $request['vc_num_carnet_sisben'];
+        $modulo->i_nivel_sisben = $request['i_nivel_sisben'];
+        $modulo->i_estrato = $request['i_estrato'];
+        $modulo->i_p1_alumno_madre = $request['i_p1_alumno_madre'];
+        $modulo->i_p2_beneficiario_madre = $request['i_p2_beneficiario_madre'];
+        $modulo->i_p2_beneficiario_vetera = $request['i_p2_beneficiario_vetera'];
+        $modulo->i_p2_beneficiario_heroe = $request['i_p2_beneficiario_heroe'];
+        $modulo->i_resguardo = $request['i_resguardo'];
+        $modulo->i_etnia = $request['i_etnia'];
+		$modulo->save();
+		            
         return $modulo;
 	}
 
 
 	public function crearRegistroImg($data)
 	{
-		
-		$file = $data->file('photo');
-		$extension = $file->getClientOriginalExtension();
-		$nombre = $this->generateRandomString(20).".".$extension;
-		\Storage::disk('perfilMatricula')->put($nombre,  \File::get($file));
+		$path = $data->file('photo');
+		$type = pathinfo($path, PATHINFO_EXTENSION);
+		$datImg = file_get_contents($path);
+		$base64 = 'data:image/' . $type . ';base64,' . base64_encode($datImg);
 		
 		$matricula = $this->obtenerPorMatricula($data['id_matricula']);
 		if($matricula){
 
-			\Storage::disk('perfilMatricula')->delete($matricula['vc_imagen_foto']);
-            $matricula['vc_imagen_foto'] = $nombre;
+            $matricula['vc_imagen_foto'] = $base64;
             $matricula['i_fk_id_user'] = Auth::id();
 			$matricula->save();
 
@@ -114,7 +150,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 		{
 			$matricula = new MatriculaDatos;
             $matricula['i_fk_id_matricula'] = $data['id_matricula'];
-            $matricula['vc_imagen_foto'] = $nombre;
+            $matricula['vc_imagen_foto'] = $base64;
             $matricula['i_fk_id_user'] = Auth::id();
 			$matricula->save();
         }

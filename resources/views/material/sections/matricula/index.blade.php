@@ -60,10 +60,7 @@
                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                 <div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> 
                                     @if($matriculaDatos)
-                                    @php    
-                                        $img =  \Storage::path('public/assets/perfilMatricula/').$matriculaDatos->vc_imagen_foto;
-                                    @endphp
-                                    <img src="{{ $img }}">
+                                    <img src="{{ $matriculaDatos->vc_imagen_foto }}" alt="Girl in a jacket" width="300" height="400">
                                     @endif
                                 </div>
                                 <div>
@@ -179,11 +176,98 @@
                 contentType: false
             }).done(function (data) {
                 if (data.success)
-                alert('La imagen subida !!');
+                swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
+                else
+                swal("Error!", "Imagen no se cargo con éxito!", "error")
             }).fail(function () {
-                alert('La imagen subida no tiene un formato correcto');
+                swal("Error!", "Error en la carga, intente con otra imagen", "error")
             });
         });
+
+
+        $('#form-datos-personales').submit(function(e) {
+
+            e.preventDefault();
+            var ruta = ' {{ route('datosmatricula.store') }}';
+
+            $.post(
+            ruta,
+            $(this).serialize(),
+            function(data){
+                console.log(data.errors);
+                if(data.status == 'error')
+				{
+                    validador(data.errors);
+                    swal("Error Campos Obligatorios!", "Verifique los campos vacíos en color rojo.!", "error")
+					
+				} 
+				else 
+				{
+					
+                    validador(data.errors);
+                    swal("Buen trabajo!", "Registro de Datos del Estudiante con éxito!", "success")
+				
+				}
+        	 
+            }
+        );
+
+        });
+
+
+        var validador = function(data)
+        {
+
+            $('#form-datos-personales .form-group').removeClass('has-error');
+            $('#form-datos-personales .form-group').removeClass('has-info');
+            var selector = '';
+            for (var error in data){
+                if (typeof data[error] !== 'function') {
+                    switch(error)
+                    {
+
+                        case 'vc_num_documento':
+                        case 'name':
+                        case 'vc_primer_apellido':
+                        case 'dt_fecha_nacimiento':
+                        case 'vc_direccion':
+                        case 'vc_barrio':
+                        case 'vc_ips':
+                            selector = 'input';
+                        break;
+                              
+
+                        case 'i_fk_tipo_documento':
+                        case 'i_fk_departamento':
+                        case 'i_fk_municipio':
+                        case 'i_fk_genero':
+                        case 'i_fk_departamento_naci':
+                        case 'i_fk_municipio_naci':
+                        case 'i_fk_departamento_resi':
+                        case 'i_fk_municipio_resi':
+                        case 'i_fk_id_eps':
+                        case 'i_fk_id_tipo_sangre':
+                        case 'i_poblacion_victima':
+                        case 'i_sisben':
+                        case 'i_estrato':
+                        case 'i_p1_alumno_madre':
+                        case 'i_p2_beneficiario_madre':
+                        case 'i_p2_beneficiario_vetera':
+                        case 'i_p2_beneficiario_heroe':
+                     
+                            selector = 'select';
+                        break;
+
+
+                        case 'cades':
+                            selector = 'radio';
+                        break;
+                    }
+
+                    $('#form-datos-personales '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
+                }
+            }
+        }
    
     });
 </script>

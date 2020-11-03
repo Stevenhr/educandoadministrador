@@ -10,7 +10,6 @@ class MatriculaDatos extends Model
     protected $primaryKey= 'i_pk_id';
     protected $fillable = [
         'i_fk_id_user',
-        'i_pk_id',
         'i_fk_id_matricula',
         'vc_imagen_foto',
         'i_fk_tipo_documento',
@@ -31,11 +30,11 @@ class MatriculaDatos extends Model
         'vc_barrio',
         'vc_zona',
         'vc_telefono',
-        'vc_eps',
+        'i_fk_id_eps',
         'vc_ips',
         'vc_ars',
-        'vc_tipo_sangre',
-        'i_poblacion_vistima',
+        'i_fk_id_tipo_sangre',
+        'i_poblacion_victima',
         'dt_fecha_expulsion',
         'i_fk_departamento_expul',
         'i_fk_municipio_expul',

@@ -28,5 +28,7 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'table_vinculacion_matricula'
     ]);
 
+    Route::resource('datosmatricula','\App\Modulos\Matricula\Controllers\MatriculaDatosController'); 
+
 
 });

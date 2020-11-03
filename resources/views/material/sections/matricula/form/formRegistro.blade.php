@@ -1,3 +1,8 @@
+{!! Form::open(['role' => 'form', 'id' => 'form-datos-personales', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
+
+{!!Form::hidden('id',0,['class'=>'form-control','placeholder'=>'# de documento'])!!} 
+{!!Form::hidden('id_matricula',$matricula['i_pk_id'],['class'=>'form-control','placeholder'=>'# de documento'])!!} 
+
 <div class="col-xs-12">
 
  <div class="row">
@@ -6,15 +11,15 @@
     </div>                                                   
  </div>
  <div class="row">
-     <div class="col-md-3">
-         <div class="form-group form-md-line-input @if ($errors->has('i_fk_tipo_documento')) has-error @else has-info @endif">
+     <div class="col-md-3 " >
+         <div class="form-group form-md-line-input has-info ">
              {!!Form::select('i_fk_tipo_documento',$tipoDocumentos, null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Indique el tipo de documento'])!!}                                
              <label for="i_fk_tipo_documento">Tipo de documento (*)</label>
              <span class="help-block  @if ($errors->has('i_fk_tipo_documento')) help-block-error @endif">@if ($errors->has('i_fk_tipo_documento')) {{ $errors->first('i_fk_tipo_documento')}}  @endif</span>
          </div>                                   
      </div>
-     <div class="col-md-3">
-         <div class="form-group form-md-line-input @if ($errors->has('vc_num_documento')) has-error @else has-info @endif">
+     <div class="col-md-3 ">
+         <div class="form-group form-md-line-input has-info ">
              <div class="input-icon">
                  {!!Form::text('vc_num_documento', null,['class'=>'form-control','placeholder'=>'# de documento'])!!} 
                  <label for="vc_num_documento">Número de documento (*)</label>
@@ -94,7 +99,7 @@
          <div class="form-group form-md-line-input @if ($errors->has('dt_fecha_nacimiento')) has-error @else has-info @endif">
              <div class="input-icon">    
                  {!!Form::text('dt_fecha_nacimiento',null,['class'=>'form-control datepicker', 'readonly'=>'readonly'])!!}                                                             
-                 <label for="dt_fecha_nacimiento">Fecha de Nacimiento </label>
+                 <label for="dt_fecha_nacimiento">Fecha de Nacimiento (*) </label>
                  <i class="fa fa-calendar"></i>
                  <span class="help-block @if ($errors->has('dt_fecha_nacimiento')) help-block-error @endif">@if ($errors->has('dt_fecha_nacimiento')) {{ $errors->first('dt_fecha_nacimiento')}}  @endif</span>
              </div>
@@ -127,7 +132,7 @@
          <div class="form-group form-md-line-input has-info">
              <div class="input-icon">
                  {!!Form::text('vc_direccion',null,['class'=>'form-control mayuscula','placeholder'=>'Dirección'])!!} 
-                 <label for="vc_direccion">Dirección</label>                              
+                 <label for="vc_direccion">Dirección (*)</label>                              
                  <i class="fa fa-info"></i>                                           
                  <span class="help-block"></span>
              </div>
@@ -154,7 +159,7 @@
          <div class="form-group form-md-line-input has-info">
              <div class="input-icon">
                  {!!Form::text('vc_barrio',null,['class'=>'form-control mayuscula','placeholder'=>'Barrio'])!!} 
-                 <label for="vc_barrio">Barrio</label>                              
+                 <label for="vc_barrio">Barrio (*)</label>                              
                  <i class="fa fa-info"></i>                                           
                  <span class="help-block"></span>
              </div>
@@ -193,10 +198,10 @@
  <div class="row">
 
      <div class="col-md-3">
-         <div class="form-group form-md-line-input @if ( $errors->has('vc_eps')) has-error @else has-info @endif">
-             {!!Form::select('vc_eps',$eps,null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
-             <label for="vc_eps">EPS (*)</label>  
-             <span class="help-block @if ($errors->has('vc_eps')) help-block-error @endif">@if ($errors->has('vc_eps')) {{ $errors->first('vc_eps')}}  @endif</span>
+         <div class="form-group form-md-line-input @if ( $errors->has('i_fk_id_eps')) has-error @else has-info @endif">
+             {!!Form::select('i_fk_id_eps',$eps,null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
+             <label for="i_fk_id_eps">EPS (*)</label>  
+             <span class="help-block @if ($errors->has('i_fk_id_eps')) help-block-error @endif">@if ($errors->has('i_fk_id_eps')) {{ $errors->first('i_fk_id_eps')}}  @endif</span>
          </div>                                
      </div>  
      <div class="col-md-3">
@@ -209,15 +214,15 @@
      <div class="col-md-3">
          <div class="form-group form-md-line-input @if ( $errors->has('vc_ars')) has-error @else has-info @endif">
             {!!Form::text('vc_ars',null,['class'=>'form-control','placeholder'=>'ARS'])!!} 
-             <label for="vc_ars">ARS (*)</label>  
+             <label for="vc_ars">ARS </label>  
              <span class="help-block @if ($errors->has('vc_ars')) help-block-error @endif">@if ($errors->has('vc_ars')) {{ $errors->first('vc_ars')}}  @endif</span>
          </div>                                
      </div>  
      <div class="col-md-3">
-         <div class="form-group form-md-line-input @if ( $errors->has('vc_tipo_sangre')) has-error @else has-info @endif">
-             {!!Form::select('vc_tipo_sangre',['o+','o-'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
-             <label for="vc_tipo_sangre">Tipo de Sangre (*)</label>  
-             <span class="help-block @if ($errors->has('vc_tipo_sangre')) help-block-error @endif">@if ($errors->has('vc_tipo_sangre')) {{ $errors->first('vc_tipo_sangre')}}  @endif</span>
+         <div class="form-group form-md-line-input @if ( $errors->has('i_fk_id_tipo_sangre')) has-error @else has-info @endif">
+             {!!Form::select('i_fk_id_tipo_sangre',['o+','o-'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
+             <label for="i_fk_id_tipo_sangre">Tipo de Sangre (*)</label>  
+             <span class="help-block @if ($errors->has('i_fk_id_tipo_sangre')) help-block-error @endif">@if ($errors->has('i_fk_id_tipo_sangre')) {{ $errors->first('i_fk_id_tipo_sangre')}}  @endif</span>
          </div>                                
      </div>  
                                           
@@ -232,10 +237,10 @@
  <div class="row">
 
      <div class="col-md-3">
-         <div class="form-group form-md-line-input @if ( $errors->has('i_poblacion_vistima')) has-error @else has-info @endif">
-             {!!Form::select('i_poblacion_vistima',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
-             <label for="i_poblacion_vistima">Tipo de Sangre (*)</label>  
-             <span class="help-block @if ($errors->has('i_poblacion_vistima')) help-block-error @endif">@if ($errors->has('i_poblacion_vistima')) {{ $errors->first('i_poblacion_vistima')}}  @endif</span>
+         <div class="form-group form-md-line-input @if ( $errors->has('i_poblacion_victima')) has-error @else has-info @endif">
+             {!!Form::select('i_poblacion_victima',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+             <label for="i_poblacion_victima">Poblacion victima del conflicto? (*)</label>  
+             <span class="help-block @if ($errors->has('i_poblacion_victima')) help-block-error @endif">@if ($errors->has('i_poblacion_victima')) {{ $errors->first('i_poblacion_victima')}}  @endif</span>
          </div>                                
      </div>  
      <div class="col-md-3">
@@ -320,37 +325,37 @@
 
     <div class="col-md-3">
         <div class="form-group form-md-line-input @if ( $errors->has('i_p1_alumno_madre')) has-error @else has-info @endif">
-            {!!Form::select('i_p1_alumno_madre',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+            {!!Form::select('i_p1_alumno_madre',[null=>'Please Select'] +['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
             <label for="i_p1_alumno_madre">Alumno madre cabeza de familia (*)</label>  
             <span class="help-block @if ($errors->has('i_p1_alumno_madre')) help-block-error @endif">@if ($errors->has('i_p1_alumno_madre')) {{ $errors->first('i_p1_alumno_madre')}}  @endif</span>
         </div>                                
     </div>  
     <div class="col-md-3">
         <div class="form-group form-md-line-input @if ( $errors->has('i_p2_beneficiario_madre')) has-error @else has-info @endif">
-            {!!Form::select('i_p2_beneficiario_madre',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+            {!!Form::select('i_p2_beneficiario_madre',[null=>'Please Select'] +['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
             <label for="i_p2_beneficiario_madre">Beneficiarios hijos dependientes madre cabeza de familia (*)</label>  
             <span class="help-block @if ($errors->has('i_p2_beneficiario_madre')) help-block-error @endif">@if ($errors->has('i_p2_beneficiario_madre')) {{ $errors->first('i_p2_beneficiario_madre')}}  @endif</span>
         </div>                                
     </div>
     <div class="col-md-3">
         <div class="form-group form-md-line-input @if ( $errors->has('i_p2_beneficiario_vetera')) has-error @else has-info @endif">
-            {!!Form::select('i_p2_beneficiario_vetera',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+            {!!Form::select('i_p2_beneficiario_vetera',[null=>'Please Select'] +['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
             <label for="i_p2_beneficiario_vetera">Beneficiarios veteranos fuerza publica (*)</label>  
             <span class="help-block @if ($errors->has('i_p2_beneficiario_vetera')) help-block-error @endif">@if ($errors->has('i_p2_beneficiario_vetera')) {{ $errors->first('i_p2_beneficiario_vetera')}}  @endif</span>
         </div>                                
     </div>
     <div class="col-md-3">
         <div class="form-group form-md-line-input @if ( $errors->has('i_p2_beneficiario_heroe')) has-error @else has-info @endif">
-            {!!Form::select('i_p2_beneficiario_heroe',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+            {!!Form::select('i_p2_beneficiario_heroe',[null=>'Please Select'] +['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
             <label for="i_p2_beneficiario_heroe">Beneficiarios héroe nación (*)</label>  
             <span class="help-block @if ($errors->has('i_p2_beneficiario_heroe')) help-block-error @endif">@if ($errors->has('i_p2_beneficiario_heroe')) {{ $errors->first('i_p2_beneficiario_heroe')}}  @endif</span>
         </div>                                
     </div> 
                                      
-</div> 
+ </div> 
 
 
-<div class="row">
+ <div class="row">
     <div class="col-md-12">
     <h5><b>1.6 Territorialidad:</b></h5><hr>
     </div>                                                   
@@ -360,7 +365,7 @@
 
     <div class="col-md-3">
         <div class="form-group form-md-line-input @if ( $errors->has('i_resguardo')) has-error @else has-info @endif">
-            {!!Form::select('i_resguardo',['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+            {!!Form::select('i_resguardo',[null=>'Please Select'] +['Si','No'],null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
             <label for="i_resguardo">Resguardo</label>  
             <span class="help-block @if ($errors->has('i_resguardo')) help-block-error @endif">@if ($errors->has('i_resguardo')) {{ $errors->first('i_resguardo')}}  @endif</span>
         </div>                                
@@ -373,13 +378,11 @@
         </div>                                
     </div>
 
-</div>
+ </div>
 
-
-
- <div class="row mb-3"></div>
  <div class="form-actions noborder">
      {{ Form::submit('Guardar Datos Estudiante', ['class' => 'form-control btn green']) }}
  </div>     
- <div class="row mb-3"></div>        
+     
 </div>     
+{!! Form::close() !!}

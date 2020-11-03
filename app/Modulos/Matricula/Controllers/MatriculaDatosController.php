@@ -17,6 +17,8 @@ use educando\usuario\Estado;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Matricula\Requests\RequestsDatosMatricula;
+use Validator;
 
 class MatriculaDatosController  extends Controller {
 
@@ -47,9 +49,76 @@ class MatriculaDatosController  extends Controller {
        
     }
 
-    public function crear(SaveModuloRequest $request)
+    public function store(Request $request)
     {
-       
+        $messages = [
+		    'i_fk_tipo_documento.required'    => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_departamento.required'    => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_municipio.required' => 'El campo :attribute se encuentra vacio.',
+		    'vc_num_documento.required'      => 'El campo :attribute se encuentra vacio.',
+		    'name.required'      => 'El campo :attribute se encuentra vacio.',
+		    'vc_primer_apellido.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_genero.email'      => 'El campo :attribute se encuentra vacio.',
+		    'dt_fecha_nacimiento.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_departamento_naci.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_municipio_naci.required'      => 'El campo :attribute se encuentra vacio.',
+		    'vc_direccion.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_departamento_resi.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_municipio_resi.required'      => 'El campo :attribute se encuentra vacio.',
+		    'vc_barrio.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_eps.required'      => 'El campo :attribute se encuentra vacio.',
+		    'vc_ips.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_fk_id_tipo_sangre.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_poblacion_victima.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_sisben.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_estrato.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_p1_alumno_madre.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_p2_beneficiario_madre.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_p2_beneficiario_vetera.required'      => 'El campo :attribute se encuentra vacio.',
+            'i_p2_beneficiario_heroe.required'      => 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		    [
+				'i_fk_tipo_documento' => 'required',
+                'vc_num_documento' => 'required',
+                'i_fk_departamento' => 'required',
+                'i_fk_municipio' => 'required',
+                'name' => 'required',
+                'vc_primer_apellido' => 'required',
+                'i_fk_genero' => 'required',
+                'dt_fecha_nacimiento' => 'required',
+                'i_fk_departamento_naci' => 'required',
+                'i_fk_municipio_naci' => 'required',
+                'vc_direccion' => 'required',
+                'i_fk_departamento_resi' => 'required',
+                'i_fk_municipio_resi' => 'required',
+                'vc_barrio' => 'required',
+                'i_fk_id_eps' => 'required',
+                'vc_ips' => 'required',
+                'i_fk_id_tipo_sangre' => 'required',
+                'i_poblacion_victima' => 'required',
+                'i_sisben' => 'required',
+                'i_estrato' => 'required',
+                'i_p1_alumno_madre' => 'required',
+                'i_p2_beneficiario_madre' => 'required',
+                'i_p2_beneficiario_vetera' => 'required',
+                'i_p2_beneficiario_heroe' => 'required',
+
+        	],$messages);
+        
+
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+
+        if($request->input('id') == '0'){
+            return $this->matriculaDatosRepository->crear($request->all());
+        }
+        else{
+            return $this->matriculaDatosRepository->actualizar($request->all());
+        }
+        
+
     }
 
 

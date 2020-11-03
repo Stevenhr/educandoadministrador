@@ -20,7 +20,7 @@ class CreateTblMatriculaDatos extends Migration
             $table->foreign('i_fk_id_matricula')->references('i_pk_id')->on('tbl_matriculas');
             $table->integer('i_fk_id_user')->unsigned()->nullable();
             $table->foreign('i_fk_id_user')->references('id')->on('tbl_users');
-            $table->string('vc_imagen_foto');
+            $table->text('vc_imagen_foto')->nullable();;
             $table->integer('i_fk_tipo_documento')->unsigned()->nullable();
             $table->string('vc_num_documento')->nullable();
             $table->integer('i_fk_departamento')->unsigned()->nullable();
@@ -39,11 +39,11 @@ class CreateTblMatriculaDatos extends Migration
             $table->string('vc_barrio')->nullable();
             $table->string('vc_zona')->nullable();
             $table->string('vc_telefono')->nullable();
-            $table->string('vc_eps')->nullable();
+            $table->integer('i_fk_id_eps')->nullable();
             $table->string('vc_ips')->nullable();
             $table->string('vc_ars')->nullable();
-            $table->string('vc_tipo_sangre')->nullable();
-            $table->integer('i_poblacion_vistima')->unsigned()->nullable();
+            $table->string('i_fk_id_tipo_sangre')->nullable();
+            $table->integer('i_poblacion_victima')->unsigned()->nullable();
             $table->date('dt_fecha_expulsion')->nullable();
             $table->integer('i_fk_departamento_expul')->unsigned()->nullable();
             $table->integer('i_fk_municipio_expul')->unsigned()->nullable();
