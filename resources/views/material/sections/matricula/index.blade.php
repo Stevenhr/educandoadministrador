@@ -86,14 +86,14 @@
 
                 <div class="tabbable-custom nav-justified">
                     <ul class="nav nav-tabs nav-justified">
-                        <li class="active">
-                            <a href="#tab_1_1_1" data-toggle="tab"> <b>  <i class="fa fa-remove"></i>  1.  DATOS DEL ESTUDIANTE</b> </a>
+                        <li class="active" >
+                            <a href="#tab_1_1_1" data-toggle="tab" style="@if($matriculaDatos) background: #e9f9eb; @endif"> <b>  <i class="fa @if($matriculaDatos) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE</b> </a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_2" data-toggle="tab"> <b> <i class="fa fa-remove"></i>   2.  HISTORIA ACADÉMICA</b></a>
+                            <a href="#tab_1_1_2" data-toggle="tab"> <b> <i class="fa fa-remove"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>  3.  INFORMACIÓN ADIONAL </b> </a>
+                            <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>  PASO 3.  INFORMACIÓN ADIONAL </b> </a>
                         </li>
                     </ul>
                     <div class="tab-content">
@@ -225,9 +225,10 @@
         {
 
             $('#form-datos-personales .form-group').removeClass('has-error');
-            $('#form-datos-personales .form-group').removeClass('has-info');
-            var selector = '';
+            $('#form-datos-personales .form-group').addClass('has-info');
+            
             for (var error in data){
+            var selector = '';
                 if (typeof data[error] !== 'function') {
                     switch(error)
                     {
@@ -269,7 +270,7 @@
                             selector = 'radio';
                         break;
                     }
-
+                    $('#form-datos-personales '+selector+'[name="'+error+'"]').closest('.form-group').removeClass('has-info');
                     $('#form-datos-personales '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
                 }
             }

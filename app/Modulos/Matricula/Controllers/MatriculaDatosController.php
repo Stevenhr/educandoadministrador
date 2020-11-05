@@ -115,7 +115,7 @@ class MatriculaDatosController  extends Controller {
             return $this->matriculaDatosRepository->crear($request->all());
         }
         else{
-            return $this->matriculaDatosRepository->actualizar($request->all());
+            return $this->matriculaDatosRepository->actualizar($request->all(), $request['id']);
         }
         
 

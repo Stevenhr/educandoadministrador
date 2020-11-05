@@ -41,7 +41,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 
 	public function actualizar($request, $id)
 	{
-        $modulo = MatriculaDatos::find($request['i_pk_id']);
+        $modulo = MatriculaDatos::find($id);
 
 		return $this->procesar($modulo, $request);
 	}
