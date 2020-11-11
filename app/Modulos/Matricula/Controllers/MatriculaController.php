@@ -14,7 +14,7 @@ use App\Modulos\Modulo\Requests\SaveModuloRequest;
 use educando\usuario\Repository\ParametroDetalleRepository;
 use educando\usuario\Repository\UsuarioInterface;
 use educando\usuario\Requests\ActualizarUsuarioRequest; 
-use educando\usuario\Estado;
+use App\Modulos\Estado\Estado;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
@@ -47,9 +47,11 @@ class MatriculaController  extends Controller {
             'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
-            'tipoInstitucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
-            'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
-            'exepcional'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EXEPCIONAL),
+            'tipoInstitucion'=>$this->parametrosRepository->obtenerParametro(2),
+            'limitaciones'=>$this->parametrosRepository->obtenerParametro(2),
+            'exepcional'=>$this->parametrosRepository->obtenerParametro(2),
+            'departamentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_DEPARTAMENTO),
+            'tipo_sangre'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_SANGRE),
             
         ];
 

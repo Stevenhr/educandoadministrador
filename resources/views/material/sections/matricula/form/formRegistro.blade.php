@@ -40,7 +40,7 @@ $edit=0;
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento',$areas, ($matriculaDatos)?$matriculaDatos->i_fk_departamento:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento">Departamento Expidición (*)</label>
              <span class="help-block"></span>
          </div>                                   
@@ -117,7 +117,7 @@ $edit=0;
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento_naci',$areas, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_naci:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento_naci',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_naci:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento_naci">Departamento Nacimiento (*)</label>
              <span class="help-block"></span>
          </div>                                   
@@ -150,7 +150,7 @@ $edit=0;
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento_resi',$areas, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_resi:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento_resi',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_resi:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento_resi">Departamento Residencia (*)</label>
              <span class="help-block"></span>
          </div>                                   
@@ -230,7 +230,7 @@ $edit=0;
      </div>  
      <div class="col-md-3">
          <div class="form-group form-md-line-input @if ( $errors->has('i_fk_id_tipo_sangre')) has-error @else has-info @endif">
-             {!!Form::select('i_fk_id_tipo_sangre',['o+','o-'],($matriculaDatos)?$matriculaDatos->i_fk_id_tipo_sangre:null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
+             {!!Form::select('i_fk_id_tipo_sangre',$tipo_sangre,($matriculaDatos)?$matriculaDatos->i_fk_id_tipo_sangre:null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo de sangre','data-size'=>'3'])!!}                           
              <label for="i_fk_id_tipo_sangre">Tipo de Sangre (*)</label>  
              <span class="help-block @if ($errors->has('i_fk_id_tipo_sangre')) help-block-error @endif">@if ($errors->has('i_fk_id_tipo_sangre')) {{ $errors->first('i_fk_id_tipo_sangre')}}  @endif</span>
          </div>                                
@@ -265,7 +265,7 @@ $edit=0;
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento_expul',$areas, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_expul:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento_expul',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_expul:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento_expul">Departamento Expulsión</label>
              <span class="help-block"></span>
          </div>                                   
@@ -382,7 +382,7 @@ $edit=0;
     </div>  
     <div class="col-md-3">
         <div class="form-group form-md-line-input @if ( $errors->has('i_etnia')) has-error @else has-info @endif">
-            {!!Form::select('i_etnia',['Si','No'],($matriculaDatos)?$matriculaDatos->i_etnia:null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
+            {!!Form::select('i_etnia',$etnias,($matriculaDatos)?$matriculaDatos->i_etnia:null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Tipo ','data-size'=>'3'])!!}                           
             <label for="i_etnia">Etnia</label>  
             <span class="help-block @if ($errors->has('i_etnia')) help-block-error @endif">@if ($errors->has('i_etnia')) {{ $errors->first('i_etnia')}}  @endif</span>
         </div>                                
