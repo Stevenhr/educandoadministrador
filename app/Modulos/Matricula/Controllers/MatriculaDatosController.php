@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use App\Modulos\Modulo\Requests\UpdateModuloRequest;
 use App\Modulos\Modulo\Requests\SaveModuloRequest;
-use educando\usuario\Repository\ParametroDetalleRepository;
 use educando\usuario\Repository\UsuarioInterface;
+use App\Modulos\Parametro\Repository\ParametroInterface;
 use educando\usuario\Requests\ActualizarUsuarioRequest; 
 use educando\usuario\Estado;
 use App\Modulos\Matricula\Matricula;
@@ -24,12 +24,12 @@ class MatriculaDatosController  extends Controller {
 
 	protected $matriculaDatosRepository;
     protected $usuarioRepository;
-    protected $parametrosRepository;
+    protected $parametroRepository;
 
-    public function __construct(MatriculaDatosInterface $matriculaDatosRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
+    public function __construct(MatriculaDatosInterface $matriculaDatosRepository,  UsuarioInterface $usuarioRepository, ParametroInterface $parametroRepository){
         $this->matriculaDatosRepository=$matriculaDatosRepository;
-        $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
+        $this->parametroRepository=$parametroRepository;
     }  
 
 
@@ -127,6 +127,11 @@ class MatriculaDatosController  extends Controller {
         $respuesta = $this->matriculaDatosRepository->crearRegistroImg($request);
         
         return response()->json(['success'=>$respuesta]); 
+    }
+
+    public function api_municipios(Request $request, $id)
+    {
+        return $this->parametroRepository->api_municipios($id); 
     }
 
 

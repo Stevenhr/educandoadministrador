@@ -275,6 +275,67 @@
                 }
             }
         }
+
+
+        $(document).on("change", "#i_fk_departamento", function(event) {
+
+                $.get(
+                    vURL + '/obtener-municipios/' + $(this).val(),
+                    function(data) {
+                        cargar_data(data, $('#i_fk_municipio'));
+                    }
+                );
+
+        });
+
+
+        $(document).on("change", "#i_fk_departamento_naci", function(event) {
+
+            $.get(
+                vURL + '/obtener-municipios/' + $(this).val(),
+                function(data) {
+                    cargar_data(data, $('#i_fk_municipio_naci'));
+                }
+            );
+
+        });
+
+
+        $(document).on("change", "#i_fk_departamento_resi", function(event) {
+
+            $.get(
+                vURL + '/obtener-municipios/' + $(this).val(),
+                function(data) {
+                    cargar_data(data, $('#i_fk_municipio_resi'));
+                }
+            );
+
+        });
+
+
+        $(document).on("change", "#i_fk_departamento_expul", function(event) {
+
+            $.get(
+                vURL + '/obtener-municipios/' + $(this).val(),
+                function(data) {
+                    cargar_data(data, $('#i_fk_municipio_expul'));
+                }
+            );
+
+        });
+
+        function cargar_data(data, elemento) {
+
+  
+            $options = '';
+            $.each(data, function(index, dato) {
+                $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+            });
+
+            $(elemento).html($options);
+            $(".selectpicker").selectpicker('refresh');
+
+        }
    
     });
 </script>

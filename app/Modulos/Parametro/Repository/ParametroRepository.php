@@ -118,4 +118,25 @@ class ParametroRepository implements ParametroInterface{
 	public function obtenerPorPadre($parametro){
 		return ParametroDetalles::where('i_fk_id_padre',$parametro)->get();
 	}
+
+
+	public function api_municipios($id, $relaciones = [])
+    {
+            
+        $data = ParametroDetalles::where('i_fk_id_padre',$id)->get();
+
+        $cont = 1;
+        if ( !empty( $data ) ) {   
+            foreach ($data as $dato) {
+                    $select[] = [
+                        'id'    =>  $dato->i_pk_id,
+                        'text'  =>  $dato->vc_parametro_detalle
+                    ];
+                    $cont++;
+            }
+        }
+
+        return response()->json($select, 200);
+
+    }
 }

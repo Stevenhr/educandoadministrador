@@ -30,5 +30,9 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
 
     Route::resource('datosmatricula','\App\Modulos\Matricula\Controllers\MatriculaDatosController'); 
 
+    Route::get('/index/servicio/obtener-municipios/{id}', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@api_municipios',
+        'as' => 'api_municipios'
+    ]);
 
 });
