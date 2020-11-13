@@ -47,11 +47,11 @@ class MatriculaController  extends Controller {
             'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
-            'tipoInstitucion'=>$this->parametrosRepository->obtenerParametro(2),
-            'limitaciones'=>$this->parametrosRepository->obtenerParametro(2),
-            'exepcional'=>$this->parametrosRepository->obtenerParametro(2),
             'departamentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_DEPARTAMENTO),
             'tipo_sangre'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_SANGRE),
+            'tipo_institucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
+            'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
+            'capacidades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CAPACIDADES),
             
         ];
 

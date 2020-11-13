@@ -35,4 +35,9 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'api_municipios'
     ]);
 
+    Route::post('/index/servicio/registro_academico', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@registro_academico',
+        'as' => 'registro_academico'
+    ]);
+
 });

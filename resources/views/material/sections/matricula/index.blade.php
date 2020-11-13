@@ -168,6 +168,12 @@
         vURL = $('#main').data('url');
         $('.datepicker').datepicker();
 
+        $(".datepickerY").datepicker({
+            format: "yyyy",
+            viewMode: "years", 
+            minViewMode: "years"
+        });
+
         $('#upload_image_form').submit(function(e) {
 
             e.preventDefault();
@@ -336,7 +342,24 @@
             $(".selectpicker").selectpicker('refresh');
 
         }
+
+
+        $('#form-datos-academicos').submit(function(e) {
+            alert("fgsdfgd"));
+            e.preventDefault();
+            var ruta = ' {{ route('registro_academico') }}';
+
+            $.post(
+                ruta,
+                $(this).serialize(),
+                function(data){
+                
+                
+                }
+            );
+
+            return false;
    
-    });
+        });
 </script>
 @endpush

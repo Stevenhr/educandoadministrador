@@ -135,4 +135,13 @@ class MatriculaDatosController  extends Controller {
     }
 
 
+    public function registro_academico(Request $request)
+    {
+        dd("okkkk");
+        $respuesta = $this->matriculaDatosRepository->crearRegistroImg($request);
+        
+        return response()->json(['success'=>$respuesta]); 
+    }
+
+
 }
