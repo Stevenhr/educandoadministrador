@@ -1,14 +1,6 @@
 
 {!! Form::open(['role' => 'form', 'id' => 'form-datos-academicos', 'novalidate', 'method' => 'POST', 'url' => route('registro_academico')]) !!}
-@php 
-$edit2=0;
-@endphp
-@if($matriculaDatosAcademicos)
-    @php 
-        $edit2=$matriculaDatosAcademicos[0]['i_pk_id'];
-    @endphp
-@endif
-{!!Form::hidden('id',$edit2,['class'=>'form-control'])!!} 
+
 {!!Form::hidden('id_matricula',$matricula['i_pk_id'],['class'=>'form-control','placeholder'=>'# de documento'])!!} 
 
 <div class="col-xs-12">
@@ -75,15 +67,22 @@ $edit2=0;
                 </thead>
                 <tbody id="registrosAcademicos">
                     @if($matriculaDatosAcademicos)
+                        @php 
+                            $var=1;
+                        @endphp
                         @foreach($matriculaDatosAcademicos as $registro)
-                        <tr>
-                            <td  scope="row" class="text-center">{{$registro['i_pk_id']}}</td>
-                            <td>{{$registro['i_fk_grado']}}</td>
+                   
+                        <tr data-row="fila{{$registro['i_pk_id']}}">
+                            <th  scope="row" class="text-center">{{$var}}</th>
+                            <td>{{$registro->grados->vc_parametro_detalle}}</td>
                             <td>{{$registro['vc_year']}}</td>
                             <td>{{$registro['vc_institucion']}}</td>
-                            <td>{{$registro['i_fk_tipo_institucion']}}</td>
-                            <td>eliminar</td>
+                            <td>{{$registro->tipo_institucion->vc_parametro_detalle}}</td>
+                            <td><a href="javascript:;" data-funcion="eliminar" data-rel="{{$registro['i_pk_id']}}"><i class="fa fa-remove"></i> Eliminar </a></td>
                         </tr>
+                        @php 
+                            $var++;
+                        @endphp
                         @endforeach
                     @endif
 

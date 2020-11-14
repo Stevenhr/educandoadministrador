@@ -40,4 +40,10 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'registro_academico'
     ]);
 
+
+    Route::get('/index/servicio/eliminar/academico/{id}', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@eliminar_academico',
+        'as' => 'eliminar_academico'
+    ]);
+
 });

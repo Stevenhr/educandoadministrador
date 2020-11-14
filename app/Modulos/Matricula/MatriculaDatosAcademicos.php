@@ -23,12 +23,12 @@ class MatriculaDatosAcademicos extends Model
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
     }
 
-    public function grados() :BelongsTo
+    public function grados()
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_grado', 'i_pk_id');
     }
 
-    public function tipo_institucion() :BelongsTo
+    public function tipo_institucion()
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_institucion', 'i_pk_id');
     }

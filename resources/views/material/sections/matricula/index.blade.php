@@ -369,13 +369,13 @@ jQuery(document).ready(function () {
                             $('#registrosAcademicos').html('');
                             $.each(data.datos, function(i, dato) {
 
-                                html += '<tr>' +
+                                html += '<tr data-row="fila' + dato['i_pk_id'] + '">' +
                                     '<th scope="row" class="text-center">' + num + '</th>' +
                                     '<td>' + dato['i_fk_grado'] + '</td>' +
                                     '<td>' + dato['vc_year'] + '</td>' +
                                     '<td>' + dato['vc_institucion'] + '</td>' +
                                     '<td>' + dato['i_fk_tipo_institucion'] + '</td>' +
-                                    '<td>eliminar</td></tr>';
+                                    '<td><a href="javascript:;" data-funcion="eliminar" data-rel="' + dato['i_pk_id'] + '"><i class="fa fa-remove"></i> Eliminar </a></td></tr>';
                                 num++;
                             });
                             $('#registrosAcademicos').html(html);
@@ -420,6 +420,59 @@ jQuery(document).ready(function () {
                 }
             }
         }
+
+
+        $('#datos_academicos').delegate('a[data-funcion="eliminar"]','click',function (e)
+        {
+            var registro = $(this).data('rel');
+            
+            swal({
+                title: "Estas seguro?",
+                text: "Usted esta apunto de eliminar un registro de un año academico.!",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Si, elimnar!",
+                closeOnConfirm: false
+            },
+            function(){
+                    var $tr = $('#datos_academicos').find('tr[data-row="fila'+registro+'"]');
+                    $.get(
+                        vURL+'/eliminar/academico/'+registro,
+                        function(data)
+                        {   
+                            
+                            if(data){
+                                $tr.addClass('danger');
+                                
+                                swal({
+                                        title: 'Bien',
+                                        text: "Datos eliminados con exito. ",
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: "success",
+                                    });
+                                
+                                setTimeout(function(){
+                                    $tr.css('display', 'none');
+                                }, 1000);
+                            }else{
+                                swal({
+                                    title: 'Error',
+                                    text: "No se eliminaron los datos. ",
+                                    buttonsStyling: false,
+                                    confirmButtonClass: "btn btn-danger",
+                                    type: "error",
+                                });
+                                
+                            }
+                        }
+                    );
+
+            });
+            
+            return false;
+        });
 
 
 });

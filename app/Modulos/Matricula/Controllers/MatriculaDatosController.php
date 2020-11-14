@@ -160,13 +160,15 @@ class MatriculaDatosController  extends Controller {
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
 
-        if($request->input('id') == '0'){
             return $this->matriculaDatosRepository->crear_academico($request->all());
-        }
-        else{
-            return $this->matriculaDatosRepository->actualizar_academico($request->all(), $request['id']);
-        }
+       
 
+    }
+
+
+    public function eliminar_academico(Request $request, $id)
+    {
+        return $this->matriculaDatosRepository->eliminar_academico($id); 
     }
 
 

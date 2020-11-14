@@ -18,14 +18,5 @@ class Matricula extends Model
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
     }
 
-    public function grados() :BelongsTo
-    {
-      return $this->belongsTo(config('modelos.parametroDetalles'), 'vc_grado', 'i_pk_id');
-    }
-
-    public function years() :BelongsTo
-    {
-      return $this->belongsTo(config('modelos.parametroDetalles'), 'vc_year', 'i_pk_id');
-    }
 
 }

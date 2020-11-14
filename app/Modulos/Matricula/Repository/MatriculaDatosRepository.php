@@ -191,19 +191,26 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo->vc_institucion = $request['vc_institucion'];
 		$modulo->save();
         
-        $datos = MatriculaDatosAcademicos::where('i_fk_id_matricula',$request['id_matricula'])->get();
+        $datos = MatriculaDatosAcademicos::where('i_fk_id_matricula',$request['id_matricula'])->orderBy('vc_year')->get();
 
         return response()->json(['respuesta'=>$modulo, 'datos'=>$datos]);
     }
     
     public function obtenerPorMatriculaAcademica($id, $relaciones = [])
 	{
-        $modulo = MatriculaDatosAcademicos::where('i_fk_id_matricula',$id)->get();
+        $modulo = MatriculaDatosAcademicos::where('i_fk_id_matricula',$id)->orderBy('vc_year')->get();
 
 		if (count($relaciones))
             $modulo->load($relaciones);
 
 		return $modulo;
+    }
+    
+
+    public function eliminar_academico($id)
+	{
+        $modulo = MatriculaDatosAcademicos::find($id);
+		return response()->json(['elimando'=>$modulo->delete()]);
 	}
 
     
