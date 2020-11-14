@@ -3,6 +3,7 @@
 namespace App\Modulos\Matricula\Repository;
 
 use App\Modulos\Matricula\MatriculaDatos;
+use App\Modulos\Matricula\MatriculaDatosAcademicos;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
@@ -163,6 +164,47 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 	public function generateRandomString($length = 10) { 
 	    return substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 
+
+
+    public function crear_academico($data)
+	{
+		$modulo = new MatriculaDatosAcademicos;
+		return $this->procesar_academico($modulo, $data);
+    }
+    
+    public function actualizar_academico($request, $id)
+	{
+        $modulo = MatriculaDatosAcademicos::find($id);
+
+		return $this->procesar_academico($modulo, $request);
+    }
+    
+    
+	private function procesar_academico($modulo, $request)
+	{
+		
+		$modulo->i_fk_id_user = Auth::id();
+        $modulo->i_fk_id_matricula = $request['id_matricula'];
+        $modulo->i_fk_grado = $request['i_fk_grado'];
+        $modulo->i_fk_tipo_institucion = $request['i_fk_tipo_institucion'];
+        $modulo->vc_year = $request['vc_year'];
+        $modulo->vc_institucion = $request['vc_institucion'];
+		$modulo->save();
+        
+        $datos = MatriculaDatosAcademicos::where('i_fk_id_matricula',$request['id_matricula'])->get();
+
+        return response()->json(['respuesta'=>$modulo, 'datos'=>$datos]);
+    }
+    
+    public function obtenerPorMatriculaAcademica($id, $relaciones = [])
+	{
+        $modulo = MatriculaDatosAcademicos::where('i_fk_id_matricula',$id)->get();
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
+	}
 
     
 

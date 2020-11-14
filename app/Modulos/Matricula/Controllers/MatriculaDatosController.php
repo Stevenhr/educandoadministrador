@@ -137,10 +137,36 @@ class MatriculaDatosController  extends Controller {
 
     public function registro_academico(Request $request)
     {
-        dd("okkkk");
-        $respuesta = $this->matriculaDatosRepository->crearRegistroImg($request);
+
+        $messages = [
+		    'i_fk_grado.required'    => 'El campo :attribute se encuentra vacio.',
+		    'vc_year.required'    => 'El campo :attribute se encuentra vacio.',
+		    'vc_institucion.required' => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_tipo_institucion.required'      => 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		    [
+				'i_fk_grado' => 'required',
+                'vc_year' => 'required',
+                'vc_institucion' => 'required',
+                'i_fk_tipo_institucion' => 'required',
+             
+
+        	],$messages);
         
-        return response()->json(['success'=>$respuesta]); 
+        
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+
+
+        if($request->input('id') == '0'){
+            return $this->matriculaDatosRepository->crear_academico($request->all());
+        }
+        else{
+            return $this->matriculaDatosRepository->actualizar_academico($request->all(), $request['id']);
+        }
+
     }
 
 

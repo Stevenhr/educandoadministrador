@@ -164,7 +164,7 @@
 
 @push('functions')
 <script>
-    jQuery(document).ready(function () {
+jQuery(document).ready(function () {
         vURL = $('#main').data('url');
         $('.datepicker').datepicker();
 
@@ -343,23 +343,85 @@
 
         }
 
+        var t = $('#datos_academicos').DataTable();
 
         $('#form-datos-academicos').submit(function(e) {
-            alert("fgsdfgd"));
+        
             e.preventDefault();
             var ruta = ' {{ route('registro_academico') }}';
 
-            $.post(
-                ruta,
-                $(this).serialize(),
-                function(data){
-                
-                
+                $.post(
+                    ruta,
+                    $(this).serialize(),
+                    function(data){
+                        
+                        console.log(data.datos);
+                        if(data.status == 'error')
+                        {
+                            validador2(data.errors);
+                            swal("Error Campos Obligatorios!", "Verifique los campos vacíos en color rojo.!", "error")
+                            
+                        } 
+                        else 
+                        {
+                            var html = '';
+                            var num = 1;
+                            $('#registrosAcademicos').html('');
+                            $.each(data.datos, function(i, dato) {
+
+                                html += '<tr>' +
+                                    '<th scope="row" class="text-center">' + num + '</th>' +
+                                    '<td>' + dato['i_fk_grado'] + '</td>' +
+                                    '<td>' + dato['vc_year'] + '</td>' +
+                                    '<td>' + dato['vc_institucion'] + '</td>' +
+                                    '<td>' + dato['i_fk_tipo_institucion'] + '</td>' +
+                                    '<td>eliminar</td></tr>';
+                                num++;
+                            });
+                            $('#registrosAcademicos').html(html);
+
+                            validador2(data.errors);
+                            swal("Buen trabajo!", "Registro de Datos académicos con éxito!", "success")
+                        
+                        }
+                        
                 }
             );
-
-            return false;
    
         });
+
+
+        var validador2 = function(data)
+        {
+
+            $('#form-datos-academicos .form-group').removeClass('has-error');
+            $('#form-datos-academicos .form-group').addClass('has-info');
+            
+            for (var error in data){
+            var selector = '';
+                if (typeof data[error] !== 'function') {
+                    switch(error)
+                    {
+
+                        case 'vc_year':
+                        case 'vc_institucion':
+                            selector = 'input';
+                        break;
+
+                        case 'i_fk_tipo_institucion':
+                        case 'i_fk_grado':
+                     
+                            selector = 'select';
+                        break;
+
+                    }
+                    $('#form-datos-academicos '+selector+'[name="'+error+'"]').closest('.form-group').removeClass('has-info');
+                    $('#form-datos-academicos '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
+                }
+            }
+        }
+
+
+});
 </script>
 @endpush
