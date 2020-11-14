@@ -138,6 +138,8 @@ class MatriculaDatosController  extends Controller {
     public function registro_academico(Request $request)
     {
 
+
+        
         $messages = [
 		    'i_fk_grado.required'    => 'El campo :attribute se encuentra vacio.',
 		    'vc_year.required'    => 'El campo :attribute se encuentra vacio.',
@@ -170,6 +172,79 @@ class MatriculaDatosController  extends Controller {
     {
         return $this->matriculaDatosRepository->eliminar_academico($id); 
     }
+
+
+    public function registro_informacion_adcional(Request $request)
+    {
+
+
+        i_limitaciones
+        i_capacidades
+        tx_problematicas
+        vc_sector_privado
+        vc_sector_privado_cual
+        vc_otro_municipio
+        vc_otro_municipio_cual
+        vc_institu_bienestar
+        vc_institu_bienestar_cual
+        vc_situa_anterior
+        i_fk_tipo_documento_f1
+        vc_num_documento_f1
+        i_fk_departamento_f1
+        i_fk_municipio_f1
+        name_f1
+        vc_segundo_nombre_f1
+        vc_primer_apellido_f1
+        vc_segundo_apellido_f1
+        vc_direccion_f1
+        vc_telefono_f1
+        vc_celular_f1
+        vc_parentesco_f1
+        vc_pais_f1
+        d_fecha_vencimiento_f1
+        vc_acudiente_f1
+        i_fk_tipo_documento_f2
+        vc_num_documento_f2
+        i_fk_departamento_f2
+        i_fk_municipio_f2
+        name_f2
+        vc_segundo_nombre_f2
+        vc_primer_apellido_f2
+        vc_segundo_apellido_f2
+        vc_direccion_f2
+        vc_telefono_f2
+        vc_celular_f2
+        vc_parentesco_f2
+        vc_pais_f2
+        d_fecha_vencimiento_f2
+        vc_acudiente_f2
+        $messages = [
+		    'i_fk_grado.required'    => 'El campo :attribute se encuentra vacio.',
+		    'vc_year.required'    => 'El campo :attribute se encuentra vacio.',
+		    'vc_institucion.required' => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_tipo_institucion.required'      => 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		    [
+				'i_fk_grado' => 'required',
+                'vc_year' => 'required',
+                'vc_institucion' => 'required',
+                'i_fk_tipo_institucion' => 'required',
+             
+
+        	],$messages);
+        
+        
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+
+
+            return $this->matriculaDatosRepository->crear_academico($request->all());
+       
+
+    }
+
 
 
 }

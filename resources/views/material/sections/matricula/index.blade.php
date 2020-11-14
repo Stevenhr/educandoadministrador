@@ -95,6 +95,9 @@
                         <li>
                             <a href="#tab_1_1_3" data-toggle="tab">  <b><i class="fa fa-remove"></i>  PASO 3.  INFORMACIÓN ADIONAL </b> </a>
                         </li>
+                        <li>
+                            <a href="#tab_1_1_4" data-toggle="tab">  <b><i class="fa fa-remove"></i>  PASO 4. DOCUMENTOS </b> </a>
+                        </li>
                     </ul>
                     <div class="tab-content">
                         <div class="tab-pane active" id="tab_1_1_1">
@@ -112,6 +115,11 @@
                         <div class="tab-pane" id="tab_1_1_3">
                             <div  class="row">
                                 @include('material.sections.matricula.form.informacionAdicional')
+                            </div>
+                        </div>
+                        <div class="tab-pane" id="tab_1_1_4">
+                            <div  class="row">
+                                DOCUMENTOS
                             </div>
                         </div>
                     </div>
