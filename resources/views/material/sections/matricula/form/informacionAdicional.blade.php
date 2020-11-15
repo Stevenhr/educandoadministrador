@@ -1,3 +1,19 @@
+{!! Form::open(['role' => 'form', 'id' => 'form-datos-adicionales', 'novalidate', 'method' => 'POST', 'url' => ""]) !!}
+@php 
+$edit2=0;
+@endphp
+@if($matriculaDatos)
+    @php 
+        $edit=$matriculaDatos['i_pk_id'];
+    @endphp
+@endif
+{!!Form::hidden('id',$edit2,['class'=>'form-control'])!!} 
+{!!Form::hidden('id_matricula',$matricula['i_pk_id'],['class'=>'form-control','placeholder'=>'# de documento'])!!} 
+
+@php 
+//dd($matriculaDatos);
+@endphp
+
 <div class="col-xs-12">
     
     <div class="row">
@@ -119,7 +135,7 @@
         </div> 
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
-                {!!Form::select('i_fk_departamento_f1',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+                {!!Form::select('i_fk_departamento_f1',$departamentos, null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_f1','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
                 <label for="i_fk_departamento">Departamento Expidición (*)</label>
                 <span class="help-block"></span>
             </div>                                   
@@ -137,7 +153,7 @@
         <div class="col-md-3">
             <div class="form-group form-md-line-input @if ($errors->has('name_f1')) has-error @else has-info @endif">
                 <div class="input-icon">
-                    {!!Form::text('name_f1',($matriculaDatos)?$matriculaDatos->name:null,['class'=>'form-control mayuscula','placeholder'=>'Primer nombre'])!!} 
+                    {!!Form::text('name_f1',null,['class'=>'form-control mayuscula','placeholder'=>'Primer nombre'])!!} 
                     <label for="name_f1">Primer nombre (*)</label>  
                     <i class="fa fa-address-book"></i>                                                
                     <span class="help-block @if ($errors->has('name_f1')) help-block-error @endif">@if ($errors->has('name_f1')) {{ $errors->first('name_f1')}}  @endif</span>
@@ -181,7 +197,7 @@
             <div class="form-group form-md-line-input @if ($errors->has('vc_direccion_f1')) has-error @else has-info @endif">
                 <div class="input-icon">    
                     {!!Form::text('vc_direccion_f1',null,['class'=>'form-control'])!!}                                                             
-                    <label for="vc_direccion_f1">Direccion Recidencia (*) </label>
+                    <label for="vc_direccion_f1">Dirección Residencia (*) </label>
                     <i class="fa fa-calendar"></i>
                     <span class="help-block @if ($errors->has('vc_direccion_f1')) help-block-error @endif">@if ($errors->has('vc_direccion_f1')) {{ $errors->first('vc_direccion_f1')}}  @endif</span>
                 </div>
@@ -246,7 +262,7 @@
         <div class="col-md-12">
             <div class="form-group form-md-line-input @if ($errors->has('vc_acudiente_f1')) has-error @else has-info @endif">
                 <div class="input-icon">    
-                    <label for="vc_celular">Acudiente (*) </label>
+                    <label for="vc_acudiente_f1">Acudiente (*) </label>
                     {!! Field::checkbox('vc_acudiente_f1', old('remember'), ['label' => 'Si / no', old('remember') ? 'checked' : '']) !!}                                                             
                 </div>
             </div>                
@@ -282,7 +298,7 @@
         </div> 
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
-                {!!Form::select('i_fk_departamento_f2',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+                {!!Form::select('i_fk_departamento_f2',$departamentos, null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_f2','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
                 <label for="i_fk_departamento">Departamento Expidición (*)</label>
                 <span class="help-block"></span>
             </div>                                   
@@ -300,7 +316,7 @@
         <div class="col-md-3">
             <div class="form-group form-md-line-input @if ($errors->has('name_f2')) has-error @else has-info @endif">
                 <div class="input-icon">
-                    {!!Form::text('name_f2',($matriculaDatos)?$matriculaDatos->name:null,['class'=>'form-control mayuscula','placeholder'=>'Primer nombre'])!!} 
+                    {!!Form::text('name_f2',null,['class'=>'form-control mayuscula','placeholder'=>'Primer nombre'])!!} 
                     <label for="name_f2">Primer nombre (*)</label>  
                     <i class="fa fa-address-book"></i>                                                
                     <span class="help-block @if ($errors->has('name_f2')) help-block-error @endif">@if ($errors->has('name_f2')) {{ $errors->first('name_f2')}}  @endif</span>
@@ -409,7 +425,7 @@
         <div class="col-md-12">
             <div class="form-group form-md-line-input @if ($errors->has('vc_acudiente_f2')) has-error @else has-info @endif">
                 <div class="input-icon">    
-                    <label for="vc_celular">Acudiente (*) </label>
+                    <label for="vc_acudiente_f2">Acudiente (*) </label>
                     {!! Field::checkbox('vc_acudiente_f2', old('remember'), ['label' => 'Si / no', old('remember') ? 'checked' : '']) !!}                                                             
                 </div>
             </div>                

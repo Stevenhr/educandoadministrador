@@ -46,4 +46,9 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'eliminar_academico'
     ]);
 
+    Route::post('/index/servicio/registro_adicional', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@registro_informacion_adicional',
+        'as' => 'registro_informacion_adicional'
+    ]);
+
 });

@@ -422,6 +422,8 @@ jQuery(document).ready(function () {
                             selector = 'select';
                         break;
 
+                        
+
                     }
                     $('#form-datos-academicos '+selector+'[name="'+error+'"]').closest('.form-group').removeClass('has-info');
                     $('#form-datos-academicos '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
@@ -480,6 +482,139 @@ jQuery(document).ready(function () {
             });
             
             return false;
+        });
+
+
+        $('#form-datos-adicionales').submit(function(e) {
+                
+                e.preventDefault();
+                var ruta = ' {{ route('registro_informacion_adicional') }}';
+
+                    $.post(
+                        ruta,
+                        $(this).serialize(),
+                        function(data){
+                            
+                            console.log(data.datos);
+                            if(data.status == 'error')
+                            {
+                                validador3(data.errors);
+                                swal("Error Campos Obligatorios!", "Verifique los campos vacíos en color rojo.!", "error")
+                                
+                            } 
+                            else 
+                            {
+                                var html = '';
+                                var num = 1;
+                                $('#registrosAcademicos').html('');
+                                $.each(data.datos, function(i, dato) {
+
+                                    html += '<tr data-row="fila' + dato['i_pk_id'] + '">' +
+                                        '<th scope="row" class="text-center">' + num + '</th>' +
+                                        '<td>' + dato['i_fk_grado'] + '</td>' +
+                                        '<td>' + dato['vc_year'] + '</td>' +
+                                        '<td>' + dato['vc_institucion'] + '</td>' +
+                                        '<td>' + dato['i_fk_tipo_institucion'] + '</td>' +
+                                        '<td><a href="javascript:;" data-funcion="eliminar" data-rel="' + dato['i_pk_id'] + '"><i class="fa fa-remove"></i> Eliminar </a></td></tr>';
+                                    num++;
+                                });
+                                $('#registrosAcademicos').html(html);
+
+                                validador3(data.errors);
+                                swal("Buen trabajo!", "Registro de Datos académicos con éxito!", "success")
+                            
+                            }
+                            
+                    }
+                );
+
+            });
+
+
+
+            
+        var validador3 = function(data)
+        {
+
+            $('#form-datos-adicionales .form-group').removeClass('has-error');
+            $('#form-datos-adicionales .form-group').addClass('has-info');
+            
+            for (var error in data){
+            var selector = '';
+                if (typeof data[error] !== 'function') {
+                    switch(error)
+                    {
+
+
+                        case 'vc_sector_privado':
+                        case 'vc_otro_municipio':
+                        case 'vc_institu_bienestar':
+                        case 'vc_situa_anterior':
+                        case 'vc_num_documento_f1':
+                        case 'vc_situa_anterior':
+                        case 'name_f1':
+                        case 'vc_primer_apellido_f1':
+                        case 'vc_direccion_f1':
+                        case 'vc_telefono_f1':
+                        case 'vc_celular_f1':
+                        case 'vc_parentesco_f1':
+                        case 'vc_num_documento_f2':
+                        case 'name_f2':
+                        case 'vc_primer_apellido_f2':
+                        case 'vc_direccion_f2':
+                        case 'vc_telefono_f2':
+                        case 'vc_celular_f2':
+                        case 'vc_parentesco_f2':
+                            selector = 'input';
+                        break;
+
+                        case 'i_fk_tipo_documento_f1':
+                        case 'i_fk_departamento_f1':
+                        case 'i_fk_municipio_f1':
+                        case 'i_fk_tipo_documento_f2':
+                        case 'i_fk_departamento_f2':
+                        case 'i_fk_municipio_f2':
+                            selector = 'select';
+                        break;
+
+                        case 'cades':
+                            selector = 'radio';
+                        break;
+
+
+                        case 'tx_problematicas':
+                            selector = 'textarea';
+                        break;
+
+                    }
+                    $('#form-datos-adicionales '+selector+'[name="'+error+'"]').closest('.form-group').removeClass('has-info');
+                    $('#form-datos-adicionales '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
+                }
+            }
+        }
+
+
+        $(document).on("change", "#i_fk_departamento_f2", function(event) {
+
+            $.get(
+                vURL + '/obtener-municipios/' + $(this).val(),
+                function(data) {
+                    cargar_data(data, $('#i_fk_municipio_f2'));
+                }
+            );
+
+        });
+
+
+        $(document).on("change", "#i_fk_departamento_f1", function(event) {
+
+                $.get(
+                    vURL + '/obtener-municipios/' + $(this).val(),
+                    function(data) {
+                        cargar_data(data, $('#i_fk_municipio_f1'));
+                    }
+                );
+
         });
 
 

@@ -174,64 +174,67 @@ class MatriculaDatosController  extends Controller {
     }
 
 
-    public function registro_informacion_adcional(Request $request)
+    public function registro_informacion_adicional(Request $request)
     {
 
 
-        i_limitaciones
-        i_capacidades
-        tx_problematicas
-        vc_sector_privado
-        vc_sector_privado_cual
-        vc_otro_municipio
-        vc_otro_municipio_cual
-        vc_institu_bienestar
-        vc_institu_bienestar_cual
-        vc_situa_anterior
-        i_fk_tipo_documento_f1
-        vc_num_documento_f1
-        i_fk_departamento_f1
-        i_fk_municipio_f1
-        name_f1
-        vc_segundo_nombre_f1
-        vc_primer_apellido_f1
-        vc_segundo_apellido_f1
-        vc_direccion_f1
-        vc_telefono_f1
-        vc_celular_f1
-        vc_parentesco_f1
-        vc_pais_f1
-        d_fecha_vencimiento_f1
-        vc_acudiente_f1
-        i_fk_tipo_documento_f2
-        vc_num_documento_f2
-        i_fk_departamento_f2
-        i_fk_municipio_f2
-        name_f2
-        vc_segundo_nombre_f2
-        vc_primer_apellido_f2
-        vc_segundo_apellido_f2
-        vc_direccion_f2
-        vc_telefono_f2
-        vc_celular_f2
-        vc_parentesco_f2
-        vc_pais_f2
-        d_fecha_vencimiento_f2
-        vc_acudiente_f2
         $messages = [
 		    'i_fk_grado.required'    => 'El campo :attribute se encuentra vacio.',
-		    'vc_year.required'    => 'El campo :attribute se encuentra vacio.',
-		    'vc_institucion.required' => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_tipo_institucion.required'      => 'El campo :attribute se encuentra vacio.',
+		    "tx_problematicas.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_sector_privado.required" => 'El campo :attribute se encuentra vacio.',
+            "vc_otro_municipio.required" => 'El campo :attribute se encuentra vacio.',
+            "vc_institu_bienestar.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_situa_anterior.required" => 'El campo :attribute se encuentra vacio.',
+            "i_fk_tipo_documento_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_num_documento_f1.required" => 'El campo :attribute se encuentra vacio.',
+            "i_fk_departamento_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "i_fk_municipio_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "name_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_primer_apellido_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_direccion_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_telefono_f1.required" => 'El campo :attribute se encuentra vacio.',
+            "vc_celular_f1.required" => 'El campo :attribute se encuentra vacio.',
+            "vc_parentesco_f1.required"  => 'El campo :attribute se encuentra vacio.',
+            "i_fk_tipo_documento_f2.required" => 'El campo :attribute se encuentra vacio.',
+            "vc_num_documento_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "i_fk_departamento_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "i_fk_municipio_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "name_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_primer_apellido_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_direccion_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_telefono_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_celular_f2.required"  => 'El campo :attribute se encuentra vacio.',
+            "vc_parentesco_f2.required"  => 'El campo :attribute se encuentra vacio.',
         ];
 
 		$validator = Validator::make($request->all(),
 		    [
-				'i_fk_grado' => 'required',
-                'vc_year' => 'required',
-                'vc_institucion' => 'required',
-                'i_fk_tipo_institucion' => 'required',
-             
+
+                "tx_problematicas"  => 'required',
+                "vc_sector_privado" => 'required',
+                "vc_otro_municipio" => 'required',
+                "vc_institu_bienestar"  => 'required',
+                "vc_situa_anterior" =>  'required',
+                "i_fk_tipo_documento_f1"  => 'required',
+                "vc_num_documento_f1" => 'required',
+                "i_fk_departamento_f1"  => 'required',
+                "i_fk_municipio_f1"  => 'required',
+                "name_f1"  => 'required',
+                "vc_primer_apellido_f1"  => 'required',
+                "vc_direccion_f1"  => 'required',
+                "vc_telefono_f1" => 'required',
+                "vc_celular_f1" => 'required',
+                "vc_parentesco_f1"  => 'required',
+                "i_fk_tipo_documento_f2" => 'required',
+                "vc_num_documento_f2"  => 'required',
+                "i_fk_departamento_f2"  => 'required',
+                "i_fk_municipio_f2"  => 'required',
+                "name_f2"  => 'required',
+                "vc_primer_apellido_f2"  => 'required',
+                "vc_direccion_f2"  => 'required',
+                "vc_telefono_f2"  => 'required',
+                "vc_celular_f2"  => 'required',
+                "vc_parentesco_f2"  => 'required',
 
         	],$messages);
         
@@ -239,8 +242,13 @@ class MatriculaDatosController  extends Controller {
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
-
-            return $this->matriculaDatosRepository->crear_academico($request->all());
+        if($request->input('id') == '0'){
+            return $this->matriculaDatosRepository->crear_adicionales($request->all());
+        }
+        else{
+            return $this->matriculaDatosRepository->actualizar_adicionales($request->all(), $request['id']);
+        }
+            
        
 
     }

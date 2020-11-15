@@ -4,6 +4,7 @@ namespace App\Modulos\Matricula\Repository;
 
 use App\Modulos\Matricula\MatriculaDatos;
 use App\Modulos\Matricula\MatriculaDatosAcademicos;
+use App\Modulos\Matricula\MatriculaDatosAdicionales;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
@@ -211,7 +212,72 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 	{
         $modulo = MatriculaDatosAcademicos::find($id);
 		return response()->json(['elimando'=>$modulo->delete()]);
-	}
+    }
+    
+
+
+    public function crear_adicionales($data)
+	{
+		$modulo = new MatriculaDatosAdicionales;
+		return $this->procesar_adicionales($modulo, $data);
+    }
+    
+    public function actualizar_adicionales($request, $id)
+	{
+        $modulo = MatriculaDatosAdicionales::find($id);
+
+		return $this->procesar_adicionales($modulo, $request);
+    }
+
+    private function procesar_adicionales($modulo, $request)
+	{
+		
+		$modulo->i_fk_id_user = Auth::id();
+        $modulo->i_fk_id_matricula = $request['id_matricula'];
+        $modulo->i_limitaciones = json_encode($request['i_limitaciones'] );
+        $modulo->i_capacidades = json_encode($request['i_capacidades']);
+        $modulo->tx_problematicas = $request['tx_problematicas'];
+        $modulo->vc_sector_privado = $request['vc_sector_privado'];
+        $modulo->vc_sector_privado_cual = $request['vc_sector_privado_cual'];
+        $modulo->vc_otro_municipio = $request['vc_otro_municipio'];
+        $modulo->vc_otro_municipio_cual = $request['vc_otro_municipio_cual'];
+        $modulo->vc_institu_bienestar = $request['vc_institu_bienestar'];
+        $modulo->vc_institu_bienestar_cual = $request['vc_institu_bienestar_cual'];
+        $modulo->vc_situa_anterior = $request['vc_situa_anterior'];
+        $modulo->i_fk_tipo_documento_f2 = $request['i_fk_tipo_documento_f2'];
+        $modulo->vc_num_documento_f2 = $request['vc_num_documento_f2'];
+        $modulo->i_fk_departamento_f2 = $request['i_fk_departamento_f2'];
+        $modulo->i_fk_municipio_f2 = $request['i_fk_municipio_f2'];
+        $modulo->name_f2 = $request['name_f2'];
+        $modulo->vc_segundo_nombre_f2 = $request['vc_segundo_nombre_f2'];
+        $modulo->vc_primer_apellido_f2 = $request['vc_primer_apellido_f2'];
+        $modulo->vc_segundo_apellido_f2 = $request['vc_segundo_apellido_f2'];
+        $modulo->vc_direccion_f2 = $request['vc_direccion_f2'];
+        $modulo->vc_telefono_f2 = $request['vc_telefono_f2'];
+        $modulo->vc_celular_f2 = $request['vc_celular_f2'];
+        $modulo->vc_parentesco_f2 = $request['vc_parentesco_f2'];
+        $modulo->vc_pais_f2 = $request['vc_pais_f2'];
+        $modulo->d_fecha_vencimiento_f2 = $request['d_fecha_vencimiento_f2'];
+        $modulo->vc_acudiente_f2 = $request['vc_acudiente_f2'];
+        $modulo->i_fk_tipo_documento_f1 = $request['i_fk_tipo_documento_f1'];
+        $modulo->vc_num_documento_f1 = $request['vc_num_documento_f1'];
+        $modulo->i_fk_departamento_f1 = $request['i_fk_departamento_f1'];
+        $modulo->i_fk_municipio_f1 = $request['i_fk_municipio_f1'];
+        $modulo->name_f1 = $request['name_f1'];
+        $modulo->vc_segundo_nombre_f1 = $request['vc_segundo_nombre_f1'];
+        $modulo->vc_primer_apellido_f1 = $request['vc_primer_apellido_f1'];
+        $modulo->vc_segundo_apellido_f1 = $request['vc_segundo_apellido_f1'];
+        $modulo->vc_direccion_f1 = $request['vc_direccion_f1'];
+        $modulo->vc_telefono_f1 = $request['vc_telefono_f1'];
+        $modulo->vc_celular_f1 = $request['vc_celular_f1'];
+        $modulo->vc_parentesco_f1 = $request['vc_parentesco_f1'];
+        $modulo->vc_pais_f1 = $request['vc_pais_f1'];
+        $modulo->d_fecha_vencimiento_f1 = $request['d_fecha_vencimiento_f1'];
+        $modulo->vc_acudiente_f1 = $request['vc_acudiente_f1'];
+		$modulo->save();
+    
+        return $modulo;
+    }
 
     
 
