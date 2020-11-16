@@ -258,7 +258,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo->vc_parentesco_f2 = $request['vc_parentesco_f2'];
         $modulo->vc_pais_f2 = $request['vc_pais_f2'];
         $modulo->d_fecha_vencimiento_f2 = $request['d_fecha_vencimiento_f2'];
-        $modulo->vc_acudiente_f2 = $request['vc_acudiente_f2'];
+        $modulo->vc_acudiente_f2 = (isset($request['vc_acudiente_f2']))?$request['vc_acudiente_f2']:null;
         $modulo->i_fk_tipo_documento_f1 = $request['i_fk_tipo_documento_f1'];
         $modulo->vc_num_documento_f1 = $request['vc_num_documento_f1'];
         $modulo->i_fk_departamento_f1 = $request['i_fk_departamento_f1'];
@@ -273,10 +273,21 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo->vc_parentesco_f1 = $request['vc_parentesco_f1'];
         $modulo->vc_pais_f1 = $request['vc_pais_f1'];
         $modulo->d_fecha_vencimiento_f1 = $request['d_fecha_vencimiento_f1'];
-        $modulo->vc_acudiente_f1 = $request['vc_acudiente_f1'];
+        $modulo->vc_acudiente_f1 = (isset($request['vc_acudiente_f1']))?$request['vc_acudiente_f1']:null;
 		$modulo->save();
     
         return $modulo;
+    }
+
+
+    public function obtenerPorMatriculaAdicional($id, $relaciones = [])
+	{
+        $modulo = MatriculaDatosAdicionales::where('i_fk_id_matricula',$id)->first();
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
     }
 
     
