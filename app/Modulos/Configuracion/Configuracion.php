@@ -14,7 +14,7 @@ class Configuracion
     const EPS = 4;
     const GENERO = 5;
     const AREA = 6;
-    const ACUDIENTE = 1295;
+    const ACUDIENTE = 2472;
 
     static function tipoUsuario($tipo)
     {

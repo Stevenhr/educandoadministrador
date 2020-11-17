@@ -68,7 +68,7 @@ class MatriculaController  extends Controller {
         
         $data =[
             'usuarios'=>$usuarios->pluck('full_name','id')->toArray(),
-            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADO),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
         ];
 

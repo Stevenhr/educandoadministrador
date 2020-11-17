@@ -20,6 +20,7 @@ class Estado
     const CODIGO_LIMITACIONES = 11;
     const CODIGO_CAPACIDADES = 12;
     const CODIGO_GRADOS = 13;
+    const CODIGO_YEAR = 14;
 
     const TIPO_ASISTENCIAS = [
         self::CODIGO_META_CUANTITATIVA_ACTIVIDAD,
