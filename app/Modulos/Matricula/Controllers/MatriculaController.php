@@ -43,6 +43,7 @@ class MatriculaController  extends Controller {
             'matriculaDatos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula):null,
             'matriculaDatosAcademicos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAcademica($cod_metricula,['grados']):null,
             'matriculaDatosAdicional'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]):null,
+            'matriculaDatosDocumentos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($cod_metricula,[]):null,
             'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
             'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
             'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),

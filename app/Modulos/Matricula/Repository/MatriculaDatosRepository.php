@@ -575,7 +575,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         return response()->json(['respuesta'=>$respuesta, 'mensaje'=>$mensaje]);
 	
     }
-    
+
+
 
 
     

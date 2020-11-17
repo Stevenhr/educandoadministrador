@@ -96,7 +96,7 @@
                             <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADICIONAL </b> </a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_4" data-toggle="tab">  <b><i class="fa fa-remove"></i>  PASO 4. DOCUMENTOS </b> </a>
+                            <a href="#tab_1_1_4" data-toggle="tab" style="@if($matriculaDatosDocumentos) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos) fa-check success @else fa-remove @endif"></i>  PASO 4. DOCUMENTOS </b> </a>
                         </li>
                     </ul>
                     <div class="tab-content">
