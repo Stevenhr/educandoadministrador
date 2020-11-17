@@ -71,6 +71,9 @@ $edit2=0;
                     if($matriculaDatosAdicional){
                         $vc_sector_p1 = ($matriculaDatosAdicional->vc_sector_privado=='1')?'checked':'';
                         $vc_sector_p0 = ($matriculaDatosAdicional->vc_sector_privado=='0')?'checked':'';
+                    }else{
+                        $vc_sector_p1 = 'checked';
+                        $vc_sector_p0 = '';
                     }
                     @endphp
                     <label>
@@ -90,7 +93,11 @@ $edit2=0;
                         if($matriculaDatosAdicional){
                             $vc_otro_municipio1 = ($matriculaDatosAdicional->vc_otro_municipio=='1')?'checked':'';
                             $vc_otro_municipio0 = ($matriculaDatosAdicional->vc_otro_municipio=='0')?'checked':'';
+                        }else{
+                            $vc_otro_municipio1 = 'checked';
+                            $vc_otro_municipio0 = '';
                         }
+                        
                     @endphp
                     <label>
                         <input type="radio" value="1" name="vc_otro_municipio" {{$vc_otro_municipio1}} class="icheck" data-radio="iradio_square-grey"> Si</label>
@@ -109,6 +116,9 @@ $edit2=0;
                         if($matriculaDatosAdicional){
                             $vc_institu_bienestar1 = ($matriculaDatosAdicional->vc_institu_bienestar=='1')?'checked':'';
                             $vc_institu_bienestar0 = ($matriculaDatosAdicional->vc_institu_bienestar=='0')?'checked':'';
+                        }else{
+                            $vc_institu_bienestar1 = 'checked';
+                            $vc_institu_bienestar0 = '';
                         }
                     @endphp
                     <label>
