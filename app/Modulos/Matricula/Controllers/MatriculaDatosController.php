@@ -248,11 +248,14 @@ class MatriculaDatosController  extends Controller {
         else{
             return $this->matriculaDatosRepository->actualizar_adicionales($request->all(), $request['id']);
         }
-            
-       
 
     }
 
-
+    public function upload_documentos(Request $request)
+    {
+        $respuesta = $this->matriculaDatosRepository->subir_upload_documentos($request);
+        
+        return $respuesta; 
+    }
 
 }

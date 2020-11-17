@@ -93,7 +93,7 @@
                             <a href="#tab_1_1_2" data-toggle="tab" style="@if(count($matriculaDatosAcademicos)>0) background: #e9f9eb; @endif"> <b> <i class="fa @if(count($matriculaDatosAcademicos)>0) fa-check success @else fa-remove @endif"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADIONAL </b> </a>
+                            <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADICIONAL </b> </a>
                         </li>
                         <li>
                             <a href="#tab_1_1_4" data-toggle="tab">  <b><i class="fa fa-remove"></i>  PASO 4. DOCUMENTOS </b> </a>
@@ -119,7 +119,7 @@
                         </div>
                         <div class="tab-pane" id="tab_1_1_4">
                             <div  class="row">
-                                DOCUMENTOS
+                                @include('material.sections.matricula.form.documentosMatriculas')
                             </div>
                         </div>
                     </div>
@@ -615,6 +615,28 @@ jQuery(document).ready(function () {
                     }
                 );
 
+        });
+
+
+        $('.upload_formulario').submit(function(e) {
+
+            e.preventDefault();
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: vURL+'/upload_documentos',
+                method: 'post',
+                data: formData,
+                processData: false,
+                contentType: false
+            }).done(function (data) {
+                if (data.respuesta)
+                swal("Buen trabajo!",data.mensaje, "success")
+                else
+                swal("Error!", "Imagen no se cargo con éxito!", "error")
+            }).fail(function () {
+                swal("Error!", "Error en la carga, intente con otra imagen", "error")
+            });
         });
 
 

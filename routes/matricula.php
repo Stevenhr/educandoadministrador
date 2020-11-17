@@ -51,4 +51,9 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'registro_informacion_adicional'
     ]);
 
+    Route::post('/index/servicio/upload_documentos', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@upload_documentos',
+        'as' => 'upload_documentos'
+    ]);
+
 });

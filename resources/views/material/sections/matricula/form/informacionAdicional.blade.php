@@ -457,3 +457,4 @@ $edit2=0;
     </div>     
     <div class="row mb-3"></div>        
 </div>     
+{!! Form::close() !!}

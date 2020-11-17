@@ -5,6 +5,7 @@ namespace App\Modulos\Matricula\Repository;
 use App\Modulos\Matricula\MatriculaDatos;
 use App\Modulos\Matricula\MatriculaDatosAcademicos;
 use App\Modulos\Matricula\MatriculaDatosAdicionales;
+use App\Modulos\Matricula\MatriculaDatosDocumentos;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
@@ -162,8 +163,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 	}
 
 
-	public function generateRandomString($length = 10) { 
-	    return substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+	public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 
 
 
@@ -289,6 +290,293 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 
 		return $modulo;
     }
+
+    public function obtenerPorMatriculaDocumentos($id, $relaciones = [])
+	{
+        $modulo = MatriculaDatosDocumentos::where('i_fk_id_matricula',$id)->first();
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
+    }
+
+
+    public function subir_upload_documentos($request)
+	{
+        $respuesta=false;
+        $mensaje='';
+
+        $matricula = $this->obtenerPorMatriculaDocumentos($request['id_matricula']);
+		if(!$matricula){
+            $matricula = new MatriculaDatosDocumentos;
+            $matricula->i_fk_id_matricula = $request['id_matricula'];
+            $matricula->i_fk_id_user = Auth::id();
+
+        }
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_inscripcion'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioInscripcion')->exists($matricula->vc_form_inscripcion);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioInscripcion')->delete( $matricula->vc_form_inscripcion );
+                } 
+
+	        $matricula->vc_form_inscripcion=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento inscripción cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_contrato'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioContrato')->exists($matricula->vc_form_contrato);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioContrato')->delete( $matricula->vc_form_contrato );
+                } 
+
+	        $matricula->vc_form_contrato=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento contrato matricula cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_pagare'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioPagare')->exists($matricula->vc_form_pagare);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioPagare')->delete( $matricula->vc_form_pagare );
+                } 
+
+	        $matricula->vc_form_pagare=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento pagare cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_registroc'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioRegistroc')->exists($matricula->vc_form_registro_tarjeta);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioRegistroc')->delete( $matricula->vc_form_registro_tarjeta );
+                } 
+
+	        $matricula->vc_form_registro_tarjeta=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento registro civil/ tarjeta cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_eps_sisben'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioAfiliacion')->exists($matricula->vc_form_afiliacion);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioAfiliacion')->delete( $matricula->vc_form_afiliacion );
+                } 
+
+	        $matricula->vc_form_afiliacion=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento eps/sisben cargado con exito. ";
+            $respuesta=true;
+        }
+        
+        
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_vacunas'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioVacunas')->exists($matricula->vc_form_vacunas);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioVacunas')->delete( $matricula->vc_form_vacunas );
+                } 
+
+	        $matricula->vc_form_vacunas=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento carnet de vacunas cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+         
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_certificadoM'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioCertificadosM')->exists($matricula->vc_form_examen);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioCertificadosM')->delete( $matricula->vc_form_examen );
+                } 
+
+	        $matricula->vc_form_examen=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento certificado medico cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+          
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_cedulaF'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioCedulaF')->exists($matricula->vc_form_cedulas_acudientes);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioCedulaF')->delete( $matricula->vc_form_cedulas_acudientes );
+                } 
+
+	        $matricula->vc_form_cedulas_acudientes=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento cedulas acudientes cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_certifi_laboral'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioCertificadoL')->exists($matricula->vc_form_certificado_laboral);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioCertificadoL')->delete( $matricula->vc_form_certificado_laboral );
+                } 
+
+	        $matricula->vc_form_certificado_laboral=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento certificado laboral cargado con exito. ";
+            $respuesta=true;
+        }
+        
+        
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_recibo'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioRecibo')->exists($matricula->vc_form_recibo);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioRecibo')->delete( $matricula->vc_form_recibo );
+                } 
+
+	        $matricula->vc_form_recibo=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento recibo cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_pazysalvo'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioPazySalvo')->exists($matricula->vc_form_pazysalvo);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioPazySalvo')->delete( $matricula->vc_form_pazysalvo );
+                } 
+
+	        $matricula->vc_form_pazysalvo=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento paz y salvo cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_boletin'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioBoletin')->exists($matricula->vc_form_boletin);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioBoletin')->delete( $matricula->vc_form_boletin );
+                } 
+
+	        $matricula->vc_form_boletin=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento boletin cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_retiroSi'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioRetiro')->exists($matricula->vc_form_retire_simat);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioRetiro')->delete( $matricula->vc_form_retire_simat );
+                } 
+
+	        $matricula->vc_form_retire_simat=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento retiro SIMAT cargado con exito. ";
+            $respuesta=true;
+        }
+        
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_observador'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioObservador')->exists($matricula->vc_form_certificado_conduc);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioObservador')->delete( $matricula->vc_form_certificado_conduc );
+                } 
+
+	        $matricula->vc_form_certificado_conduc=$nombre;
+            \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento certificado observador cargado con exito. ";
+            $respuesta=true;
+	    }
+        
+
+        $matricula->save();
+        return response()->json(['respuesta'=>$respuesta, 'mensaje'=>$mensaje]);
+	
+    }
+    
+
 
     
 
