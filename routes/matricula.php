@@ -60,5 +60,11 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@aprobarMatricula',
         'as' => 'aprobar-matricula'
     ]);
+    
+    Route::post('/aprobacion-matricula', [
+        'uses' =>'\App\Modulos\Matricula\Controllers\MatriculaController@aprobacionMatricula',
+        'as' => 'aprobacion-matricula'
+    ]);
+    
 
 });
