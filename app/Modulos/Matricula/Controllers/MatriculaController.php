@@ -128,5 +128,15 @@ class MatriculaController  extends Controller {
         return $this->matriculaRepository->obtenerVinculacion(['usuario']); 
     }
 
+    public function aprobarMatricula()
+    {
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+        ];
+
+        return view('material.sections.matricula.aprobacionMatricula',$data);
+    }
+
 
 }
