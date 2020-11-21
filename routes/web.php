@@ -28,7 +28,7 @@ Route::group(['middleware' => 'auth'], function()
 {
     
 
-    Route::get('/', '\App\Modulos\Home\Controllers\HomeController@inicio')->name('inicio');
+    Route::get('/', '\App\Modulos\Home\Controllers\HomeController@permiso')->name('permiso');
 
 
     Route::get('reporte_uno', [

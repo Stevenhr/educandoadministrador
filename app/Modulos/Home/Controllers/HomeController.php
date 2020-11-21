@@ -90,29 +90,58 @@ class HomeController extends Controller {
 	{
 		$fake_permissions="";
 		
+
+		$user = Auth::user();
+
+		$dataUser = User::with('tiposPersona.actividades.modulo')->find($user->id);
 		
-		if ($request->has('actividades') )
+		$arrayActividade = array();
+		foreach ($dataUser->tiposPersona as $tipoPersona) {
+			foreach ($tipoPersona->actividades as $actividad) {
+				# code...
+				$arrayActividade[]=$actividad->i_pk_id;
+			}
+		}
+		
+		$actividades = Actividad::with(['modulo','padre'])
+					   ->whereIn('i_pk_id',array_unique($arrayActividade))
+					   ->get();
+
+		$modulosActivos = Modulo::whereIn('i_pk_id',$actividades->pluck('i_fk_id_modulo')->toArray())
+						  ->where('i_estado',1)
+						  ->get();
+
+		$modulosSinPermisos = Modulo::whereNotIn('i_pk_id',$modulosActivos->pluck('i_pk_id')->toArray())
+						  ->where('i_estado',1)
+						  ->get();
+		
+		$actividades = serialize($actividades->toArray());
+		$actividades = urlencode($actividades);	
+
+		$id = serialize($user->id);
+		$id = urlencode($id);		
+
+		$data=[
+			'modulos_activos'=>$modulosActivos,
+			'modulos_sin_permisos'=>$modulosSinPermisos,
+			'id'=> $id,
+			'actividades'=>$actividades
+		];
+		
+		
+		if ($actividades )
 		{
 			//dd($request->has('actividades'));
 
-			$vector = $request->has('actividades') ? urldecode($request->input('actividades')) : $fake_permissions;
+			$vector = $actividades ? urldecode($actividades) : $fake_permissions;
 			$vector = urldecode($vector);
 			$user_array = unserialize($vector);
 			$permissions_array = $user_array;
+	
+			$id_modulo = 1;
+			$userData = User::find($user->id);
 			
-
-			$id_user = urldecode($request->input('id'));
-			$id_user = unserialize($id_user);
-
-			$id_user = urldecode($request->input('id'));
-			$id_user = unserialize($id_user);
-
-			$id_modulo = Crypt::decryptString($request->input('id_modulo'));
-
 			
-			$userData = User::find($id_user);
-			auth()->loginUsingId($userData->id);
-
 			//dd(Auth::user()->roles);
 
 			$permissions_array = array_filter($permissions_array, function ($var) use ($id_modulo) {

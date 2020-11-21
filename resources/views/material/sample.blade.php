@@ -87,7 +87,15 @@
         @if($modulos_activos)
           @foreach($modulos_activos as $modulo_activo)
           <div class="col-12 col-md-6">
-                @component('themes.bootstrap.components.panelModulo', ['icon' => 'icon-layers', 'title' => $modulo_activo->vc_modulo,'contenido'=>$modulo_activo->tx_descripcion, 'ruta'=>$modulo_activo->vc_redireccion ,'id'=>$id, 'imagen'=>$modulo_activo->vc_imagen, 'actividades'=>$actividades, 'id_modulo'=>Crypt::encryptString($modulo_activo->i_pk_id), 'disabled'=>'', 'class'=>'panel-dark modulo-pandora'])
+                @component('themes.bootstrap.components.panelModulo', [
+                'icon' => 'icon-layers', 
+                'title' => $modulo_activo->vc_modulo,
+                'contenido'=>$modulo_activo->tx_descripcion, 
+                'ruta'=>$modulo_activo->vc_redireccion ,
+                'id'=>$id, 'imagen'=>$modulo_activo->vc_imagen, 
+                'actividades'=>$actividades, 
+                'id_modulo'=>Crypt::encryptString($modulo_activo->i_pk_id), 
+                'disabled'=>'', 'class'=>'panel-dark modulo-pandora'])
                 @endcomponent
           </div>
           @endForeach
