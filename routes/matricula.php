@@ -56,6 +56,11 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'upload_documentos'
     ]);
 
+    Route::get('/ver/{archivo}/{disk}',[
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@ver_archivo',
+        'as' => 'ver_archivo'
+    ]);
+
     Route::get('/aprobar-matricula', [
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@aprobarMatricula',
         'as' => 'aprobar-matricula'
@@ -65,6 +70,8 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'uses' =>'\App\Modulos\Matricula\Controllers\MatriculaController@aprobacionMatricula',
         'as' => 'aprobacion-matricula'
     ]);
+
+    
     
 
 });

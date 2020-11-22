@@ -32,6 +32,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_inscripcion']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_inscripcion'], 'disk' => 'formularioInscripcion' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -61,6 +66,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_contrato']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_contrato'], 'disk' => 'formularioContrato' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -90,6 +100,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_pagare']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_pagare'], 'disk' => 'formularioPagare' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -118,6 +133,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_registro_tarjeta']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_registro_tarjeta'], 'disk' => 'formularioRegistroc' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -148,6 +168,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_afiliacion']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_afiliacion'], 'disk' => 'formularioAfiliacion' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -177,6 +202,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_vacunas']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_vacunas'], 'disk' => 'formularioVacunas' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -207,6 +237,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_examen']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_examen'], 'disk' => 'formularioCertificadosM' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -236,6 +271,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_cedulas_acudientes']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_cedulas_acudientes'], 'disk' => 'formularioCedulaF' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -266,6 +306,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_certificado_laboral']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_certificado_laboral'], 'disk' => 'formularioCertificadoL' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -275,7 +320,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">11.	Recibo público del lugar de residencia..</label>
+                <label class="control-label col-md-3">11.	Recibo público del lugar de residencia.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -296,6 +341,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_recibo']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_recibo'], 'disk' => 'formularioRecibo' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -334,6 +384,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_pazysalvo']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_pazysalvo'], 'disk' => 'formularioPazySalvo' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -363,6 +418,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_boletin']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_boletin'], 'disk' => 'formularioBoletin' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -393,6 +453,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                        @if(isset($matriculaDatosDocumentos['vc_form_retire_simat']))  
+                                <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_retire_simat'], 'disk' => 'formularioRetiro' ]) }}" class="btn green btn-xs" target="_blank">
+                                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                </a>
+                        @endif
                     </form>
                 </div>
             </div>
@@ -422,13 +487,11 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
-                            @php
-                                $ruta  = Storage::path("/formularioObservador/".$matriculaDatosDocumentos['vc_form_certificado_conduc']);
-                            @endphp
+                
                             @if(isset($matriculaDatosDocumentos['vc_form_certificado_conduc']))  
-                                <a href="{{  $ruta }}">            
-                                <i class="fa fa-file fileinput-exists"></i>
-                                </a>
+                                    <a role="button" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_certificado_conduc'], 'disk' => 'formularioObservador' ]) }}" class="btn green btn-xs" target="_blank">
+                                        <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                    </a>
                             @endif
                     </form>
                 </div>
