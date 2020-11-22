@@ -402,7 +402,7 @@
         <div class="col-md-12">
             <div class="form-group">
                 <label class="control-label col-md-3">4.	Certificado de conducta o fotocopia del observador</label>
-                <div class="col-md-6">
+                <div class="col-md-8">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
                         <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -422,6 +422,14 @@
                                         <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
                             </div>         
                         </div>
+                            @php
+                                $ruta  = Storage::path("/formularioObservador/".$matriculaDatosDocumentos['vc_form_certificado_conduc']);
+                            @endphp
+                            @if(isset($matriculaDatosDocumentos['vc_form_certificado_conduc']))  
+                                <a href="{{  $ruta }}">            
+                                <i class="fa fa-file fileinput-exists"></i>
+                                </a>
+                            @endif
                     </form>
                 </div>
             </div>
