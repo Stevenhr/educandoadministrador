@@ -330,6 +330,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioInscripcion')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento inscripción cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_inscripcion";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioInscripcion' ]);
         }
         
 
@@ -348,6 +350,9 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioContrato')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento contrato matricula cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_contrato";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioContrato' ]);
+
         }
         
 
@@ -366,6 +371,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioPagare')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento pagare cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_pagare";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioPagare' ]);
         }
         
 
@@ -384,6 +391,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioRegistroc')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento registro civil/ tarjeta cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_registroc";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioRegistroc' ]);
         }
         
 
@@ -402,6 +411,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioAfiliacion')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento eps/sisben cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_eps_sisben";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioAfiliacion' ]);
         }
         
         
@@ -420,6 +431,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioVacunas')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento carnet de vacunas cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_vacunas";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioVacunas' ]);
         }
         
 
@@ -439,6 +452,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioCertificadosM')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento certificado medico cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_certificadoM";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioCertificadosM' ]);
         }
         
 
@@ -458,6 +473,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioCedulaF')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento cedulas acudientes cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_cedulaF";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioCedulaF' ]);
         }
         
 
@@ -476,6 +493,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioCertificadoL')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento certificado laboral cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_certifi_laboral";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioCertificadoL' ]);
         }
         
         
@@ -494,6 +513,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioRecibo')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento recibo cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_recibo";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioRecibo' ]);
         }
         
 
@@ -512,6 +533,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioPazySalvo')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento paz y salvo cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_pazysalvo";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioPazySalvo' ]);
         }
         
 
@@ -531,6 +554,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioBoletin')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento boletin cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_boletin";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioBoletin' ]);
         }
         
 
@@ -550,6 +575,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioRetiro')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento retiro SIMAT cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_retiroSi";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioRetiro' ]);
         }
         
 
@@ -568,11 +595,13 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             \Storage::disk('formularioObservador')->put($nombre,  \File::get($file));
             $mensaje = "Bien hecho!!, Documento certificado observador cargado con exito. ";
             $respuesta=true;
+            $id_div="div_formulario_observador";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioObservador' ]);
 	    }
         
 
         $matricula->save();
-        return response()->json(['respuesta'=>$respuesta, 'mensaje'=>$mensaje]);
+        return response()->json(['respuesta'=>$respuesta, 'mensaje'=>$mensaje, 'div'=>$id_div , 'ruta'=>$ruta ]);
 	
     }
 

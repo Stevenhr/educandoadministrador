@@ -630,10 +630,15 @@ jQuery(document).ready(function () {
                 processData: false,
                 contentType: false
             }).done(function (data) {
-                if (data.respuesta)
-                swal("Buen trabajo!",data.mensaje, "success")
-                else
-                swal("Error!", "Imagen no se cargo con éxito!", "error")
+                if (data.respuesta){
+                    swal("Buen trabajo!",data.mensaje, "success");
+                    var elemento = document.getElementById(data.div);
+                    elemento.href=data.ruta;
+                    elemento.style.display="";
+                }
+                else{
+                    swal("Error!", "Imagen no se cargo con éxito!", "error")
+                }
             }).fail(function () {
                 swal("Error!", "Error en la carga, intente con otra imagen", "error")
             });
