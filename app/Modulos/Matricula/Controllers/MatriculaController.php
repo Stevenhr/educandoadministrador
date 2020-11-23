@@ -56,6 +56,7 @@ class MatriculaController  extends Controller {
             'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
             'capacidades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CAPACIDADES),
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'situacion_academica'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_SITUACION_ACADEMICA),
             
         ];
 

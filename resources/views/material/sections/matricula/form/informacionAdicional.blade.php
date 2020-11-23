@@ -65,7 +65,7 @@ $edit2=0;
     <div class="row">
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
-                <label for="vc_sector_privado">Proviene del sector privado:</label>
+                <label for="vc_sector_privado">Proviene del un colegio privado:</label>
                 <div class="icheck-inline">
                     @php 
                     if($matriculaDatosAdicional){
@@ -133,7 +133,7 @@ $edit2=0;
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
                 <label for="vc_situa_anterior">Situación acade. año anterior (*):</label>
-                {!!Form::text('vc_situa_anterior', ($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control','placeholder'=>'Descripción'])!!}           
+                {!!Form::select('vc_situa_anterior',$situacion_academica,($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Indique la sitiación'])!!}                                
             </div>                                   
         </div>                                                   
     </div>
