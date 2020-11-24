@@ -140,4 +140,10 @@ class MatriculaController  extends Controller {
     }
 
 
+    public function envioRevision(Request $request, $id)
+    {
+        return $this->matriculaRepository->envioRevision($id); 
+    }
+
+
 }

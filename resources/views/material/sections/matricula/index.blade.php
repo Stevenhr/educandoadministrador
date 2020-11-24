@@ -44,6 +44,8 @@
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
+        
+        @if($matricula['i_estado']==1)
         <div class="row" >
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
@@ -51,6 +53,7 @@
                 <br><br>
             </div>
         </div>
+        
         <div class="row">
                 
                 <div class="col-md-12">
@@ -140,7 +143,7 @@
                                             $activar="";
 
                                         @endphp
-
+                                        <input type="hidden" name="id_matricula_revision" id="id_matricula_revision" value="{{$matricula['i_pk_id']}}">
                                         {{ Form::submit('Enviar Datos a Revisión', ['class' => 'form-control btn green', $activar]) }}
                                     {!! Form::close() !!}
                                     <br>
@@ -153,6 +156,16 @@
                 </div>
             
         </div>
+        @elseif($matricula['i_estado']==2)
+        <div class="row" >
+            <div class="col-xs-12">
+                <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
+                <h3><p>Se encuentra <b>en revisión</b> por parte de la institución: </b></p></h3>
+                <br><br>
+            </div>
+        </div>
+        @endif
+
         @endcomponent
     </div>
     
@@ -686,33 +699,21 @@ jQuery(document).ready(function () {
                 closeOnConfirm: false
                 },
                 function(){
-                    swal("Deleted!", "Your imaginary file has been deleted.", "success");
+                    $.get(
+                        vURL + '/revision-matricula/' + $("#id_matricula_revision").val(),
+                        function(data) {
+                            if(data){
+                                swal("Bien!", "Datos enviados correctamente.", "success");
+                                setTimeout(function(){ location.reload(); }, 3000);
+                                
+                            }
+                            else{
+                                swal("Error!", "No se pudo enviar para revisión.", "error");
+                            }
+                        }
+                    );
                 });
-
-            /*var ruta = ' {{ route('datosmatricula.store') }}';
-
-            $.post(
-            ruta,
-            $(this).serialize(),
-            function(data){
-                console.log(data.errors);
-                if(data.status == 'error')
-                {
-                    validador(data.errors);
-                    swal("Error Campos Obligatorios!", "Verifique los campos vacíos en color rojo.!", "error")
-                    
-                } 
-                else 
-                {
-                    
-                    validador(data.errors);
-                    swal("Buen trabajo!", "Registro de Datos del Estudiante con éxito!", "success")
                 
-                }
-            
-            }
-        );*/
-
         });
 
 

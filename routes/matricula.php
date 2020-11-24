@@ -71,7 +71,10 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'aprobacion-matricula'
     ]);
 
-    
+    Route::get('/index/servicio/revision-matricula/{id}', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@envioRevision',
+        'as' => 'revision-matricula'
+    ]);
     
 
 });

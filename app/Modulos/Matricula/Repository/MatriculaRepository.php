@@ -170,4 +170,13 @@ class MatriculaRepository implements MatriculaInterface
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 
+	public function envioRevision($id)
+	{
+		$modulo = Matricula::find($id);
+		$modulo->i_estado=2;
+		$modulo->save();
+
+		return $modulo;
+	}
+
 }
