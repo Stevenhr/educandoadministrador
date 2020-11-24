@@ -43,7 +43,7 @@
                                 @endphp
                             @endif
 
-                            <a role="button" id="div_formulario_inscripcion" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_inscripcion'], 'disk' => 'formularioInscripcion' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_inscripcion" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => isset($matriculaDatosDocumentos['vc_form_inscripcion'])?$matriculaDatosDocumentos['vc_form_inscripcion']:'', 'disk' => 'formularioInscripcion' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
                             
@@ -89,7 +89,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_contrato" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_contrato'], 'disk' => 'formularioContrato' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_contrato" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_contrato']) ) ? $matriculaDatosDocumentos['vc_form_contrato']:'', 'disk' => 'formularioContrato' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
                       
@@ -133,7 +133,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_pagare" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_pagare'], 'disk' => 'formularioPagare' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_pagare" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_pagare']) )? $matriculaDatosDocumentos['vc_form_pagare']:'', 'disk' => 'formularioPagare' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -176,7 +176,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_registroc" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_registro_tarjeta'], 'disk' => 'formularioRegistroc' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_registroc" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_registro_tarjeta']) )?$matriculaDatosDocumentos['vc_form_registro_tarjeta']:'', 'disk' => 'formularioRegistroc' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -221,7 +221,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_eps_sisben" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_afiliacion'], 'disk' => 'formularioAfiliacion' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_eps_sisben" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_afiliacion']) )? $matriculaDatosDocumentos['vc_form_afiliacion']:'', 'disk' => 'formularioAfiliacion' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -265,7 +265,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_vacunas" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_vacunas'], 'disk' => 'formularioVacunas' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_vacunas" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_vacunas']) )? $matriculaDatosDocumentos['vc_form_vacunas']:'', 'disk' => 'formularioVacunas' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -309,7 +309,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_certificadoM" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_examen'], 'disk' => 'formularioCertificadosM' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_certificadoM" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_examen']) ) ? $matriculaDatosDocumentos['vc_form_examen']:'', 'disk' => 'formularioCertificadosM' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
                  
@@ -352,7 +352,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_cedulaF" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_cedulas_acudientes'], 'disk' => 'formularioCedulaF' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_cedulaF" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_cedulas_acudientes']) )? $matriculaDatosDocumentos['vc_form_cedulas_acudientes']:'', 'disk' => 'formularioCedulaF' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
                        
@@ -396,7 +396,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_certifi_laboral" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_certificado_laboral'], 'disk' => 'formularioCertificadoL' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_certifi_laboral" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_certificado_laboral']) )? $matriculaDatosDocumentos['vc_form_certificado_laboral']:'', 'disk' => 'formularioCertificadoL' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -441,7 +441,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_recibo" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_recibo'], 'disk' => 'formularioRecibo' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_recibo" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_recibo']) )? $matriculaDatosDocumentos['vc_form_recibo']:'', 'disk' => 'formularioRecibo' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -493,7 +493,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_pazysalvo" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_pazysalvo'], 'disk' => 'formularioPazySalvo' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_pazysalvo" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_pazysalvo']) )?$matriculaDatosDocumentos['vc_form_pazysalvo']:'', 'disk' => 'formularioPazySalvo' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -536,7 +536,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_boletin" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_boletin'], 'disk' => 'formularioBoletin' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_boletin" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_boletin']) )?$matriculaDatosDocumentos['vc_form_boletin']:'', 'disk' => 'formularioBoletin' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -580,7 +580,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_retiroSi" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_retire_simat'], 'disk' => 'formularioRetiro' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_retiroSi" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_retire_simat']) )?$matriculaDatosDocumentos['vc_form_retire_simat']:'', 'disk' => 'formularioRetiro' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
@@ -623,7 +623,7 @@
                             @endif
 
                           
-                            <a role="button" id="div_formulario_observador" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => $matriculaDatosDocumentos['vc_form_certificado_conduc'], 'disk' => 'formularioObservador' ]) }}" class="btn green btn-xs" target="_blank">
+                            <a role="button" id="div_formulario_observador" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_certificado_conduc']) )?$matriculaDatosDocumentos['vc_form_certificado_conduc']:'', 'disk' => 'formularioObservador' ]) }}" class="btn green btn-xs" target="_blank">
                                 <i class="glyphicon glyphicon-circle-arrow-down"></i> 
                             </a>
 
