@@ -56,9 +56,12 @@ class Estado
                 $estado = 'En revisión';
             break;
             case 3:
-                $estado = 'Devuelto o Cancelado';
+                $estado = 'Devuelto';
             break;
             case 4:
+                $estado = 'Cancelado';
+            break;
+            case 5:
                 $estado = 'Aprobado';
             break;
             default:

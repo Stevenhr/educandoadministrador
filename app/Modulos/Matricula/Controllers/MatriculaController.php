@@ -18,7 +18,7 @@ use App\Modulos\Estado\Estado;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
-use PDF; 
+use PDF;
 
 class MatriculaController  extends Controller {
 
@@ -183,7 +183,7 @@ class MatriculaController  extends Controller {
         $tipo_Persona = $dataUser->tiposPersona->where('i_fk_id_modulo',Configuracion::MODULO_ADMINISTRADOR)->pluck('vc_tipo', 'i_pk_id')->toArray();
      
         $proceso = $this->matriculaRepository->registro_aprobacion_matricula($request->all(),[]);
-        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion($request['i_fk_grado'],$request['i_fk_years'],['usuario','grados','vigencia','usuarioAccion']);
+        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion(json_decode($request['i_fk_grado']),$request['i_fk_years'],['usuario','grados','vigencia','usuarioAccion']);
 
         $data=[  
             'grados'       =>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
@@ -193,7 +193,7 @@ class MatriculaController  extends Controller {
             'id_grado'     =>$request['i_fk_grado'],
             'id_vigencia'  =>$request['i_fk_years'],
             'proceso'      => $proceso,
-            'mensaje_aprobacion' =>Configuracion::estado_aprobacion_string($request['i_estado_aprobacion_registrar'])." - ".Auth()->user()->full_name." - Plan Anual: ".$request['tx_observacion_estado_aprobacion']." ".date("Y-m-d H:i:s"),   
+            'mensaje_aprobacion' =>Estado::toString($request['i_estado_aprobacion_registrar'])." - ".Auth()->user()->full_name." - Matrícula: ".$request['tx_observacion_estado_aprobacion']." ".date("Y-m-d H:i:s"),   
                 
         ];
         

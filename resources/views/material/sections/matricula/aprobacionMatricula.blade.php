@@ -91,6 +91,7 @@
                                             <th>Vigencia</th>
                                             <th>Usuario que Registro</th>
                                             <th>Estado</th>
+                                            <th>Observación</th>
                                             </tr>
                                         </thead>
                                         <tfoot>
@@ -102,24 +103,47 @@
                                             <th>Vigencia</th>
                                             <th>Usuario que Registro</th>
                                             <th>Estado</th>
+                                            <th>Observación</th>
                                             </tr>
                                         </tfoot>
 
                                         <tbody >
-                                        
+                                            
                                             @if($registros)
                                                 @foreach($registros as $registro)
+                                            
                                                     <tr data-row="{{ $registro['i_pk_id'] }}" id="tr_{{ $registro['i_pk_id'] }}" >
                                                         <td></td>                                                   
                                                         <td><h2>{{$registro['i_pk_id']}}</h2> </td>
                                                         <td>{{$registro->usuario->fullname}}</td>                                                            
                                                         <td>{{$registro->grados->vc_parametro_detalle}}</td>                                                           
                                                         <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
-                                                        <td>{{$registro->usuarioAccion->fullname}}</td> 
-                                                        <td>
-                                                            {{Estado::toString($registro->i_estado)}}
-                                                        </td>                                                                                                                     
-                                                
+                                                        <td>{{$registro->usuarioAccion->fullname}}</td>  
+                                                        <td class="text-center">
+                                                            <div  class="campoArea"  id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
+                                                                <small> 
+                                                                    <b>
+                                                                        @if ($registro->i_estado == 1)
+                                                                        <span class="badge badge-default" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                        @endif
+                                                                        @if ($registro->i_estado == 2)
+                                                                            <span class="badge badge-default" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                        @endif
+                                                                        @if ($registro->i_estado == 3)
+                                                                            <span class="badge badge-warning" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                        @endif
+                                                                        @if ($registro->i_estado == 4)
+                                                                            <span class="badge badge-danger" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                        @endif
+                                                                        @if ($registro->i_estado == 5)
+                                                                            <span class="badge badge-success" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                        @endif
+                                                                    </b>
+                                                                </small>
+                                                            </div>
+                                                        </td>
+                                                        <td>{{$registro->tx_observacion}}</td> 
+                                                                                                                                                                            
                                                     </tr>
 
                                                 @endforeach
@@ -168,11 +192,15 @@
 
                 <div class="col-md-12"></div>
                 <div class="col-md-4"></div>
-                <div class="col-md-4 ">                                          
+                <div class="col-md-4 ">    
+                    @php
+                       // dd($tipo_persona);
+                    @endphp                                      
                     {!! Field::textarea('tx_observacion_estado_aprobacion','', ['id' => 'tx_observacion_estado_aprobacion', 'required', 'label' => 'Observación'], ['help' => 'Digita la acción.', 'icon' => 'icon-note']) !!}
                         <input type="hidden" name="paas" id="paas" value="">
                         <input type="hidden" name="i_grado_busc" id="i_grado_busc" value="{{  json_encode($id_grado) }}">
-                        <input type="hidden" name="i_vigencia_busc" id="i_vigencia_busc" value="{{  $id_vigencia }}">
+                        <input type="hidden" name="i_vigencia_busc" id="i_vigencia_busc" value="{{ $id_vigencia }}">
+                        <input type="hidden" name="i_tipo_persona" id="i_tipo_persona" value="{{ json_encode($tipo_persona) }}">
                 </div>
                 <div class="col-md-4"></div>
                 <div class="col-md-12">     

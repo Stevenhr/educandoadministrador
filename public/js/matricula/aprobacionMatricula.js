@@ -1,7 +1,7 @@
 jQuery(document).ready(function() {
     var URL = $('#main_registro').data('url');
     var URL_techo = $('#main_techo').data('url');
-    console.log(URL_techo);
+
     var rows_selected = [];
 
     $(".pmd-select2").select2({
@@ -153,14 +153,14 @@ jQuery(document).ready(function() {
         var estado = $('#i_estado_aprobacion_registrar').val();
         var observacion = $('#tx_observacion_estado_aprobacion').val();
         var i_tipo_persona = $('#i_tipo_persona').val();
-        var i_rubro_busc = $('#i_rubro_busc').val();
+        var i_grado_busc = $('#i_grado_busc').val();
         var i_vigencia_busc = $('#i_vigencia_busc').val();
         var botonEnviar = document.getElementById('btn_env_subd');
 
         if (!num_check) {
             swal({
                 title: "ERROR",
-                text: "No se ha realizado ningún check en la tabla de registro presupuestal para la asignación de un estado.",
+                text: "No se ha realizado ningún check en la tabla de matrícula para la asignación de un estado.",
                 buttonsStyling: false,
                 confirmButtonClass: "btn btn-success",
                 type: "error",
@@ -182,7 +182,7 @@ jQuery(document).ready(function() {
         botonEnviar.disabled = true;
         botonEnviar.value = 'Espere por favor...';
         $.post(
-            URL_techo + '/service/registrarAprobacion', { paas: num_check, tx_observacion_estado_aprobacion: observacion, i_estado_aprobacion_registrar: estado, i_tipo_persona: i_tipo_persona, i_vigencia_busc, i_rubro_busc },
+            URL_techo + '/service/registrarAprobacion', { paas: num_check, tx_observacion_estado_aprobacion: observacion, i_estado_aprobacion_registrar: estado, i_tipo_persona: i_tipo_persona, i_vigencia_busc, i_grado_busc },
             function(data) {
               
                 if (data) {
@@ -204,17 +204,17 @@ jQuery(document).ready(function() {
                     var color = '';
                     var color2 = '';
                     switch (estado) {
-                        case '1':
+                        case '5':
                             text = "-Aprobado";
                             color = "badge-success";
                             color2 = "#bbf4f9";
                             break;
-                        case '2':
+                        case '3':
                             text = "-Devuelto"
                             color = "badge-warning";
                             color2 = "#f7e8aa";
                             break;
-                        case '3':
+                        case '4':
                             text = "-Cancelado";
                             color = "badge-danger";
                             color2 = "#f1c6c9";
@@ -223,57 +223,39 @@ jQuery(document).ready(function() {
                             break;
                     }
                     var tipo_persona = i_tipo_persona.split(',');
-
+                    
                     num_check.split(',').forEach(element => {
                         document.getElementById('tr_' + element).style.background = color2;
-
-
-                        $('#count_pendientes').text(data.counts.pendiente);
-                        $('#count_pendientes').data('value', data.counts.pendiente);
-                        $('#count_canceladas').text(data.counts.cancelado);
-                        $('#count_canceladas').data('value', data.counts.cancelado);
-                        $('#count_devueltas').text(data.counts.devuelto);
-                        $('#count_devueltas').data('value', data.counts.devuelto);
-                        $('#count_aprobadas').text(data.counts.aprobado);
-                        $('#count_aprobadas').data('value', data.counts.aprobado);
-
-                        //const LIDER_MISIONAL_PROYECTO_INVERSION  = 36;// Adminsitrativo quien registra la info
-                        //const COORDINADOR_GERENTE  = 39; // 1. aprobación // Coordinador / Gerente
-                        //const LIDER_ADMINISTRATIVO  = 70; // 2. aprobación 
-                        //const ORDENADOR_GASTO  = 37; // 3. aprobación ORDENADOR
-                        //const JEFE_PLANEACION  = 35; // 4. aprobación 
-                        //const PROFESIONAL_PRESUPUESTO  = 31; // 4. aprobación 
-                        //const PROFESIONAL_JURIDICA  = 69; // 4. aprobación plan contratación
-
-                        if (tipo_persona.includes('31')) {
+                        console.log(tipo_persona);
+                        /*if (tipo_persona.includes('1')) {
                             $('#label_5_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_5_' + element).text(text);
                             $('#label_5_' + element).addClass(color);
                             $('#mjs_estado_5_' + element).text(data.mensaje_aprobacion);
                         }
 
-                        if (tipo_persona.includes('69')) {
+                        if (tipo_persona.includes('1')) {
                             $('#label_4_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_4_' + element).text(text);
                             $('#label_4_' + element).addClass(color);
                             $('#mjs_estado_4_' + element).text(data.mensaje_aprobacion);
                         }
 
-                        if (tipo_persona.includes('37')) {
+                        if (tipo_persona.includes('1')) {
                             $('#label_3_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_3_' + element).text(text);
                             $('#label_3_' + element).addClass(color);
                             $('#mjs_estado_3_' + element).text(data.mensaje_aprobacion);
                         }
 
-                        if (tipo_persona.includes('70')) {
+                        if (tipo_persona.includes('1')) {
                             $('#label_2_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_2_' + element).text(text);
                             $('#label_2_' + element).addClass(color);
                             $('#mjs_estado_2_' + element).text(data.mensaje_aprobacion);
                         }
-
-                        if (tipo_persona.includes('39')) {
+*/
+                        if (tipo_persona.includes('1')) {
                             $('#label_1_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_1_' + element).text(text);
                             $('#label_1_' + element).addClass(color);
@@ -308,100 +290,6 @@ jQuery(document).ready(function() {
 
     });
 
-    $('#tbl_aprob_registro_presu').delegate('a[data-funcion="Observaciones"]', 'click', function(e) {
-        var id = $(this).data('rel');
-        $('.NumPaa').text(id);
-        $('#paa_registro').val(id);
-        $('#registrosObser').html("<h3>Cargando...</h3>");
-        $('#observacio').val('');
-
-        $.ajax({
-            url: URL + '/service/historialObservaciones/' + id,
-            data: {},
-            dataType: 'json',
-            success: function(data) {
-                var html = '';
-                var num = 1;
-                var notifica = '';
-         
-                $.each(data, function(i, dato) {
-
-                    if (!dato['check'])
-                        notifica = "bg-warning";
-                    else
-                        notifica = "";
-
-                    html += '<tr class="' + notifica + '">' +
-                        '<th scope="row" class="text-center">' + num + '</th>' +
-                        '<td>' + dato.persona['full_name'] + '</td>' +
-                        '<td>' + dato['tx_observacion'] + '</td>' +
-                        '<td>' + dato['created_at'] + '</td></tr>';
-                    num++;
-                });
-                $('#registrosObser').html(html);
-
-            }
-        });
-
-        $('#modal_observaciones_presu').modal('show');
-    });
-
-    $('#tbl_aprob_registro_presu').delegate('a[data-funcion="predis"]', 'click', function(e) {
-        var cdp = $(this).data('rel');
-        var vig = $(this).data('vig');
-    
-        $('.NumCDP').text(cdp);
-        $('#registrosPredis').html('');
-        $('#contenido-datos-predis').html('<div class="loader">Loading...</div>');
-
-        $.ajax({
-            url: URL + '/service/predis/' + cdp + '/' + vig,
-            data: {},
-            dataType: 'json',
-            success: function(data) {
-
-                $('#registrosPredis').html(data);
-                $('#contenido-datos-predis').html('');
-            }
-        });
-
-        $('#modal_predis').modal('show');
-    });
-
-
-    $('#regisgtrar_observacion').on('click', function(e) {
-
-        id = $('#paa_registro').val();
-        observacion = $('#observacio').val();
-
-        if (observacion != '') {
-            $.post(
-                URL + '/service/registrarObservacion', { id: id, estado: 'Observación', observacion: observacion },
-                function(data) {
-                    
-                    if (data) {
-                        swal({
-                            title: "Observación registrada con exito.",
-                            text: "Observación registrada con exito.",
-                            buttonsStyling: false,
-                            confirmButtonClass: "btn btn-success",
-                            type: "success",
-                        });
-
-                        $('#modal_observaciones_presu').modal('hide');
-                    }
-                }, 'json');
-        } else {
-            $('#mjs_Observa').html('<strong>Error!</strong> observación sin texto.');
-            $('#mjs_Observa').show();
-            setTimeout(function() {
-                $('#mjs_Observa').hide();
-            }, 3000)
-
-        }
-    });
-
-
     var validateMessages = {};
     var validateForm = $('#form-registro-concepto');
     var validateRules = {
@@ -409,16 +297,11 @@ jQuery(document).ready(function() {
     };
     FormValidationMd.init(validateForm, validateRules, validateMessages, false);
 
-
-
-
     var validateMessages2 = {};
     var validateForm2 = $('#form-buscar');
     var validateRules2 = {
         'i_rubro': { required: true }
     };
     FormValidationMd.init(validateForm2, validateRules2, validateMessages2, false);
-
-
 
 });
