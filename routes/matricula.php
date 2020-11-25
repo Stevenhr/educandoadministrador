@@ -75,6 +75,11 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@envioRevision',
         'as' => 'revision-matricula'
     ]);
+
+    Route::post('pdf-matricula',[
+        'uses'=>'\App\Modulos\Matricula\Controllers\MatriculaController@pdf_matricula',
+        'as'=>'pdf-matricula'
+    ]);  
     
 
 });

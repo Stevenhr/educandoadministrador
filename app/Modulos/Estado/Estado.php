@@ -30,6 +30,11 @@ class Estado
     ];  
 
 
+    const PENDIENTE = 1; 
+    const REVISION = 2;
+    const DEVUELTO_CANCELADO = 3;
+    const APROBADO = 4;
+
     public static function getArrayForSelect()
     {
         return [
@@ -44,17 +49,17 @@ class Estado
     {
         $estado = '';
         switch ($codigo) {
-            case 0:
+            case 1:
                 $estado = 'Pendiente de revisión.';
             break;
-            case 1:
-                $estado = 'Aprobado';
-            break;
             case 2:
-                $estado = 'Devuelto';
+                $estado = 'En revisión';
             break;
             case 3:
-                $estado = 'Cancelado';
+                $estado = 'Devuelto o Cancelado';
+            break;
+            case 4:
+                $estado = 'Aprobado';
             break;
             default:
                 $estado = 'otra';

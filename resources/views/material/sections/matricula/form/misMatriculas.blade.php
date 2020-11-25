@@ -3,7 +3,7 @@
             <ul class="feeds">
                 @foreach($matriculas as $matricula)
                 <li>
-                    <a href="{{route('index_matricula', ['id' => $matricula['i_pk_id'] ])}}">
+                    <a href="{{route('index_matricula', ['id' => $matricula['vc_codigo_matricula'] ])}}">
                         <div class="col1">
                             <div class="cont">
                                 <div class="cont-col1">

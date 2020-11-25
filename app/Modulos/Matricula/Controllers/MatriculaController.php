@@ -18,6 +18,7 @@ use App\Modulos\Estado\Estado;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
+use PDF; 
 
 class MatriculaController  extends Controller {
 
@@ -34,8 +35,12 @@ class MatriculaController  extends Controller {
     }  
 
 
-	public function inicio($cod_metricula)
+	public function inicio($cod_metricula2)
     {
+        if($cod_metricula2)        
+        $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
+
+
         $id =Auth::id();
         $data = [
             'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
@@ -143,6 +148,18 @@ class MatriculaController  extends Controller {
     public function envioRevision(Request $request, $id)
     {
         return $this->matriculaRepository->envioRevision($id); 
+    }
+
+    public function pdf_matricula(Request $request){
+        
+            $datos=$this->matriculaRepository->obtener($request['id_matricula_revision']); 
+            $view =  view('material.sections.matricula.pdf.matricula',$datos)->render();
+            //return $view;
+            //exit();
+            //dd($datos->vc_codigo_matricula);
+            $pdf = PDF::loadHTML($view);
+            return $pdf->setPaper('folio', 'portrait')->download($datos->vc_codigo_matricula.".pdf");
+
     }
 
 

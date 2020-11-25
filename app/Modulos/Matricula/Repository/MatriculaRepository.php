@@ -66,6 +66,16 @@ class MatriculaRepository implements MatriculaInterface
 		return $matriculas;
 	}
 
+	public function obtenerMisMatriculaCodigo($id, $relaciones = [])
+	{
+		$matriculas = Matricula::where('vc_codigo_matricula',$id)->first();
+
+		if (count($relaciones))
+            $matriculas->load($relaciones);
+
+		return $matriculas->i_pk_id;
+	}
+
 	public function eliminar($id)
 	{
         $modulo = Matricula::find($id);
