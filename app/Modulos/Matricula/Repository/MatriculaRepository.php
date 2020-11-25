@@ -66,6 +66,16 @@ class MatriculaRepository implements MatriculaInterface
 		return $matriculas;
 	}
 
+	public function obtenerMisMatriculaCodigo($id, $relaciones = [])
+	{
+		$matriculas = Matricula::where('vc_codigo_matricula',$id)->first();
+
+		if (count($relaciones))
+            $matriculas->load($relaciones);
+
+		return $matriculas->i_pk_id;
+	}
+
 	public function eliminar($id)
 	{
         $modulo = Matricula::find($id);
@@ -170,6 +180,7 @@ class MatriculaRepository implements MatriculaInterface
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 
+<<<<<<< HEAD
 	public function obtenerMatriculasAprobacion($grado, $vigencia, $relaciones = [])
 	{
 		
@@ -268,6 +279,15 @@ class MatriculaRepository implements MatriculaInterface
         }
         
         return $data;
+=======
+	public function envioRevision($id)
+	{
+		$modulo = Matricula::find($id);
+		$modulo->i_estado=2;
+		$modulo->save();
+
+		return $modulo;
+>>>>>>> 0806389a3fef67be4ff38d055abff8e09fc63a6d
 	}
 
 }
