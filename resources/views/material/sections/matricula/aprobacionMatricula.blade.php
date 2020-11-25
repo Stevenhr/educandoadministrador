@@ -32,36 +32,161 @@
 
 @section('content')
 
+<?php
+    use App\Modulos\Configuracion\Configuracion;
+    use App\Modulos\Estado\Estado;
+?>
+    <div class="content" id="main_techo" class="row" data-url="{{url("/matricula")}}" ></div>
+
     <div class="col-md-12">
 
     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Filtros Matrículas', 'color' => 'green'])
-    <div class="row">
-        <div class="col-md-12">
-            <div class="tabbable-line">
-                <ul class="nav nav-tabs ">
-                    <li class="active">
-                        <a href="#tab_15_1" data-toggle="tab"> Filtros </a>
-                    </li>
-                </ul>
-                <div class="tab-content">
-                    <div class="tab-pane active" id="tab_15_1">
-                            @include('material.sections.matricula.form.form-filtros-matricula')
+        <div class="row">
+            <div class="col-md-12">
+                <div class="tabbable-line">
+                    <ul class="nav nav-tabs ">
+                        <li class="active">
+                            <a href="#tab_15_1" data-toggle="tab"> Filtros </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="tab_15_1">
+                                @include('material.sections.matricula.form.form-filtros-matricula')
+                        </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
-    </div>
-    </div>                                 
+        </div>                                 
     @endcomponent
 
 
     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Registros de Matrículas', 'color' => 'green'])    
-     
+    
+    <div class="clearfix">
+            <div class="col-md-12">
+                <br><br>
+                <div class="tabbable-custom">
+                    <ul class="nav nav-tabs ">
+                        <li class="active">
+                            <a href="#tab_tabla_registro" data-toggle="tab"><b> REGISTROS DE MATRÍCULAS </b> </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <br><br>
+                
+                        <div class="tab-pane active" id="tab_tabla_registro">
+                                <div class="row">
+                                    
+                                    <div class="col-xs-12 col-md-12 ">
+
+                                        <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_aprob_registro_presu'>
+                                        <thead>
+                                            <tr>
+                                            <th><input type="checkbox" name="select_all" value="1" id="example-select-all"></th>
+                                            <th>ID</th>
+                                            <th>Acudiente</th>
+                                            <th>Grado</th>
+                                            <th>Vigencia</th>
+                                            <th>Usuario que Registro</th>
+                                            <th>Estado</th>
+                                            </tr>
+                                        </thead>
+                                        <tfoot>
+                                            <tr>
+                                            <th>Check</th>
+                                            <th>ID</th>
+                                            <th>Acudiente</th>
+                                            <th>Grado</th>
+                                            <th>Vigencia</th>
+                                            <th>Usuario que Registro</th>
+                                            <th>Estado</th>
+                                            </tr>
+                                        </tfoot>
+
+                                        <tbody >
+                                        
+                                            @if($registros)
+                                                @foreach($registros as $registro)
+                                                    <tr data-row="{{ $registro['i_pk_id'] }}" id="tr_{{ $registro['i_pk_id'] }}" >
+                                                        <td></td>                                                   
+                                                        <td><h2>{{$registro['i_pk_id']}}</h2> </td>
+                                                        <td>{{$registro->usuario->fullname}}</td>                                                            
+                                                        <td>{{$registro->grados->vc_parametro_detalle}}</td>                                                           
+                                                        <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
+                                                        <td>{{$registro->usuarioAccion->fullname}}</td> 
+                                                        <td>
+                                                            {{Estado::toString($registro->i_estado)}}
+                                                        </td>                                                                                                                     
+                                                
+                                                    </tr>
+
+                                                @endforeach
+                                            @endif
+                                        </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div> 
     @endcomponent
         
     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Formulario de Aprobación de Matrícula', 'color' => 'green'])
-            
+    <div class="row">
+        {!! Form::open(['role' => 'form', 'id' => 'form-registro-concepto', 'novalidate' => 'novalidate', 'method' => 'POST']) !!} 
+                    
+                <div class="col-md-4"></div>
+                <div class="col-md-4 ">
+                
+                    <div class="form-group form-md-line-input has-info">
+                        <div class="input-icon">
+                            {!!Form::select('i_estado_aprobacion_registrar', 
+                                Configuracion::array_estados_filtros() , 
+                            [ 'required'],
+                            [
+                                'id' => 'i_estado_aprobacion_registrar',
+                                'class'=>'form-control selectpicker',
+                                'data-live-search'=>'true',
+                                'title'=>'Seleccione el Estado.',
+                                'required'=>'required',
+                            ])!!}   
+
+                            <label for="i_proyecto">Estado (*)</label>
+                                <span class="help-block"></span>
+                                <i class="fa fa-cog" aria-hidden="true"></i>
+                        </div>        
+                    </div>     
+                </div>
+                <div class="col-md-4"></div>
+
+                <div class="col-md-12"></div>
+                <div class="col-md-4"></div>
+                <div class="col-md-4 ">                                          
+                    {!! Field::textarea('tx_observacion_estado_aprobacion','', ['id' => 'tx_observacion_estado_aprobacion', 'required', 'label' => 'Observación'], ['help' => 'Digita la acción.', 'icon' => 'icon-note']) !!}
+                        <input type="hidden" name="paas" id="paas" value="">
+                        <input type="hidden" name="i_grado_busc" id="i_grado_busc" value="{{  json_encode($id_grado) }}">
+                        <input type="hidden" name="i_vigencia_busc" id="i_vigencia_busc" value="{{  $id_vigencia }}">
+                </div>
+                <div class="col-md-4"></div>
+                <div class="col-md-12">     
+
+                <div class="col-md-12">
+                    <div class="form-actions text-center" style="background-color: #74a8ea;">                                                    
+                            <input type="button" value="Enviar" class="btn grey" id="btn_env_subd">
+                    </div>
+                </div>
+          
+
+        {!! Form::close() !!} 
+
+    </div>
 
     @endcomponent
 
@@ -96,7 +221,7 @@
     <script src="{{ asset('assets/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/pages/scripts/form-validation-md.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/pages/scripts/general-request.js') }}" type="text/javascript"></script>
-    <script src="{{ asset('js/presupuesto/aprobacion-plan-anual-funcionamiento.js?v=')}} {{ time() }} " type="text/javascript"></script>
+    <script src="{{ asset('js/matricula/aprobacionMatricula.js?v=')}} {{ time() }} " type="text/javascript"></script>
 <!-- Select2 Script -->
     <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>

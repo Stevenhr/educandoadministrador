@@ -1,3 +1,6 @@
+<?php
+    use App\Modulos\Configuracion\Configuracion;
+?>
 <div class="row">
     {!! Form::open(['role' => 'form', 'id' => 'form-buscar', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('aprobacion-matricula')]) !!} 
 

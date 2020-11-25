@@ -16,6 +16,9 @@ class Configuracion
     const AREA = 6;
     const ACUDIENTE = 2472;
 
+    // Modulos
+    const MODULO_ADMINISTRADOR  = 1;
+
     static function tipoUsuario($tipo)
     {
         $estado = '';
@@ -101,6 +104,42 @@ class Configuracion
             $arrayTablas[$value->event_object_table]=$value->event_object_table;
         }
         return $arrayTablas;
+    }
+
+
+    static function array_estados_filtros(){
+        $estados_aprobacion   = [
+                                    '0'=>'Pendiente de revisión.',
+                                    '1'=>'Aprobado',
+                                    '2'=>'Devuelto',
+                                    '3'=>'Cancelado',
+                                ];
+        return $estados_aprobacion;
+    }
+
+    static function get_vigencia($vigencia){
+        $id_anualizacion=0;
+        switch ($vigencia) {
+            case 2020:
+                $id_anualizacion=1;
+                break;
+            case 2021:
+                $id_anualizacion=2;
+                break;
+            case 2022:
+                $id_anualizacion=3;
+                break;
+            case 2023:
+                $id_anualizacion=4;
+                break;
+            case 2024:
+                $id_anualizacion=5;
+                break;
+            default:
+                $id_anualizacion=0;
+                break;
+        }
+        return $id_anualizacion;
     }
     
 } 

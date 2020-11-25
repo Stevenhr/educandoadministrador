@@ -9,7 +9,7 @@ class Matricula extends Model
     protected $table = 'tbl_matriculas';
     protected $primaryKey= 'i_pk_id';
     protected $fillable = [
-        'i_fk_id_user', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula'
+        'i_fk_id_user', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula', 'i_estado'
     ];
     public $timestamps = true;
 
@@ -18,5 +18,19 @@ class Matricula extends Model
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
     }
 
+    public function grados()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'vc_grado', 'i_pk_id');
+    }
+
+    public function vigencia()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'vc_year', 'i_pk_id');
+    }
+
+    public function usuarioAccion()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_id_user_action', 'id');
+    }
 
 }

@@ -62,16 +62,18 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
     ]);
 
     Route::get('/aprobar-matricula', [
-        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@aprobarMatricula',
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@index_aprobacion_matricula',
         'as' => 'aprobar-matricula'
     ]);
     
     Route::post('/aprobacion-matricula', [
-        'uses' =>'\App\Modulos\Matricula\Controllers\MatriculaController@aprobacionMatricula',
+        'uses' =>'\App\Modulos\Matricula\Controllers\MatriculaController@aprobarMatricula',
         'as' => 'aprobacion-matricula'
     ]);
 
-    
-    
+    Route::post('/service/registrarAprobacion/', [
+        'uses' =>'\App\Modulos\Matricula\Controllers\MatriculaController@registro_aprobacion_matricula',
+        'as' =>   'registro_aprobacion_matricula'
+    ]);
 
 });

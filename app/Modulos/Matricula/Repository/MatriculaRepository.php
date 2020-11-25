@@ -170,4 +170,104 @@ class MatriculaRepository implements MatriculaInterface
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 
+	public function obtenerMatriculasAprobacion($grado, $vigencia, $relaciones = [])
+	{
+		
+		$data = Matricula::where('vc_grado',$grado)
+		->where('vc_year',$vigencia)
+		->get();
+
+		if (count($relaciones))
+            $data->load($relaciones);
+
+		return $data;
+	}
+
+	public function registro_aprobacion_matricula($request, $relaciones = [])
+    {
+        
+		$ids = explode(",", $request['paas']);
+        $data =null;
+    
+		$mensaje ="";
+		$mensaje_final ="";
+		
+        foreach ($ids as $id) {
+            
+			$data = Matricula::find($id);
+				
+				if(in_array($request['i_estado_aprobacion_registrar'], [2,3])){  //Devuelto y cancelado 
+                    
+                    if(in_array(Configuracion::ORDENADOR_GASTO, $array_tipo_persona)){
+                        if(in_array($data->i_estado_aprobacion,[0,2]) ){
+                            $data->i_estado_aprobacion_ordenador  = $request['i_estado_aprobacion_registrar'];
+                        }else{
+                            $data=[
+                                'mensaje'=>'Requiere devolución del usuario: '.Configuracion::tipoUsuario(Configuracion::JEFE_PLANEACION).' o '.Configuracion::tipoUsuario(Configuracion::PROFESIONAL_PRESUPUESTO),
+                            ];
+                            return $data;
+                        }
+                    }elseif(in_array(Configuracion::COORDINADOR_GERENTE, $array_tipo_persona)){
+                        if(in_array($data->i_estado_lider_administrativo,[0,2]) &&  in_array($data->i_estado_aprobacion_ordenador,[0,2])  &&  in_array($data->i_estado_aprobacion,[0,2]) ){
+                            $data->i_estado_aprobacion_apoyo_ordenador  = $request['i_estado_aprobacion_registrar'];
+                        }else{
+                            $data=[
+                                'mensaje'=>'Requiere devolución del usuario:'.Configuracion::tipoUsuario(Configuracion::LIDER_ADMINISTRATIVO).' , '.Configuracion::tipoUsuario(Configuracion::ORDENADOR_GASTO).' , '.Configuracion::tipoUsuario(Configuracion::JEFE_PLANEACION).' o '.Configuracion::tipoUsuario(Configuracion::PROFESIONAL_PRESUPUESTO),
+                            ];
+                            return $data;
+                        }
+					}
+					
+					if(in_array(Configuracion::PROFESIONAL_JURIDICA, $array_tipo_persona)){
+                        if(in_array($data->i_estado_aprobacion,[0,2]) ){
+                            $data->i_estado_aprobacion_juridica  = $request['i_estado_aprobacion_registrar'];
+                        }else{
+                            $data=[
+                                'mensaje'=>'Requiere devolución del usuario: '.Configuracion::tipoUsuario(Configuracion::JEFE_PLANEACION).' o '.Configuracion::tipoUsuario(Configuracion::PROFESIONAL_PRESUPUESTO),
+                            ];
+                            return $data;
+                        }
+					}
+					
+                }else{
+
+                    if(in_array(Configuracion::COORDINADOR_GERENTE, $array_tipo_persona))
+                    $data->i_estado_aprobacion_apoyo_ordenador  = $request['i_estado_aprobacion_registrar'];
+    
+                    if(in_array(Configuracion::ORDENADOR_GASTO, $array_tipo_persona))
+                    $data->i_estado_aprobacion_ordenador  = $request['i_estado_aprobacion_registrar'];
+    				
+					if(in_array(Configuracion::PROFESIONAL_JURIDICA, $array_tipo_persona))
+					$data->i_estado_aprobacion_juridica  = $request['i_estado_aprobacion_registrar'];
+
+				}
+				
+			$data->save();
+			
+			$mensaje_final = $mensaje_final."".$mensaje;
+			
+			foreach ($array_tipo_persona as $key => $value) {
+				$aprobacion = new Aprobacion();
+					$aprobacion->i_fk_id_aprobacion_paa=$data->i_pk_id;
+					$aprobacion->vc_observacion = 'Plan Anual: '.$request['tx_observacion_estado_aprobacion'];
+					$aprobacion->i_usuario = Auth()->user()->id;
+					$aprobacion->i_tipo_estado = $request['i_estado_aprobacion_registrar'];
+					$aprobacion->i_fk_id_tipo_usuario = $value;
+				$aprobacion->save();
+			}
+			
+
+            $data_obs = new Observacion(); 
+                $data_obs->tx_observacion  = count($array_tipo_persona)." ".Configuracion::estado_aprobacion_plan_anual($request['i_estado_aprobacion_registrar']);
+                $data_obs->i_fk_id_tablas  = $data->i_pk_id;
+                $data_obs->i_tipo_tabla    = Configuracion::PLAN_ANUAL;
+                $data_obs->i_estado = 0;
+                $data_obs->i_fk_id_usuario =  Auth::user()->id;
+            $data_obs->save();
+
+        }
+        
+        return $data;
+	}
+
 }
