@@ -462,7 +462,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">1. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
+                <label class="control-label col-md-3">12. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -505,7 +505,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">2.	Boletín del año anterior del colegio de procedencia</label>
+                <label class="control-label col-md-3">13.	Boletín del año anterior del colegio de procedencia</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -549,7 +549,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">3.	Certificado retiro simat</label>
+                <label class="control-label col-md-3">14.	Certificado retiro simat</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -592,7 +592,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">4.	Certificado de conducta o fotocopia del observador</label>
+                <label class="control-label col-md-3">15.	Certificado de conducta o fotocopia del observador</label>
                 <div class="col-md-8">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >

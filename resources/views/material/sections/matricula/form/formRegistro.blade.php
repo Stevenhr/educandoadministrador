@@ -17,7 +17,7 @@ $edit=0;
 
  <div class="row">
     <div class="col-md-12">
-    <h5><b>1.1 Datos Personales:</b></h5><hr>
+    <h5><b>1.1 Datos Personales del estudiante:</b></h5><hr>
     </div>                                                   
  </div>
  <div class="row">
@@ -133,7 +133,7 @@ $edit=0;
 
  <div class="row">
     <div class="col-md-12">
-    <h5><b>1.2 Dirección de Residencia:</b></h5><hr>
+    <h5><b>1.2 Dirección de Residencia del estudiante:</b></h5><hr>
     </div>                                                   
  </div>
 
@@ -201,7 +201,7 @@ $edit=0;
 
  <div class="row">
     <div class="col-md-12">
-    <h5><b>1.3 Afiliación sistema de salud:</b></h5><hr>
+    <h5><b>1.3 Afiliación sistema de salud del estudiante:</b></h5><hr>
     </div>                                                   
  </div>
 
@@ -240,7 +240,7 @@ $edit=0;
 
  <div class="row">
     <div class="col-md-12">
-    <h5><b>1.4 Desplazamiento:</b></h5><hr>
+    <h5><b>1.4 Desplazamiento del estudiante:</b></h5><hr>
     </div>                                                   
  </div>
 
@@ -283,7 +283,7 @@ $edit=0;
 
  <div class="row">
     <div class="col-md-12">
-    <h5><b>1.5 Situación Socioeconomica:</b></h5><hr>
+    <h5><b>1.5 Situación Socioeconomica del estudiante:</b></h5><hr>
     </div>                                                   
  </div>
 
@@ -367,7 +367,7 @@ $edit=0;
 
  <div class="row">
     <div class="col-md-12">
-    <h5><b>1.6 Territorialidad:</b></h5><hr>
+    <h5><b>1.6 Territorialidad del estudiante:</b></h5><hr>
     </div>                                                   
  </div>
 

@@ -139,7 +139,7 @@
                                     {!! Form::open(['role' => 'form', 'id' => 'form-enviar-matricula', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
                                         @php 
                                         $activar ="disabled";
-                                        if($matriculaDatosDocumentos && $matriculaDatos && (count($matriculaDatosAcademicos)>0) && $matriculaDatosAdicional) 
+                                        if($matriculaDatosDocumentos && $matriculaDatos && $matriculaDatosAdicional) 
                                             $activar="";
 
                                         @endphp
@@ -147,7 +147,7 @@
                                         {{ Form::submit('Enviar Datos a Revisión', ['class' => 'form-control btn green', $activar]) }}
                                     {!! Form::close() !!}
                                     <br>
-                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,2,3,4 contenga información. </h6>
+                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,3,4 contenga información. </h6>
                                 </div> 
                                 <div class="col-md-4"></div> 
                             </div>
