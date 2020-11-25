@@ -37,6 +37,7 @@ class MatriculaController  extends Controller {
 
 	public function inicio($cod_metricula2)
     {
+        $cod_metricula =1;
         if($cod_metricula2 && $cod_metricula2!=1)        
         $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
 
