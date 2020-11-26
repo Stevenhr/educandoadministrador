@@ -92,6 +92,7 @@
                                             <th>Usuario que Registro</th>
                                             <th>Estado</th>
                                             <th>Observación</th>
+                                            <th>Ver Matrícula</th>
                                             </tr>
                                         </thead>
                                         <tfoot>
@@ -104,6 +105,7 @@
                                             <th>Usuario que Registro</th>
                                             <th>Estado</th>
                                             <th>Observación</th>
+                                            <th>Ver Matrícula</th>
                                             </tr>
                                         </tfoot>
 
@@ -143,6 +145,11 @@
                                                             </div>
                                                         </td>
                                                         <td>{{$registro->tx_observacion}}</td> 
+                                                        <td class="text-center">
+                                                            <a role="button" id="div_formulario_observador" style="" href="{{ route('index_matricula',[$registro->vc_codigo_matricula]) }}" class="btn green btn-s" target="_blank">
+                                                                <i class="fa fa-book"></i> 
+                                                            </a>
+                                                        </td>
                                                                                                                                                                             
                                                     </tr>
 
