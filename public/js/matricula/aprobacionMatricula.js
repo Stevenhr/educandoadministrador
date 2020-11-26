@@ -223,42 +223,13 @@ jQuery(document).ready(function() {
                             break;
                     }
                     var tipo_persona = i_tipo_persona.split(',');
-                    
                     num_check.split(',').forEach(element => {
                         document.getElementById('tr_' + element).style.background = color2;
-                        console.log(tipo_persona);
-                        /*if (tipo_persona.includes('1')) {
-                            $('#label_5_' + element).removeClass('badge-danger badge-success badge-warning');
-                            $('#label_5_' + element).text(text);
-                            $('#label_5_' + element).addClass(color);
-                            $('#mjs_estado_5_' + element).text(data.mensaje_aprobacion);
-                        }
-
+     
                         if (tipo_persona.includes('1')) {
-                            $('#label_4_' + element).removeClass('badge-danger badge-success badge-warning');
-                            $('#label_4_' + element).text(text);
-                            $('#label_4_' + element).addClass(color);
-                            $('#mjs_estado_4_' + element).text(data.mensaje_aprobacion);
-                        }
-
-                        if (tipo_persona.includes('1')) {
-                            $('#label_3_' + element).removeClass('badge-danger badge-success badge-warning');
-                            $('#label_3_' + element).text(text);
-                            $('#label_3_' + element).addClass(color);
-                            $('#mjs_estado_3_' + element).text(data.mensaje_aprobacion);
-                        }
-
-                        if (tipo_persona.includes('1')) {
-                            $('#label_2_' + element).removeClass('badge-danger badge-success badge-warning');
-                            $('#label_2_' + element).text(text);
-                            $('#label_2_' + element).addClass(color);
-                            $('#mjs_estado_2_' + element).text(data.mensaje_aprobacion);
-                        }
-*/
-                        if (tipo_persona.includes('1')) {
-                            $('#label_1_' + element).removeClass('badge-danger badge-success badge-warning');
-                            $('#label_1_' + element).text(text);
-                            $('#label_1_' + element).addClass(color);
+                            $('#label_' + element).removeClass('badge-danger badge-success badge-warning');
+                            $('#label_' + element).text(text);
+                            $('#label_' + element).addClass(color);
                             $('#mjs_estado_1_' + element).text(data.mensaje_aprobacion);
                         }
                         document.querySelector('.icheck:checked') !== null;
