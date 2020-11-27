@@ -193,7 +193,7 @@ class MatriculaController  extends Controller {
             'id_grado'     =>$request['i_fk_grado'],
             'id_vigencia'  =>$request['i_fk_years'],
             'proceso'      => $proceso,
-            'mensaje_aprobacion' =>Estado::toString($request['i_estado_aprobacion_registrar'])." - ".Auth()->user()->full_name." - Matrícula: ".$request['tx_observacion_estado_aprobacion']." ".date("Y-m-d H:i:s"),   
+            'mensaje_aprobacion' =>$request['tx_observacion_estado_aprobacion'],   
                 
         ];
         

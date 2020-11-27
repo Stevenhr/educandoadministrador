@@ -122,29 +122,33 @@
                                                         <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
                                                         <td>{{$registro->usuarioAccion->fullname}}</td>  
                                                         <td class="text-center">
-                                                            <div  class="campoArea"  id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
+                                                            <div>
                                                                 <small> 
                                                                     <b>
                                                                         @if ($registro->i_estado == 1)
-                                                                        <span class="badge badge-default" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                        <span class="badge badge-default" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                         @if ($registro->i_estado == 2)
-                                                                            <span class="badge badge-default" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                            <span class="badge badge-default" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                         @if ($registro->i_estado == 3)
-                                                                            <span class="badge badge-warning" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                            <span class="badge badge-warning" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                         @if ($registro->i_estado == 4)
-                                                                            <span class="badge badge-danger" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                            <span class="badge badge-danger" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                         @if ($registro->i_estado == 5)
-                                                                            <span class="badge badge-success" id="label_$registro['i_pk_id']">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                            <span class="badge badge-success" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                     </b>
                                                                 </small>
                                                             </div>
                                                         </td>
-                                                        <td>{{$registro->tx_observacion}}</td> 
+                                                        <td>
+                                                            <div  class="campoArea"  id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
+                                                                {{$registro->tx_observacion}}
+                                                            </div>
+                                                        </td> 
                                                         <td class="text-center">
                                                             <a role="button" id="div_formulario_observador" style="" href="{{ route('index_matricula',[$registro->vc_codigo_matricula]) }}" class="btn green btn-s" target="_blank">
                                                                 <i class="fa fa-book"></i> 

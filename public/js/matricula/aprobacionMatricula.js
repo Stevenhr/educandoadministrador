@@ -199,7 +199,7 @@ jQuery(document).ready(function() {
                         botonEnviar.disabled = false;
                         return false;
                     }
-
+                    
                     var text = '';
                     var color = '';
                     var color2 = '';
@@ -225,8 +225,8 @@ jQuery(document).ready(function() {
                     var tipo_persona = i_tipo_persona.split(',');
                     num_check.split(',').forEach(element => {
                         document.getElementById('tr_' + element).style.background = color2;
-     
-                        if (tipo_persona.includes('1')) {
+                        
+                        if (tipo_persona) {
                             $('#label_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_' + element).text(text);
                             $('#label_' + element).addClass(color);
