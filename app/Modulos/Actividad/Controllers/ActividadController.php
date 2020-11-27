@@ -21,7 +21,8 @@ class ActividadController extends Controller
     protected $actividadRepository;
     protected $moduloRepository;
 
-    public function __construct(ActividadesInterface $actividadRepository, ModuloInterface $moduloRepository){
+    public function __construct(ActividadesInterface $actividadRepository, ModuloInterface $moduloRepository)
+    {
         $this->actividadRepository=$actividadRepository;
         $this->moduloRepository=$moduloRepository;
     }
@@ -31,8 +32,8 @@ class ActividadController extends Controller
         //
 
         $actividades=$this->actividadRepository->mostrarTabla();
-        $modulo = $this->moduloRepository->obtenerTodo()->pluck( 'vc_modulo','i_pk_id')->toArray();
-        return view('material.sections.actividad.actividad', compact('actividades','modulo'));
+        $modulo = $this->moduloRepository->obtenerTodo()->pluck('vc_modulo', 'i_pk_id')->toArray();
+        return view('material.sections.actividad.actividad', compact('actividades', 'modulo'));
     }
 
     /**
@@ -53,34 +54,29 @@ class ActividadController extends Controller
      */
     public function store(Request $request)
     {
-       
+
         //
 
-        if($this->actividadRepository->crear($request)){
-
+        if ($this->actividadRepository->crear($request)) {
             $mensajes = [
                 'message'=>'El perfil ha sido creado',
                 'title'=>'Éxito',
-                'type'=>'success'                
+                'type'=>'success'
             ];
 
             return redirect('/actividad')->with($mensajes);
-
-        }else{
-
+        } else {
             $mensajes = [
                 'message'=>'El perfil NO ha sido creado',
                 'title'=>'Error',
-                'type'=>'error'                
-            ];  
+                'type'=>'error'
+            ];
 
             dd($request);
 
 
-            return redirect('/actividad')->with($mensajes)->withInput(); 
+            return redirect('/actividad')->with($mensajes)->withInput();
         }
-
-
     }
 
     /**
@@ -101,11 +97,9 @@ class ActividadController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function edit($id)
-    {   
-
-
-        $modulo = $this->moduloRepository->obtenerTodo()->pluck( 'vc_modulo','i_pk_id')->toArray();
-        $actividad = $this->actividadRepository->obtener($id,[]);
+    {
+        $modulo = $this->moduloRepository->obtenerTodo()->pluck('vc_modulo', 'i_pk_id')->toArray();
+        $actividad = $this->actividadRepository->obtener($id, []);
         $actividades=$this->actividadRepository->mostrarTabla();
         return view('material.sections.actividad.actividad', compact(['actividades','actividad', 'modulo']));
     }
@@ -119,21 +113,20 @@ class ActividadController extends Controller
      */
     public function update(Request $request, $id)
     {
-
-        if($this->actividadRepository->actualizar($request,$id)){
+        if ($this->actividadRepository->actualizar($request, $id)) {
             $mensajes = [
                 'message'=>'El perfil ha sido modificado',
                 'title'=>'Éxito',
-                'type'=>'success'                
+                'type'=>'success'
             ];
             return redirect('/actividad')->with($mensajes);
-        }else{
+        } else {
             $mensajes = [
                 'message'=>'El perfil NO ha sido modificado',
                 'title'=>'Error',
-                'type'=>'error'                
-            ];  
-            return redirect('/actividad')->with($mensajes)->withInput();          
+                'type'=>'error'
+            ];
+            return redirect('/actividad')->with($mensajes)->withInput();
         }
     }
 
@@ -149,11 +142,11 @@ class ActividadController extends Controller
     }
 
 
-    public function obtenerActividadesModulo(Request $request){
+    public function obtenerActividadesModulo(Request $request)
+    {
         $actividades = $this->actividadRepository->obtenerTodo(['i_estado'=>1,'i_fk_id_modulo'=>$request['i_fk_id_modulo']]);
         return response()->json([
             'actividades' => $actividades
-        ]);        
-
+        ]);
     }
 }
