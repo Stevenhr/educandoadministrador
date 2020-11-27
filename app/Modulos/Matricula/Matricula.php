@@ -3,11 +3,15 @@
 namespace App\Modulos\Matricula;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Matricula extends Model
 {
+    use SoftDeletes;
     protected $table = 'tbl_matriculas';
     protected $primaryKey= 'i_pk_id';
+    protected $dates = ['deleted_at'];
+
     protected $fillable = [
         'i_fk_id_user', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula', 'i_estado'
     ];
