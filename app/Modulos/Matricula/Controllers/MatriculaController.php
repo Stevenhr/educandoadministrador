@@ -208,12 +208,12 @@ class MatriculaController  extends Controller {
     public function pdf_matricula(Request $request){
         
             $datos=$this->matriculaRepository->obtener($request['id_matricula_revision']); 
-            $view =  view('material.sections.matricula.pdf.matricula',$datos)->render();
+            $view =  view('material.sections.matricula.pdf.matricula',['data'=>$datos])->render();
             //return $view;
             //exit();
             //dd($datos->vc_codigo_matricula);
             $pdf = PDF::loadHTML($view);
-            return $pdf->setPaper('folio', 'portrait')->download($datos->vc_codigo_matricula.".pdf");
+            return $pdf->download($datos->vc_codigo_matricula.".pdf");
 
     }
 

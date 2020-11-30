@@ -1,4 +1,5 @@
 <?php
+ini_set (' max_execution_time ', 3000);
 
 Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
 {
@@ -75,5 +76,10 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'uses' =>'\App\Modulos\Matricula\Controllers\MatriculaController@registro_aprobacion_matricula',
         'as' =>   'registro_aprobacion_matricula'
     ]);
+
+    Route::post('pdf-matricula',[
+        'uses'=>'\App\Modulos\Matricula\Controllers\MatriculaController@pdf_matricula',
+        'as'=>'pdf-matricula'
+    ]);  
 
 });
