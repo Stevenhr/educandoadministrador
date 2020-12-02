@@ -161,7 +161,7 @@ class MatriculaController  extends Controller {
         $dataUser = User::with('tiposPersona')->find($id);
         $tipo_Persona = $dataUser->tiposPersona->where('i_fk_id_modulo',Configuracion::MODULO_ADMINISTRADOR)->pluck('vc_tipo', 'i_pk_id')->toArray();
 
-        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion($request['i_fk_grado'],$request['i_fk_years'],['usuario','grados','vigencia','usuarioAccion']);
+        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion($request['i_fk_grado'],$request['i_fk_years'],['usuario','grados','vigencia','usuarioAccion','matriculaDatos','matriculaDatosAcademicos','matriculaDatosAdicionales','matriculaDatosDocumentos']);
        
         $data=[  
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
@@ -207,7 +207,8 @@ class MatriculaController  extends Controller {
 
     public function pdf_matricula(Request $request){
         
-            $datos=$this->matriculaRepository->obtener($request['id_matricula_revision']); 
+            $datos=$this->matriculaRepository->obtener($request['id_matricula_revision'],['matriculaDatos.departamento']); 
+            
             $view =  view('material.sections.matricula.pdf.matricula',['data'=>$datos])->render();
             //return $view;
             //exit();

@@ -73,6 +73,25 @@ class Estado
     }
 
 
+    static function toStringRegistro($codigo)
+    {
+        $estado = '';
+        switch ($codigo) {
+            case 0:
+                $estado = '<span class="label label-sm label-default "> <i class="fa fa-cog"></i> Sin Datos</span>';
+            break;
+            case 1:
+                $estado = '<span class="label label-sm label-success "> <i class="fa fa-cog"></i> Con Datos</span>';
+            break;
+            default:
+                $estado = 'otra';
+            break;
+        }
+
+        return $estado;
+    }
+
+
     static function getMeses(){
         $meses = [
             '1'=>'01. ENERO',

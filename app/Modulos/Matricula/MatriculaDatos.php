@@ -52,9 +52,68 @@ class MatriculaDatos extends Model
     ];
     public $timestamps = true;
 
+    public function tipoDocumento()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_documento', 'i_pk_id');
+    }
     public function usuario()
     {
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
+    }
+
+    public function departamento()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_departamento', 'i_pk_id');
+    }
+
+    public function municipio()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio', 'i_pk_id');
+    }
+
+    public function genero()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_genero', 'i_pk_id');
+    }
+
+    public function departamento_naci()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_departamento_naci', 'i_pk_id');
+    }
+
+    public function municipio_naci()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_naci', 'i_pk_id');
+    }
+
+    public function departamento_reci()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_departamento_resi', 'i_pk_id');
+    }
+
+    public function municipio_reci()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_resi', 'i_pk_id');
+    }
+
+    public function eps()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_eps', 'i_pk_id');
+    }
+
+    public function tipoSangre()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo_sangre', 'i_pk_id');
+    }
+
+    public function departamento_expu()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_departamento_expul', 'i_pk_id');
+    }
+
+    public function municipio_expu()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_expul', 'i_pk_id');
     }
 
 }

@@ -37,4 +37,24 @@ class Matricula extends Model
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_id_user_action', 'id');
     }
 
+    public function matriculaDatos()
+    {
+         return $this->hasOne(config('modelos.matricula_datos'), 'i_fk_id_matricula', 'i_pk_id');
+    }
+
+    public function matriculaDatosAcademicos()
+    {
+         return $this->hasOne(config('modelos.matricula_datos_academicos'), 'i_fk_id_matricula', 'i_pk_id');
+    }
+
+    public function matriculaDatosAdicionales()
+    {
+         return $this->hasOne(config('modelos.matricula_datos_adicionales'), 'i_fk_id_matricula', 'i_pk_id');
+    }
+
+    public function matriculaDatosDocumentos()
+    {
+         return $this->hasOne(config('modelos.matricula_datos_documentos'), 'i_fk_id_matricula', 'i_pk_id');
+    }
+
 }

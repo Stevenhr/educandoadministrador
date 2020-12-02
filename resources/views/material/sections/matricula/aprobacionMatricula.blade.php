@@ -90,6 +90,10 @@
                                             <th>Grado</th>
                                             <th>Vigencia</th>
                                             <th>Usuario que Registro</th>
+                                            <th>Paso I <br>Datos del estudiante </th>
+                                            <th>Paso II <br>Datos académicos </th>
+                                            <th>Paso III <br>Datos adicionales </th>
+                                            <th>Paso IV <br>Documentos </th>
                                             <th>Estado</th>
                                             <th>Observación</th>
                                             <th>Ver Matrícula</th>
@@ -103,6 +107,10 @@
                                             <th>Grado</th>
                                             <th>Vigencia</th>
                                             <th>Usuario que Registro</th>
+                                            <th>Paso I <br>Datos del estudiante </th>
+                                            <th>Paso II <br>Datos académicos </th>
+                                            <th>Paso III <br>Datos adicionales </th>
+                                            <th>Paso IV <br>Documentos </th>
                                             <th>Estado</th>
                                             <th>Observación</th>
                                             <th>Ver Matrícula</th>
@@ -113,6 +121,8 @@
                                             
                                             @if($registros)
                                                 @foreach($registros as $registro)
+
+
                                             
                                                     <tr data-row="{{ $registro['i_pk_id'] }}" id="tr_{{ $registro['i_pk_id'] }}" >
                                                         <td></td>                                                   
@@ -121,6 +131,10 @@
                                                         <td>{{$registro->grados->vc_parametro_detalle}}</td>                                                           
                                                         <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
                                                         <td>{{$registro->usuarioAccion->fullname}}</td>  
+                                                        <td>{!!($registro->matriculaDatos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
+                                                        <td>{!!($registro->matriculaDatosAcademicos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
+                                                        <td>{!!($registro->matriculaDatosAdicionales)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
+                                                        <td>{!!($registro->matriculaDatosDocumentos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td class="text-center">
                                                             <div>
                                                                 <small> 
