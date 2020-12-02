@@ -12,7 +12,7 @@
                                     </div>
                                 </div>
                                 <div class="cont-col2">
-                                    <div class="desc"> Registro Estudiante Grado {{$matricula['vc_grado']}} &nbsp;&nbsp;&nbsp;&nbsp;
+                                    <div class="desc"> Registro Estudiante Grado {{$matricula->grados->vc_parametro_detalle}} &nbsp;&nbsp;&nbsp;&nbsp;
                                     <span class="label label-sm label-info "> <i class="fa fa-cog"></i> Matricula {{str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT)}} </span>&nbsp;&nbsp;&nbsp;&nbsp;
                                     @if($matricula['i_estado']==2)
                                     <span class="label label-sm label-primary "> <i class="fa fa-cog"></i> Matricula En Revisión </span>&nbsp;&nbsp;&nbsp;&nbsp;
