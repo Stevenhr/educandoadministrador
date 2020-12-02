@@ -183,7 +183,7 @@ class MatriculaRepository implements MatriculaInterface
 	public function obtenerMatriculasAprobacion($grado, $vigencia, $relaciones = [])
 	{
 		
-		$data = Matricula::where('vc_grado',$grado)
+		$data = Matricula::whereIn('vc_grado',$grado)
 		->where('vc_year',$vigencia)
 		->get();
 
@@ -196,6 +196,7 @@ class MatriculaRepository implements MatriculaInterface
 	public function registro_aprobacion_matricula($request, $relaciones = [])
     {
         
+		//dd($request);
 		$ids = explode(",", $request['paas']);
         $data =null;
     
@@ -220,7 +221,6 @@ class MatriculaRepository implements MatriculaInterface
 			$data->save();
 
         }
-        
         return $data;
 	}
 

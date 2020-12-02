@@ -6,13 +6,29 @@
 
     <div class="col-md-6">
         <div class="form-group form-md-line-input @if ($errors->has('i_fk_grado')) has-error @else has-info @endif">
-            <br>
-            {!!Form::select('i_fk_grado',$grados, null,['class'=>'form-control selectpicker  pull-right','data-live-search'=>'true','data-container'=>'body','title'=>'Seleccione grado'])!!}         
-            <label for="i_fk_grado">Grado(*)</label>
-            <span class="help-block"></span>     
-        </div>                                
-    </div>
+            <div class="form-group form-md-line-input has-info">
+                <div class="input-icon">
+                    {!!Form::select('i_fk_grado[]', 
+                    $grados, 
+                    [ 'required'],
+                    [
+                        'id' => 'i_fk_grado',
+                        'class'=>'form-control selectpicker',
+                        'data-live-search'=>'true',
+                        'title'=>'Seleccione el grado.',
+                        'required'=>'required',
+                        'multiple'=>'multiple',
+                        'multiple data-actions-box'=>'true',
+                    ])!!}   
 
+                    <label for="i_fk_grado">Grado (*)</label>
+                        <span class="help-block"></span>
+                        <i class="fa fa-cog" aria-hidden="true"></i>
+                </div>        
+            </div>
+        </div>              
+    </div>
+   
     <div class="col-md-6">
         <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
             <br>

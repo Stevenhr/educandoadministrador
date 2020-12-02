@@ -180,15 +180,12 @@ class MatriculaController  extends Controller {
         
         $id = auth()->user()->id;
         $dataUser = User::with('tiposPersona')->find($id);
-        $tipo_Persona = $dataUser->tiposPersona->where('i_fk_id_modulo',Configuracion::MODULO_ADMINISTRADOR)->pluck('vc_tipo', 'i_pk_id')->toArray();
-     
+        $tipo_Persona = $dataUser->tiposPersona->where('i_fk_id_modulo',Configuracion::MODULO_ADMINISTRADOR)->pluck('vc_tipo', 'i_pk_id')->toArray(); 
         $proceso = $this->matriculaRepository->registro_aprobacion_matricula($request->all(),[]);
-        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion(json_decode($request['i_fk_grado']),$request['i_fk_years'],['usuario','grados','vigencia','usuarioAccion']);
-
+    
         $data=[  
             'grados'       =>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'        =>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'registros'    => $registros,
             'tipo_persona' =>$tipo_Persona,
             'id_grado'     =>$request['i_fk_grado'],
             'id_vigencia'  =>$request['i_fk_years'],

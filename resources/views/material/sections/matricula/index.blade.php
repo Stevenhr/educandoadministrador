@@ -38,7 +38,6 @@
         @endcomponent
     </div>
    
-   
     @if($matricula)
 
     <div class="col-xs-12">
@@ -452,7 +451,7 @@ jQuery(document).ready(function () {
                             var num = 1;
                             $('#registrosAcademicos').html('');
                             $.each(data.datos, function(i, dato) {
-
+                                console.log(dato);
                                 html += '<tr data-row="fila' + dato['i_pk_id'] + '">' +
                                     '<th scope="row" class="text-center">' + num + '</th>' +
                                     '<td>' + dato['i_fk_grado'] + '</td>' +
@@ -571,7 +570,7 @@ jQuery(document).ready(function () {
                         $(this).serialize(),
                         function(data){
                             
-                            console.log(data.datos);
+                            //console.log(data.datos);
                             if(data.status == 'error')
                             {
                                 validador3(data.errors);
