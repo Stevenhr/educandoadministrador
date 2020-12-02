@@ -438,7 +438,6 @@ jQuery(document).ready(function () {
                     $(this).serialize(),
                     function(data){
                         
-                        console.log(data.datos);
                         if(data.status == 'error')
                         {
                             validador2(data.errors);
@@ -451,13 +450,12 @@ jQuery(document).ready(function () {
                             var num = 1;
                             $('#registrosAcademicos').html('');
                             $.each(data.datos, function(i, dato) {
-                                console.log(dato);
                                 html += '<tr data-row="fila' + dato['i_pk_id'] + '">' +
                                     '<th scope="row" class="text-center">' + num + '</th>' +
-                                    '<td>' + dato['i_fk_grado'] + '</td>' +
+                                    '<td>' + dato['grados']['vc_parametro_detalle'] + '</td>' +
                                     '<td>' + dato['vc_year'] + '</td>' +
                                     '<td>' + dato['vc_institucion'] + '</td>' +
-                                    '<td>' + dato['i_fk_tipo_institucion'] + '</td>' +
+                                    '<td>' + dato['tipo_institucion']['vc_parametro_detalle'] + '</td>' +
                                     '<td><a href="javascript:;" data-funcion="eliminar" data-rel="' + dato['i_pk_id'] + '"><i class="fa fa-remove"></i> Eliminar </a></td></tr>';
                                 num++;
                             });
@@ -570,7 +568,7 @@ jQuery(document).ready(function () {
                         $(this).serialize(),
                         function(data){
                             
-                            //console.log(data.datos);
+                            
                             if(data.status == 'error')
                             {
                                 validador3(data.errors);
@@ -583,7 +581,6 @@ jQuery(document).ready(function () {
                                 var num = 1;
                                 $('#registrosAcademicos').html('');
                                 $.each(data.datos, function(i, dato) {
-
                                     html += '<tr data-row="fila' + dato['i_pk_id'] + '">' +
                                         '<th scope="row" class="text-center">' + num + '</th>' +
                                         '<td>' + dato['i_fk_grado'] + '</td>' +

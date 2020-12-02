@@ -193,8 +193,10 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo->vc_institucion = $request['vc_institucion'];
 		$modulo->save();
         
-        $datos = MatriculaDatosAcademicos::where('i_fk_id_matricula',$request['id_matricula'])->orderBy('vc_year')->get();
-
+        $datos = MatriculaDatosAcademicos::with('grados','tipo_institucion')->where('i_fk_id_matricula',$request['id_matricula'])
+                ->orderBy('vc_year')
+                ->get();
+    
         return response()->json(['respuesta'=>$modulo, 'datos'=>$datos]);
     }
     
