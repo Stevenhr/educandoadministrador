@@ -58,7 +58,9 @@ class MatriculaRepository implements MatriculaInterface
 	
 	public function obtenerMisMatriculas($id, $relaciones = [])
 	{
-        $matriculas = Matricula::where('i_fk_id_user',$id)->get();
+		$matriculas = Matricula::with('grados')
+					  ->where('i_fk_id_user',$id)
+					  ->get();
 
 		if (count($relaciones))
             $matriculas->load($relaciones);
