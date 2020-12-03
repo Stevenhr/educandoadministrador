@@ -216,7 +216,7 @@
     <!-- DatePicker -->
     <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script> 
 
-    <script src="{{ asset('js/Usuario/gestionUsuario.js?v=2019-03-15.1') }}" type="text/javascript"></script>
+    <script src="{{ asset('js/Usuario/gestionUsuario.js?v=2019-03-15.2') }}" type="text/javascript"></script>
 @endpush
 
 
