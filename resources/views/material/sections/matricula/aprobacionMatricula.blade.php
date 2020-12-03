@@ -87,6 +87,7 @@
                                             <th><input type="checkbox" name="select_all" value="1" id="example-select-all"></th>
                                             <th>ID</th>
                                             <th>Acudiente</th>
+                                            <th>Codigo Matrícula</th>
                                             <th>Grado</th>
                                             <th>Vigencia</th>
                                             <th>Usuario que Registro</th>
@@ -104,6 +105,7 @@
                                             <th>Check</th>
                                             <th>ID</th>
                                             <th>Acudiente</th>
+                                            <th>Codigo Matrícula</th>
                                             <th>Grado</th>
                                             <th>Vigencia</th>
                                             <th>Usuario que Registro</th>
@@ -121,13 +123,12 @@
                                             
                                             @if($registros)
                                                 @foreach($registros as $registro)
-
-
                                             
                                                     <tr data-row="{{ $registro['i_pk_id'] }}" id="tr_{{ $registro['i_pk_id'] }}" >
                                                         <td></td>                                                   
                                                         <td><h2>{{$registro['i_pk_id']}}</h2> </td>
-                                                        <td>{{$registro->usuario->fullname}}</td>                                                            
+                                                        <td>{{$registro->usuario->fullname}}</td>
+                                                        <td>{{$registro->vc_codigo_matricula}}</td>                                                            
                                                         <td>{{$registro->grados->vc_parametro_detalle}}</td>                                                           
                                                         <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
                                                         <td>{{$registro->usuarioAccion->fullname}}</td>  
