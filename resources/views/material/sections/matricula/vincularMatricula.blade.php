@@ -29,7 +29,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Vinculación de matrícula', 'color' => 'purple'])
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Acudiente', 'Grado','Año','Codigo Matricula', 'Estado','Nombre de Estudiante','Tipo de Documento','Numero de Documento', 'Acciones'])
+                @slot('columns', ['#', 'Acudiente','Tipo de Documento','Numero de documento','Numero de celular', 'Grado','Año','Codigo Matricula', 'Estado','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -137,6 +137,9 @@
 
             {data: 'i_pk_id', name: 'i_pk_id'},
             {data: 'i_fk_id_user', name: 'i_fk_id_user'},
+            {data: 'i_fk_tipo_documento_acu', name: 'i_fk_tipo_documento_acu'},
+            {data: 'i_cedula', name: 'i_cedula'},
+            {data: 'vc_celular', name: 'vc_celular'},
             {data: 'vc_grado', name: 'vc_grado'},
             {data: 'vc_year', name: 'vc_year'},
             {data: 'vc_codigo_matricula', name: 'vc_codigo_matricula'},

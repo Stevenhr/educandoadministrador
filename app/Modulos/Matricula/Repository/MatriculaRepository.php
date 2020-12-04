@@ -143,10 +143,14 @@ class MatriculaRepository implements MatriculaInterface
     {	
 		
 		foreach (Matricula::cursor() as $matricula) {
+				
                 $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 				$table[] = [
                     'i_pk_id' => $matricula->i_pk_id,
 					'i_fk_id_user' => $matricula->usuario->fullname,
+					'i_fk_tipo_documento_acu' => ParametroDetalles::find($matricula->usuario->i_fk_tipo_documento)->vc_parametro_detalle,//Tipo documento Acudiente
+					'i_cedula' => $matricula->usuario->i_cedula,  //Numero de documento acudiente
+					'vc_celular' => $matricula->usuario->vc_celular, //Numero de celular acudiente
 					'vc_grado' => ParametroDetalles::find($matricula->vc_grado)->vc_parametro_detalle,
 					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
@@ -174,11 +178,14 @@ class MatriculaRepository implements MatriculaInterface
 						->get();
 					
 			foreach ($matriculas as $key => $matricula) {
-	
+			
 				$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 				$table[] = [
 					'i_pk_id' => $matricula->i_pk_id,
 					'i_fk_id_user' => $matricula->usuario->fullname,
+					'i_fk_tipo_documento_acu' => ParametroDetalles::find($matricula->usuario->i_fk_tipo_documento)->vc_parametro_detalle,//Tipo documento Acudiente
+					'i_cedula' => $matricula->usuario->i_cedula,  //Numero de documento acudiente
+					'vc_celular' => $matricula->usuario->vc_celular, //Numero de celular acudiente
 					'vc_grado' => ParametroDetalles::find($matricula->vc_grado)->vc_parametro_detalle,
 					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
