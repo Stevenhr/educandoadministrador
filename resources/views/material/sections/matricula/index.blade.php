@@ -621,9 +621,7 @@ jQuery(document).ready(function () {
                         case 'vc_sector_privado':
                         case 'vc_otro_municipio':
                         case 'vc_institu_bienestar':
-                        case 'vc_situa_anterior':
                         case 'vc_num_documento_f1':
-                        case 'vc_situa_anterior':
                         case 'name_f1':
                         case 'vc_primer_apellido_f1':
                         case 'vc_direccion_f1':
@@ -640,6 +638,8 @@ jQuery(document).ready(function () {
                             selector = 'input';
                         break;
 
+
+                        case 'vc_situa_anterior':
                         case 'i_fk_tipo_documento_f1':
                         case 'i_fk_departamento_f1':
                         case 'i_fk_municipio_f1':
