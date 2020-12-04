@@ -155,6 +155,22 @@ class MatriculaController  extends Controller {
         return view('material.sections.matricula.aprobacionMatricula',$data);
     }
 
+    public function api_verificar_estado(Request $request,$id)
+    {
+       
+            $matricula = $this->matriculaRepository->obtener($id);
+
+            $matriculaDatos=($matricula)?$this->matriculaDatosRepository->obtenerPorMatricula($id):null;
+            $matriculaDatosAdicional=($matricula)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($id,[]):null;
+            $matriculaDatosDocumentos=($matricula)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($id,[]):null;
+        
+            if($matriculaDatosDocumentos && $matriculaDatos && $matriculaDatosAdicional) 
+            return response()->json(array('status' => 'ok'));
+            else
+            return response()->json(array('status' => 'error'));
+
+    }
+
     public function aprobarMatricula(Request $request)
     {
 

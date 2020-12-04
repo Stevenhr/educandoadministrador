@@ -237,8 +237,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 		
 		$modulo->i_fk_id_user = Auth::id();
         $modulo->i_fk_id_matricula = $request['id_matricula'];
-        $modulo->i_limitaciones = json_encode($request['i_limitaciones'] );
-        $modulo->i_capacidades = json_encode($request['i_capacidades']);
+        $modulo->i_limitaciones = (isset($request['i_limitaciones']))?json_encode($request['i_limitaciones'] ):'';
+        $modulo->i_capacidades = (isset($request['i_capacidades']))?json_encode($request['i_capacidades']):'';
         $modulo->tx_problematicas = $request['tx_problematicas'];
         $modulo->vc_sector_privado = $request['vc_sector_privado'];
         $modulo->vc_sector_privado_cual = $request['vc_sector_privado_cual'];
