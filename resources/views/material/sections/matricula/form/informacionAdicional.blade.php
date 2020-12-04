@@ -131,11 +131,13 @@ $edit2=0;
         </div>   
 
         <div class="col-md-3">
+            
             <div class="form-group form-md-line-input has-info">
-                <label for="vc_situa_anterior">Situación academica (*):</label>
-                {!!Form::select('vc_situa_anterior',$situacion_academica,($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control selectpicker','data-live-search'=>'true','id'=>'vc_situa_anterior','title'=>'Indique la sitiación'])!!}                                
-                <span class="help-block  @if ($errors->has('vc_situa_anterior')) help-block-error @endif">@if ($errors->has('vc_situa_anterior')) {{ $errors->first('vc_situa_anterior')}}  @endif</span>
-            </div>                                   
+                {!!Form::select('vc_situa_anterior',[],($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'vc_situa_anterior','title'=>'Seleccione la Situación academica','data-size'=>'7'])!!}                                
+                <label for="vc_situa_anterior">Situación academica (*)</label>
+                <span class="help-block"></span>
+            </div>
+
         </div>                                                   
     </div>
 
@@ -166,14 +168,14 @@ $edit2=0;
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
                 {!!Form::select('i_fk_departamento_f1',$departamentos,  ($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_departamento_f1:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_f1','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
-                <label for="i_fk_departamento">Departamento Expidición (*)</label>
+                <label for="i_fk_departamento">Departamento Expedición (*)</label>
                 <span class="help-block"></span>
             </div>                                   
         </div> 
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
                 {!!Form::select('i_fk_municipio_f1',[],($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_municipio_f1:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio_f1','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
-                <label for="i_fk_municipio_f1">Municipio Expidición(*)</label>
+                <label for="i_fk_municipio_f1">Municipio Expedición(*)</label>
                 <span class="help-block"></span>
             </div>                                   
         </div>                                                   
@@ -329,14 +331,14 @@ $edit2=0;
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
                 {!!Form::select('i_fk_departamento_f2',$departamentos, ($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_departamento_f2:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_f2','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
-                <label for="i_fk_departamento">Departamento Expidición (*)</label>
+                <label for="i_fk_departamento">Departamento Expedición (*)</label>
                 <span class="help-block"></span>
             </div>                                   
         </div> 
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
                 {!!Form::select('i_fk_municipio_f2',[],($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_municipio_f2:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio_f2','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
-                <label for="i_fk_municipio_f2">Municipio Expidición(*)</label>
+                <label for="i_fk_municipio_f2">Municipio Expedición(*)</label>
                 <span class="help-block"></span>
             </div>                                   
         </div>                                                   
