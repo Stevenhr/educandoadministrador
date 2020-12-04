@@ -180,7 +180,6 @@ class MatriculaDatosController  extends Controller {
 
         $messages = [
 		    'i_fk_grado.required'    => 'El campo :attribute se encuentra vacio.',
-		    "tx_problematicas.required"  => 'El campo :attribute se encuentra vacio.',
             "vc_sector_privado.required" => 'El campo :attribute se encuentra vacio.',
             "vc_otro_municipio.required" => 'El campo :attribute se encuentra vacio.',
             "vc_institu_bienestar.required"  => 'El campo :attribute se encuentra vacio.',
@@ -210,7 +209,6 @@ class MatriculaDatosController  extends Controller {
 		$validator = Validator::make($request->all(),
 		    [
 
-                "tx_problematicas"  => 'required',
                 "vc_sector_privado" => 'required',
                 "vc_otro_municipio" => 'required',
                 "vc_institu_bienestar"  => 'required',

@@ -50,7 +50,7 @@ $edit2=0;
         <div class="col-md-12">
             <div class="form-group form-md-line-input has-info">
                 {!!Form::textarea('tx_problematicas', ($matriculaDatosAdicional)?$matriculaDatosAdicional->tx_problematicas:null,['class'=>'form-control','placeholder'=>'Problemáticas: '])!!}           
-                <label for="tx_problematicas">Problemáticas de salud presentadas por el estudiante (Anexar soporte médico) (*)</label>
+                <label for="tx_problematicas">Problemáticas de salud presentadas por el estudiante (Anexar soporte médico)</label>
                 <span class="help-block"></span>
             </div>                                   
         </div>                                                   
