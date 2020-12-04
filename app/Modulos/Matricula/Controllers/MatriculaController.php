@@ -77,6 +77,7 @@ class MatriculaController  extends Controller {
             'usuarios'=>$usuarios->pluck('full_name','id')->toArray(),
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
         ];
 
         return view('material.sections.matricula.vincularMatricula',$data);

@@ -29,7 +29,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Vinculación de matrícula', 'color' => 'purple'])
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Acudiente', 'Grado','Año','Codigo Matricula', 'Estado', 'Acciones'])
+                @slot('columns', ['#', 'Acudiente', 'Grado','Año','Codigo Matricula', 'Estado','Nombre de Estudiante','Tipo de Documento','Numero de Documento', 'Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -47,6 +47,12 @@
                                 {!! Field::select('i_grados', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_grados','label' => 'Grados','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año','data-live-search'=>'true']) !!} 
+
+                                {!! Field::text('i_name', null ,[ 'class'=>'form-control','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
+
+                                {!! Field::select('i_tipo', $tipoDocumentos ,[ 'class'=>'form-control pmd-select2','id' => 'i_tipo','label' => 'Tipo de Documento','data-live-search'=>'true']) !!} 
+
+                                {!! Field::text('i_number', null ,[ 'class'=>'form-control','id' => 'i_number','label' => 'Numero de documento','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_estado', [0 => 'Inactivo', 1 => 'Activo', 2 => 'Eliminar'],['label' => 'Estado', 'id' => 'i_estado']) !!}
 
@@ -116,7 +122,10 @@
             'i_usuario': {  required: true },
             'i_grados':  {  required: true },
             'i_year':    {  required: true },
-            'i_estado':  {  required: true }
+            'i_estado':  {  required: true },
+            'i_name':  {  required: true },
+            'i_tipo':  {  required: true },
+            'i_number':  {  required: true }
         };
         var validateMessage = {};
 
@@ -132,6 +141,9 @@
             {data: 'vc_year', name: 'vc_year'},
             {data: 'vc_codigo_matricula', name: 'vc_codigo_matricula'},
             {data: 'i_estado', name: 'i_estado'},
+            {data: 'vc_nombre_estudiante', name: 'vc_nombre_estudiante'},
+            {data: 'i_fk_tipo_documento', name: 'i_fk_tipo_documento'},
+            {data: 'vc_numero_documento', name: 'vc_numero_documento'},
             {
                 data: 'link',
                 name: 'link',
@@ -156,7 +168,7 @@
             $('.progress').hide();
             $('#btn_cancel_create').removeAttr('disabled');
             $('#btn_create').removeAttr('disabled');
-            
+           
             $('#i_pk_id').val($(this).data('id'));
 
             $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombre')).trigger('change');
@@ -167,6 +179,12 @@
 
             $('#i_estado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estado')).trigger('change');
 
+            $('#i_name').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idname')).trigger('change');
+
+            $('#i_tipo').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idtipo')).trigger('change');
+
+            $('#i_number').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnumber')).trigger('change');
+
             $('#create-asignado').modal('show');
             
 
@@ -175,7 +193,7 @@
                     var route, type;
                     route = '{{ route('crear_vincular_matricula') }}';
                     type = 'POST';
-
+                   
                     var data = new FormData();
                     data.append('_method', 'PUT')
                     data.append("i_pk_id", $('#id').val());
@@ -184,6 +202,9 @@
                     data.append("i_year", $('#i_year').val());
                     data.append("vc_codigo_matricula", $('#vc_codigo_matricula').val());
                     data.append("i_estado", $('#i_estado').val());
+                    data.append("i_name", $('#i_name').val());
+                    data.append("i_tipo", $('#i_tipo').val());
+                    data.append("i_number", $('#i_number').val());
                     
                     $('#btn_cancel_create').attr('disabled', 'disabled');
                     $('#btn_create').attr('disabled', 'disabled');
@@ -223,6 +244,9 @@
                 data.append("i_grados", $('#i_grados').val());
                 data.append("i_year", $('#i_year').val());
                 data.append("i_estado", $('#i_estado').val());
+                data.append("i_name", $('#i_name').val());
+                data.append("i_tipo", $('#i_tipo').val());
+                data.append("i_number", $('#i_number').val());
 
                 var form = $('#form-create-relacion');
                 var table = $('#modulo-table');
