@@ -125,13 +125,15 @@ class MatriculaRepository implements MatriculaInterface
 			return $modulo;
 		}
 
-
 		$modulo->i_fk_id_user = $request['i_usuario'];
         $modulo->vc_grado = $request['i_grados'];
 		$modulo->vc_year = $request['i_year'];
 		$modulo->i_id_user_action = Auth::user()->id;
 		$modulo->vc_codigo_matricula = isset($modulo->vc_codigo_matricula) ? $modulo->vc_codigo_matricula : substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 10);
 		$modulo->i_estado = $request['i_estado'];
+		$modulo->vc_nombre_estudiante = $request['i_name'];
+		$modulo->i_fk_tipo_documento = $request['i_tipo'];
+		$modulo->vc_numero_documento = $request['i_number'];
 		$modulo->save();
 
         return $modulo;
@@ -141,7 +143,7 @@ class MatriculaRepository implements MatriculaInterface
     {	
 		
 		foreach (Matricula::cursor() as $matricula) {
-                $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 				$table[] = [
                     'i_pk_id' => $matricula->i_pk_id,
 					'i_fk_id_user' => $matricula->usuario->fullname,
@@ -149,6 +151,9 @@ class MatriculaRepository implements MatriculaInterface
 					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
 					'i_estado' => Configuracion::estado($matricula->i_estado),
+					'vc_nombre_estudiante' => $matricula->vc_nombre_estudiante ? $matricula->vc_nombre_estudiante :'No Registra',
+					'i_fk_tipo_documento' => $matricula->i_fk_tipo_documento ? ParametroDetalles::find($matricula->i_fk_tipo_documento)->vc_parametro_detalle :'No Registra',
+					'vc_numero_documento' => $matricula->vc_numero_documento ? $matricula->vc_numero_documento :'No Registra',
 					'link' => $actions
                 ];
                 $actions = null;
@@ -169,8 +174,8 @@ class MatriculaRepository implements MatriculaInterface
 						->get();
 					
 			foreach ($matriculas as $key => $matricula) {
-
-				$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+	
+				$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 				$table[] = [
 					'i_pk_id' => $matricula->i_pk_id,
 					'i_fk_id_user' => $matricula->usuario->fullname,
@@ -178,6 +183,9 @@ class MatriculaRepository implements MatriculaInterface
 					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
 					'i_estado' => Configuracion::estado($matricula->i_estado),
+					'vc_nombre_estudiante' => $matricula->vc_nombre_estudiante ? $matricula->vc_nombre_estudiante :'No Registra',
+					'i_fk_tipo_documento' => $matricula->i_fk_tipo_documento ? ParametroDetalles::find($matricula->i_fk_tipo_documento)->vc_parametro_detalle :'No Registra',
+					'vc_numero_documento' => $matricula->vc_numero_documento ? $matricula->vc_numero_documento :'No Registra',
 					'link' => $actions
 				];
 			}
