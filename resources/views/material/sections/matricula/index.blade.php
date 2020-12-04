@@ -88,7 +88,7 @@
                     </div>
                 </div>
 
-                <div class="tabbable-custom nav-justified">
+                <div class="tabbable-custom nav-justified"  id="tabs">
                     <ul class="nav nav-tabs nav-justified">
                         <li class="active" >
                             <a href="#tab_1_1_1" data-toggle="tab" style="@if($matriculaDatos) background: #e9f9eb; @endif"> <b>  <i class="fa @if($matriculaDatos) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE</b> </a>
@@ -103,7 +103,7 @@
                             <a href="#tab_1_1_4" data-toggle="tab" style="@if($matriculaDatosDocumentos) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos) fa-check success @else fa-remove @endif"></i>  PASO 4. DOCUMENTOS </b> </a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_5" data-toggle="tab" style="@if($matriculaDatosDocumentos && $matriculaDatos && (count($matriculaDatosAcademicos)>0) && $matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos && $matriculaDatos &&  (count($matriculaDatosAcademicos)>0)  && $matriculaDatosAdicional)  fa-check success @else fa-remove @endif"></i>  PASO 5. ENVIAR MATRICULA </b> </a>
+                            <a href="#tab_1_1_5" id="tab_1_1_5_5" data-toggle="tab" style="@if($matriculaDatosDocumentos && $matriculaDatos && (count($matriculaDatosAcademicos)>0) && $matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos && $matriculaDatos &&  (count($matriculaDatosAcademicos)>0)  && $matriculaDatosAdicional)  fa-check success @else fa-remove @endif"></i>  PASO 5. ENVIAR MATRICULA </b> </a>
                         </li>
                     </ul>
                     <div class="tab-content">
@@ -145,7 +145,8 @@
 
                                         @endphp
                                         <input type="hidden" name="id_matricula_revision" id="id_matricula_revision" value="{{$matricula['i_pk_id']}}">
-                                        {{ Form::submit('Enviar Datos a Revisión', ['class' => 'form-control btn green', $activar]) }}
+                                        {{ Form::submit('Enviar Datos a Revisión', ['class' => 'form-control btn green','id' => 'enviar', $activar]) }}
+                                        
                                     {!! Form::close() !!}
                                     <br>
                                     <h6>Recuerde que el botón solo se activa cuando los pasos 1,3,4 contenga información. </h6>
@@ -687,6 +688,22 @@ jQuery(document).ready(function () {
                     }
                 );
 
+        });
+
+
+        $(document).on("click", "#tab_1_1_5_5", function(event) {
+
+            $.get(
+                    vURL + '/validar-estados/' + $("#id_matricula_revision").val(),
+                    function(data) {
+                        console.log(data);
+                        $("#tabs").tabs({ active: 4 });
+                        if(data.status==='ok')
+                        document.getElementById('enviar').disabled = false;
+                        else
+                        document.getElementById('enviar').disabled = true;
+                    }
+                );
         });
 
 

@@ -36,6 +36,11 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'api_municipios'
     ]);
 
+    Route::get('/index/servicio/validar-estados/{id}', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@api_verificar_estado',
+        'as' => 'api_verificar_estado'
+    ]);
+
     Route::post('/index/servicio/registro_academico', [
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@registro_academico',
         'as' => 'registro_academico'
