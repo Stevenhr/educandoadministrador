@@ -133,8 +133,8 @@ $edit2=0;
         <div class="col-md-3">
 
             <div class="form-group form-md-line-input has-info">
-                {!!Form::select('vc_situa_anterior',$situacion_academica,($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'vc_situa_anterior','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
-                <label for="vc_situa_anterior">Situación academica (*)</label>
+                {!!Form::select('vc_situa_anterior',$situacion_academica,($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'vc_situa_anterior','title'=>'Seleccione la Situación académica','data-size'=>'7'])!!}                                
+                <label for="vc_situa_anterior">Situación académica (*)</label>
                 <span class="help-block"></span>
             </div>
 
