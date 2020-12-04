@@ -134,6 +134,7 @@ $edit2=0;
             <div class="form-group form-md-line-input has-info">
                 <label for="vc_situa_anterior">Situación academica (*):</label>
                 {!!Form::select('vc_situa_anterior',$situacion_academica,($matriculaDatosAdicional)?$matriculaDatosAdicional->vc_situa_anterior:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Indique la sitiación'])!!}                                
+                <span class="help-block  @if ($errors->has('vc_situa_anterior')) help-block-error @endif">@if ($errors->has('vc_situa_anterior')) {{ $errors->first('vc_situa_anterior')}}  @endif</span>
             </div>                                   
         </div>                                                   
     </div>
