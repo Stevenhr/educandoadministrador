@@ -247,4 +247,14 @@ class MatriculaRepository implements MatriculaInterface
         return $data;
 	}
 
+
+	public function envioRevision($id)
+	{
+		$modulo = Matricula::find($id);
+		$modulo->i_estado=2;
+		$modulo->save();
+
+		return $modulo;
+	}
+
 }
