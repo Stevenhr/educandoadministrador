@@ -80,6 +80,26 @@ class Configuracion
         return $estado;
     }
 
+
+    static function respuestaSN($tipo)
+    {
+        $estado = '';
+        switch ($tipo) {
+            case 0:
+                $estado = 'Si';
+            break;
+            case 1:
+                $estado = 'No';
+            break;
+
+            default:
+                $estado = "";
+            break;
+        }
+
+        return $estado;
+    }
+
     static function obtenerAnios(){
         $anios=array();
         for ($i=date("Y")-10; $i <= date("Y") ; $i++) { 

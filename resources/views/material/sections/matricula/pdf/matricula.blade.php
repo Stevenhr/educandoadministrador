@@ -185,8 +185,10 @@
 
 <br>
 @php 
-//dd($data->matriculaDatos);
+use App\Modulos\Configuracion\Configuracion;
 @endphp 
+
+
   <table style="width: 100%;" >
             
   <thead style="border: 1px solid{{ env('BG-HEADER') }}; " >
@@ -412,16 +414,16 @@
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Alumno madre cabeza de familia?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_p1_alumno_madre}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p1_alumno_madre)}}</td>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Beneficiarios hijos dependientes madre cabeza de familia?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_p2_beneficiario_madre}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_madre)}}</td>
             </tr>
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Beneficiarios veteranos fuerza publica?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_p2_beneficiario_vetera}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_vetera)}}</td>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Beneficiarios héroes nación</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_p2_beneficiario_heroe}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_heroe)}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -430,9 +432,9 @@
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Resguardo?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_resguardo}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_resguardo)}}</td>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Etnia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_etnia}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{($data->matriculaDatos->i_etnia)?$data->matriculaDatos->etnia->vc_parametro_detalle:''}}</td>
             </tr>
   </tbody>
 
@@ -448,12 +450,15 @@
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">TIPO DE INSTITUCIÓN</td>
             </tr>
 
-            <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt;"></td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;"></td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;"></td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;"></td>
-            </tr>
+            @foreach($data->matriculaDatosAcademicos as $academico)      
+              <tr>
+                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->grados->vc_parametro_detalle}}</td>
+                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->vc_year}}</td>
+                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->vc_institucion}}</td>
+                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->tipo_institucion->vc_parametro_detalle}}</td>
+              </tr>
+            @endforeach
+           
             
   </tbody>
 

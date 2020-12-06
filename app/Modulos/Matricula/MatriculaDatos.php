@@ -113,7 +113,12 @@ class MatriculaDatos extends Model
 
     public function municipio_expu()
     {
-         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_expul', 'i_pk_id');
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_resi', 'i_pk_id');
+    }
+
+    public function etnia()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_etnia', 'i_pk_id');
     }
 
 }

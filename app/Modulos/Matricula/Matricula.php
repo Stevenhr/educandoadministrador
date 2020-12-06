@@ -44,7 +44,7 @@ class Matricula extends Model
 
     public function matriculaDatosAcademicos()
     {
-         return $this->hasOne(config('modelos.matricula_datos_academicos'), 'i_fk_id_matricula', 'i_pk_id');
+         return $this->hasMany(config('modelos.matricula_datos_academicos'), 'i_fk_id_matricula', 'i_pk_id');
     }
 
     public function matriculaDatosAdicionales()
