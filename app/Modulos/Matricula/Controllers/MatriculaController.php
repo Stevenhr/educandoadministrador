@@ -221,12 +221,15 @@ class MatriculaController  extends Controller {
 
     public function pdf_matricula(Request $request){
         
-            $datos=$this->matriculaRepository->obtener($request['id_matricula_revision'],['matriculaDatos.departamento', 'matriculaDatos.etnia','matriculaDatosAcademicos']); 
-            
-            $view =  view('material.sections.matricula.pdf.matricula',['data'=>$datos])->render();
-            return $view;
-            exit();
-            //dd($datos->vc_codigo_matricula);
+            $datos=$this->matriculaRepository->obtener($request['id_matricula_revision'],['matriculaDatos.departamento', 'matriculaDatos.etnia','matriculaDatosAcademicos','matriculaDatosAdicionales']); 
+            $datosComple = [
+                'capacidades'=>($datos->matriculaDatosAdicionales->i_capacidades)?Configuracion::obtenerParametros(json_decode($datos->matriculaDatosAdicionales->i_capacidades)):'',
+                'limitaciones'=>($datos->matriculaDatosAdicionales->i_limitaciones)?Configuracion::obtenerParametros(json_decode($datos->matriculaDatosAdicionales->i_limitaciones)):'',
+            ];
+            $view =  view('material.sections.matricula.pdf.matricula',['data'=>$datos, 'datosComple'=>$datosComple])->render();
+            //dd($datos);
+            //return $view;
+            //exit();
             $pdf = PDF::loadHTML($view);
             return $pdf->download($datos->vc_codigo_matricula.".pdf");
 

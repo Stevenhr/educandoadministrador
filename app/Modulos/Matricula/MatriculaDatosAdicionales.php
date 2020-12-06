@@ -64,4 +64,31 @@ class MatriculaDatosAdicionales extends Model
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_institucion', 'i_pk_id');
     }
 
+    public function tipo_documento1()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_documento_f1', 'i_pk_id');
+    }
+    public function tipo_documento2()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_documento_f2', 'i_pk_id');
+    }
+
+    public function departamento1()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_departamento_f1', 'i_pk_id');
+    }
+    public function departamento2()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_departamento_f2', 'i_pk_id');
+    }
+
+    public function municipio1()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_f1', 'i_pk_id');
+    }
+    public function municipio2()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_f2', 'i_pk_id');
+    }
+
 }

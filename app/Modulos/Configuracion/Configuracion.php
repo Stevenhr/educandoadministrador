@@ -116,6 +116,10 @@ class Configuracion
         return ParametroDetalles::where('i_fk_id_parametro',$parametro)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
     }
 
+    static function obtenerParametros($array){
+        return ParametroDetalles::whereIn('i_pk_id',$array)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
+    }
+
     static function obtenerTablasConTriggers(){
         $tablas = DB::select('SELECT  DISTINCT T.event_object_table FROM INFORMATION_SCHEMA.TRIGGERS T');
         $arrayTablas = [];
