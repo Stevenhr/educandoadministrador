@@ -48,6 +48,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapUsuariosGruposTrabajoRoutes();
         $this->mapMatriculaRoutes();
         $this->mapSeminarioRoutes();
+        $this->mapGruposAcademicosRoutes();
 
         //
     }
@@ -128,7 +129,14 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespace)
              ->group(base_path('routes/seminario.php'));
-    }    
+    }  
+
+    protected function mapGruposAcademicosRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespace)
+             ->group(base_path('routes/grupos-academicos.php'));
+    } 
     /**
      * Define the "api" routes for the application.
      *
