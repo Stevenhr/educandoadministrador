@@ -10,4 +10,9 @@ Route::group(['middleware' => 'auth'], function(){
         'uses' => $controller.'GruposAcademicosController@obtenerDataGrupos',
         'as' => 'table_grupos'
     ]);
+
+    Route::post('/crear-grupo', [
+        'uses' => $controller.'GruposAcademicosController@crearGrupoAcademico',
+        'as' => 'crear_grupo'
+    ]);
 }); 

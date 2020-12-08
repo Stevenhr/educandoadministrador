@@ -5,15 +5,44 @@ namespace App\Modulos\GruposAcademicos\Repository;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use DB;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use educando\usuario\ParametroDetalles;
+use App\Modulos\Configuracion\Configuracion;
+use Yajra\DataTables\DataTables;
 
 class GruposAcademicosRepository implements GruposAcademicosInterface{
 
- 	public function crear($request){}
-	public function actualizar($request, $id){}
+ 	public function crear($data){
+
+        $modulo = new GrupoAcademico;
+        return $this->procesar($modulo, $data);
+        
+    }
+	public function actualizar($request, $id){
+
+        $modulo = GrupoAcademico::find($request['i_pk_id']);
+		return $this->procesar($modulo, $request);
+    }
 	public function obtener($id, $relaciones = []){}
 	public function eliminar($id){}
 	public function obtenerTodo($relaciones = []){}
     public function dataTable($relaciones = []){}
+
+    public function procesar($modulo, $request){
+
+        if($request['i_estado']==2){
+			$modulo->delete();
+			return $modulo;
+        }
+        
+		$modulo->vc_grupo = $request['vc_grupo'];
+        $modulo->vc_descripcion = $request['vc_descripcion'];
+		$modulo->i_fk_grado = $request['i_fk_grado'];
+		$modulo->vc_year = $request['vc_year'];
+		$modulo->i_estado = $request['i_estado'];
+		$modulo->save();
+
+        return $modulo;
+    }
     
     public function obtenerDataGrupos($relaciones = [])
 	{
@@ -21,34 +50,28 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 		$grupos = GrupoAcademico::all();
 		$array  = $grupos->pluck('i_fk_grado')->toArray();
         
-		$gruposAcademicos = 	GrupoAcademico::with($relaciones)
-						->whereIn('i_fk_grado',$array)
-						->where('i_estado','>=',1)
-						->get();
+		$gruposAcademicos = GrupoAcademico::with($relaciones)
+					    	->whereIn('i_fk_grado',$array)
+						    ->where('i_estado','>=',1)
+						    ->get();
 		
 			foreach ($gruposAcademicos as $key => $grupoAcademico) {
-			
-				$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
-				$table[] = [
-					'i_pk_id' => $matricula->i_pk_id,
-					'i_fk_id_user' => $matricula->usuario->fullname,
-					'i_fk_tipo_documento_acu' => ParametroDetalles::find($matricula->usuario->i_fk_tipo_documento)->vc_parametro_detalle,//Tipo documento Acudiente
-					'i_cedula' => $matricula->usuario->i_cedula,  //Numero de documento acudiente
-					'vc_celular' => $matricula->usuario->vc_celular, //Numero de celular acudiente
-					'vc_grado' => ParametroDetalles::find($matricula->vc_grado)->vc_parametro_detalle,
-					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
-					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
-					'i_estado' => Configuracion::estado($matricula->i_estado),
-					'vc_nombre_estudiante' => $matricula->vc_nombre_estudiante ? $matricula->vc_nombre_estudiante :'No Registra',
-					'i_fk_tipo_documento' => $matricula->i_fk_tipo_documento ? ParametroDetalles::find($matricula->i_fk_tipo_documento)->vc_parametro_detalle :'No Registra',
-					'vc_numero_documento' => $matricula->vc_numero_documento ? $matricula->vc_numero_documento :'No Registra',
+               
+                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idyear="'.$grupoAcademico->vc_year.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                
+                $table[] = [
+					'i_pk_id' => $grupoAcademico->i_pk_id,
+					'vc_grupo' => $grupoAcademico->vc_grupo,
+					'vc_descripcion' => $grupoAcademico->vc_descripcion,
+					'i_fk_grado' => ParametroDetalles::find($grupoAcademico->i_fk_grado)->vc_parametro_detalle,
+					'vc_year' => ParametroDetalles::find($grupoAcademico->vc_year)->vc_parametro_detalle,
+                    'i_estado' => Configuracion::estado($grupoAcademico->i_estado),
 					'link' => $actions
 				];
 			}
 			
 			$actions = null;
-		
-
+        
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 

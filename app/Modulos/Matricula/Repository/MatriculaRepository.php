@@ -120,6 +120,7 @@ class MatriculaRepository implements MatriculaInterface
 
 	private function procesarVinculacion($modulo, $request)
 	{
+		
 		if($request['i_estado']==2){
 			$modulo->delete();
 			return $modulo;

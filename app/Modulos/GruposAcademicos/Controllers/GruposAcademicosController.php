@@ -51,4 +51,36 @@ class GruposAcademicosController extends Controller
         return $this->gruposAcademicosRepository->obtenerDataGrupos(); 
     }
 
+    public function crearGrupoAcademico(Request $request)
+    {
+        if($request['i_pk_id']==0){
+            if ($this->gruposAcademicosRepository->crear($request->all()))
+            {
+                return response()->json([
+                    'title'     => '¡Bien hecho!',
+                    'message'   => 'Datos creados correctamente.',
+                ], 200);
+            } else {
+                return response()->json([
+                    'title'     => 'Lo sentimos',
+                    'message'   => 'No se pudo completar tu solicitud.',
+                ], 422);
+            }
+        }else{
+            //dd($request->all());
+            if ($this->gruposAcademicosRepository->actualizar($request->all(),$request['i_pk_id']))
+            {
+                return response()->json([
+                    'title'     => '¡Bien hecho!',
+                    'message'   => 'Datos actualizados correctamente.',
+                ], 200);
+            } else {
+                return response()->json([
+                    'title'     => 'Lo sentimos',
+                    'message'   => 'No se pudo completar tu solicitud.',
+                ], 422);
+            }
+        }
+    }
+
 }

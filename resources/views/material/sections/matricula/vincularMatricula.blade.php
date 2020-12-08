@@ -199,7 +199,7 @@
                    
                     var data = new FormData();
                     data.append('_method', 'PUT')
-                    data.append("i_pk_id", $('#id').val());
+                    data.append("i_pk_id", $('#i_pk_id').val());
                     data.append("i_usuario", $('#i_usuario').val());
                     data.append("i_grados", $('#i_grados').val());
                     data.append("i_year", $('#i_year').val());

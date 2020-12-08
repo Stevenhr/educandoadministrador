@@ -29,7 +29,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de grupos', 'color' => 'purple'])
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Grupo','Descripción','Grado','Vigencia','Acciones'])
+                @slot('columns', ['#', 'Grupo','Descripción','Grado','Vigencia','Estado','Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -37,7 +37,7 @@
                     @slot('body')
                     <div class="row">
                         <div class="col-md-6 col-md-offset-3">
-                            {!! Form::open(['role' => 'form', 'id' => 'form-create-relacion', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_vincular_matricula')]) !!} 
+                            {!! Form::open(['role' => 'form', 'id' => 'form-create-relacion', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_grupo')]) !!} 
 
                             <div class="form-body">
                                 {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
@@ -55,7 +55,7 @@
                             </div>
                             <div class="form-actions">
                                 {{ Form::button('Cancelar', ['class' => 'btn red', 'data-dismiss' =>"modal", 'id' => 'btn_cancel_create']) }}
-                                {{ Form::button('Asignar', ['class' => 'btn green', 'id' => 'btn_create']) }}
+                                {{ Form::button('Crear', ['class' => 'btn green', 'id' => 'btn_create']) }}
                             </div>
                             {!! Form::close() !!} 
                         </div>
@@ -115,13 +115,11 @@
         });
 
         var validateRules = {
-            'i_usuario': {  required: true },
-            'i_grados':  {  required: true },
-            'i_year':    {  required: true },
-            'i_estado':  {  required: true },
-            'i_name':  {  required: true },
-            'i_tipo':  {  required: true },
-            'i_number':  {  required: true }
+            'vc_grupo': {  required: true },
+            'vc_descripcion':  {  required: true },
+            'i_fk_grado':    {  required: true },
+            'vc_year':  {  required: true },
+            'i_estado':  {  required: true }
         };
         var validateMessage = {};
 
@@ -132,17 +130,11 @@
         columns = [
 
             {data: 'i_pk_id', name: 'i_pk_id'},
-            {data: 'i_fk_id_user', name: 'i_fk_id_user'},
-            {data: 'i_fk_tipo_documento_acu', name: 'i_fk_tipo_documento_acu'},
-            {data: 'i_cedula', name: 'i_cedula'},
-            {data: 'vc_celular', name: 'vc_celular'},
-            {data: 'vc_grado', name: 'vc_grado'},
+            {data: 'vc_grupo', name: 'vc_grupo'},
+            {data: 'vc_descripcion', name: 'vc_descripcion'},
+            {data: 'i_fk_grado', name: 'i_fk_grado'},
             {data: 'vc_year', name: 'vc_year'},
-            {data: 'vc_codigo_matricula', name: 'vc_codigo_matricula'},
             {data: 'i_estado', name: 'i_estado'},
-            {data: 'vc_nombre_estudiante', name: 'vc_nombre_estudiante'},
-            {data: 'i_fk_tipo_documento', name: 'i_fk_tipo_documento'},
-            {data: 'vc_numero_documento', name: 'vc_numero_documento'},
             {
                 data: 'link',
                 name: 'link',
@@ -167,22 +159,19 @@
             $('.progress').hide();
             $('#btn_cancel_create').removeAttr('disabled');
             $('#btn_create').removeAttr('disabled');
-           
+
+        
             $('#i_pk_id').val($(this).data('id'));
 
-            $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombre')).trigger('change');
+            $('#vc_grupo').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('vcgrupo')).trigger('change');
 
-            $('#i_grados').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idgrado')).trigger('change');
+            $('#vc_descripcion').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('vcdescripcion')).trigger('change');
 
-            $('#i_year').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idyear')).trigger('change');
+            $('#i_fk_grado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idgrado')).trigger('change');
+
+            $('#vc_year').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idyear')).trigger('change');
 
             $('#i_estado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estado')).trigger('change');
-
-            $('#i_name').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idname')).trigger('change');
-
-            $('#i_tipo').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idtipo')).trigger('change');
-
-            $('#i_number').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnumber')).trigger('change');
 
             $('#create-asignado').modal('show');
             
@@ -190,29 +179,27 @@
             var sendAjax = function () {
                 var dataRequest = function () {
                     var route, type;
-                    route = '{{ route('crear_vincular_matricula') }}';
+                    route = '{{ route('crear_grupo') }}';
                     type = 'POST';
                    
                     var data = new FormData();
                     data.append('_method', 'PUT')
-                    data.append("i_pk_id", $('#id').val());
-                    data.append("i_usuario", $('#i_usuario').val());
-                    data.append("i_grados", $('#i_grados').val());
-                    data.append("i_year", $('#i_year').val());
-                    data.append("vc_codigo_matricula", $('#vc_codigo_matricula').val());
+                    data.append("i_pk_id", $('#i_pk_id').val());
+                    data.append("vc_grupo", $('#vc_grupo').val());
+                    data.append("vc_descripcion", $('#vc_descripcion').val());
+                    data.append("i_fk_grado", $('#i_fk_grado').val());
+                    data.append("vc_year", $('#vc_year').val());
                     data.append("i_estado", $('#i_estado').val());
-                    data.append("i_name", $('#i_name').val());
-                    data.append("i_tipo", $('#i_tipo').val());
-                    data.append("i_number", $('#i_number').val());
                     
                     $('#btn_cancel_create').attr('disabled', 'disabled');
                     $('#btn_create').attr('disabled', 'disabled');
                     var table = $('#modulo-table');
                     var modal = 'edit-school';
-                    var tableRoute = "{{ route('table_vinculacion_matricula') }}";
+                    var tableRoute = "{{ route('table_grupos') }}";
                     $('.progress').show();
                     ajaxRequest.init(route, type, data, modal, validateForm, table, tableRoute, true);
                 }
+                
                 return {
                     init: function () {
                         dataRequest();
@@ -225,7 +212,7 @@
        //Create a record
         $('#btn_create').unbind('click').click(function (e) {
             e.preventDefault();
-            
+
             var validateForm = $('#form-create-relacion');
             FormValidationMd.init(validateForm, validateRules, false, false);
             
@@ -234,22 +221,20 @@
                 $('#btn_cancel_create').attr('disabled', 'disabled');
                 $('#btn_create').attr('disabled', 'disabled');
                 var route, type;
-                route = '{{ route('crear_vincular_matricula') }}';
+                route = '{{ route('crear_grupo') }}';
                 type = 'POST';
                 var data = new FormData();
 
                 data.append("i_pk_id", $('#i_pk_id').val());
-                data.append("i_usuario", $('#i_usuario').val());
-                data.append("i_grados", $('#i_grados').val());
-                data.append("i_year", $('#i_year').val());
+                data.append("vc_grupo", $('#vc_grupo').val());
+                data.append("vc_descripcion", $('#vc_descripcion').val());
+                data.append("i_fk_grado", $('#i_fk_grado').val());
+                data.append("vc_year", $('#vc_year').val());
                 data.append("i_estado", $('#i_estado').val());
-                data.append("i_name", $('#i_name').val());
-                data.append("i_tipo", $('#i_tipo').val());
-                data.append("i_number", $('#i_number').val());
 
                 var form = $('#form-create-relacion');
                 var table = $('#modulo-table');
-                var tableRoute = "{{ route('table_vinculacion_matricula') }}";
+                var tableRoute = "{{ route('table_grupos') }}";
                 ajaxRequest.init(route, type, data, modal, form, table, tableRoute, true);
                 $('#btn_cancel_create').removeAttr("disabled");
                 $('#btn_create').removeAttr("disabled");
