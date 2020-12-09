@@ -8,6 +8,11 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@inicio',
         'as' => 'index_matricula'
     ]);
+
+    Route::get('/index2/{id}', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@inicio_consulta',
+        'as' => 'index_matricula_consulta'
+    ]);
     
     Route::get('/vincular-matricula', [
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@vincularMatricula',

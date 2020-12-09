@@ -144,7 +144,7 @@
                                                                         <span class="badge badge-default" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                         @if ($registro->i_estado == 2)
-                                                                            <span class="badge badge-default" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
+                                                                            <span class="badge badge-primary" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
                                                                         @endif
                                                                         @if ($registro->i_estado == 3)
                                                                             <span class="badge badge-warning" id="label_{{ $registro['i_pk_id'] }}">-{{ Estado::toString($registro->i_estado) }}</span>
@@ -165,8 +165,8 @@
                                                             </div>
                                                         </td> 
                                                         <td class="text-center">
-                                                            <a role="button" id="div_formulario_observador" style="" href="{{ route('index_matricula',[$registro->vc_codigo_matricula]) }}" class="btn green btn-s" target="_blank">
-                                                                <i class="fa fa-book"></i> 
+                                                            <a role="button" id="div_formulario_observador" style="" href="{{ route('index_matricula_consulta',[$registro->vc_codigo_matricula]) }}" class="btn green btn-s" target="_blank">
+                                                                <i class="fa fa-eye"></i> 
                                                             </a>
                                                         </td>
                                                                                                                                                                             

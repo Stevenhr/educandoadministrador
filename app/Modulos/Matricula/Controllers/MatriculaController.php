@@ -63,6 +63,43 @@ class MatriculaController  extends Controller {
             'capacidades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CAPACIDADES),
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'situacion_academica'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_SITUACION_ACADEMICA),
+            'revision'=>false,
+            
+        ];
+
+        return view('material.sections.matricula.index',$data);
+    }
+
+
+    public function inicio_consulta($cod_metricula2)
+    {
+        $cod_metricula =1;
+        if($cod_metricula2 && $cod_metricula2!=1)        
+        $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
+
+
+        $id =Auth::id();
+        $data = [
+            'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
+            'matricula'=>($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null,
+            'matriculaDatos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula):null,
+            'matriculaDatosAcademicos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAcademica($cod_metricula,['grados']):null,
+            'matriculaDatosAdicional'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]):null,
+            'matriculaDatosDocumentos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($cod_metricula,[]):null,
+            'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
+            'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
+            'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),
+            'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
+            'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
+            'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
+            'departamentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_DEPARTAMENTO),
+            'tipo_sangre'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_SANGRE),
+            'tipo_institucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
+            'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
+            'capacidades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CAPACIDADES),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'situacion_academica'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_SITUACION_ACADEMICA),
+            'revision'=>true,
             
         ];
 

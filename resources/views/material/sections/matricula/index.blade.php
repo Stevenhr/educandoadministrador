@@ -33,7 +33,9 @@
     <div class="col-xs-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MATRICULAS ADQUIRIDAS'])
         <div class="row">
+            @if(!$revision)
             @include('material.sections.matricula.form.misMatriculas')
+            @endif
         </div>
         @endcomponent
     </div>
@@ -43,10 +45,11 @@
     <div class="col-xs-12">
         @php
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
+         //dd( $revision);
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
-        @if($matricula['i_estado']==Estado::PENDIENTE)
+        @if($matricula['i_estado']==Estado::PENDIENTE  || $revision )
         <div class="row" >
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
