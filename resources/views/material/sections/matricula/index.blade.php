@@ -143,7 +143,7 @@
                                     {!! Form::open(['role' => 'form', 'id' => 'form-enviar-matricula', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
                                         @php 
                                         $activar ="disabled";
-                                        if($matriculaDatosDocumentos && $matriculaDatos && $matriculaDatosAdicional) 
+                                        if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional) 
                                             $activar="";
 
                                         @endphp
