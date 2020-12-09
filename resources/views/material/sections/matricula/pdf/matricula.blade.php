@@ -382,9 +382,9 @@ use App\Modulos\Configuracion\Configuracion;
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Departamento expulsión</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->departamento_expu->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{(isset($data->matriculaDatos->departamento_expu))?$data->matriculaDatos->departamento_expu->vc_parametro_detalle:'N.A'}}</td>
               <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Municipio expulsión</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->municipio_expu->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{(isset($data->matriculaDatos->municipio_expu))?$data->matriculaDatos->municipio_expu->vc_parametro_detalle:'N.A'}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
