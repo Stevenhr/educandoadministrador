@@ -473,15 +473,19 @@ use App\Modulos\Configuracion\Configuracion;
             <tr>
               <td  Colspan="3" style="width: 20%; height: 20pt;">Limitaciones</td>
               <td  Colspan="3" style="width: 20%; height: 20pt;">
+                @if($datosComple['limitaciones'])
                 @foreach($datosComple['limitaciones'] as $limit)
                   {{$limit}},
                 @endforeach
+                @endif
               </td>
               <td  Colspan="3" style="width: 20%; height: 20pt;">Capacidades</td>
               <td  Colspan="3" style="width: 20%; height: 20pt;">
+                @if($datosComple['capacidades'])
                 @foreach($datosComple['capacidades'] as $limit)
                   {{$limit}},
                 @endforeach
+                @endif
               </td>
             </tr>
 
