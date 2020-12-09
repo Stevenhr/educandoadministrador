@@ -32,16 +32,18 @@ class Estado
 
     const PENDIENTE = 1; 
     const REVISION = 2;
-    const DEVUELTO_CANCELADO = 3;
-    const APROBADO = 4;
+    const DEVUELTO = 3;
+    const CANCELADO = 4;
+    const APROBADO = 5;
 
     public static function getArrayForSelect()
     {
         return [
           self::PENDIENTE   =>  self::toString(self::PENDIENTE),
-          self::APROBADO    =>  self::toString(self::APROBADO),
+          self::REVISION    =>  self::toString(self::REVISION),
           self::DEVUELTO    =>  self::toString(self::DEVUELTO),
           self::CANCELADO   =>  self::toString(self::CANCELADO),
+          self::APROBADO    =>  self::toString(self::APROBADO),
         ];
     }
 

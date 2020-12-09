@@ -49,7 +49,7 @@
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
-        @if($matricula['i_estado']==Estado::PENDIENTE  || $revision )
+        @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision )
         <div class="row" >
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
