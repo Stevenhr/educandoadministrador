@@ -752,6 +752,9 @@ jQuery(document).ready(function () {
                 
         });
 
+        $(document).on('keyup', '.mayuscula', function() {
+            $(this).val($(this).val().toUpperCase());
+        });    
 
 });
 </script>
