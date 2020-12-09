@@ -23,7 +23,7 @@ $edit=0;
  <div class="row">
      <div class="col-md-3 " >
          <div class="form-group form-md-line-input has-info ">
-             {!!Form::select('i_fk_tipo_documento',$tipoDocumentos, ($matriculaDatos)?$matriculaDatos->i_fk_tipo_documento:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Indique el tipo de documento'])!!}                                
+             {!!Form::select('i_fk_tipo_documento',$tipoDocumentos, ($matriculaDatos)?$matriculaDatos->i_fk_tipo_documento:null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'Indique el tipo de documento'])!!}                                
              <label for="i_fk_tipo_documento">Tipo de documento (*)</label>
              <span class="help-block  @if ($errors->has('i_fk_tipo_documento')) help-block-error @endif">@if ($errors->has('i_fk_tipo_documento')) {{ $errors->first('i_fk_tipo_documento')}}  @endif</span>
          </div>                                   
