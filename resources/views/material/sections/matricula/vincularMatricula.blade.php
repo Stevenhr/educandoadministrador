@@ -48,7 +48,7 @@
 
                                 {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año','data-live-search'=>'true']) !!} 
 
-                                {!! Field::text('i_name', null ,[ 'class'=>'form-control','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
+                                {!! Field::text('i_name', null ,[ 'class'=>'form-control mayuscula','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_tipo', $tipoDocumentos ,[ 'class'=>'form-control pmd-select2','id' => 'i_tipo','label' => 'Tipo de Documento','data-live-search'=>'true']) !!} 
 
@@ -261,6 +261,9 @@
             }
         });
    
+        $(document).on('keyup', '.mayuscula', function() {
+            $(this).val($(this).val().toUpperCase());
+        });
     });
 </script>
 @endpush
