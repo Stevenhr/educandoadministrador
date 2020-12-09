@@ -201,7 +201,7 @@ class MatriculaController  extends Controller {
             $matriculaDatosAdicional=($matricula)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($id,[]):null;
             $matriculaDatosDocumentos=($matricula)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($id,[]):null;
         
-            if($matriculaDatosDocumentos && $matriculaDatos && $matriculaDatosAdicional) 
+            if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional) 
             return response()->json(array('status' => 'ok'));
             else
             return response()->json(array('status' => 'error'));
