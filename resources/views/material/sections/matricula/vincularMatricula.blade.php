@@ -29,7 +29,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Vinculación de matrícula', 'color' => 'purple'])
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Acudiente','Tipo de Documento','Numero de documento','Numero de celular', 'Grado','Año','Codigo Matricula', 'Estado','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
+                @slot('columns', ['Id Matricula', 'Acudiente','Tipo de Documento','Numero de documento','Numero de celular', 'Grado','Año','Codigo Matricula', 'Estado','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
