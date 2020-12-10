@@ -83,4 +83,13 @@ class GruposAcademicosController extends Controller
         }
     }
 
+    public function indexGruposEstudiantes()
+    {
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+        ];
+        return view("material.sections.grupos-academicos.index",$data);
+    }
+
 }
