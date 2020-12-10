@@ -133,7 +133,7 @@
                                                         <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
                                                         <td>{{$registro->usuarioAccion->fullname}}</td>  
                                                         <td>{!!($registro->matriculaDatos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
-                                                        <td>{!!(count($registro->$matriculaDatosAcademicos)>0)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
+                                                        <td>{!!(count($registro->matriculaDatosAcademicos)>0)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td>{!!($registro->matriculaDatosAdicionales)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td>{!!($registro->matriculaDatosDocumentos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td class="text-center">
