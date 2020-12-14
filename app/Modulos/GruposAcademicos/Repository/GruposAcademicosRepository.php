@@ -24,7 +24,15 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
     }
 	public function obtener($id, $relaciones = []){}
 	public function eliminar($id){}
-	public function obtenerTodo($relaciones = []){}
+	public function obtenerTodo($relaciones = []){
+
+		$gruposAcademicos = GrupoAcademico::with($relaciones)
+					    	->whereIn('i_fk_grado',$array)
+						    ->where('i_estado','>=',1)
+							->get();
+		return $gruposAcademicos;
+		
+	}
     public function dataTable($relaciones = []){}
 
     public function procesar($modulo, $request){

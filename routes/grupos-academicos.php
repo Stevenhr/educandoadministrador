@@ -15,4 +15,10 @@ Route::group(['middleware' => 'auth'], function(){
         'uses' => $controller.'GruposAcademicosController@crearGrupoAcademico',
         'as' => 'crear_grupo'
     ]);
+
+    Route::get('/vinculacion_grupos', [
+        'uses' => $controller.'GruposAcademicosController@indexGruposEstudiantes',
+        'as' => 'vinculacion_grupos'
+    ]);
+
 }); 
