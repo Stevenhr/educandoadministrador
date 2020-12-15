@@ -51,7 +51,7 @@
         
         @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision )
         <div class="row" >
-          @if($matricula['tx_observacion']!= "")
+          @if($matricula['tx_observacion']!= "" && !empty($matricula['tx_observacion']))
             <div class="col-xs-12">
                 <div class="alert alert-block alert-warning fade in">
                     <h4 class="alert-heading">OBSERVACIONES:</h4>
