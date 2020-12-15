@@ -133,9 +133,9 @@ class Configuracion
 
     static function array_estados_filtros(){
         $estados_aprobacion   = [
-                                    '2'=>'REVISION',
+                                    '1'=>'Pendiente',
+                                    '2'=>'Revisión',
                                     '5'=>'Aprobado',
-                                    '3'=>'Devuelto',
                                     '4'=>'Cancelado',
                                 ];
         return $estados_aprobacion;

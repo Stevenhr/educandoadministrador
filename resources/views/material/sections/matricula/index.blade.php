@@ -45,12 +45,22 @@
     <div class="col-xs-12">
         @php
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
-         //dd( $revision);
+         //dd($matricula['tx_observacion']);
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
         @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision )
         <div class="row" >
+          @if($matricula['tx_observacion']!= "")
+            <div class="col-xs-12">
+                <div class="alert alert-block alert-warning fade in">
+                    <h4 class="alert-heading">OBSERVACIONES:</h4>
+                    <li>{{$matricula['tx_observacion']}}</li>
+                </div>
+                <br>
+            </div>
+          @enDif
+
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
                 <p>Se habilita el registro del alumno con registro de matricula numero: {{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} <b>Siga los siguientes pasos: </b></p>
