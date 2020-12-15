@@ -133,7 +133,6 @@ class Configuracion
 
     static function array_estados_filtros(){
         $estados_aprobacion   = [
-                                    '1'=>'Pendiente',
                                     '2'=>'Revisión',
                                     '5'=>'Aprobado',
                                     '4'=>'Cancelado',

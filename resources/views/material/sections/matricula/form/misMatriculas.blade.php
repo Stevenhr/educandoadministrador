@@ -19,14 +19,14 @@
                                     <span class="label label-sm label-primary "> <i class="fa fa-cog"></i> Matricula En Revisión </span>&nbsp;&nbsp;&nbsp;&nbsp;
                                     @elseif($matricula['i_estado']==3)
                                     <span class="label label-sm label-danger "> <i class="fa fa-cog"></i> Matricula Devuelta o Cancelada </span>&nbsp;&nbsp;&nbsp;&nbsp;
-                                    @elseif($matricula['i_estado']==4)
+                                    @elseif($matricula['i_estado']==5)
                                     <span class="label label-sm label-success "> <i class="fa fa-cog"></i> Matricula Aprobada </span>&nbsp;&nbsp;&nbsp;&nbsp;
                                     @endif
 
                                     @if($matricula['tx_observacion']!= "" && !empty($matricula['tx_observacion']))
                                     <span class="label label-sm label-warning "> <i class="fa fa-cog"></i> Con observaciones </span>&nbsp;&nbsp;&nbsp;&nbsp;
                                     @endif
-                                    
+
                                     </div>
                                 </div>
                             </div>
