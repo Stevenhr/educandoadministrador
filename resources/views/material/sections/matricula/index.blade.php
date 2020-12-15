@@ -59,7 +59,7 @@
                 </div>
                 <br>
             </div>
-          @enDif
+          @endif
 
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
@@ -185,7 +185,7 @@
                 <br><br>
             </div>
         </div>
-        @elseif($matricula['i_estado']==Estado::DEVUELTO_CANCELADO)
+        @elseif($matricula['i_estado']==Estado::CANCELADO )
         <div class="row" >
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
