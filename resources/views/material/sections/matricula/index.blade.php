@@ -49,7 +49,7 @@
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
-        @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision )
+        @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision  || $matricula['i_estado']==Estado::REVISION)
         <div class="row" >
           @if($matricula['tx_observacion']!= "" && !empty($matricula['tx_observacion']))
             <div class="col-xs-12">
@@ -177,14 +177,7 @@
                 @include('material.sections.matricula.form.informacionAprobado')
             </div>
             @endif
-        @elseif($matricula['i_estado']==Estado::REVISION)
-        <div class="row" >
-            <div class="col-xs-12">
-                <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
-                <h3><p>Se encuentra <b class="text-primary">en revisión</b> por parte de la institución: </b></p></h3>
-                <br><br>
-            </div>
-        </div>
+     
         @elseif($matricula['i_estado']==Estado::CANCELADO )
         <div class="row" >
             <div class="col-xs-12">
