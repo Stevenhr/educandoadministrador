@@ -212,7 +212,7 @@
                     $('#btn_cancel_create').attr('disabled', 'disabled');
                     $('#btn_create').attr('disabled', 'disabled');
                     var table = $('#modulo-table');
-                    var modal = 'edit-school';
+                    var modal = 'create-asignado';
                     var tableRoute = "{{ route('table_vinculacion_matricula') }}";
                     $('.progress').show();
                     ajaxRequest.init(route, type, data, modal, validateForm, table, tableRoute, true);

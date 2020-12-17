@@ -163,6 +163,7 @@ class MatriculaController  extends Controller {
                     'message'   => 'Datos actualizados correctamente.',
                 ], 200);
             } else {
+                
                 return response()->json([
                     'title'     => 'Lo sentimos',
                     'message'   => 'No se pudo completar tu solicitud.',

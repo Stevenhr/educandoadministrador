@@ -42,7 +42,7 @@ class MatriculaRepository implements MatriculaInterface
 	public function actualizar($request, $id)
 	{
         $modulo = Matricula::find($request['i_pk_id']);
-
+	
 		return $this->procesar($modulo, $request);
 	}
 
@@ -109,21 +109,27 @@ class MatriculaRepository implements MatriculaInterface
 	public function crearVinculacion($data)
 	{
 		$modulo = new Matricula;
+		//dd($modulo);
 		return $this->procesarVinculacion($modulo, $data);
 	}
 
 	public function actualizarVinculacion($request, $id)
 	{
-		$modulo = Matricula::find($request['i_pk_id']);
+		$modulo = Matricula::with('matriculaDatos')->find($request['i_pk_id']);
+		//dd($modulo->matriculaDatos);
 		return $this->procesarVinculacion($modulo, $request);
 	}
 
 	private function procesarVinculacion($modulo, $request)
 	{
-		
-		if($request['i_estado']==2){
-			$modulo->delete();
-			return $modulo;
+		if($modulo->matriculaDatos == NULL){
+
+			if($request['i_estado']==2){
+				$modulo->delete();
+				return $modulo;
+			}
+		}else{
+			return false;
 		}
 
 		$modulo->i_fk_id_user = $request['i_usuario'];
