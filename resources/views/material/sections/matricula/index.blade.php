@@ -62,7 +62,7 @@
           @endif
 
             <div class="col-xs-12">
-                <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
+                <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b><br> <b><p>GRADO {{$matricula->grados->vc_parametro_detalle}}</p></b></h3>
                 <p>Se habilita el registro del alumno con registro de matricula numero: {{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} <b>Siga los siguientes pasos: </b></p>
                 <br><br>
             </div>
@@ -181,7 +181,7 @@
         @elseif($matricula['i_estado']==Estado::CANCELADO )
         <div class="row" >
             <div class="col-xs-4">
-                <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b></h3>
+                <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b><br> <b><p>GRADO {{$matricula->grados->vc_parametro_detalle}}</p></b></h3>
                 <h3><p>Se encuentra <b class="text-danger">devuelto o cancelado</b> por parte de la institución: </b></p></h3>
                 <br><br>
             </div>
