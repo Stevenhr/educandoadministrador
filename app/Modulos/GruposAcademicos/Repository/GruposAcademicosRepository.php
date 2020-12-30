@@ -83,5 +83,29 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 
+	public function obtenerGrupo($request, $relaciones = []){
+
+		//dd($request->all());
+		$data = GrupoAcademico::with($relaciones)
+			->where('i_fk_grado',$request->val_grado)
+			->where('vc_year',$request->val_vigencia)
+			->where('i_estado','>=',1)
+			->get();
+		
+        $select = [];
+        if ( !empty( $data ) ) {
+            
+            foreach ($data as $registro) {
+				$select[] = [
+						'id'    => $registro->i_pk_id,
+						'text'  => $registro->vc_grupo
+					];	
+					
+			}
+			$result = array_unique($select, SORT_REGULAR);
+		}
+        return $result;
+	}
+
 
 }

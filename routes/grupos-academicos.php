@@ -21,4 +21,9 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'vinculacion_grupos'
     ]);
 
+    Route::post('service/obtener-grupos', [
+        'uses' => $controller.'GruposAcademicosController@obtener_grupos',
+        'as' =>   'obtener_grupos'
+    ]);
+
 }); 

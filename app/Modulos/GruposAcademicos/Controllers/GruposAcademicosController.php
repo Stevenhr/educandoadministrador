@@ -88,11 +88,17 @@ class GruposAcademicosController extends Controller
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'grupos'=> $this->gruposAcademicosRepository->obtenerTodo(),
+            //'grupos'=> $this->gruposAcademicosRepository->obtenerTodo(),
             'actividades' => null
         ];
 
         return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
+    }
+
+    public function obtener_grupos(Request $request)
+    {
+        $grupos = $this->gruposAcademicosRepository->obtenerGrupo($request);
+        return $grupos;
     }
 
 }

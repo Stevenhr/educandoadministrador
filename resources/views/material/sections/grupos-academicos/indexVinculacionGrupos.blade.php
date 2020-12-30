@@ -32,7 +32,7 @@
         
 
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Asignar Estudiante - Grupo'])
-
+            <div class="content" id="main_registro" class="row" data-url="service" ></div>
             <div class="row">
                 <div class="content" id="main" class="row" data-url="{{ url('/') }}" ></div>
                 <div class="col-md-6 col-md-offset-3">
@@ -51,15 +51,25 @@
 
                                     <div class="col-md-12 form-group form-md-line-input has-success">
                                         <div class="input-icon">
-                                            <label for="form_control_1">Grado:</label>
-                                            {!!Form::select('i_grados',$grados, ['label' => '1. Tipo de usuarios asignados'],['class'=>'form-control','data-live-search'=>'true','title'=>'Indique el grado','data-size'=>'8', 'id'=>'i_grados'])!!}  
+                                            <label class="mdb-main-label">Grado:</label>
+                                            {!!Form::select('i_grados',$grados, [ 'required'], [
+                                                'id' => 'i_grados',
+                                                'class'=>'form-control selectpicker',
+                                                'data-live-search'=>'true',
+                                                'title'=>'Seleccione Grado',
+                                                ])!!}  
                                         </div>
                                     </div>
 
                                     <div class="col-md-12 form-group form-md-line-input has-success">
                                         <div class="input-icon">
-                                            <label for="form_control_1">Grupo:</label>
-                                            {!!Form::select('i_grupos',$grupos, ['label' => '1. Tipo de usuarios asignados'],['class'=>'form-control','data-live-search'=>'true','title'=>'Indique el grupo','data-size'=>'8', 'id'=>'i_grupos'])!!}  
+                                            <label class="mdb-main-label">Grupo:</label>
+                                                {!!Form::select('i_grupos',  []   , [ 'required'], [
+                                                'id' => 'i_grupos',
+                                                'class'=>'form-control selectpicker',
+                                                'data-live-search'=>'true',
+                                                'title'=>'Seleccione Grupo',
+                                                ])!!}
                                         </div>
                                     </div>
 
@@ -200,6 +210,8 @@
 @push('functions')
 <script>
     jQuery(document).ready(function () {
+        var URL = $('#main_registro').data('url');
+
         @if (session('message'))
             swal({
                 title: "{{ session('title') }}",
@@ -209,6 +221,32 @@
                 type: "{{ session('type') }}",
             });
         @endif
+        
+        $("#i_grados").change(function()
+        {
+            var val_grado    = $('#i_grados').val();
+            var val_vigencia = $('#i_year').val();
+          
+          var data = {
+            'val_grado'    : val_grado,
+            'val_vigencia' : val_vigencia
+          }
+
+          $.post(
+            URL+"/obtener-grupos",
+            data
+          ).then(function(data) {
+             options = [];
+              
+              $.each(data, function(indice, valor) {     
+                    options+= "<option value='" +valor.id+"' >" + valor.text + "</option>";
+              }); 
+
+              $("#i_grupos").html(options);
+              //$(".selectpicker").selectpicker('refresh');   
+          });            
+        });
+
     });
 </script>
 @endpush
