@@ -152,7 +152,7 @@ class MatriculaController  extends Controller {
                 return response()->json([
                     'title'     => 'Lo sentimos',
                     'message'   => 'No se pudo completar tu solicitud.',
-                ], 422);
+                ], 200);
             }
         }else{
             //dd($request->all());
@@ -167,7 +167,7 @@ class MatriculaController  extends Controller {
                 return response()->json([
                     'title'     => 'Lo sentimos',
                     'message'   => 'No se pudo completar tu solicitud.',
-                ], 422);
+                ], 200);
             }
         }
     }
