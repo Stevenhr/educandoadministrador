@@ -29,7 +29,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de grupos', 'color' => 'purple'])
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Grupo','Descripción','Grado','Vigencia','Estado','Acciones'])
+                @slot('columns', ['#', 'Grupo','Descripción','Grado','Vigencia','Director de Curso','Estado','Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -49,6 +49,8 @@
                                 {!! Field::select('i_fk_grado', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_fk_grado','label' => 'Grado','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('vc_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'vc_year','label' => 'Vigencia','data-live-search'=>'true']) !!}  
+
+                                {!! Field::select('i_fk_id_user', $directores ,[ 'class'=>'form-control pmd-select2','id' => 'i_fk_id_user','label' => 'Director de Curso','data-live-search'=>'true']) !!}  
 
                                 {!! Field::select('i_estado', [0 => 'Inactivo', 1 => 'Activo', 2 => 'Eliminar'],['label' => 'Estado', 'id' => 'i_estado']) !!}
 
@@ -119,6 +121,7 @@
             'vc_descripcion':  {  required: true },
             'i_fk_grado':    {  required: true },
             'vc_year':  {  required: true },
+            'i_fk_id_user':  {  required: true },
             'i_estado':  {  required: true }
         };
         var validateMessage = {};
@@ -134,6 +137,7 @@
             {data: 'vc_descripcion', name: 'vc_descripcion'},
             {data: 'i_fk_grado', name: 'i_fk_grado'},
             {data: 'vc_year', name: 'vc_year'},
+            {data: 'i_fk_id_user', name: 'i_fk_id_user'},
             {data: 'i_estado', name: 'i_estado'},
             {
                 data: 'link',
@@ -171,6 +175,8 @@
 
             $('#vc_year').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idyear')).trigger('change');
 
+            $('#i_fk_id_user').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('iduser')).trigger('change');
+
             $('#i_estado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estado')).trigger('change');
 
             $('#create-asignado').modal('show');
@@ -189,6 +195,7 @@
                     data.append("vc_descripcion", $('#vc_descripcion').val());
                     data.append("i_fk_grado", $('#i_fk_grado').val());
                     data.append("vc_year", $('#vc_year').val());
+                    data.append("i_fk_id_user", $('#i_fk_id_user').val());
                     data.append("i_estado", $('#i_estado').val());
                     
                     $('#btn_cancel_create').attr('disabled', 'disabled');
@@ -230,6 +237,7 @@
                 data.append("vc_descripcion", $('#vc_descripcion').val());
                 data.append("i_fk_grado", $('#i_fk_grado').val());
                 data.append("vc_year", $('#vc_year').val());
+                data.append("i_fk_id_user", $('#i_fk_id_user').val());
                 data.append("i_estado", $('#i_estado').val());
 
                 var form = $('#form-create-relacion');

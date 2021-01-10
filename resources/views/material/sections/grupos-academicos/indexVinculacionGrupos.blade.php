@@ -37,7 +37,7 @@
                 <div class="content" id="main" class="row" data-url="{{ url('/') }}" ></div>
                 <div class="col-md-6 col-md-offset-3">
               
-                        {{ Form::open(['class' => 'horizontal-form', 'novalidate' => 'novalidate', 'id' => 'tipo_actividad', 'method' => 'POST' , 'url' => route('tipo.actividad.show') ]) }}
+                        {{ Form::open(['class' => 'horizontal-form', 'novalidate' => 'novalidate', 'id' => 'tipo_actividad', 'method' => 'POST' , 'url' => route('estudiantes.show') ]) }}
 
                             <div class="form-body">
 
@@ -89,7 +89,7 @@
 
 
 
-        @if($actividades!=null)
+        @if($estudiantes!=null)
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Resultados búsqueda'])
                <div class="row">
                    

@@ -26,4 +26,9 @@ Route::group(['middleware' => 'auth'], function(){
         'as' =>   'obtener_grupos'
     ]);
 
+    Route::post('/store-tipo-actividad', [
+        'as' => 'estudiantes.show',
+        'uses' => $controller.'GruposAcademicosController@show'
+    ]);
+
 }); 

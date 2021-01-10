@@ -17,7 +17,8 @@ class GrupoAcademico extends Model
         'vc_descripcion',
         'i_fk_grado',
         'vc_year', 
-        'i_estado'
+        'i_estado',
+        'i_fk_id_user'
     ];
     public $timestamps = true;
 
