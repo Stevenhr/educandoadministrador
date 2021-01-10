@@ -48,16 +48,16 @@ class GruposAcademicosController extends Controller
     public function store(Request $request){}
 
     public function show(Request $request){
-        dd($request->all());
-        
-        $grados = $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS);
-        $years = $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR);
-        $estudiantes = User::where('vc_estado',1)
-                            ->where('i_fk_area',1293)
-                            ->get()
-                            ->pluck('full_name','id');
-    
-        return view('material.sections.grupos-academicos.indexVinculacionGrupos',compact('grados','years','estudiantes'));
+        //dd($request->all());
+        $estudiantes = $this->usuarioRepository->obtenerUsers(Configuracion::ESTUDIANTE);
+        dd($estudiantes);
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'estudiantes'=>$this->usuarioRepository->obtenerUsers(Configuracion::ESTUDIANTE),
+        ];
+      
+        return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
 
     }
 
@@ -107,11 +107,13 @@ class GruposAcademicosController extends Controller
     public function indexGruposEstudiantes()
     {
         
-        $grados = $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS);
-        $years = $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR);
-        $estudiantes = null;
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'estudiantes'=>null,
+        ];
     
-        return view('material.sections.grupos-academicos.indexVinculacionGrupos',compact('grados','years','estudiantes'));
+        return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
         
     }
 

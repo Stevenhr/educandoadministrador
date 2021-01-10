@@ -88,7 +88,6 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
 	public function obtenerGrupo($request, $relaciones = []){
 
-		//dd($request->all());
 		$data = GrupoAcademico::with($relaciones)
 			->where('i_fk_grado',$request->val_grado)
 			->where('vc_year',$request->val_vigencia)
