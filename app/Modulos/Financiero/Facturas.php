@@ -1,0 +1,30 @@
+<?php
+
+namespace App\Modulos\Financiero;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use App\Modulos\Matricula\Matricula;
+
+class Facturas extends Model
+{
+    use SoftDeletes;
+    protected $table = 'tbl_finan_facturas';
+    protected $primaryKey= 'i_pk_id';
+    protected $dates = ['deleted_at'];
+    protected $fillable = [
+        'i_fk_id_matricula', 'tt_fecha','tt_fecha_registro','i_valor','i_usuario', 'i_fk_id_tipo'
+    ];
+    public $timestamps = true;
+
+
+    public function matricula()
+    {
+      return $this->belongsTo(config(Matricula::class, 'i_fk_id_matricula', 'i_pk_id');
+    }
+    public function tipo()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
+    }
+
+}

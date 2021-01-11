@@ -1,0 +1,39 @@
+<?php
+
+Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
+{
+   
+    Route::get('/gestion-de-conceptos', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@inicio',
+        'as' => 'conceptos_gasto'
+    ]);
+    Route::put('/save/{id}', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@actualizar',
+        'as' => 'save_concepto_gasto'
+    ]);
+    Route::post('/create', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@crear',
+        'as' => 'create_concepto_gasto'
+    ]);
+
+    Route::post('/obtenerTabla', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@data',
+        'as' => 'obtener_tabla'
+    ]);
+    Route::get('/obtenerTabla', [
+         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@data',
+        'as' => 'obtener_tabla'
+    ]);
+    Route::get('/obtenerGestionConceptos/{id}', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@editar',
+        'as' => 'obtenergestionconceptos'
+    ]);
+
+    Route::get('/eliminarGestionConceptos/{id}', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@eliminar',
+        'as' => 'eliminargestionconceptos'
+    ]);
+
+
+});
+ 
