@@ -11,6 +11,8 @@ use educando\usuario\Repository\UsuarioInterface;
 use educando\usuario;
 use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
+use educando\usuario\User;
+use App\Modulos\Configuracion\Configuracion;
 
 class GruposAcademicosController extends Controller
 {
@@ -27,10 +29,17 @@ class GruposAcademicosController extends Controller
 
     public function index()
     {
+        $directores = User::where('vc_estado',1)
+            ->where('i_fk_area',1293)
+            ->get()
+            ->pluck('full_name','id');
+
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'directores'=>$this->usuarioRepository->obtenerUsers(Configuracion::DIRECTOR),
         ];
+        
         return view("material.sections.grupos-academicos.index",$data);
     }
 
@@ -38,7 +47,19 @@ class GruposAcademicosController extends Controller
 
     public function store(Request $request){}
 
-    public function show($id){}
+    public function show(Request $request){
+        //dd($request->all());
+        $estudiantes = $this->usuarioRepository->obtenerUsers(Configuracion::ESTUDIANTE);
+        dd($estudiantes);
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'estudiantes'=>$this->usuarioRepository->obtenerUsers(Configuracion::ESTUDIANTE),
+        ];
+      
+        return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
+
+    }
 
     public function edit($id){}
 
@@ -85,14 +106,15 @@ class GruposAcademicosController extends Controller
 
     public function indexGruposEstudiantes()
     {
+        
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            //'grupos'=> $this->gruposAcademicosRepository->obtenerTodo(),
-            'actividades' => null
+            'estudiantes'=>null,
         ];
-
+    
         return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
+        
     }
 
     public function obtener_grupos(Request $request)

@@ -8,11 +8,12 @@ use App\Modulos\GruposAcademicos\GrupoAcademico;
 use educando\usuario\ParametroDetalles;
 use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
+use educando\usuario\User;
 
 class GruposAcademicosRepository implements GruposAcademicosInterface{
 
  	public function crear($data){
-
+		
         $modulo = new GrupoAcademico;
         return $this->procesar($modulo, $data);
         
@@ -47,6 +48,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 		$modulo->i_fk_grado = $request['i_fk_grado'];
 		$modulo->vc_year = $request['vc_year'];
 		$modulo->i_estado = $request['i_estado'];
+		$modulo->i_fk_id_user = $request['i_fk_id_user'];
 		$modulo->save();
 
         return $modulo;
@@ -65,7 +67,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 		
 			foreach ($gruposAcademicos as $key => $grupoAcademico) {
                
-                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idyear="'.$grupoAcademico->vc_year.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idyear="'.$grupoAcademico->vc_year.'" data-iduser="'.$grupoAcademico->i_fk_id_user.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
                 
                 $table[] = [
 					'i_pk_id' => $grupoAcademico->i_pk_id,
@@ -73,11 +75,12 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 					'vc_descripcion' => $grupoAcademico->vc_descripcion,
 					'i_fk_grado' => ParametroDetalles::find($grupoAcademico->i_fk_grado)->vc_parametro_detalle,
 					'vc_year' => ParametroDetalles::find($grupoAcademico->vc_year)->vc_parametro_detalle,
-                    'i_estado' => Configuracion::estado($grupoAcademico->i_estado),
+					'i_estado' => Configuracion::estado($grupoAcademico->i_estado),
+					'i_fk_id_user' => $grupoAcademico->i_fk_id_user ? User::find($grupoAcademico->i_fk_id_user)->fullname:'No registra',
 					'link' => $actions
 				];
 			}
-			
+		
 			$actions = null;
         
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
@@ -85,7 +88,6 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
 	public function obtenerGrupo($request, $relaciones = []){
 
-		//dd($request->all());
 		$data = GrupoAcademico::with($relaciones)
 			->where('i_fk_grado',$request->val_grado)
 			->where('vc_year',$request->val_vigencia)

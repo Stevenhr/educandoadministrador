@@ -15,6 +15,8 @@ class Configuracion
     const GENERO = 5;
     const AREA = 6;
     const ACUDIENTE = 2472;
+    const DIRECTOR = 2480;
+    const ESTUDIANTE = 1293;
 
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;
