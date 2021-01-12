@@ -33,6 +33,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@eliminar',
         'as' => 'eliminargestionconceptos'
     ]);
+    Route::get('/informe-presupuestal', [
+        'uses' => '\App\Modulos\Financiero\Controllers\InformePresupuestalController@inicio',
+        'as' => 'informe_presupuestal'
+    ]);
 
 
 });

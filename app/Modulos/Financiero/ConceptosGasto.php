@@ -4,7 +4,7 @@ namespace App\Modulos\Financiero;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use App\Modulos\Financiero\ConceptosFacturas;
 class ConceptosGasto extends Model
 {
     use SoftDeletes;
@@ -27,5 +27,10 @@ class ConceptosGasto extends Model
     public function vigencia()
     {
          return $this->belongsTo(config('modelos.parametroDetalles'), 'i_vigencia', 'i_pk_id');
+    }
+
+    public function conceptofactura()
+    {
+        return $this->hasMany(ConceptosFacturas::class, 'i_fk_id_concepto', 'i_pk_id');
     }
 }

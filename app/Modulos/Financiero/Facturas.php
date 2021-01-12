@@ -5,7 +5,7 @@ namespace App\Modulos\Financiero;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modulos\Matricula\Matricula;
-
+use App\Modulos\Financiero\ConceptosFacturas;
 class Facturas extends Model
 {
     use SoftDeletes;
@@ -20,11 +20,15 @@ class Facturas extends Model
 
     public function matricula()
     {
-      return $this->belongsTo(config(Matricula::class, 'i_fk_id_matricula', 'i_pk_id');
+      return $this->belongsTo(config(Matricula::class, 'i_fk_id_matricula', 'i_pk_id'));
     }
     public function tipo()
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
+    }
+     public function conceptofactura()
+    {
+        return $this->hasMany(ConceptosFacturas::class, 'i_pk_id', 'i_fk_id_factura');
     }
 
 }
