@@ -13,18 +13,21 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
 use educando\usuario\User;
 use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Matricula\Repository\MatriculaInterface;
 
 class GruposAcademicosController extends Controller
 {
     protected $parametroRepository;
     protected $gruposAcademicosRepository;
+    protected $matriculaRepository;
 
     public function __construct(
-        ParametroInterface $parametroRepository, GruposAcademicosInterface $gruposAcademicosRepository, UsuarioInterface $usuarioRepository, ParametroDetalleRepository $configuracion){
+        ParametroInterface $parametroRepository, GruposAcademicosInterface $gruposAcademicosRepository, UsuarioInterface $usuarioRepository, ParametroDetalleRepository $configuracion, MatriculaInterface $matriculaRepository){
         $this->parametroRepository = $parametroRepository;
         $this->usuarioRepository = $usuarioRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
         $this->parametrosRepository=$configuracion;
+        $this->matriculaRepository=$matriculaRepository;
     }
 
     public function index()
@@ -48,9 +51,9 @@ class GruposAcademicosController extends Controller
     public function store(Request $request){}
 
     public function show(Request $request){
-        //dd($request->all());
-        $estudiantes = $this->usuarioRepository->obtenerUsers(Configuracion::ESTUDIANTE);
-        dd($estudiantes);
+    
+        $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados']);
+        
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
