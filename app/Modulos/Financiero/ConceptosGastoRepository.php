@@ -81,11 +81,12 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         //dd($request);
         
 
-         if($request['vc_concepto'] === '0'){
+        /* if($request['vc_concepto'] === '0'){
             $request['vc_concepto']='Matricula';
         }else{
            $request['vc_concepto']='Mensualidad'; 
-        }
+        }*/
+        $request['i_valor']=intval($request['i_valor']);
         $request['i_dias_descuento']=intval($request['i_dias_descuento'])+1;
         $request['i_descuento']=intval($request['i_descuento'])+1;
         $request['i_estado']=(isset($request['i_estado']) ? 1 : 0);
@@ -109,17 +110,7 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         }
 
        
-       /* $conceptosGasto->vc_concepto = $request['vc_concepto'];
-        $conceptosGasto->i_fk_id_tipo = $request['i_fk_id_tipo'];
-        $conceptosGasto->i_valor = $request['i_valor'];
-        $conceptosGasto->i_descuento = 0;
-        $conceptosGasto->i_valor_descuento = $request['i_valor_descuento'];
-        $conceptosGasto->i_dias_descuento = intval($request['i_dias_descuento'])+1;
-        $conceptosGasto->i_vigencia = $request['i_vigencia'];
-        $conceptosGasto->i_fk_id_user= $request['i_fk_id_user'];
-        $conceptosGasto->i_estado = (isset($request['i_estado']) ? 1 : 0);
-         dd($conceptosGasto);
-        $conceptosGasto->save();*/
+
 
         return $conceptosGasto;
 	}

@@ -253,6 +253,19 @@ $(document).ready(function() {
             ajaxRequest.init(route, type, data, modal, form, table, tableRoute, true);
         }
     });
+     $("#i_descuento").change(function () {
+            var value = $(this).val();
+            
+            var suma= Number(value)+ 1;
+            var value2 =$("#i_valor").val();
+            var porcentaje=suma/100; 
+            var valor_parcial=value2*porcentaje;
+            var valor_descuento=value2-valor_parcial;
+            var label = 'El valor con '+suma+'%'+' de descuento es: $ '+valor_descuento;
+            $( "#label" ).text(label); 
+            
+            
+        });
 });
 
 </script>

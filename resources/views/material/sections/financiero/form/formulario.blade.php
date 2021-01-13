@@ -12,21 +12,25 @@
                      
                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Concepto</label>
+                            
+                             <div class="input-icon">
+                                <label for="form_control_1">Concepto</label>
+                            {!!Form::text('vc_concepto', null,[
+                                'class'=>'form-control',
+                                'id'=>'vc_concepto', 
+                                 'required'=>'true', 
+                                'placeholder'=>'Escriba el concepto'])!!}
+                                <span class="help-block"></span> 
+                                <i class="fa fa-file-text-o"></i>
+                        </div>
+    
 
-                            {!!Form::select('vc_concepto',$conceptos_pago,null,[
-                                'class'=>'selectpicker form-control',
-                                'data-live-search'=>'true',
-                                'id'=>'vc_concepto',                                
-                                'data-live-search'=>'true',
-                                'required'=>'true',
-                                'placeholder'=>'Seleccione el concepto'])!!}
                         </div>
                     </div>
 
                      <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Parametro</label>
+                            <label for="form_control_1">Tipos</label>
 
                             {!!Form::select('i_fk_id_tipo',$parametro,null,[
                                 'class'=>'selectpicker form-control',
@@ -34,7 +38,7 @@
                                 'id'=>'i_fk_id_tipo',                                
                                 'data-live-search'=>'true',
                                 'required'=>'true',
-                                'placeholder'=>'Seleccione el parametro'])!!}
+                                'placeholder'=>'Seleccione el tipo'])!!}
                         </div>
                     </div>
                     <div class="col-md-4 form-group form-md-line-input has-success">   
@@ -68,6 +72,8 @@
                                 'required'=>'true',
                                 'placeholder'=>'Seleccione el porcentaje'])!!}
                         </div>
+                        <label id="label" name="label" value=""></label>
+                        <div></div>
                     </div>
 
         
@@ -117,6 +123,7 @@
                     @endif  
 
                 </div>
+                
                
                 <div class="row">
                     

@@ -25,8 +25,6 @@ class ConceptosGastoController extends Controller
         $parametro=Parametro::where('vc_parametro','Tipos de Concepto gasto')->with('detalles')->first();
         $vigencia=Parametro::where('vc_parametro','Vigencia')->with('detalles')->first();
         $id_usuario=auth()->user()->id;
-        
-        $conceptos_pago=['Matricula','Mensualidad'];
         $dias=['1','2','3','4','5','6','7','8','9','10'];
         $descuento=['1%','2%','3%','4%','5%','6%','7%','8%','9%','10%'];
 
@@ -34,7 +32,6 @@ class ConceptosGastoController extends Controller
             'conceptos'=>$conceptos,
             'parametro'=>$parametro->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
             'vigencia' => $vigencia->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
-            'conceptos_pago'=>$conceptos_pago,
             'dias'=>$dias,
             'usuario'=>$id_usuario,
             'descuento'=>$descuento
@@ -101,17 +98,8 @@ class ConceptosGastoController extends Controller
         $parametro=Parametro::where('vc_parametro','Tipos de Concepto gasto')->with('detalles')->first();
         $vigencia=Parametro::where('vc_parametro','Vigencia')->with('detalles')->first();
 
-        $conceptos_pago=['Matricula','Mensualidad'];
         $dias=['1','2','3','4','5','6','7','8','9','10'];
         $descuento=['1%','2%','3%','4%','5%','6%','7%','8%','9%','10%'];
-        
-
-        if($concepto->vc_concepto==='Matricula'){
-            $concepto->vc_concepto='0';
-
-        }else{
-            $concepto->vc_concepto='1';
-        }
         $concepto->i_dias_descuento=$concepto->i_dias_descuento-1;
         $concepto->i_descuento=$concepto->i_descuento-1;
         $id_usuario=auth()->user()->id;
@@ -121,7 +109,6 @@ class ConceptosGastoController extends Controller
             'conceptos'=>$conceptos,
             'parametro'=>$parametro->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
             'vigencia' => $vigencia->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
-            'conceptos_pago'=>$conceptos_pago,
             'dias'=>$dias,
             'usuario'=>$id_usuario,
             'descuento'=>$descuento
