@@ -17,6 +17,7 @@ class Configuracion
     const ACUDIENTE = 2472;
     const DIRECTOR = 2480;
     const ESTUDIANTE = 1293;
+    const APROBADOMATRICULA = 5;
 
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;

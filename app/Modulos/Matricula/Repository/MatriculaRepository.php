@@ -265,4 +265,20 @@ class MatriculaRepository implements MatriculaInterface
 		return $modulo;
 	}
 
+	public function obtenerEstudianteMatricula($vigencia, $grado, $relaciones = [])
+	{
+
+		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+
+		$data = Matricula::where('vc_grado',$grado)
+				->where('vc_year',$vigencia)
+				->where('i_estado', $aprobacionMatricula)
+				->get();
+		
+		if (count($relaciones))
+            $data->load($relaciones);
+
+		return $data;
+	}
+
 }
