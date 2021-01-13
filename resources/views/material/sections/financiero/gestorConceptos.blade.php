@@ -88,8 +88,9 @@
                         <span class="caption-subject bold uppercase"> Consulta de conceptos</span>
                     </div>
                 </div>
-                <div class="portlet-body form">  
-                    <table id="tbl_actividades" class="table table-striped table-bordered" style="width:100%">
+                <div class="portlet-body form"> 
+                 @if($conceptos->count()) 
+                 <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
                                 <th>id</th>
@@ -163,7 +164,11 @@
                                 <th>Eliminar</th>
                             </tr>
                         </tfoot>
-                    </table>  
+                    </table>
+                 @else
+                 <h6>Lo sentimos no existen registros que mostrar</h6>
+                 @endif
+                      
                 </div>
                 
             </div>
@@ -223,36 +228,10 @@ $(document).ready(function() {
             type: "{{ session('type') }}",
         });
     @endif  
-    $('#tbl_actividades').DataTable();
+    $('#tbl_gestor').DataTable();
    
     
-    //Create a record
-    $('#btn_create').unbind('click').click(function (e) {
-
-        e.preventDefault();
-
-
-        var validateForm = $('#form-create-modulo');
-        FormValidationMd.init(validateForm, validateRules, false, false);
-
-        if(validateForm.valid()) {
-            $('.progress').show();
-            $('#btn_cancel_create').attr('disabled', 'disabled');
-            $('#btn_create').attr('disabled', 'disabled');
-            var route, type;
-            route = '{{ route('create_modulo') }}';
-            type = 'POST';
-            var data = new FormData();
-            data.append("vc_nombre", $('#create_nombre').val());
-            data.append("vc_redireccion", $('#create_direccion').val());
-            data.append("vc_estado", $('#create_estado_select').val());
-
-            var form = $('#form-create-modulo');
-            var table = $('#modulo-table');
-            var tableRoute = "{{ route('table_school') }}";
-            ajaxRequest.init(route, type, data, modal, form, table, tableRoute, true);
-        }
-    });
+ 
      $("#i_descuento").change(function () {
             var value = $(this).val();
             

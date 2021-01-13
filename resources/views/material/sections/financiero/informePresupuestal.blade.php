@@ -68,18 +68,18 @@
         </div>
     </div>
      <div class="portlet-body form"> 
-       
-        {{--<ul class="nav nav-tabs">
-                    @if($matriculas->count())
-                    @foreach($matriculas as $matricula)
-                    <li >
-                        <a href="{{$matricula->i_pk_id}}" data-toggle="tab" style="background: lightgray;"> <b> {{$matricula->vc_nombre_estudiante}}</b></a>
-                    </li>
-                   @endforeach 
-                   @endif
+       @if($matriculas->count())
+       @foreach($matriculas as $matricula)
+
+
+        <ul class="nav nav-tabs">
                   
+                    <li >
+                        <a href="{{$matricula->i_pk_id}}" data-toggle="tab" style="background: lightgray;"> <b> {{isset($matricula->vc_nombre_estudiante) ? 'Matricula # '.$matricula->i_pk_id.' asignada a estudiante : '.$matricula->vc_nombre_estudiante : 'Matricula # '.$matricula->i_pk_id.' sin estudiante asignado'  }}</b></a>
+                    </li>
+                
                    
-        </ul>--}}
+        </ul>
 
             <div class="tab-pane" id="portlet_tab2">
             <div class="portlet light">
@@ -90,7 +90,7 @@
                     </div>
                 </div>
                 <div class="portlet-body form">  
-                    <table id="tbl_actividades" class="table table-striped table-bordered" style="width:100%">
+                    <table id="tbl_conceptos" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
                                 
@@ -104,23 +104,24 @@
                             @php
                        
                             @endphp
-                            @if($conceptosGasto->count())
-                            @foreach($conceptosGasto as $concepto)
+                            @if($matricula->conceptofactura->count())
+                            @foreach($matricula->conceptofactura as $concepto)
 
 
                             <tr>
-                                <td>{{$concepto->vc_concepto}}</td>
-                                <td>{{$concepto->i_valor_descuento}}</td>
+                                <td>{{$concepto->conceptoGasto->vc_concepto}}</td>
+                                <td>{{$concepto->conceptoGasto->i_valor_descuento}}</td>
                                 {{--<td>{{$concepto->i_estado}}</td>--}}
                                 <td> 
-                                    @if($concepto->i_estado === 'Pagado')
+                                    @if($concepto->conceptoGasto->i_estado === 'Pagado')
                                      <span class="label label-success">Pagado</span>
                                 
                                 @else
                                 <span class="label label-danger">Pendiente</span>
                                 @endif
                                  </td>
-                                <td>{{isset($concepto->conceptofactura)? $concepto->conceptofactura->first()->i_fk_id_factura : 'Sin factura'}}</td>
+                                <td>{{--{{isset($concepto->conceptofactura)? $concepto->conceptofactura->first()->i_fk_id_factura : 'Sin factura'}}--}}{{$concepto->i_fk_id_factura}}
+                                </td>
                            
                           
                             </tr>
@@ -143,9 +144,9 @@
                         </tfoot>
                     </table>  
                 </div>
-                <h6>Valor Total :{{$valor_total}}</h6>
-               <h6>Valor Pagado :{{$valor_Pagado}}</h6>
-               <h6>Valor Pendiente :{{$valor_Pendiente}}</h6>  
+                <h6>Valor Total : ${{isset($matricula->valor_total) ?  $matricula->valor_total : '0' }}</h6>
+               <h6>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  $matricula->valor_Pagado : '0'}}</h6>
+               <h6>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  $matricula->valor_Pendiente : '0'}}</h6>  
             </div>
         </div>
           <div class="tab-pane" id="portlet_tab2">
@@ -157,7 +158,7 @@
                     </div>
                 </div>
                 <div class="portlet-body form">  
-                    <table id="tbl_actividades" class="table table-striped table-bordered" style="width:100%">
+                    <table id="tbl_facturas" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
                                 
@@ -172,8 +173,8 @@
                             @php
                             
                             @endphp
-                            @if($facturas->count())
-                            @foreach($facturas as $factura)
+                            @if($matricula->facturas->count())
+                            @foreach($matricula->facturas as $factura)
 
 
                             <tr>
@@ -182,12 +183,13 @@
                                 <td>{{$factura->tt_fecha}}</td>
                                 <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
 
-                               
+                                <td>
                                 @if($factura->i_estado === 1)
-                                <td><span class="label label-success">Ok</span><td>
+                                <span class="label label-success">Ok</span>
                                 @else
-                                <td><span class="label label-danger">No Aprobado</span><td>
+                                <span class="label label-danger">No Aprobado</span>
                                 @endif
+                               </td>
                                 {{--<td>
                                     @include('material.sections.perfiles.form.borrar')
                                  </td>--}}
@@ -214,10 +216,17 @@
                         </tfoot>
                     </table>  
                 </div>
-                <h6>Valor Pagado :{{$valor_total_factura}}</h6>
+                <h6>Valor Pagado : ${{isset($matricula->valor_total_factura) ? $matricula->valor_total_factura : '0'}} </h6>
             </div>
         </div>
+       @endforeach
 
+      
+
+       @else
+       <h6>Lo sentimos no exiten informes para este usuario puesto que no cuenta con matriculas</h6>
+       @endif()
+        
   
 
      </div>
@@ -275,36 +284,12 @@ $(document).ready(function() {
             type: "{{ session('type') }}",
         });
     @endif  
-    $('#tbl_actividades').DataTable();
+    $('#tbl_conceptos').DataTable();
+    $('#tbl_facturas').DataTable();
+   
    
     
-    //Create a record
-    $('#btn_create').unbind('click').click(function (e) {
 
-        e.preventDefault();
-
-
-        var validateForm = $('#form-create-modulo');
-        FormValidationMd.init(validateForm, validateRules, false, false);
-
-        if(validateForm.valid()) {
-            $('.progress').show();
-            $('#btn_cancel_create').attr('disabled', 'disabled');
-            $('#btn_create').attr('disabled', 'disabled');
-            var route, type;
-            route = '{{ route('create_modulo') }}';
-            type = 'POST';
-            var data = new FormData();
-            data.append("vc_nombre", $('#create_nombre').val());
-            data.append("vc_redireccion", $('#create_direccion').val());
-            data.append("vc_estado", $('#create_estado_select').val());
-
-            var form = $('#form-create-modulo');
-            var table = $('#modulo-table');
-            var tableRoute = "{{ route('table_school') }}";
-            ajaxRequest.init(route, type, data, modal, form, table, tableRoute, true);
-        }
-    });
 });
 
 </script>

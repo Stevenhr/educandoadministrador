@@ -28,7 +28,8 @@ class Facturas extends Model
     }
      public function conceptofactura()
     {
-        return $this->hasMany(ConceptosFacturas::class, 'i_pk_id', 'i_fk_id_factura');
+        return $this->hasMany(ConceptosFacturas::class, 'i_fk_id_factura', 'i_pk_id');
     }
+
 
 }

@@ -21,7 +21,9 @@ class ConceptosGastoController extends Controller
 
 	public function inicio()
     {
-        $conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
+        $id_usuario=auth()->user()->id;
+        //$conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
+        $conceptos = ConceptosGasto::where('i_fk_id_user',$id_usuario)->with(['tipo', 'vigencia'])->get();
         $parametro=Parametro::where('vc_parametro','Tipos de Concepto gasto')->with('detalles')->first();
         $vigencia=Parametro::where('vc_parametro','Vigencia')->with('detalles')->first();
         $id_usuario=auth()->user()->id;

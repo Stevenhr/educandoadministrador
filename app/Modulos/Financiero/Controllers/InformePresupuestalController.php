@@ -8,52 +8,53 @@ use App\Modulos\Matricula\Matricula;
 use App\Modulos\Financiero\ConceptosFacturas;
 use App\Modulos\Financiero\ConceptosGasto;
 use App\Modulos\Financiero\Facturas;
-
+use Illuminate\Support\Arr;
 class InformePresupuestalController extends Controller
 {
     public function inicio()
     {
     	$id_usuario=auth()->user()->id;
-    	$facturas=Facturas::where('i_usuario',$id_usuario)->with('tipo')->get();
-    	$conceptosGasto=ConceptosGasto::where('i_fk_id_user',$id_usuario)->with('conceptofactura')->get();
 
-    	//dd($facturas);
-    	//dd($id_usuario);
-    	//dd($conceptosGasto->first()->conceptofactura->first()->i_fk_id_factura);
-    	$valor_Pagado=0;
-    	$valor_Pendiente=0;
-    	$valor_total=0;
-    	$valor_total_factura=0;
     	$matriculas =Matricula::where('i_fk_id_user',$id_usuario)->get();
-    	foreach ($conceptosGasto as $concepto) {
-    		if($concepto->i_valor_descuento === 0){
-    			$concepto->i_valor_descuento = $concepto->i_valor;
-    		}
-    		if($concepto->i_estado === 1){
-    			$concepto->i_estado ='Pagado';
-    			$valor_Pagado=$valor_Pagado+$concepto->i_valor_descuento;
 
-    		}else if($concepto->i_estado === 0){
-    			$concepto->i_estado ='Pendiente';
-    			$valor_Pendiente=$valor_Pendiente+$concepto->i_valor_descuento;
-    		}
-    	}
-    	$valor_total=$valor_Pagado+$valor_Pendiente;
-    	foreach($facturas as $factura){
-    		$valor_total_factura=$valor_total_factura+$factura->i_valor;
 
-    	}
-    	//dd($valor_total);
+        foreach ($matriculas as $key => $matricula) {
+
+            $coleccion=collect([]);
+            $union = collect([]);
+            $matricula->facturas=Facturas::where('i_fk_id_matricula',$matricula->i_pk_id)->with('tipo' , 'conceptofactura')->get();
+            foreach ($matricula->facturas as $key => $factura) {
+          
+                $matricula->valor_total_factura= $matricula->valor_total_factura+$factura->i_valor; 
+                $matricula->conceptofactura=ConceptosFacturas::where('i_fk_id_factura', $factura->i_pk_id)->with('conceptoGasto')->get();
+    
+                foreach ($matricula->conceptofactura as $key => $concepto) {
+                     $union=$coleccion->push($concepto);
+                     $union->all();
+                       
+                    if($concepto->conceptoGasto->i_valor_descuento === 0){
+                        $concepto->conceptoGasto->i_valor_descuento = $concepto->conceptoGasto->i_valor;
+                      }
+                if($concepto->conceptoGasto->i_estado === 1){
+                    $concepto->conceptoGasto->i_estado ='Pagado';
+                    $matricula->valor_Pagado=$matricula->valor_Pagado+$concepto->conceptoGasto->i_valor_descuento;
+
+                }else if($concepto->conceptoGasto->i_estado === 0){
+                    $concepto->conceptoGasto->i_estado ='Pendiente';
+                    $matricula->valor_Pendiente=$matricula->valor_Pendiente+$concepto->conceptoGasto->i_valor_descuento;
+                }
+
+                $matricula->valor_total=$matricula->valor_Pagado+$matricula->valor_Pendiente;
+                }
+
+            }
+            $matricula->conceptofactura=$union;
+        }
+        
     	$data=[
     		'matriculas'=>$matriculas,
-    		'conceptosGasto'=>$conceptosGasto,
-    		'facturas'=>$facturas,
-    		'valor_Pagado'=>$valor_Pagado,
-    		'valor_Pendiente'=>$valor_Pendiente,
-    		'valor_total'=>$valor_total,
-    		'valor_total_factura'=>$valor_total_factura
     	];
-    	//dd($matriculas);
+
         return view('material.sections.financiero.informePresupuestal' , $data);
     }
 }

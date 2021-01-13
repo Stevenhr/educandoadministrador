@@ -4,6 +4,7 @@ namespace App\Modulos\Financiero;
 
 use App\Modulos\Financiero\ConceptosGasto;
 use App\Modulos\Financiero\ConceptosGastoInterface;
+use App\Modulos\Financiero\ConceptosFacturas;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
@@ -62,8 +63,14 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 	public function eliminar($id)
 	{
         $conceptosGasto = ConceptosGasto::find($id);
-
+        $conceptosFactura=ConceptosFacturas::where('i_fk_id_concepto',$id)->get();
+        if($conceptosFactura->count()){
+            foreach ($conceptosFactura as $key => $value) {
+                $value->delete();
+            }
+        }
 		return $conceptosGasto->delete();
+        ;
 	}
 
 	public function obtenerTodo(array $relaciones = [])
