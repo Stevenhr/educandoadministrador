@@ -10,6 +10,8 @@ use App\Modulos\Financiero\ConceptosGastoInterface;
 use App\Modulos\Financiero\ConceptosGasto;
 use educando\usuario\ParametroDetalles;
 use educando\usuario\Parametro;
+use Yajra\DataTables\DataTables;
+use App\Modulos\Financiero\ConceptosFacturas;
 class ConceptosGastoController extends Controller
 {
     protected $conceptoRepository;
@@ -46,7 +48,8 @@ class ConceptosGastoController extends Controller
 
     public function data(Request $request)
     {
-         return $this->conceptoRepository->dataTable();
+       
+        return $this->conceptoRepository->obtenerTabla($request);
     }
 
     public function actualizar(Request $request, $id)
@@ -87,8 +90,6 @@ class ConceptosGastoController extends Controller
                 'type'=>'error'
             ];
 
-    
-
 
             return redirect('/financiero/gestion-de-conceptos')->with($mensajes)->withInput();
         }
@@ -121,32 +122,22 @@ class ConceptosGastoController extends Controller
     }
     public function eliminar($id){
 
-        if ($this->conceptoRepository->eliminar($id)) {
-            $mensajes = [
-                'message'=>'Datos eliminados correctamente.',
-                'title'=>'¡Bien hecho!',
-                'type'=>'success'
-            ];
-
-            return redirect('/financiero/gestion-de-conceptos')->with($mensajes);
-         
+         $conceptosFactura=ConceptosFacturas::where('i_fk_id_concepto',$id)->get();
+        if($conceptosFactura->count()){
+          return response()->json(["mensaje" => "Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el"], 200);
+        }else{
+            if ($this->conceptoRepository->eliminar($id)) {
+            return response()->json(["mensaje" => "Datos eliminados correctamente "], 200);
             
-        } else {
+             } else {
            
-            $mensajes = [
-                'message'=>'No se pudo completar tu solicitud.',
-                'title'=>'Lo sentimos',
-                'type'=>'error'
-            ];
 
+              return response()->json(["mensaje" => "Ocurrio un problema al eliminar los datos "], 200);
 
-
-            return redirect('/financiero/gestion-de-conceptos')->with($mensajes)->withInput();
+           
+             }
         }
 
-        
-
-     
     }
        
     

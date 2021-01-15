@@ -18,11 +18,7 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
 
     Route::post('/obtenerTabla', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@data',
-        'as' => 'obtener_tabla'
-    ]);
-    Route::get('/obtenerTabla', [
-         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@data',
-        'as' => 'obtener_tabla'
+        'as' => 'obtener_tabla_conceptos'
     ]);
     Route::get('/obtenerGestionConceptos/{id}', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@editar',

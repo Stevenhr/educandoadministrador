@@ -21,26 +21,6 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 
     public function dataTable(array $relaciones=[])
     {
-
-            foreach (ConceptosGasto::cursor() as $concepto) {
-                $actions = '<a href="javascript:;" data-id="'.$concepto->i_pk_id.'" data-concepto="'.$concepto->vc_concepto.'
-                " data-tipo="'.$concepto->i_fk_id_tipo .'" data-valor="'.$concepto->i_valor.'" data-descuento="'.$concepto->i_descuento.'" data-dias="'.$concepto->i_dias_descuento .'" data-vigencia="'.$concepto->i_vigencia.'" data-estado="'.$concepto->i_estado.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>'.'" data-to="false" class="btn btn-simple btn-warning btn-icon delete"><i class="icon-trash"></i></a>';
-                $table[] = [
-                    'i_pk_id'           => $concepto->i_pk_id,
-                    'vc_concepto'         => $concepto->vc_modulo,
-                    'i_fk_id_tipo'    => $concepto->vc_redireccion,
-                    'i_valor'         => $concepto->vc_imagen,
-                    'i_descuento'         => $concepto->vc_imagen,
-                    'i_valor_descuento'         => $concepto->vc_imagen,
-                    'i_dias_descuento'         => $concepto->vc_imagen,
-                    'i_vigencia'         => $concepto->vc_imagen,
-                    'i_estado'         => Configuracion::estado($modulo->i_estado),
-                    'link'              => $actions
-                ];
-                $actions = null;
-            }
-
-        return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 
 	public function actualizar(array $request, $id)
@@ -63,14 +43,8 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 	public function eliminar($id)
 	{
         $conceptosGasto = ConceptosGasto::find($id);
-        $conceptosFactura=ConceptosFacturas::where('i_fk_id_concepto',$id)->get();
-        if($conceptosFactura->count()){
-            foreach ($conceptosFactura as $key => $value) {
-                $value->delete();
-            }
-        }
 		return $conceptosGasto->delete();
-        ;
+        
 	}
 
 	public function obtenerTodo(array $relaciones = [])
@@ -85,14 +59,7 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 
 	private function procesar($conceptosGasto, $request)
 	{
-        //dd($request);
-        
-
-        /* if($request['vc_concepto'] === '0'){
-            $request['vc_concepto']='Matricula';
-        }else{
-           $request['vc_concepto']='Mensualidad'; 
-        }*/
+    
         $request['i_valor']=intval($request['i_valor']);
         $request['i_dias_descuento']=intval($request['i_dias_descuento'])+1;
         $request['i_descuento']=intval($request['i_descuento'])+1;
@@ -102,11 +69,9 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
              $request['i_valor_descuento']=intval($request['i_valor_descuento']);
          
         }
-       // dd( $request['i_valor_descuento']);
         if($request['i_pk_id'] === '0'){
 
              $enviar=collect($request)->except(['i_pk_id','_token'])->toArray();
-             //dd($enviar);
            $conceptosGasto= ConceptosGasto::Create($enviar);
 
 
@@ -116,9 +81,58 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
           
         }
 
-       
-
-
         return $conceptosGasto;
 	}
+    public function obtenerTabla($request){
+
+         $conceptos = ConceptosGasto::where('i_fk_id_user',$request->i_fk_id_user)->with(['tipo', 'vigencia'])->get();
+
+        return Datatables::of($conceptos->sortBy('i_pk_id'))
+            ->addColumn('i_pk_id', function ($row) {
+                return $row->i_pk_id;
+            })
+            ->addColumn('vc_concepto', function ($row) {
+                return $row->vc_concepto;
+            })
+            ->addColumn('vc_parametro_detalle', function ($row) {
+                return isset($row->vigencia) ? $row->vigencia->vc_parametro_detalle : '';
+            })
+            ->addColumn('i_valor', function ($row) {
+                return $row->i_valor;
+            })
+            ->addColumn('i_descuento', function ($row) {
+                return $row->i_descuento.'%';
+            })
+            ->addColumn('i_valor_descuento', function ($row) {
+                return $row->i_valor_descuento;
+            })
+            ->addColumn('i_dias_descuento', function ($row) {
+                return $row->i_dias_descuento;
+            })
+            ->addColumn('vc_parametro_detalle_2', function ($row) {
+                return isset($row->vigencia) ? $row->vigencia->vc_parametro_detalle : '';
+            })
+            ->addColumn('editar', function ($row) {
+                $acciones = '
+                 <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/financiero/obtenerGestionConceptos/'.$row->i_pk_id) .'"></a>';
+                return $acciones;
+            })
+            ->addColumn('eliminar', function ($row) {
+                $acciones = '
+                <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_concepto" ></a>';
+                return $acciones;
+            })
+             ->addColumn('i_estado', function ($row) {
+                $estado='';
+                if($row->i_estado === 1){
+                     $estado='<span class="label label-success">Activo</span>';
+                   
+
+                }else{
+                   $estado='<span class="label label-danger">Inactivo</span>'; 
+
+                }
+                return $estado;
+            })->rawColumns(['i_estado','editar', 'eliminar'])->make(true);
+    }
 }

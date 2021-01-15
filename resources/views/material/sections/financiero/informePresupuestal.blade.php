@@ -60,7 +60,7 @@
 @section('page-title', 'Informe presupuestal educativo')
 
 @section('content')
-
+<div class="col-xs-12">
 <div class="portlet light " id="main" data-url="{{URL::to('/')}}">
      <div class="portlet-title">
         <div class="caption font-red-sunglo">
@@ -232,6 +232,8 @@
      </div>
 
 </div>
+</div>
+
         
 
 

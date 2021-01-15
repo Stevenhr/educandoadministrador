@@ -11,6 +11,9 @@
 
 <!-- Toaster Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
 
 <!-- Select picker -->
     <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
@@ -60,8 +63,8 @@
 @section('page-title', 'Gestión de Conceptos o costos educativos')
 
 @section('content')
-
-<div class="portlet light " id="main" data-url="{{URL::to('/')}}">
+<div class="col-xs-12">
+    <div class="portlet light " id="main" data-url="{{URL::to('/')}}">
      <div class="portlet-title">
         <div class="caption font-red-sunglo">
             <span class="caption-subject bold uppercase"> Gestión de Conceptos</span>
@@ -90,81 +93,8 @@
                 </div>
                 <div class="portlet-body form"> 
                  @if($conceptos->count()) 
-                 <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
-                        <thead>
-                            <tr>
-                                <th>id</th>
-                                <th>Concepto</th>
-                                <th>Tipo</th>
-                                <th>Valor Total</th>
-                                <th>Porcentaje descuento</th>
-                                <th>Valor con descuento</th>
-                                <th>Dias aplicacion descuento</th>
-                                <th>Vigencia</th>                                
-                                <th>Estado</th>
-                                <th>Editar</th>
-                                <th>Eliminar</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                               // echo '<pre>'.print_r($actividades,true).'</pre>';
-                            @endphp
-                            @if($conceptos->count())
-                            @foreach($conceptos as $concepto)
-
-
-                            <tr>
-                                <td>{{$concepto->i_pk_id}}</td>
-                                <td>{{$concepto->vc_concepto}}</td>
-                                <td>{{isset($concepto->tipo) ? $concepto->tipo->vc_parametro_detalle : ''}}</td>
-                                <td>{{$concepto->i_valor}}</td>
-                                <td>{{$concepto->i_descuento.'%'}}</td>
-                                <td>{{$concepto->i_valor_descuento}}</td>
-                                <td>{{$concepto->i_dias_descuento}}</td>
-                                <td>{{isset($concepto->vigencia) ? $concepto->vigencia->vc_parametro_detalle : ''}}</td>
-                                @if($concepto->i_estado==1)
-                                <td><button class="btn green fa fa-thumbs-up"></button></td>
-                                @else
-                                <td><button class="btn green fa fa-thumbs-down"></button></td>
-                                @endif
-                                <td>
-                                    <a class="edit-modal btn btn-info fa fa-pencil" href="{{ url('/financiero/obtenerGestionConceptos/'.$concepto->i_pk_id) }}"></a>
-                                </td>
-                                <td>
-                                    <a class="delete btn btn-danger fa fa-trash" href="{{ url('/financiero/eliminarGestionConceptos/'.$concepto->i_pk_id) }}"></a>
-                                </td>
-
-                                {{--<td>
-                                    @include('material.sections.perfiles.form.borrar')
-                                 </td>--}}
-                        
-                            </tr>
-
-                            @endforeach
-                            @else
-                            <tr>
-                                <td colspan="8">No existen registros.</td>
-                            </tr>
-                            @endif
-
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                              <th>id</th>
-                                <th>Concepto</th>
-                                <th>Tipo</th>
-                                <th>Valor Total</th>
-                                <th>Porcentaje descuento</th>
-                                <th>Valor con descuento</th>
-                                <th>Dias aplicacion descuento</th>
-                                <th>Vigencia</th>                                
-                                <th>Estado</th>
-                                <th>Editar</th>
-                                <th>Eliminar</th>
-                            </tr>
-                        </tfoot>
-                    </table>
+                 @include('material.sections.financiero.tablaGestorConceptos')
+              
                  @else
                  <h6>Lo sentimos no existen registros que mostrar</h6>
                  @endif
@@ -176,6 +106,9 @@
      </div>
 
 </div>
+</div>
+
+
         
 
 
@@ -194,6 +127,9 @@
 <!-- Modal Scripts -->
     <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+        <!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}"
+            type="text/javascript"></script>
 
 <!-- Validation Scripts -->
     <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
@@ -217,8 +153,66 @@
 <script> 
 var vURL = null;
 $(document).ready(function() {
-    vURL = $('#main').data('url');
+    //vURL = $('#main').data('url');
 
+
+    actualizarTablaGestor();
+
+     function actualizarTablaGestor() {
+                
+            var interventor = $('#i_fk_id_user').val();
+        console.log(interventor);
+                $('#tbl_gestor').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('obtener_tabla_conceptos') }}',
+                        "type": 'POST',
+                        "data": {'i_fk_id_user': interventor}
+                    },
+                    columns: [
+                        {data: 'i_pk_id', name: 'i_pk_id'},
+                        {data: 'vc_concepto', name: 'vc_concepto'},
+                        {data: 'vc_parametro_detalle', name: 'vc_parametro_detalle'},
+                        {data: 'i_valor', name: 'i_valor'},
+                        {data: 'i_descuento', name: 'i_descuento'},
+                        {data: 'i_valor_descuento', name: 'i_valor_descuento'},
+                        {data: 'i_dias_descuento', name: 'i_dias_descuento'},
+                        {data: 'vc_parametro_detalle_2', name: 'vc_parametro_detalle_2'},
+                        {data: 'editar', name: 'editar', orderable: false, searchable: false},
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
+                        {data: 'i_estado', name: 'i_estado'},
+                 
+                        
+                    ],
+                });
+            }
      @if (session('message')) 
         swal({
             title: "{{ session('title') }}",
@@ -228,7 +222,7 @@ $(document).ready(function() {
             type: "{{ session('type') }}",
         });
     @endif  
-    $('#tbl_gestor').DataTable();
+    //$('#tbl_gestor').DataTable();
    
     
  
@@ -245,6 +239,55 @@ $(document).ready(function() {
             
             
         });
+      $('#tbl_gestor').delegate('a[data-target="#eliminar_concepto"]', 'click', function (e) {
+                e.preventDefault();
+                let idEstado = $(this).data('gram');
+                console.log(idEstado);
+                swal({
+                    title: "¿Seguro de eliminar este Concepto?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/financiero/eliminarGestionConceptos') }}"+'/' + idEstado
+                        ).done(function (data) {
+                            //console.log(data.mensaje);
+                            if(data.mensaje === 'Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el'){
+                                actualizarTablaGestor();
+                             toastr.info(data.mensaje);
+
+                            }else{
+
+                                 var id =$("#i_pk_id").val(); 
+                                   if(id === '0'){
+                                     actualizarTablaGestor();
+                                     toastr.info(data.mensaje);
+                                   }else{
+                                   actualizarTablaGestor();            
+                                    toastr.info(data.mensaje);
+                                        function redireccion() {
+                                           location.href="{{ url('/financiero/gestion-de-conceptos')}}";
+                                        }
+
+                                    setInterval(redireccion, 2000);
+                                   }  
+                            }
+                           
+                          
+
+
+                        });
+                    }
+                });
+
+            });
+ 
+
 });
 
 </script>
