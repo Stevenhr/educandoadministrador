@@ -1,0 +1,83 @@
+<?php
+
+namespace App\Modulos\Financiero\Repository;
+
+use App\Modulos\Presupuesto\Fuente\Fuente;
+use App\Modulos\Presupuesto\Fuente\Repository\FacturaInterface;
+use Illuminate\Support\Facades\Cache;
+use App\Modulos\Configuracion\Configuracion;
+use Yajra\DataTables\DataTables;
+
+class FacturaRepository implements FacturaInterface
+{
+	public function __construct(){}
+
+	public function crear($data)
+	{
+		/*$fuente = new Fuente;
+		return $this->procesar($fuente, $data);*/
+	}
+
+    public function dataTable( $relaciones=[])
+    {
+    		/*$table=[];
+            foreach (Fuente::with('plan')->cursor() as $fuente) {
+
+                if(isset($fuente->plan)){
+
+                    $anios = [];
+                    $actual = date('Y');
+                    $inicio=date('Y',strtotime($fuente->plan->d_fecha_inicio));
+                    $fin=date('Y',strtotime($fuente->plan->d_fecha_fin));
+                    $anio = 1;
+                    for($i=$inicio;$i<=$fin;$i++){
+                        $anios[$anio]=$i;
+                        $anio++;
+                    }
+
+                }
+
+                $actions = '<a href="javascript:;" data-id="'.$fuente->i_pk_id.'" data-nombre="'.$fuente->vc_nombre.'" data-estado="'.$fuente->i_estado.'"  data-codigo="'.$fuente->vc_codigo.'" data-valor="'.$fuente->bg_valor.'" data-plan="'.$fuente->i_fk_id_plan_desarrollo.'" data-vigencia="'.$fuente->i_vigencia.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                $table[] = [
+                    'i_pk_id'                   => $fuente->i_pk_id,
+                    'vc_nombre'                 => $fuente->vc_nombre,
+                    'vc_codigo'    		        => $fuente->vc_codigo,
+                    'bg_valor'                  => number_format($fuente->bg_valor,2),
+                    'vc_estado'                 => Configuracion::estado($fuente->i_estado),
+                    'link'                      => $actions,
+                    'i_fk_id_plan_desarrollo'   => (isset($fuente->plan))?$fuente->plan->vc_nombre:'',
+                    'i_vigencia'                => (($fuente->i_vigencia!=0))?$anios[$fuente->i_vigencia]:'',
+                ];
+                $actions = null;
+            }
+
+        return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);*/
+	}
+
+	public function actualizar($data, $id)
+	{
+      
+	}
+
+	public function obtener($id, $relaciones = [])
+	{
+        
+	}
+
+	public function eliminar($id)
+	{
+        
+	}
+
+	public function obtenerTodo($relaciones = [])
+	{
+       
+	}
+
+	private function procesar($fuente, $request)
+	{
+    
+    }
+    
+    
+}
