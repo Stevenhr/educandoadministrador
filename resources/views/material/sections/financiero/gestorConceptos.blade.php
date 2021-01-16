@@ -26,38 +26,6 @@
 
     <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
 
-    <style>
- 
-        .DTTT_button_copy div{
-            z-index: 5000 !important;
-        }
-
-        .DTTT_button_csv div{
-            z-index: 5001 !important;
-        }
-
-        .DTTT_button_xls div{
-            z-index: 5002 !important;
-        }
-
-        .DTTT_button_pdf div{
-            z-index: 5003 !important;
-        }
-
-        .DTTT_button_print div{
-            z-index: 5004 !important;
-        }
-        .portlet.light .dataTables_wrapper .dt-buttons {
-            margin-top: 0px !important;
-            position: relative !important;
-            float: left !important;
-        }
-        .w-320{
-            min-width: 320px;
-        }
-
-    </style>
-
 @endpush
 
 @section('page-title', 'Gestión de Conceptos o costos educativos')
@@ -160,8 +128,7 @@ $(document).ready(function() {
 
      function actualizarTablaGestor() {
                 
-            var interventor = $('#i_fk_id_user').val();
-        console.log(interventor);
+            var usuario = $('#i_fk_id_user').val();
                 $('#tbl_gestor').DataTable({
                     processing: true,
                     serverSide: true,
@@ -194,7 +161,7 @@ $(document).ready(function() {
                     "ajax": {
                         "url": '{{ route('obtener_tabla_conceptos') }}',
                         "type": 'POST',
-                        "data": {'i_fk_id_user': interventor}
+                        "data": {'i_fk_id_user': usuario}
                     },
                     columns: [
                         {data: 'i_pk_id', name: 'i_pk_id'},

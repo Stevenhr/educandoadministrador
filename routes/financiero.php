@@ -33,7 +33,14 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\InformePresupuestalController@inicio',
         'as' => 'informe_presupuestal'
     ]);
-
+    Route::get('/reporte-financiero', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ReporteFinancieroController@inicio',
+        'as' => 'reporte_financiero'
+    ]);
+    Route::post('/busqueda-reporte', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@busqueda',
+        'as' => 'busqueda_reporte'
+    ]);
 
 });
  

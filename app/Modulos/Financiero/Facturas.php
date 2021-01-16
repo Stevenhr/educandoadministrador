@@ -20,7 +20,7 @@ class Facturas extends Model
 
     public function matricula()
     {
-      return $this->belongsTo(config(Matricula::class, 'i_fk_id_matricula', 'i_pk_id'));
+      return $this->belongsTo(Matricula::class, 'i_fk_id_matricula' ,'i_pk_id');
     }
     public function tipo()
     {

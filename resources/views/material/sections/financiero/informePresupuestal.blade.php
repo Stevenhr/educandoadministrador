@@ -23,37 +23,6 @@
 
     <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
 
-    <style>
- 
-        .DTTT_button_copy div{
-            z-index: 5000 !important;
-        }
-
-        .DTTT_button_csv div{
-            z-index: 5001 !important;
-        }
-
-        .DTTT_button_xls div{
-            z-index: 5002 !important;
-        }
-
-        .DTTT_button_pdf div{
-            z-index: 5003 !important;
-        }
-
-        .DTTT_button_print div{
-            z-index: 5004 !important;
-        }
-        .portlet.light .dataTables_wrapper .dt-buttons {
-            margin-top: 0px !important;
-            position: relative !important;
-            float: left !important;
-        }
-        .w-320{
-            min-width: 320px;
-        }
-
-    </style>
 
 @endpush
 
@@ -90,7 +59,7 @@
                     </div>
                 </div>
                 <div class="portlet-body form">  
-                    <table id="tbl_conceptos" class="table table-striped table-bordered" style="width:100%">
+                    <table id="tbl_conceptos{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
                                 
@@ -158,7 +127,7 @@
                     </div>
                 </div>
                 <div class="portlet-body form">  
-                    <table id="tbl_facturas" class="table table-striped table-bordered" style="width:100%">
+                    <table id="tbl_facturas{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
                                 
@@ -275,7 +244,6 @@
 <script> 
 var vURL = null;
 $(document).ready(function() {
-    vURL = $('#main').data('url');
 
      @if (session('message')) 
         swal({
@@ -285,12 +253,22 @@ $(document).ready(function() {
             confirmButtonClass: "btn btn-success",
             type: "{{ session('type') }}",
         });
-    @endif  
-    $('#tbl_conceptos').DataTable();
-    $('#tbl_facturas').DataTable();
-   
-   
-    
+    @endif 
+
+    @if($matriculas->count())
+      @foreach($matriculas as $matricula)
+      @if($matricula->conceptofactura->count())
+       $('#tbl_conceptos'+ {{$matricula->i_pk_id}}).DataTable(); 
+       @endif
+       @if($matricula->facturas->count())
+       $('#tbl_facturas'+ {{$matricula->i_pk_id}}).DataTable(); 
+       @endif
+
+      @endforeach
+
+    @endif
+       //$('#tbl_facturas').DataTable();
+      // $('#tbl_conceptos').DataTable(); 
 
 });
 
