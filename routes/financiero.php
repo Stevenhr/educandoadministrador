@@ -42,5 +42,13 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'busqueda_reporte'
     ]);
 
+    // Gestor de facturación
+    Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){
+        
+        Route::resource('/index', 'FacturaController');
+
+    });
+
+
 });
  
