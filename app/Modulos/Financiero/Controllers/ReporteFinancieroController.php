@@ -9,12 +9,14 @@ use App\Modulos\Financiero\ConceptosFacturas;
 use App\Modulos\Financiero\ConceptosGasto;
 use App\Modulos\Financiero\Facturas;
 use educando\usuario\Parametro;
+use App\Modulos\Configuracion\Configuracion;
+
 class ReporteFinancieroController extends Controller
 {
      public function inicio()
     {
     	//$data = Visitas::whereBetween('dt_fecha', [$request->fecha_inicio, $request->fecha_fin])->where('i_fk_id_interventor',$id);
-    	 $tipoPago=Parametro::where('vc_parametro','Tipo de Pago')->with('detalles')->first();
+    	 $tipoPago=Parametro::with('detalles')->find(Configuracion::TIPO_PAGO);
     	  $facturas=collect([]);
     	 //dd($tipoPago->detalles->pluck('vc_parametro_detalle', 'i_pk_id'));
     	$data=[

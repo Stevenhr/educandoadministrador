@@ -46,6 +46,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){
         
         Route::resource('/index', 'FacturaController');
+        Route::post('servicio/busquedaEstudiante', [
+            'uses' => 'FacturaController@busquedaEstudiante',
+            'as' => 'busquedaEstudiante'
+        ]);
 
     });
 

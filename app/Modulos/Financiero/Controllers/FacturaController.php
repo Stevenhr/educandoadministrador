@@ -7,16 +7,27 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Http\Request;
 use App\Modulos\Financiero\Interfaces\FacturaInterface;
 use App\Modulos\Estado\Estado;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use educando\usuario\Repository\UsuarioInterface;
 
 class FacturaController extends Controller {
 
-	protected $facturaRepository;
+    protected $parametrosRepository;
+    protected $usuarioRepository;
+
+    public function __construct(ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository ){
+        $this->parametrosRepository=$configuracion;
+        $this->usuarioRepository=$usuarioRepository;
+    }  
 
 
 	
 	public function index()
 	{
-	    return view('material.sections.financiero.factura.index');
+        $data = [
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+        ];
+	    return view('material.sections.financiero.factura.index',$data);
 	}
 
 	public function data()
@@ -82,6 +93,25 @@ class FacturaController extends Controller {
     public function show($id)
     {
         //
+    }
+
+    public function busquedaEstudiante(Request $request)
+    {
+        $estudiante = null;
+
+        $estudiante = $this->usuarioRepository->obtenerUsuarioPorCedula($request->i_num_estudiante);
+        
+        $data = [];
+        if($estudiante){
+            $data [] = [
+                'id'=>$estudiante->id,
+                'full_name'=>$estudiante->full_name,
+                'i_cedula'=>$estudiante->i_cedula,
+            ];
+        }
+
+        return $data;
+        
     }
 
 }

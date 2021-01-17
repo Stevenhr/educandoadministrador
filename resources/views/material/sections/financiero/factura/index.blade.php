@@ -31,14 +31,40 @@
 @section('content')
     <div class="content" id="main" class="row" data-url="servicio" ></div>
     <div class="col-xs-12">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'BUSCADOR ESTUDIANTE'])
+        <div class="row">
+            @include('material.sections.financiero.form.buscador')
+        </div>
+        @endcomponent
+    </div>
+
+
+    <div class="col-xs-12" id="div-gestor-factura" style="display:none">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'GESTOR FACTURACIÓN'])
         <div class="row">
-          
+            @include('material.sections.financiero.form.Gestor-factura')
         </div>
         @endcomponent
     </div>
    
+        {{-- Modal visualizador busqueda--}}
 
+        @component('themes.bootstrap.components.modal-large', 
+            [
+                'id' => 'modal-busqueda',
+                'title' => 'Visualización Búsqueda',
+                'class'=>'modalParametro',
+                'icon'=>'icon-settings font-green-haze'
+            ])
+            @slot('body')  
+                {{ Form::open(['role' => 'form','id' => 'form-crear-parametro', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('parametro.store')]) }}                         
+                    @include('material.sections.financiero.form.tbl_busqueda')
+                {{ Form::close() }}  
+            @endslot 
+            @slot('footer')
+
+            @endslot 
+        @endcomponent 
 
 @endsection
 
@@ -74,7 +100,7 @@
     <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js') }}" type="text/javascript"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/i18n/defaults-*.min.js"></script>
+    
     
 @endpush
 
@@ -89,6 +115,94 @@ jQuery(document).ready(function () {
             format: "yyyy",
             viewMode: "years", 
             minViewMode: "years"
+        });
+        
+        
+        let tabla_p =   $('#tbl_busqueda').DataTable({
+            responsive: true,
+            "destroy": true,
+            language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                
+            });
+
+        $('#busqueda-estudiante').submit(function(e) {
+
+            e.preventDefault();
+            var formData = new FormData(this);
+            $('#div-gestor-factura').hide();
+            $.ajax({
+                url: vURL+'/busquedaEstudiante',
+                method: 'post',
+                data: formData,
+                processData: false,
+                contentType: false
+            }).done(function (data) {
+
+                if (data){
+                    tabla_p.clear().draw();
+                    $.each(data, function(i, registro) {
+                            
+                            tabla_arm = '<tr id="' + registro.id + '">' +
+                                            '<td><b>' + registro.id + '</b></td>' +
+                                            '<td>' + registro.full_name + '</td>' +
+                                            '<td>' + registro.i_cedula + '</td>' +
+                                            '<td><b>' + registro.i_cedula + '<b></td>' +
+                                            '<td>' +registro.i_cedula + '</td>' +
+                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-grado="' + registro.i_cedula + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
+                                        '</tr>';
+
+                            var tr = $(tabla_arm);
+                            tabla_p.row.add(tr).draw(false);
+                        });
+
+                    $('#modal-busqueda').modal('show');
+                }
+                else{
+                    swal("Error!", "Imagen no se cargo con éxito!", "error")
+                }
+            }).fail(function () {
+                swal("Error!", "Error en la carga, intente con otra imagen", "error")
+            });
+
+        });
+
+        //Eliminar PAA
+        $('#tbl_busqueda').delegate('a[data-funcion="Seleccionar"]', 'click', function(e) {
+            var id_estudiante = $(this).data('rel');
+            var nombre_estudiante = $(this).data('nombre');
+            var identificacion = $(this).data('identificacion');
+            var grado = $(this).data('grado');
+            //var id_plan_accion = $(this).data('accion');
+            $('#ttl_nombre').text(nombre_estudiante);
+            $('#ttl_identificacion').text(identificacion);
+            $('#ttl_grado').text(grado);
+            
+            $('#modal-busqueda').modal('hide');
+            $('#div-gestor-factura').show();
+            return false;
         });
 
 

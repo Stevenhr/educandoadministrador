@@ -18,6 +18,7 @@ class Configuracion
     const DIRECTOR = 2480;
     const ESTUDIANTE = 1293;
     const APROBADOMATRICULA = 5;
+    const TIPO_PAGO = 21;
 
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;
