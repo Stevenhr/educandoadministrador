@@ -2,6 +2,7 @@
 
 return array( 
   'parametroDetalles'=>'App\Modulos\Parametrizable\ParametroDetalles',
+  'matricula'=>'App\Modulos\Matricula\Matricula',
   'matricula_datos'=>'App\Modulos\Matricula\MatriculaDatos',
   'matricula_datos_academicos'=>'App\Modulos\Matricula\MatriculaDatosAcademicos',
   'matricula_datos_adicionales'=>'App\Modulos\Matricula\MatriculaDatosAdicionales',

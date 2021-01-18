@@ -169,8 +169,10 @@ jQuery(document).ready(function () {
                                             '<td><b>' + registro.id + '</b></td>' +
                                             '<td>' + registro.full_name + '</td>' +
                                             '<td>' + registro.i_cedula + '</td>' +
-                                            '<td><b>' + registro.i_cedula + '<b></td>' +
-                                            '<td>' +registro.i_cedula + '</td>' +
+                                            '<td><b>' + registro.codigo + '<b></td>' +
+                                            '<td>' +registro.grado + '</td>' +
+                                            '<td>' +registro.doc_estudiante + '</td>' +
+                                            '<td>' +registro.estudiante + '</td>' +
                                             '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-grado="' + registro.i_cedula + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
                                         '</tr>';
 

@@ -3,10 +3,12 @@
             <thead>
             <tr>
                 <th class="text-center">id</th>
-                <th class="text-center">Nombre estudiante</th>
+                <th class="text-center">Acudiente</th>
                 <th class="text-center">N° Identificación</th>
                 <th class="text-center">Matricula </th>
                 <th class="text-center">Grado</th>
+                <th class="text-center">Documento</th>
+                <th class="text-center">Estudiante</th>
                 <th class="text-center">Menu</th>
            
             </tr>
@@ -17,10 +19,12 @@
             <tfoot>
             <tr>
                 <th class="text-center">id</th>
-                <th class="text-center">Nombre estudiante</th>
-                <th class="text-center">N° Identificación</th>
+                <th class="text-center">Acudiente</th>
+                <th class="text-center">N° Identificación Acudiente</th>
                 <th class="text-center">Matricula </th>
                 <th class="text-center">Grado</th>
+                <th class="text-center">N° Identificación Estudiante</th>
+                <th class="text-center">Estudiante</th>
                 <th class="text-center">Menu</th>
             </tr>
             </tfoot>

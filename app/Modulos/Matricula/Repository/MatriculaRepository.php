@@ -280,5 +280,6 @@ class MatriculaRepository implements MatriculaInterface
 
 		return $data;
 	}
+	
 
 }

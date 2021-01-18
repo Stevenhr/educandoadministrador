@@ -8,8 +8,27 @@
     <div class="col-md-6">
         <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
             <br>
+            {!!Form::number('i_num_acudiente', null, ['class'=>'form-control', 'title'=>'Registre numero de identificación del estudiante'])!!}         
+            <label for="i_fk_years">1. N° Documento acudiente</label>
+            <span class="help-block"></span>     
+        </div> 
+    </div>
+    <div class="col-md-6">
+        <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
+            <br>
+            {!!Form::text('vc_nombre_acudiente', null, ['class'=>'form-control','title'=>'Registre Nombre del acudiente'])!!}         
+            <label for="i_fk_years">2. Nombre del acudiente</label>
+            <span class="help-block"></span>     
+        </div> 
+    </div>
+    <div class="col-md-12">
+    </div>
+
+    <div class="col-md-6">
+        <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
+            <br>
             {!!Form::number('i_num_estudiante', null, ['class'=>'form-control', 'title'=>'Registre numero de identificación del estudiante'])!!}         
-            <label for="i_fk_years">1. N° Documento Estudiante</label>
+            <label for="i_fk_years">3. N° Documento estudiante</label>
             <span class="help-block"></span>     
         </div> 
     </div>
@@ -17,11 +36,9 @@
         <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
             <br>
             {!!Form::text('vc_nombre_estudiante', null, ['class'=>'form-control','title'=>'Registre Nombre del estudiante'])!!}         
-            <label for="i_fk_years">2. Nombre del estudiante</label>
+            <label for="i_fk_years">4. Nombre del estudiante</label>
             <span class="help-block"></span>     
         </div> 
-    </div>
-    <div class="col-md-12">
     </div>
 
     <div class="col-md-6">
@@ -48,15 +65,7 @@
             </div>
         </div>              
     </div>
-   
-    <div class="col-md-6">
-        <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
-            <br>
-            {!!Form::text('vc_nombre_acudiente', null, ['class'=>'form-control','title'=>'Registre Nombre del acudiente'])!!}         
-            <label for="i_fk_years">3. Nombre del acudiente</label>
-            <span class="help-block"></span>     
-        </div> 
-    </div>
+
 
     <div class="col-md-12">
         <div class="form-actions text-center" style="background-color: #74a8ea;">                                            

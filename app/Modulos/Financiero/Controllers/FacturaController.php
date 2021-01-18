@@ -9,15 +9,21 @@ use App\Modulos\Financiero\Interfaces\FacturaInterface;
 use App\Modulos\Estado\Estado;
 use educando\usuario\Repository\ParametroDetalleRepository;
 use educando\usuario\Repository\UsuarioInterface;
+use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
+use App\Modulos\Matricula\Repository\MatriculaInterface;
 
 class FacturaController extends Controller {
 
     protected $parametrosRepository;
     protected $usuarioRepository;
+    protected $matriculaRepository;
+    protected $matriculaDatosRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository ){
+    public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository,ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository ){
         $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
+        $this->matriculaRepository=$matriculaRepository;
+        $this->matriculaDatosRepository=$matriculaDatosRepository;
     }  
 
 
@@ -97,19 +103,63 @@ class FacturaController extends Controller {
 
     public function busquedaEstudiante(Request $request)
     {
-        $estudiante = null;
+        $usuarios = null;
 
-        $estudiante = $this->usuarioRepository->obtenerUsuarioPorCedula($request->i_num_estudiante);
+        if(isset($request->i_num_acudiente) && !empty($request->i_num_acudiente))
+        $usuarios = [$this->usuarioRepository->obtenerUsuarioPorCedula($request->i_num_acudiente)];
+
         
-        $data = [];
-        if($estudiante){
-            $data [] = [
-                'id'=>$estudiante->id,
-                'full_name'=>$estudiante->full_name,
-                'i_cedula'=>$estudiante->i_cedula,
-            ];
+        if(isset($request->vc_nombre_acudiente) && !empty($request->vc_nombre_acudiente))
+        $usuarios = $this->usuarioRepository->obtenerUsuarioPorNombre(strtoupper($request->vc_nombre_acudiente));
+        
+        if(isset($request->i_num_estudiante) && !empty($request->i_num_estudiante)){
+            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante,['matricula']);
+            $idAcudiente = $estudiante->matricula->usuario->i_cedula;
+            $usuarios = [$this->usuarioRepository->obtenerUsuarioPorCedula($idAcudiente)];
         }
 
+        if(isset($request->vc_nombre_estudiante) && !empty($request->vc_nombre_estudiante)){
+            $estudiantess = $this->matriculaDatosRepository->obtenerEstudiantePorNombre(strtoupper($request->vc_nombre_estudiante),['matricula']);
+            $idsAcudientes = [];
+            foreach ($estudiantess as $key => $estudi) {
+                //dd($estudi->matricula);
+                # code...
+                //dd($estudi->matricula->usuario->i_cedula);
+                //dd($estudi->matricula);
+                if(isset($estudi->matricula) && isset($estudi->matricula->usuario))
+                $idsAcudientes[] = $estudi->matricula->usuario->i_cedula;
+
+            }
+
+            //dd($idsAcudientes);
+            
+            
+            $usuarios = $this->usuarioRepository->obtenerUsuarioPorCedulas($idsAcudientes);
+        }
+
+        
+        
+        $data = [];
+        if($usuarios){
+            foreach ($usuarios as $key => $estudiante) {
+                # code...
+                
+                $matriculas = $this->matriculaRepository->obtenerMisMatriculas($estudiante->id);
+                foreach ($matriculas as $key => $matricula) {
+                    # code...
+                    $data [] = [
+                        'id'=>$estudiante->id,
+                        'full_name'=>$estudiante->name." ".$estudiante->vc_segundo_nombre." ".$estudiante->vc_primer_apellido." ".$estudiante->vc_segundo_apellido,
+                        'i_cedula'=>$estudiante->i_cedula,
+                        'codigo'=>$matricula->vc_codigo_matricula,
+                        'estudiante'=>($matricula->matriculaDatos)? $matricula->matriculaDatos->name." ".$matricula->matriculaDatos->vc_segundo_nombre." ".$matricula->matriculaDatos->vc_primer_apellido : "N.R",
+                        'grado'=>$matricula->grados->vc_parametro_detalle,
+                        'doc_estudiante'=> ($matricula->matriculaDatos)? $matricula->matriculaDatos->vc_num_documento  : "N.R",
+                    ];
+                }
+            }
+        }
+        
         return $data;
         
     }

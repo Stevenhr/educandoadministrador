@@ -121,4 +121,9 @@ class MatriculaDatos extends Model
          return $this->belongsTo(config('modelos.parametroDetalles'), 'i_etnia', 'i_pk_id');
     }
 
+    public function matricula()
+    {
+         return $this->belongsTo(config('modelos.matricula'), 'i_fk_id_matricula', 'i_pk_id');
+    }
+
 }

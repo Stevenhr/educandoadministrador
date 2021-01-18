@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class MatriculaDatosRepository implements MatriculaDatosInterface
 {
@@ -66,6 +67,26 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 		if (count($relaciones))
             $modulo->load($relaciones);
 
+		return $modulo;
+    }
+    
+    public function obtenerEstudiantePorDocumento($id, $relaciones = [])
+	{
+        $modulo = MatriculaDatos::where('vc_num_documento',$id)->first();
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
+    }
+    
+    public function obtenerEstudiantePorNombre($name, $relaciones = [])
+	{
+        $modulo = MatriculaDatos::where(DB::raw("CONCAT(name,' ',vc_segundo_nombre,' ',vc_primer_apellido,' ',vc_segundo_apellido)"), 'LIKE', '%' . $name . '%')->get();		
+        
+        if (count($relaciones))
+        $modulo->load($relaciones);
+        
 		return $modulo;
 	}
 

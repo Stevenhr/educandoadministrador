@@ -11,11 +11,11 @@ class User extends UserM
     public function __construct()
     {
     	
-    }   
-    public function contratos()
-    {
+    }    
 
-        return $this->hasMany('App\Modulos\Contrato\Contrato', 'i_fk_id_usuario', 'id');
+    public function matriculas()
+    {
+        return $this->hasMany('App\Modulos\Matricula\Matricula', 'i_fk_id_user', 'id');
     }   
 
 }
