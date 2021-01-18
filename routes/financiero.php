@@ -53,6 +53,13 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
 
     });
 
+    //Pdf Factura
+
+    Route::get('/pdf-facturacion', [
+        'uses' => '\App\Modulos\Financiero\Controllers\InformePresupuestalController@index_pdf',
+        'as' => 'pdf_facturacion'
+    ]);
+
 
 });
  
