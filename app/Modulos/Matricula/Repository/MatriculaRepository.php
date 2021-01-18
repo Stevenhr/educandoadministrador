@@ -241,11 +241,11 @@ class MatriculaRepository implements MatriculaInterface
 				if(in_array($request['i_estado_aprobacion_registrar'], [3,4]))  //Devuelto y cancelado
 				{
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
-					$data->tx_observacion = $request['tx_observacion_estado_aprobacion'];
+					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
 				} else{
 
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
-					$data->tx_observacion = $request['tx_observacion_estado_aprobacion'];
+					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
 
 				}
 				

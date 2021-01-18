@@ -46,6 +46,8 @@
         @php
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
          //dd($matricula['tx_observacion']);
+         $porcionesObservaciones = explode("\n", $matricula['tx_observacion']);
+         //dd($porcionesObservaciones);
         @endphp
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
@@ -55,7 +57,10 @@
             <div class="col-xs-12">
                 <div class="alert alert-block alert-warning fade in">
                     <h4 class="alert-heading">OBSERVACIONES:</h4>
-                    <li>{{$matricula['tx_observacion']}}</li>
+                    @foreach($porcionesObservaciones as $observacion)
+                    <li> {!!$observacion!!}</li>
+                    @endforeach
+
                 </div>
                 <br>
             </div>
