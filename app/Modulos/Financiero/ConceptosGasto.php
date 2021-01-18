@@ -12,7 +12,7 @@ class ConceptosGasto extends Model
     protected $primaryKey= 'i_pk_id';
     protected $dates = ['deleted_at'];
     protected $fillable = [
-        'vc_concepto', 'i_fk_id_tipo','i_valor','i_descuento','i_valor_descuento', 'i_dias_descuento',
+        'vc_concepto', 'i_grado', 'i_fk_id_tipo','i_valor','i_descuento','i_valor_descuento', 'i_dias_descuento',
         'i_vigencia','i_fk_id_user','i_estado'
     ];
     public $timestamps = true;
@@ -27,6 +27,11 @@ class ConceptosGasto extends Model
     public function vigencia()
     {
          return $this->belongsTo(config('modelos.parametroDetalles'), 'i_vigencia', 'i_pk_id');
+    }
+
+    public function grado()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_grado', 'i_pk_id');
     }
 
     public function conceptofactura()

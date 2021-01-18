@@ -4,6 +4,7 @@
                 <th class="text-center">id</th>
                 <th class="text-center">Concepto</th>
                 <th class="text-center">Tipo</th>
+                <th class="text-center">Grado</th>
                 <th class="text-center">Valor Total</th>
                 <th class="text-center">Porcentaje descuento</th>
                 <th class="text-center">Valor con descuento</th>
@@ -22,6 +23,7 @@
                 <th class="text-center">id</th>
                 <th class="text-center">Concepto</th>
                 <th class="text-center">Tipo</th>
+                <th class="text-center">Grado</th>
                 <th class="text-center">Valor Total</th>
                 <th class="text-center">Porcentaje descuento</th>
                 <th class="text-center">Valor con descuento</th>

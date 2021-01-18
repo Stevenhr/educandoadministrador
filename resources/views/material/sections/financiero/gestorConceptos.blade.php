@@ -167,6 +167,7 @@ $(document).ready(function() {
                         {data: 'i_pk_id', name: 'i_pk_id'},
                         {data: 'vc_concepto', name: 'vc_concepto'},
                         {data: 'vc_parametro_detalle', name: 'vc_parametro_detalle'},
+                        {data: 'vc_parametro_detalle_grado', name: 'vc_parametro_detalle_grado'},
                         {data: 'i_valor', name: 'i_valor'},
                         {data: 'i_descuento', name: 'i_descuento'},
                         {data: 'i_valor_descuento', name: 'i_valor_descuento'},

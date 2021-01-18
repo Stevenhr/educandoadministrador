@@ -10,7 +10,7 @@
                            <input type="hidden" class="form-control" value="0" name="i_pk_id" id ="i_pk_id">
                             @endif
                      
-                    <div class="col-md-4">
+                    <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             
                              <div class="input-icon">
@@ -28,7 +28,22 @@
                         </div>
                     </div>
 
-                     <div class="col-md-4">
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Grado</label>
+
+                            {!!Form::select('i_fk_id_grado',$grados,null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_grado',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione el grado'])!!}
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Tipos</label>
 
@@ -41,7 +56,9 @@
                                 'placeholder'=>'Seleccione el tipo'])!!}
                         </div>
                     </div>
-                    <div class="col-md-4 form-group form-md-line-input has-success">   
+
+
+                    <div class="col-md-3 form-group form-md-line-input has-success">   
                         <div class="input-icon">
                             <label for="form_control_1">Valor total</label>
                              @if(isset($concepto))
@@ -59,6 +76,7 @@
                         </div>
                           
                     </div>
+                    
 
                     <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 

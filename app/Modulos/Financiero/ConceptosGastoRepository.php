@@ -64,6 +64,8 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         $request['i_dias_descuento']=intval($request['i_dias_descuento'])+1;
         $request['i_descuento']=intval($request['i_descuento'])+1;
         $request['i_estado']=(isset($request['i_estado']) ? 1 : 0);
+        $request['i_grado']=intval($request['i_fk_id_grado']);
+
         if($request['i_dias_descuento']<=5){
             $request['i_valor_descuento']=(intval($request['i_valor'])-(intval($request['i_valor'])*((intval($request['i_descuento']))/100)));
              $request['i_valor_descuento']=intval($request['i_valor_descuento']);
@@ -95,7 +97,10 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
                 return $row->vc_concepto;
             })
             ->addColumn('vc_parametro_detalle', function ($row) {
-                return isset($row->vigencia) ? $row->vigencia->vc_parametro_detalle : '';
+                return isset($row->i_fk_id_tipo) ? $row->tipo->vc_parametro_detalle : '';
+            })
+            ->addColumn('vc_parametro_detalle_grado', function ($row) {
+                return isset($row->i_grado) ? $row->grado->vc_parametro_detalle : '';
             })
             ->addColumn('i_valor', function ($row) {
                 return $row->i_valor;

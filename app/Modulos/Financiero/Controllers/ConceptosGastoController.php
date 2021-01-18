@@ -10,15 +10,19 @@ use App\Modulos\Financiero\ConceptosGastoInterface;
 use App\Modulos\Financiero\ConceptosGasto;
 use educando\usuario\ParametroDetalles;
 use educando\usuario\Parametro;
+use educando\usuario\Repository\ParametroDetalleRepository;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Financiero\ConceptosFacturas;
+use App\Modulos\Estado\Estado;
+
 class ConceptosGastoController extends Controller
 {
     protected $conceptoRepository;
-
-	public function __construct(ConceptosGastoInterface $conceptoRepository)
+    protected $parametrosRepository;
+	public function __construct(ParametroDetalleRepository $configuracion, ConceptosGastoInterface $conceptoRepository)
 	{
-		$this->conceptoRepository = $conceptoRepository;
+        $this->conceptoRepository = $conceptoRepository;
+        $this->parametrosRepository=$configuracion;
 	}
 
 	public function inicio()
@@ -26,16 +30,15 @@ class ConceptosGastoController extends Controller
         $id_usuario=auth()->user()->id;
         //$conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
         $conceptos = ConceptosGasto::where('i_fk_id_user',$id_usuario)->with(['tipo', 'vigencia'])->get();
-        $parametro=Parametro::where('vc_parametro','Tipos de Concepto gasto')->with('detalles')->first();
-        $vigencia=Parametro::where('vc_parametro','Vigencia')->with('detalles')->first();
         $id_usuario=auth()->user()->id;
         $dias=['1','2','3','4','5','6','7','8','9','10'];
         $descuento=['1%','2%','3%','4%','5%','6%','7%','8%','9%','10%'];
 
         $data = [
             'conceptos'=>$conceptos,
-            'parametro'=>$parametro->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
-            'vigencia' => $vigencia->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
+            'parametro'=>   $this->parametrosRepository->obtenerParametro(Estado::TIPO_CONCEPTO),
+            'vigencia' =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'dias'=>$dias,
             'usuario'=>$id_usuario,
             'descuento'=>$descuento

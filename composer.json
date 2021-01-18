@@ -15,7 +15,6 @@
         "styde/html": "~1.4",
         "zizaco/entrust": "1.9.0-beta1",
         "educando/usuarios": "dev-master",
-        "doctrine/dbal": "^2.5",
         "yajra/laravel-datatables-oracle": "8.*",
         "barryvdh/laravel-dompdf": "^0.8.4"
     },

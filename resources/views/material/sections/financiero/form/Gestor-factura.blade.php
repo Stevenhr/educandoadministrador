@@ -9,3 +9,70 @@
     <h4><b>GRADO:</b> </h4>
     <h4 id="ttl_grado"> </h4>
 </div>
+
+
+<div class="col-xs-12">
+    <hr>
+</div>  
+<div class="col-xs-6">
+    <hr class="border-red-haze">
+    <h5 class="bg-red-haze bg-font-red-haze"><b>CONCEPTOS DE PAGO</b></h5>
+</div>  
+<div class="col-xs-6">
+    <hr class="border-green-steel"> 
+    <h5 class="bg-green-steel bg-font-green-steel"><b>HISTORIAL DE PAGOS</b></h5>
+</div>  
+
+<div class="col-xs-6">
+    <table id="tbl_conceptos_estudiante" class="table table-striped table-bordered" style="width:100%">
+        <thead>
+        <tr>
+            <th class="text-center">id</th>
+            <th class="text-center">Concepto</th>
+            <th class="text-center">Valor</th>
+            <th class="text-center">Valor con descuento</th>
+            <th class="text-center">Check</th>
+        
+        </tr>
+        </thead>
+        <tbody class="text-center">
+
+        </tbody>
+        <tfoot>
+        <tr>
+            <th class="text-center">id</th>
+            <th class="text-center">Concepto</th>
+            <th class="text-center">Valor</th>
+            <th class="text-center">MatriValor con descuento</th>
+            <th class="text-center">Check</th>
+        </tr>
+        </tfoot>
+    </table>
+</div>
+
+<div class="col-xs-6">
+    <table id="tbl_facturas_estudiante" class="table table-striped table-bordered" style="width:100%">
+        <thead>
+        <tr>
+            <th class="text-center">id</th>
+            <th class="text-center">Factura</th>
+            <th class="text-center">Fecha</th>
+            <th class="text-center">valor</th>
+            <th class="text-center">Factura</th>
+        
+        </tr>
+        </thead>
+        <tbody class="text-center">
+
+        </tbody>
+        <tfoot>
+        <tr>
+        <th class="text-center">id</th>
+            <th class="text-center">Factura</th>
+            <th class="text-center">Fecha</th>
+            <th class="text-center">valor</th>
+            <th class="text-center">Factura</th>
+        </tr>
+        </tfoot>
+    </table>
+</div>
