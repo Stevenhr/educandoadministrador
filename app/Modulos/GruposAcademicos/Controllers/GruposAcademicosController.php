@@ -52,12 +52,12 @@ class GruposAcademicosController extends Controller
 
     public function show(Request $request){
     
-        $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados']);
+        $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
         
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'estudiantes'=>$this->usuarioRepository->obtenerUsers(Configuracion::ESTUDIANTE),
+            'estudiantes'=>$estudiantes,
         ];
       
         return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);

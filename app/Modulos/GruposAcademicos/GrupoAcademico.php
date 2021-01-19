@@ -22,4 +22,14 @@ class GrupoAcademico extends Model
     ];
     public $timestamps = true;
 
+    public function __construct()
+    {
+        $this->connection = config('usuarios.conexionadm');
+    }
+
+    public function Users()
+    {
+        return $this->belongsToMany(config('modelos.modelo_user'), 'tbl_usuario_grupo', 'i_fk_id_usuario', 'i_fk_id_grupo');
+    }
+
 }

@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
+use App\Modulos\Usuario\User;
 
 class MatriculaRepository implements MatriculaInterface
 {
@@ -267,7 +268,7 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function obtenerEstudianteMatricula($vigencia, $grado, $relaciones = [])
 	{
-
+		
 		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
 
 		$data = Matricula::where('vc_grado',$grado)
@@ -277,8 +278,20 @@ class MatriculaRepository implements MatriculaInterface
 		
 		if (count($relaciones))
             $data->load($relaciones);
+		
+		foreach ($data as $key => $matricula) {
 
-		return $data;
+			$student= User::where('i_cedula',$matricula->matriculaDatos->vc_num_documento)->first();
+			
+			$select[] = [
+
+	            'id'   =>  $student['id'],
+	            'name' =>  $student['full_name'],
+
+	        ];
+		}
+		
+		return $select;
 	}
 	
 

@@ -7,4 +7,5 @@ return array(
   'matricula_datos_academicos'=>'App\Modulos\Matricula\MatriculaDatosAcademicos',
   'matricula_datos_adicionales'=>'App\Modulos\Matricula\MatriculaDatosAdicionales',
   'matricula_datos_documentos'=>'App\Modulos\Matricula\MatriculaDatosDocumentos',
+  'gruposAcademicos' => 'App\Modulos\GruposAcademicos\GrupoAcademico',
 );

@@ -92,72 +92,46 @@
         @if($estudiantes!=null)
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Resultados búsqueda'])
                <div class="row">
-                   
-                   <div class="col-xs-6 col-md-6">
-                        <h3><small> <span class="glyphicon glyphicon-user"></span> <b>TIPO DE USUARIO:</b>  {{  $tipo_actividades['vc_tipo'] }}</small></h3>
-                   </div>
-                   <div class="col-xs-6 col-md-6">
-                        <h3><small> <span class="glyphicon glyphicon-th"></span> <b>MÓDULO:</b>  {{  $actividades['vc_modulo'] }}</small></h3>
-                   </div>
-                   
-                   
-                   <div class="col-xs-12 col-md-12">
-                       <br><br><br>
-                   </div>
-
-                   <div class="col-xs-12 col-md-12">
-                    <input type="hidden" name="id_tipo_hiden"  id="id_tipo_hiden" value="{{ $i_tipo }}">
-                    
-                    
-                   </div>
+       
                    <div class="col-xs-12 col-md-12">
                        <table class="display responsive no-wrap table table-min" cellspacing="0" id='TablaTipoActividad'>
                           <thead>
                             <tr>
                               <th>ID</th>
-                              <th>Actividad</th>
-                              <th>Ruta</th>
+                              <th>Estudiante</th>
                               <th>Activo</th>
                               
                             </tr>
                           </thead>
                           <tfoot>
                             <tr class="estado" >
-                              <th>ID</th>
-                              <th>Actividad</th>
-                              <th>Ruta</th>
-                              <th>Activo</th>                              
+                                <th>ID</th>
+                                <th>Estudiante</th>
+                                <th>Activo</th>                             
                             </tr>
                           </tfoot>
                           <tbody>
-                            @foreach($actividades->actividades as $actividad)
+                             
+                            @foreach($estudiantes as $estudiante)
                                 
-                                <?php $estado=""; ?>
-                                @foreach($tipo_actividades->actividades as $actividadActiva)
-                                    @if($actividad['i_pk_id'] == $actividadActiva['i_pk_id'])
-                                        <?php $estado="checked"; ?>
-                                    @endif
-                                @endforeach
-
-                                <tr data-row="{{ $actividad['i_pk_id'] }}">
+                                <?php $estado="checked"; ?>
+                               
+                                <tr data-row="{{ $estudiante['id'] }}">
                                
                                     <td>
-                                        {{ $actividad['i_pk_id'] }}                                  
+                                        {{ $estudiante['id'] }}                                  
                                     </td>
                                     <td>
-                                        {{ $actividad['vc_actividad'] }}                                  
+                                        {{ $estudiante['name'] }}                                  
                                     </td>
-                                    <td>
-                                        {{ $actividad['vc_redireccion'] }}                                  
-                                    </td>                                    
                                     <td>
                                         <div class="mt-checkbox-list">
                                             <label class="mt-checkbox"> Activo
-                                                <input type="checkbox" value="{{ $actividad['i_pk_id'] }}" name="test" {{ $estado }}  data-target="#check" data-rel="{{$actividad['i_pk_id']}}">
+                                                <input type="checkbox" value="{{ $estudiante['id'] }}" name="test" {{ $estado }}  data-target="#check" data-rel="{{$estudiante['id']}}">
                                                 <span></span>
                                             </label>    
-                                            <span class="label label-success" id="{{$actividad['i_pk_id']}}_id_label_ok"></span>
-                                            <span class="label label-danger" id="{{$actividad['i_pk_id']}}_id_label_dele"></span>
+                                            <span class="label label-success" id="{{$estudiante['id']}}_id_label_ok"></span>
+                                            <span class="label label-danger" id="{{$estudiante['id']}}_id_label_dele"></span>
                                         </div>
                                     </td>
 

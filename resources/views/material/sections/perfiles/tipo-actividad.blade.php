@@ -120,6 +120,7 @@
                                 
                                 <?php $estado=""; ?>
                                 @foreach($tipo_actividades->actividades as $actividadActiva)
+    
                                     @if($actividad['i_pk_id'] == $actividadActiva['i_pk_id'])
                                         <?php $estado="checked"; ?>
                                     @endif
