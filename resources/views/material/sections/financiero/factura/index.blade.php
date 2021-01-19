@@ -16,8 +16,9 @@
     <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
 <!-- END PAGE LEVEL PLUGINS -->
     <link href="{{ asset('assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css') }}" rel="stylesheet" type="text/css" />
-
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+<!-- END PAGE icheck -->
+    <link href="{{ asset('assets/global/plugins/icheck/skins/all.css') }}" rel="stylesheet" type="text/css" />
 
 @endpush
 
@@ -101,6 +102,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
     
+
+    <script src="{{ asset('assets/global/plugins/icheck/icheck.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/form-icheck.min.js') }}" type="text/javascript"></script>
+
     
 @endpush
 
@@ -173,7 +178,7 @@ jQuery(document).ready(function () {
                                             '<td>' +registro.grado + '</td>' +
                                             '<td>' +registro.doc_estudiante + '</td>' +
                                             '<td>' +registro.estudiante + '</td>' +
-                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-grado="' + registro.i_cedula + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
+                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-i_grado="' + registro.i_grado + '" data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
                                         '</tr>';
 
                             var tr = $(tabla_arm);
@@ -196,11 +201,47 @@ jQuery(document).ready(function () {
             var id_estudiante = $(this).data('rel');
             var nombre_estudiante = $(this).data('nombre');
             var identificacion = $(this).data('identificacion');
-            var grado = $(this).data('grado');
+            var i_grado = $(this).data('i_grado');
+            var codigo = $(this).data('codigo');
+            var id_matricula = $(this).data('id_matricula');
+            var vigencia = $(this).data('vigencia');
             //var id_plan_accion = $(this).data('accion');
             $('#ttl_nombre').text(nombre_estudiante);
             $('#ttl_identificacion').text(identificacion);
-            $('#ttl_grado').text(grado);
+            $('#ttl_grado').text(i_grado);
+            $('#ttl_codigo').text(codigo);
+            $('#id_matricula').val(id_matricula);
+
+            
+            $.post(
+                vURL+'/datosFinancieroMatricula',
+                {id_matricula,i_grado,vigencia},
+                function(data){
+                    console.log(data);
+                    if (data){
+                        tbl_conceptos_estudiante.clear().draw();
+                        $.each(data.dataConceptosContantes, function(i, dataConcepto) {
+                                
+                                tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
+                                                '<td class="text-center"><b>' + (i+1) + '</b></td>' +
+                                                '<td><b>' + dataConcepto.vc_concepto + '</b></td>' +
+                                                '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
+                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                            '</tr>';
+
+                                var tr = $(tabla_arm);
+                                tbl_conceptos_estudiante.row.add(tr).draw(false);
+                            });
+
+                    }
+                    else{
+                        swal("Error!", "Imagen no se cargo con éxito!", "error")
+                    }
+                
+                }
+            );
             
             $('#modal-busqueda').modal('hide');
             $('#div-gestor-factura').show();
@@ -236,6 +277,44 @@ jQuery(document).ready(function () {
                     }
                 },
                 
+                "footerCallback": function(row, data, start, end, display) {
+                    var api = this.api(),
+                        data;
+
+                    // Remove the formatting to get integer data for summation
+                    var intVal = function(i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+
+                    total2 = api
+                        .column(4)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(4, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+
+
+                    $(api.column(4).footer()).html(
+                        'Parcial: <br>$' + number_format(pageTotal2) + '<br>Total: <br>$' + number_format(total2) + ''
+                    );
+                }
+                
             });
 
 
@@ -268,6 +347,30 @@ jQuery(document).ready(function () {
                 },
                 
             });
+
+            function number_format(amount, decimals) {
+
+                amount += ''; // por si pasan un numero en vez de un string
+                amount = parseFloat(amount.replace(/[^0-9\.]/g, '')); // elimino cualquier cosa que no sea numero o punto
+
+                decimals = decimals || 0; // por si la variable no fue fue pasada
+
+                // si no es un numero o es igual a cero retorno el mismo cero
+                if (isNaN(amount) || amount === 0)
+                    return parseFloat(0).toFixed(decimals);
+
+                // si es mayor o menor que cero retorno el valor formateado como numero
+                amount = '' + amount.toFixed(decimals);
+
+                var amount_parts = amount.split('.'),
+                    regexp = /(\d+)(\d{3})/;
+
+                while (regexp.test(amount_parts[0]))
+                    amount_parts[0] = amount_parts[0].replace(regexp, '$1' + ',' + '$2');
+
+                return amount_parts.join('.');
+            }
+
 
 
 });

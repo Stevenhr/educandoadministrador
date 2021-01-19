@@ -51,6 +51,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'busquedaEstudiante'
         ]);
 
+        Route::post('servicio/datosFinancieroMatricula', [
+            'uses' => 'FacturaController@datosFinancieroMatricula',
+            'as' => 'datosFinancieroMatricula'
+        ]);
+
     });
 
     //Pdf Factura

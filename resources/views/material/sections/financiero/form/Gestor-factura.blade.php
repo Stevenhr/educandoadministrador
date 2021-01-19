@@ -1,13 +1,18 @@
-<div class="col-md-4">
+<div class="col-md-3">
     <h4><b>ESTUDIANTE:</b> </h4>
     <h4 id="ttl_nombre"> </h4>
 </div>
-<div class="col-md-4">
+<div class="col-md-3">
     <h4><b>N° IDENTIFICACIÓN:</b> </h4>
     <h4 id="ttl_identificacion"> </h4>
-</div><div class="col-md-4">
+</div>
+<div class="col-md-3">
     <h4><b>GRADO:</b> </h4>
     <h4 id="ttl_grado"> </h4>
+</div>
+<div class="col-md-3">
+    <h4><b>CODIGO MATRICULA:</b> </h4>
+    <h4 id="ttl_codigo"> </h4>
 </div>
 
 
@@ -28,23 +33,25 @@
         <thead>
         <tr>
             <th class="text-center">id</th>
-            <th class="text-center">Concepto</th>
+            <th >Concepto</th>
             <th class="text-center">Valor</th>
-            <th class="text-center">Valor con descuento</th>
-            <th class="text-center">Check</th>
+            <th class="text-center">Valor <BR>con descuento</th>
+            <th class="text-center">Valor <BR>aplicado</th>
+            <th class="text-center">Dias <br> calendario</th>
         
         </tr>
         </thead>
-        <tbody class="text-center">
+        <tbody >
 
         </tbody>
         <tfoot>
         <tr>
-            <th class="text-center">id</th>
-            <th class="text-center">Concepto</th>
+        <th class="text-center">id</th>
+            <th >Concepto</th>
             <th class="text-center">Valor</th>
-            <th class="text-center">MatriValor con descuento</th>
-            <th class="text-center">Check</th>
+            <th class="text-center">Valor <BR>con descuento</th>
+            <th class="text-center">Valor <BR>aplicado</th>
+            <th class="text-center">Dias <br> calendario</th>
         </tr>
         </tfoot>
     </table>
@@ -76,3 +83,6 @@
         </tfoot>
     </table>
 </div>
+
+
+  <input type="text" class="form-control" name="id_matricula" id="id_matricula" >

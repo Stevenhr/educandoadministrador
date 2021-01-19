@@ -11,6 +11,7 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use educando\usuario\Repository\UsuarioInterface;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
+use App\Modulos\Financiero\ConceptosGastoInterface;
 
 class FacturaController extends Controller {
 
@@ -18,12 +19,14 @@ class FacturaController extends Controller {
     protected $usuarioRepository;
     protected $matriculaRepository;
     protected $matriculaDatosRepository;
+    protected $conceptoRepository;
 
-    public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository,ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository ){
+    public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository,ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository, ConceptosGastoInterface $conceptoRepository ){
         $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
         $this->matriculaRepository=$matriculaRepository;
         $this->matriculaDatosRepository=$matriculaDatosRepository;
+        $this->conceptoRepository = $conceptoRepository;
     }  
 
 
@@ -154,7 +157,11 @@ class FacturaController extends Controller {
                         'codigo'=>$matricula->vc_codigo_matricula,
                         'estudiante'=>($matricula->matriculaDatos)? $matricula->matriculaDatos->name." ".$matricula->matriculaDatos->vc_segundo_nombre." ".$matricula->matriculaDatos->vc_primer_apellido : "N.R",
                         'grado'=>$matricula->grados->vc_parametro_detalle,
+                        'i_grado'=>$matricula->vc_grado,
                         'doc_estudiante'=> ($matricula->matriculaDatos)? $matricula->matriculaDatos->vc_num_documento  : "N.R",
+                        'id_matricula'=> ($matricula)? $matricula->i_pk_id  : 0,
+                        'vigencia'=> ($request)? $request->i_vigencia   : 0,
+                        
                     ];
                 }
             }
@@ -163,5 +170,53 @@ class FacturaController extends Controller {
         return $data;
         
     }
+
+
+    public function datosFinancieroMatricula(Request $request)
+    {
+        
+        $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($request,[]);
+        $data =[];
+        $dataConceptosContantes =[];
+        foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_TARIFA) as $key => $concepto) {
+            # code...
+            $dataConceptosContantes [] = [
+                "i_pk_id" => $concepto->i_pk_id,
+                "vc_concepto" => $concepto->vc_concepto,
+                "tipo" => $concepto->tipo->vc_parametro_detalle,
+                "i_valor" => $concepto->i_valor,
+                "i_descuento" => $concepto->i_descuento,
+                "i_valor_descuento" => $concepto->i_valor_descuento,
+                "i_dias_descuento" => $concepto->i_dias_descuento,
+                "vigencia" => $concepto->vigencia->vc_parametro_detalle,
+                "grado" => $concepto->grado->vc_parametro_detalle,
+            ];
+        }
+
+        $dataConceptosOtros =[];
+        foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_OTRO) as $key => $concepto) {
+            # code...
+            $dataConceptosOtros [] = [
+                "i_pk_id" => $concepto->i_pk_id,
+                "vc_concepto" => $concepto->vc_concepto,
+                "tipo" => $concepto->tipo->vc_parametro_detalle,
+                "i_valor" => $concepto->i_valor,
+                "i_descuento" => $concepto->i_descuento,
+                "i_valor_descuento" => $concepto->i_valor_descuento,
+                "i_dias_descuento" => $concepto->i_dias_descuento,
+                "vigencia" => $concepto->vigencia->vc_parametro_detalle,
+                "grado" => $concepto->grado->vc_parametro_detalle,
+            ];
+        }
+
+        $data = [
+            "dataConceptosContantes" => $dataConceptosContantes,
+            "dataConceptosOtros" => $dataConceptosOtros,
+        ];
+        
+
+        return $data;
+    }
+
 
 }
