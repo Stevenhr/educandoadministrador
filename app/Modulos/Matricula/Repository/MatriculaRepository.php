@@ -233,7 +233,7 @@ class MatriculaRepository implements MatriculaInterface
 					'email' => $matricula->usuario->email,//email acudiente
 					'vc_year' => ParametroDetalles::find($matricula->vc_year)->vc_parametro_detalle,
 					'vc_codigo_matricula' => $matricula->vc_codigo_matricula,
-					'i_estado' => Configuracion::estado($matricula->i_estado),
+					//'i_estado' => Configuracion::estado($matricula->i_estado),
 					'vc_nombre_estudiante' => strtoupper($matricula->vc_nombre_estudiante ? $matricula->vc_nombre_estudiante :'No Registra'),
 					'i_fk_tipo_documento' => $matricula->i_fk_tipo_documento ? ParametroDetalles::find($matricula->i_fk_tipo_documento)->vc_parametro_detalle :'No Registra',
 					'vc_numero_documento' => $matricula->vc_numero_documento ? $matricula->vc_numero_documento :'No Registra',
