@@ -31,8 +31,8 @@ class ConceptosGastoController extends Controller
         //$conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
         $conceptos = ConceptosGasto::where('i_fk_id_user',$id_usuario)->with(['tipo', 'vigencia'])->get();
         $id_usuario=auth()->user()->id;
-        $dias=['1','2','3','4','5','6','7','8','9','10'];
-        $descuento=['1%','2%','3%','4%','5%','6%','7%','8%','9%','10%'];
+        $dias=['0','1','2','3','4','5','6','7','8','9','10'];
+        $descuento=['0','1%','2%','3%','4%','5%','6%','7%','8%','9%','10%'];
 
         $data = [
             'conceptos'=>$conceptos,

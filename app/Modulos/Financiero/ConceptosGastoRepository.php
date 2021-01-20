@@ -74,15 +74,17 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 	{
     
         $request['i_valor']=intval($request['i_valor']);
-        $request['i_dias_descuento']=intval($request['i_dias_descuento'])+1;
-        $request['i_descuento']=intval($request['i_descuento'])+1;
+        $request['i_dias_descuento']=($request['i_dias_descuento']>0) ? intval($request['i_dias_descuento'])+1 : 0;
+        $request['i_descuento']=($request['i_descuento']>0)  ? $request['i_descuento'] : 0;
         $request['i_estado']=(isset($request['i_estado']) ? 1 : 0);
         $request['i_grado']=intval($request['i_fk_id_grado']);
 
-        if($request['i_dias_descuento']<=5){
-            $request['i_valor_descuento']=(intval($request['i_valor'])-(intval($request['i_valor'])*((intval($request['i_descuento']))/100)));
-             $request['i_valor_descuento']=intval($request['i_valor_descuento']);
+        if($request['i_descuento']>0){
+            $request['i_valor_descuento']=(intval($request['i_valor'])-(intval($request['i_valor'])*(($request['i_descuento'])/100)));
+            $request['i_valor_descuento']=intval($request['i_valor_descuento']);
          
+        }else{
+            $request['i_valor_descuento'] =$request['i_valor'];
         }
         if($request['i_pk_id'] === '0'){
 

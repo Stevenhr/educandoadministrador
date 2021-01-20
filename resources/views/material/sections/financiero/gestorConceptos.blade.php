@@ -194,19 +194,23 @@ $(document).ready(function() {
    
     
  
-     $("#i_descuento").change(function () {
+     $("#i_descuento").blur(function () {
             var value = $(this).val();
             
-            var suma= Number(value)+ 1;
-            var value2 =$("#i_valor").val();
-            var porcentaje=suma/100; 
-            var valor_parcial=value2*porcentaje;
-            var valor_descuento=value2-valor_parcial;
-            var label = 'El valor con '+suma+'%'+' de descuento es: $ '+valor_descuento;
-            $( "#label" ).text(label); 
+            if(value>0){
+                var suma= Number(value);
+                var value2 =$("#i_valor").val();
+                var porcentaje=suma/100; 
+                var valor_parcial=value2*porcentaje;
+                var valor_descuento=value2-valor_parcial;
+                var label = 'El valor con '+suma+'%'+' de descuento es: $ '+valor_descuento;
+                $( "#label" ).text(label); 
+            }
             
             
         });
+        
+ 
       $('#tbl_gestor').delegate('a[data-target="#eliminar_concepto"]', 'click', function (e) {
                 e.preventDefault();
                 let idEstado = $(this).data('gram');

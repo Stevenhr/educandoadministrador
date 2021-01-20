@@ -178,7 +178,7 @@ jQuery(document).ready(function () {
                                             '<td>' +registro.grado + '</td>' +
                                             '<td>' +registro.doc_estudiante + '</td>' +
                                             '<td>' +registro.estudiante + '</td>' +
-                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-i_grado="' + registro.i_grado + '" data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
+                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
                                         '</tr>';
 
                             var tr = $(tabla_arm);
@@ -201,6 +201,7 @@ jQuery(document).ready(function () {
             var id_estudiante = $(this).data('rel');
             var nombre_estudiante = $(this).data('nombre');
             var identificacion = $(this).data('identificacion');
+            var grado = $(this).data('grado');
             var i_grado = $(this).data('i_grado');
             var codigo = $(this).data('codigo');
             var id_matricula = $(this).data('id_matricula');
@@ -208,7 +209,7 @@ jQuery(document).ready(function () {
             //var id_plan_accion = $(this).data('accion');
             $('#ttl_nombre').text(nombre_estudiante);
             $('#ttl_identificacion').text(identificacion);
-            $('#ttl_grado').text(i_grado);
+            $('#ttl_grado').text(grado);
             $('#ttl_codigo').text(codigo);
             $('#id_matricula').val(id_matricula);
 

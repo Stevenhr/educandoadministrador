@@ -81,14 +81,12 @@
                     <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Porcentaje descuento</label>
-
-                            {!!Form::select('i_descuento',$descuento,null,[
-                                'class'=>'selectpicker form-control',
-                                'data-live-search'=>'true',
-                                'id'=>'i_descuento',                                
-                                'data-live-search'=>'true',
-                                'required'=>'true',
-                                'placeholder'=>'Seleccione el porcentaje'])!!}
+                            {!!Form::number('i_descuento', null,[
+                                'class'=>'form-control',
+                                'id'=>'i_descuento',
+                                'step'=>'any',
+                                 'required'=>'true', 
+                                'placeholder'=>'Escriba el porcentaje'])!!}
                         </div>
                         <label id="label" name="label" value=""></label>
                         <div></div>
