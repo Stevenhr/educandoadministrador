@@ -166,7 +166,7 @@ class MatriculaController  extends Controller {
                 
                 return response()->json([
                     'title'     => 'Lo sentimos',
-                    'message'   => 'No se pudo completar tu solicitud.',
+                    'message'   => 'No se pudo Eliminar, ya que la matricula tiene datos registrados',
                 ], 200);
             }
         }

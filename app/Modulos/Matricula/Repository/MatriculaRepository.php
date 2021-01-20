@@ -116,23 +116,42 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function actualizarVinculacion($request, $id)
 	{
+		
 		$modulo = Matricula::with('matriculaDatos')->find($request['i_pk_id']);
-		//dd($modulo->matriculaDatos);
+		
 		return $this->procesarVinculacion($modulo, $request);
 	}
 
 	private function procesarVinculacion($modulo, $request)
 	{
-		if($modulo->matriculaDatos == NULL){
+		
 
-			if($request['i_estado']==2){
-				$modulo->delete();
-				return $modulo;
-			}
-		}else{
+		if($modulo->matriculaDatos == NULL && $request['i_estado']==2)
+		{
+			$modulo->delete();
+			return $modulo;
+		}
+		if($modulo->matriculaDatos != NULL && $request['i_estado']==1)
+		{
+
+			$modulo->i_fk_id_user = $request['i_usuario'];
+			$modulo->vc_grado = $request['i_grados'];
+			$modulo->vc_year = $request['i_year'];
+			$modulo->i_id_user_action = Auth::user()->id;
+			$modulo->vc_codigo_matricula = isset($modulo->vc_codigo_matricula) ? $modulo->vc_codigo_matricula : substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, 10);
+			$modulo->i_estado = $request['i_estado'];
+			$modulo->vc_nombre_estudiante = $request['i_name'];
+			$modulo->i_fk_tipo_documento = $request['i_tipo'];
+			$modulo->vc_numero_documento = $request['i_number'];
+			$modulo->save();
+		
+        	return $modulo;
+		}
+		if($modulo->matriculaDatos != NULL && $request['i_estado']==2)
+		{
 			return false;
 		}
-
+		
 		$modulo->i_fk_id_user = $request['i_usuario'];
         $modulo->vc_grado = $request['i_grados'];
 		$modulo->vc_year = $request['i_year'];
@@ -143,6 +162,7 @@ class MatriculaRepository implements MatriculaInterface
 		$modulo->i_fk_tipo_documento = $request['i_tipo'];
 		$modulo->vc_numero_documento = $request['i_number'];
 		$modulo->save();
+		
 
         return $modulo;
 	}
