@@ -61,7 +61,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-12 form-group form-md-line-input has-success">
+                                    {{-- <div class="col-md-12 form-group form-md-line-input has-success">
                                         <div class="input-icon">
                                             <label class="mdb-main-label">Grupo:</label>
                                                 {!!Form::select('i_grupos',  []   , [ 'required'], [
@@ -71,13 +71,12 @@
                                                 'title'=>'Seleccione Grupo',
                                                 ])!!}
                                         </div>
-                                    </div>
-
+                                    </div> --}}
                                 </div>                                
                             </div>                                
 
                             <div class="form-actions text-right">
-                                {{ Form::submit('Generar búsqueda', ['class' => 'btn green', 'id' => 'btn_edit']) }}
+                                {{ Form::submit('Buscar Estudiantes', ['class' => 'btn green', 'id' => 'btn_edit']) }}
                             </div>
 
                         {{ Form::close() }}
@@ -113,7 +112,9 @@
                           <tbody>
                              
                             @foreach($estudiantes as $estudiante)
-                                
+                                @php
+                                   // dd($estudiantes);   
+                                @endphp
                                 <?php $estado="checked"; ?>
                                
                                 <tr data-row="{{ $estudiante['id'] }}">
