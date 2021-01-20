@@ -117,7 +117,7 @@
                           </tfoot>
                           <tbody>
                             @foreach($actividades->actividades as $actividad)
-                                
+                              
                                 <?php $estado=""; ?>
                                 @foreach($tipo_actividades->actividades as $actividadActiva)
     

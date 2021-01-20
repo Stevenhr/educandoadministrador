@@ -14,6 +14,7 @@ use App\Modulos\Estado\Estado;
 use educando\usuario\User;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 
 class GruposAcademicosController extends Controller
 {
@@ -52,6 +53,7 @@ class GruposAcademicosController extends Controller
 
     public function show(Request $request){
     
+        //dd($request->all());
         $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
         
         $data =[
