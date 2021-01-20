@@ -118,13 +118,13 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
                 return isset($row->i_grado) ? $row->grado->vc_parametro_detalle : '';
             })
             ->addColumn('i_valor', function ($row) {
-                return $row->i_valor;
+                return number_format($row->i_valor);
             })
             ->addColumn('i_descuento', function ($row) {
                 return $row->i_descuento.'%';
             })
             ->addColumn('i_valor_descuento', function ($row) {
-                return $row->i_valor_descuento;
+                return number_format($row->i_valor_descuento);
             })
             ->addColumn('i_dias_descuento', function ($row) {
                 return $row->i_dias_descuento;

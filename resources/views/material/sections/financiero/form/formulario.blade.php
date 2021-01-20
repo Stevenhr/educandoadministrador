@@ -3,13 +3,12 @@
                 <div class="row">
                     <input type="hidden" class="form-control" value="{{$usuario}}" name="i_fk_id_user" id ="i_fk_id_user">
                     <input type="hidden" class="form-control" value="0" name="i_valor_descuento" id ="i_valor_descuento">
-                     @if(isset($concepto))
-                     <input type="hidden" class="form-control" value="{{$concepto->i_pk_id}}" name="i_pk_id" id ="i_pk_id">
-                            
-                            @else
-                           <input type="hidden" class="form-control" value="0" name="i_pk_id" id ="i_pk_id">
-                            @endif
-                     
+                    @if(isset($concepto))
+                        <input type="hidden" class="form-control" value="{{$concepto->i_pk_id}}" name="i_pk_id" id ="i_pk_id">
+                    @else
+                        <input type="hidden" class="form-control" value="0" name="i_pk_id" id ="i_pk_id">
+                    @endif
+                
                     <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             
@@ -32,7 +31,7 @@
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Grado</label>
 
-                            {!!Form::select('i_fk_id_grado',$grados,null,[
+                            {!!Form::select('i_fk_id_grado',$grados,(isset($concepto))?$concepto->i_grado:null,[
                                 'class'=>'selectpicker form-control',
                                 'data-live-search'=>'true',
                                 'id'=>'i_fk_id_grado',                                

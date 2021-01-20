@@ -41,11 +41,11 @@
      <div class="portlet-body form"> 
 
         @if(isset($concepto))
-        {!!Form::model($concepto,['route'=>['save_concepto_gasto',$concepto->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-concepto-gasto'])!!} 
-
-        @else 
-        {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('create_concepto_gasto')]) }}
+            {!!Form::model($concepto,['route'=>['save_concepto_gasto',$concepto->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-concepto-gasto'])!!} 
+        @else
+            {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('create_concepto_gasto')]) }}
         @endif              
+
            @include('material.sections.financiero.form.formulario')
         {{ Form::close() }}
 

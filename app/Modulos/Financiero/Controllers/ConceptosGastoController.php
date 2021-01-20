@@ -106,19 +106,19 @@ class ConceptosGastoController extends Controller
 
         $dias=['1','2','3','4','5','6','7','8','9','10'];
         $descuento=['1%','2%','3%','4%','5%','6%','7%','8%','9%','10%'];
-        $concepto->i_dias_descuento=$concepto->i_dias_descuento-1;
-        $concepto->i_descuento=$concepto->i_descuento-1;
         $id_usuario=auth()->user()->id;
 
         $data = [
             'concepto'=>$concepto,
             'conceptos'=>$conceptos,
-            'parametro'=>$parametro->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
-            'vigencia' => $vigencia->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
+            'parametro'=>   $this->parametrosRepository->obtenerParametro(Estado::TIPO_CONCEPTO),
+            'vigencia' =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'dias'=>$dias,
             'usuario'=>$id_usuario,
             'descuento'=>$descuento
-        ]; 
+
+        ];
 
         return view('material.sections.financiero.gestorConceptos',$data);
         

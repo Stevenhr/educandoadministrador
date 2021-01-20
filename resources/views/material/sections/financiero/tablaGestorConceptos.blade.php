@@ -15,7 +15,7 @@
                  <th class="text-center">Estado</th>
             </tr>
             </thead>
-            <tbody class="text-center">
+            <tbody >
 
             </tbody>
             <tfoot>
