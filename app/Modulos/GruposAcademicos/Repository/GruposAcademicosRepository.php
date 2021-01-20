@@ -48,7 +48,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 		$modulo->i_fk_grado = $request['i_fk_grado'];
 		$modulo->vc_year = $request['vc_year'];
 		$modulo->i_estado = $request['i_estado'];
-		$modulo->i_fk_id_user = $request['i_fk_id_user'];
+		$modulo->i_fk_id_user_director = $request['i_fk_id_user'];
 		$modulo->save();
 
         return $modulo;

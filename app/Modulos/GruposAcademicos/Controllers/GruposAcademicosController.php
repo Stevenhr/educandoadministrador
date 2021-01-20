@@ -33,15 +33,11 @@ class GruposAcademicosController extends Controller
 
     public function index()
     {
-        $directores = User::where('vc_estado',1)
-            ->where('i_fk_area',1293)
-            ->get()
-            ->pluck('full_name','id');
-
+    
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'directores'=>$this->usuarioRepository->obtenerUsers(Configuracion::DIRECTOR),
+            'directores'=>$this->usuarioRepository->obtenerUser(Configuracion::DIRECTOR)->pluck('full_name','id')->toArray(),
         ];
         
         return view("material.sections.grupos-academicos.index",$data);
