@@ -320,13 +320,16 @@ class MatriculaRepository implements MatriculaInterface
 			//$student= User::where('i_cedula',$matricula->matriculaDatos->vc_num_documento)->first();
 			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
 
-			$select[] = [
+			if($student != null){
+				$select[] = [
 
 	            'id'   =>  $student['id'],
 	            'name' =>  $student['full_name'],
 	            'grupo'=>  $student['i_fk_grupo']
 
 	        ];
+			}
+
 		}
 		
 		return $select;
