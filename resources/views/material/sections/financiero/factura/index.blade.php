@@ -218,23 +218,42 @@ jQuery(document).ready(function () {
                 vURL+'/datosFinancieroMatricula',
                 {id_matricula,i_grado,vigencia},
                 function(data){
-                    console.log(data);
+                    
                     if (data){
                         tbl_conceptos_estudiante.clear().draw();
                         $.each(data.dataConceptosContantes, function(i, dataConcepto) {
                                 
                                 tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
-                                                '<td class="text-center"><b>' + (i+1) + '</b></td>' +
+                                                '<td class="text-center">' + (i+1) + '</td>' +
                                                 '<td><b>' + dataConcepto.vc_concepto + '</b></td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
                                                 '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                                '<td class="text-center">' + dataConcepto.id_factura + '</td>' +
+                                                '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
                                             '</tr>';
 
                                 var tr = $(tabla_arm);
                                 tbl_conceptos_estudiante.row.add(tr).draw(false);
-                            });
+                        });
+                        
+
+                        tbl_facturas_estudiante.clear().draw();
+                        $.each(data.dataFacturas, function(i, dataFactura) {
+                                
+                                tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
+                                                '<td class="text-center">' + (i+1) + '</td>' +
+                                                '<td class="text-center"><b>' + dataFactura.i_pk_id + '</b></td>' +
+                                                '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
+                                                '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
+                                                '<td class="text-center">' + dataFactura.tipo + '</td>' +
+                                                '<td class="text-center">' + dataFactura.i_pk_id + '</td>' +
+                                            '</tr>';
+
+                                var tr = $(tabla_arm);
+                                tbl_facturas_estudiante.row.add(tr).draw(false);
+                        });
 
                     }
                     else{
@@ -309,10 +328,8 @@ jQuery(document).ready(function () {
                             return intVal(a) + intVal(b);
                         }, 0);
 
-
-
                     $(api.column(4).footer()).html(
-                        'Parcial: <br>$' + number_format(pageTotal2) + '<br>Total: <br>$' + number_format(total2) + ''
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
                     );
                 }
                 
@@ -346,6 +363,43 @@ jQuery(document).ready(function () {
                         "sSortDescending": ": Activar para ordenar la columna de manera descendente"
                     }
                 },
+                
+                "footerCallback": function(row, data, start, end, display) {
+                    var api = this.api(),
+                        data;
+
+                    // Remove the formatting to get integer data for summation
+                    var intVal = function(i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+
+                    total2 = api
+                        .column(3)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(3, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(3).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+                }
+                
                 
             });
 

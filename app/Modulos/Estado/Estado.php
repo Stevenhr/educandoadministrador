@@ -24,8 +24,8 @@ class Estado
     const TIPO_CONCEPTO = 16;
     const CODIGO_SITUACION_ACADEMICA = 15;
     const CODIGO_TIPOS_DE_CONCEPTO_GASTO=16;
-    const TIPO_TARIFA=2485;
-    const TIPO_OTRO=2486;
+    const TIPO_TARIFA=2486;
+    const TIPO_OTRO=2485;
     
 
     const TIPO_ASISTENCIAS = [
