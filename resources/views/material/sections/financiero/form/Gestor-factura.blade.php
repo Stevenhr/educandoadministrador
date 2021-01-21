@@ -66,10 +66,11 @@
         <thead>
         <tr>
             <th class="text-center">id</th>
-            <th class="text-center">Factura</th>
+            <th class="text-center">N° Factura</th>
             <th class="text-center">Fecha</th>
             <th class="text-center">valor</th>
-            <th class="text-center">Factura</th>
+            <th class="text-center">Tipo Pago</th>
+            <th class="text-center">Estado</th>
         
         </tr>
         </thead>
@@ -78,11 +79,12 @@
         </tbody>
         <tfoot>
         <tr>
-        <th class="text-center">id</th>
-            <th class="text-center">Factura</th>
+            <th class="text-center">id</th>
+            <th class="text-center">N° Factura</th>
             <th class="text-center">Fecha</th>
             <th class="text-center">valor</th>
-            <th class="text-center">Factura</th>
+            <th class="text-center">Tipo Pago</th>
+            <th class="text-center">Estado</th>
         </tr>
         </tfoot>
     </table>
