@@ -15,7 +15,8 @@ use educando\usuario\User;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
-
+use Yajra\DataTables\DataTables;
+use App\Modulos\Matricula\Matricula;
 class GruposAcademicosController extends Controller
 {
     protected $parametroRepository;
@@ -48,14 +49,17 @@ class GruposAcademicosController extends Controller
     public function store(Request $request){}
 
     public function show(Request $request){
-    
         //dd($request->all());
+        $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])->where('vc_year',$request['i_year'])->pluck('vc_grupo','i_pk_id');
+
         $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
+
         
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'estudiantes'=>$estudiantes,
+            'grupos'=>$grupos->toArray(),
         ];
       
         return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
@@ -122,6 +126,21 @@ class GruposAcademicosController extends Controller
     {
         $grupos = $this->gruposAcademicosRepository->obtenerGrupo($request);
         return $grupos;
+    }
+    public function asignar_grupo(Request $request)
+    {
+
+        $usuarios_id = explode(",", $request['id_usuario']);
+        foreach ($usuarios_id as $key => $id) {
+             $usuario = User::find($id);
+             $usuario->i_fk_grupo=intval($request['i_fk_grupo']);
+             $usuario->save();
+
+        }
+
+        return response()->json(["mensaje" => "Grupo asignado correctamente "], 200);
+
+          
     }
 
 }

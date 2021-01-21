@@ -31,4 +31,14 @@ Route::group(['middleware' => 'auth'], function(){
         'uses' => $controller.'GruposAcademicosController@show'
     ]);
 
+    Route::post('/asignar-g', [
+        'as' => 'asignar_g',
+        'uses' => $controller.'GruposAcademicosController@asignar_grupo'
+    ]);
+     Route::post('/asignar-grupo', [
+        'as' => 'asignar_grupo',
+        'uses' => $controller.'GruposAcademicosController@asignar_grupo'
+    ]);
+
+
 }); 

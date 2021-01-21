@@ -38,7 +38,7 @@
                 <div class="col-md-6 col-md-offset-3">
               
                         {{ Form::open(['class' => 'horizontal-form', 'novalidate' => 'novalidate', 'id' => 'tipo_actividad', 'method' => 'POST' , 'url' => route('estudiantes.show') ]) }}
-
+                                           
                             <div class="form-body">
 
                                 <div class="row">
@@ -99,6 +99,7 @@
                               <th>ID</th>
                               <th>Estudiante</th>
                               <th>Activo</th>
+ 
                               
                             </tr>
                           </thead>
@@ -106,7 +107,8 @@
                             <tr class="estado" >
                                 <th>ID</th>
                                 <th>Estudiante</th>
-                                <th>Activo</th>                             
+                                <th>Activo</th> 
+                          
                             </tr>
                           </tfoot>
                           <tbody>
@@ -127,14 +129,15 @@
                                     </td>
                                     <td>
                                         <div class="mt-checkbox-list">
-                                            <label class="mt-checkbox"> Activo
-                                                <input type="checkbox" value="{{ $estudiante['id'] }}" name="test" {{ $estado }}  data-target="#check" data-rel="{{$estudiante['id']}}">
+                                            <label class="mt-checkbox"> 
+                                                <input type="checkbox" id="check #{{$estudiante['id']}}" value="{{ $estudiante['id'] }}" name="check #{{$estudiante['id']}}" {{ $estado }}  data-target="#check" data-rel="{{$estudiante['id']}}">
                                                 <span></span>
                                             </label>    
                                             <span class="label label-success" id="{{$estudiante['id']}}_id_label_ok"></span>
                                             <span class="label label-danger" id="{{$estudiante['id']}}_id_label_dele"></span>
                                         </div>
                                     </td>
+                                   
 
                                 </tr>
                             @endforeach
@@ -142,11 +145,65 @@
                         </table>
                    </div>
                </div> 
+
+                          
+            @endcomponent
+        @endif
+
+
+        @if($estudiantes!=null )
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Asignacion de grupos'])
+
+            @if($grupos!=null)
+                <div class="row">
+
+                <div class="col-md-6 col-md-offset-3">
+                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_grupos', 'method' => 'POST'  ]) }}
+                     <div class="form-body">
+                                <div class="row">
+                                    <div class="col-md-12 form-group form-md-line-input has-success">
+                                        <div class="input-icon">
+                                            <input type="hidden" name="id_usuario" id="id_usuario" value="0">
+                                            <label class="mdb-main-label">Grupos:</label>
+                                              {!!Form::select('i_fk_grupo',$grupos, null ,[
+                                        'class'=>'selectpicker form-control',
+                                        'data-live-search'=>'true',
+                                        'id'=>'i_fk_grupo',                                
+                                        'data-live-search'=>'true',
+                                        'required'=>'true',
+                                        'placeholder'=>'Seleccione el grupo'])!!}  
+                                        </div>
+                                    </div>
+
+                                </div>                                
+                            </div>                                
+
+                            <div class="form-actions text-center">
+                               {{ Form::submit('Asignar Grupo', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                            </div>
+                            {{ Form::close() }}
+
+              
+                 
+                </div>
+            </div>                              
+    
+
+            @else
+           <h5>Lo sentimos no existen grupos para este curso actualmente</h5>
+
+            @endif
+
+
+                                   
+
+
+                                  
             @endcomponent
         @endif
     </div>
 
-
+  
 
 
 @endsection
@@ -185,7 +242,6 @@
 @push('functions')
 <script>
     jQuery(document).ready(function () {
-        var URL = $('#main_registro').data('url');
 
         @if (session('message'))
             swal({
@@ -196,8 +252,67 @@
                 type: "{{ session('type') }}",
             });
         @endif
+
+        $('#TablaTipoActividad').DataTable();
+
+        valor_checkbox();
+
+            function valor_checkbox() {
+                 var id = [];
+                     $('input[type=checkbox]:checked').each(function() {
+                            if($(this).val()!= 'on'){
+                                  id.push($(this).val());
+                            }
+                  
+                     });
+
+             $("#id_usuario").val(id);
+            }
+
+
+        $('input[type=checkbox]').on('change', function() {
+            if ($(this).is(':checked') ) {
+
+            } else {
+
+            }
+            valor_checkbox();
+            });
+
+
+            $('#id_form_grupos').on('submit', function (e) {
+                e.preventDefault();
+                var formData = new FormData(document.getElementById('id_form_grupos'));
+                $.ajax({
+                    url: '{{ route('asignar_grupo') }}',
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    dataType: "json",
+                    success: function (data) {
+
+                        toastr.success(data.mensaje);
+
+
+                    }
+                });
+            });
+
+
+
         
-        $("#i_grados").change(function()
+
+     
+
+
+
+   
+
+
+        
+       /* $("#i_grados").change(function()
         {
             var val_grado    = $('#i_grados').val();
             var val_vigencia = $('#i_year').val();
@@ -220,7 +335,7 @@
               $("#i_grupos").html(options);
               //$(".selectpicker").selectpicker('refresh');   
           });            
-        });
+        });*/
 
     });
 </script>

@@ -303,25 +303,28 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function obtenerEstudianteMatricula($vigencia, $grado, $relaciones = [])
 	{
-		
+		//dd($grado);
 		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
-
 		$data = Matricula::where('vc_grado',$grado)
 				->where('vc_year',$vigencia)
 				->where('i_estado', $aprobacionMatricula)
-				->get();
-		
+				->with('matriculaDatos')->get();
+		//dd($data);
+
 		if (count($relaciones))
             $data->load($relaciones);
-		
+		$select =[];
 		foreach ($data as $key => $matricula) {
 
-			$student= User::where('i_cedula',$matricula->matriculaDatos->vc_num_documento)->first();
-			
+
+			//$student= User::where('i_cedula',$matricula->matriculaDatos->vc_num_documento)->first();
+			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
+
 			$select[] = [
 
 	            'id'   =>  $student['id'],
 	            'name' =>  $student['full_name'],
+	            'grupo'=>  $student['i_fk_grupo']
 
 	        ];
 		}
