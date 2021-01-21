@@ -176,7 +176,44 @@ class FacturaController extends Controller {
     {
         
         $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($request,[]);
+        $matricula = $this->matriculaRepository->obtener($request->id_matricula);
+        $facturas =  $matricula->facturas;
+
+
         $data =[];
+
+        $dataFacturas =[];
+        foreach ($facturas as $key => $factura) {
+            $dataConceptosPagos =[];
+            foreach ($factura->conceptofactura as $key => $value) {
+                # code...
+                dd($value->conceptoGasto);
+                $dataConceptosPagos [] = [
+                    "i_pk_id" => $factura->i_pk_id,
+                    "i_fk_id_matricula" => $factura->i_fk_id_matricula,
+                    "tt_fecha" => $factura->tt_fecha,
+                    "tt_fecha_registro" => $factura->tt_fecha_registro,
+                    "valor" => $factura->i_valor,
+                    "tipo" => $factura->tipo->vc_parametro_detalle,
+                    "conceptospagos"=>$factura->conceptofactura
+                ];
+            }
+            # code...
+            $dataFacturas [] = [
+                "i_pk_id" => $factura->i_pk_id,
+                "i_fk_id_matricula" => $factura->i_fk_id_matricula,
+                "tt_fecha" => $factura->tt_fecha,
+                "tt_fecha_registro" => $factura->tt_fecha_registro,
+                "valor" => $factura->i_valor,
+                "tipo" => $factura->tipo->vc_parametro_detalle,
+                "conceptospagos"=> $dataConceptosPagos
+            ];
+        }
+
+        dd($dataFacturas);
+
+        
+
         $dataConceptosContantes =[];
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_TARIFA) as $key => $concepto) {
             # code...
@@ -208,6 +245,8 @@ class FacturaController extends Controller {
                 "grado" => $concepto->grado->vc_parametro_detalle,
             ];
         }
+
+        
 
         $data = [
             "dataConceptosContantes" => $dataConceptosContantes,

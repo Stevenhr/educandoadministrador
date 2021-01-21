@@ -37,7 +37,9 @@
             <th class="text-center">Valor</th>
             <th class="text-center">Valor <BR>con descuento</th>
             <th class="text-center">Valor <BR>aplicado</th>
-            <th class="text-center">Dias <br> calendario</th>
+            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Factura</th>
+            <th class="text-center">Estado</th>
         
         </tr>
         </thead>
@@ -51,7 +53,9 @@
             <th class="text-center">Valor</th>
             <th class="text-center">Valor <BR>con descuento</th>
             <th class="text-center">Valor <BR>aplicado</th>
-            <th class="text-center">Dias <br> calendario</th>
+            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Factura</th>
+            <th class="text-center">Estado</th>
         </tr>
         </tfoot>
     </table>

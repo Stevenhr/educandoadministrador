@@ -57,4 +57,9 @@ class Matricula extends Model
          return $this->hasOne(config('modelos.matricula_datos_documentos'), 'i_fk_id_matricula', 'i_pk_id');
     }
 
+    public function facturas()
+    {
+         return $this->hasMany(config('modelos.factura'), 'i_fk_id_matricula', 'i_pk_id');
+    }
+
 }

@@ -26,7 +26,8 @@ class Facturas extends Model
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
     }
-     public function conceptofactura()
+    
+    public function conceptofactura()
     {
         return $this->hasMany(ConceptosFacturas::class, 'i_fk_id_factura', 'i_pk_id');
     }
