@@ -19,6 +19,8 @@ class Configuracion
     const ESTUDIANTE = 1293;
     const APROBADOMATRICULA = 5;
     const TIPO_PAGO = 21;
+    const AREA_ESTUDIANTE = 1293;
+    const TIPO_ESTUDIANTE = 3;
 
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;

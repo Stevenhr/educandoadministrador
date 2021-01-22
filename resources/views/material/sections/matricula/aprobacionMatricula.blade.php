@@ -160,8 +160,14 @@
                                                             </div>
                                                         </td>
                                                         <td>
-                                                            <div  class="campoArea"  id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
-                                                                {{$registro->tx_observacion}}
+
+                                                            <div   id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
+                                                                @php
+                                                                $porcionesObservaciones = explode("\n", $registro->tx_observacion);
+                                                                @endphp
+                                                                @foreach($porcionesObservaciones as $observacion)
+                                                                <li> {!!$observacion!!}</li>
+                                                                @endforeach
                                                             </div>
                                                         </td> 
                                                         <td class="text-center">

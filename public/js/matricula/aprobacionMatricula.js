@@ -101,7 +101,7 @@ jQuery(document).ready(function() {
 
         // Get row ID
         var rowId = $row.data('row');
-        
+
         // Determine whether row ID is in the list of selected row IDs 
         var index = $.inArray(rowId, rows_selected);
 
@@ -184,8 +184,9 @@ jQuery(document).ready(function() {
         $.post(
             URL_techo + '/service/registrarAprobacion', { paas: num_check, tx_observacion_estado_aprobacion: observacion, i_estado_aprobacion_registrar: estado, i_tipo_persona: i_tipo_persona, i_vigencia_busc, i_grado_busc },
             function(data) {
-              
+
                 if (data) {
+                    //console.log(data);
                     if (data.proceso.mensaje) {
 
                         swal({
@@ -199,7 +200,7 @@ jQuery(document).ready(function() {
                         botonEnviar.disabled = false;
                         return false;
                     }
-                    
+
                     var text = '';
                     var color = '';
                     var color2 = '';
@@ -225,12 +226,12 @@ jQuery(document).ready(function() {
                     var tipo_persona = i_tipo_persona.split(',');
                     num_check.split(',').forEach(element => {
                         document.getElementById('tr_' + element).style.background = color2;
-                        
+
                         if (tipo_persona) {
                             $('#label_' + element).removeClass('badge-danger badge-success badge-warning');
                             $('#label_' + element).text(text);
                             $('#label_' + element).addClass(color);
-                            $('#mjs_estado_1_' + element).text(data.mensaje_aprobacion);
+                            $('#mjs_estado_1_' + element).html(data.mensaje_aprobacion);
                         }
                         document.querySelector('.icheck:checked') !== null;
 
@@ -257,6 +258,8 @@ jQuery(document).ready(function() {
                     });
                 }
             }, 'json');
+
+
 
 
     });
