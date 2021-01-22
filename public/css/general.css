@@ -1,150 +1,154 @@
 table.table-min {
-  font-size: 10px;
-} 
+    font-size: 10px;
+}
 
-table.dataTable tfoot th, 
+table.dataTable tfoot th,
 table.dataTable tfoot td,
-table.dataTable thead th, 
+table.dataTable thead th,
 table.dataTable thead td {
-  padding: 6px 8px;
-}
-.mb-1{
-	margin-bottom: 1em;
+    padding: 6px 8px;
 }
 
-.mb-2{
-	margin-bottom: 2em;
+.mb-1 {
+    margin-bottom: 1em;
 }
 
-.mb-3{
-	margin-bottom: 3em;
+.mb-2 {
+    margin-bottom: 2em;
 }
 
-.form-group.form-md-line-input.input-check{
-	margin: 0;
-    padding: 0 15px;	
+.mb-3 {
+    margin-bottom: 3em;
 }
 
-.form-group.form-md-line-input input[name^="d_"].form-control[readonly]{
-	cursor: pointer; 
+.form-group.form-md-line-input.input-check {
+    margin: 0;
+    padding: 0 15px;
+}
+
+.form-group.form-md-line-input input[name^="d_"].form-control[readonly] {
+    cursor: pointer;
 }
 
 .has-success .bootstrap-select .btn {
     border-color: oldlace;
     border-bottom: 1px solid #27a4b0;
-}  
+}
 
 .has-info .bootstrap-select .btn {
     border-color: oldlace;
     border-bottom: 1px solid #327ad5;
-}  
-
-.dropdown-menu open{
-	max-height: 300px;
 }
-.form-usuario{
-  /*height: 200px;
+
+.dropdown-menu open {
+    max-height: 300px;
+}
+
+.form-usuario {
+    /*height: 200px;
   background-color: #000;*/
 }
 
 .portlet.light .dataTables_wrapper .dt-buttons {
     margin-top: 0px;
 }
+
 .dataTables_wrapper .dt-buttons {
     float: left;
-}     
+}
+
+
 /*
 .modal.container{
   margin: 0 auto;
   
 }*/
 
-.modal.container.modalParametro{
-  height: 300px;  
-}
-.bootstrap-switch{
-  display: block;
-}
- 
-
-.logo-arriba-izquierda, .logo-arriba-izquierda:hover, .logo-arriba-izquierda:active{
-  color: #fff;
-  text-decoration: none;
+.modal.container.modalParametro {
+    height: 300px;
 }
 
-.logo-arriba-izquierda > h2 > small{
-  font-size: 9px;
-  color: #fff;
-  position: relative;
-  top: -20px;  
-
+.bootstrap-switch {
+    display: block;
 }
 
-.logo-arriba-izquierda-inicio{
-  color: #fff;
-  text-decoration: none;
-  padding: 50px;
-  position: absolute;
-  bottom: 0;  
+.logo-arriba-izquierda,
+.logo-arriba-izquierda:hover,
+.logo-arriba-izquierda:active {
+    color: #fff;
+    text-decoration: none;
+}
 
-}
-.logo-arriba-izquierda-inicio h2{
-  font-size: 4em;
-}
-.logo-arriba-izquierda-inicio > h2 > small{
-  font-size: 15px;
+.logo-arriba-izquierda>h2>small {
+    font-size: 9px;
     color: #fff;
     position: relative;
-    top: -37px;   
+    top: -20px;
 }
 
-.modulo-pandora{
-  min-height: 300px;
-}
-.logo-modulo{
-  min-height: 210px;
-  object-fit: cover;
-  background-repeat: no-repeat;
-  background-position: center;
-  background-size: 80% 80%;
-}
-.descripcion-modulo{
-  min-height: 210px;
-}
-.texto-descripcion-modulo{
-  min-height: 176px;
+.logo-arriba-izquierda-inicio {
+    color: #fff;
+    text-decoration: none;
+    padding: 50px;
+    position: absolute;
+    bottom: 0;
 }
 
-
-.user-login-5 .login-container>.login-content{
-  margin-top: 0 !important;
+.logo-arriba-izquierda-inicio h2 {
+    font-size: 4em;
 }
 
+.logo-arriba-izquierda-inicio>h2>small {
+    font-size: 15px;
+    color: #fff;
+    position: relative;
+    top: -37px;
+}
 
+.modulo-pandora {
+    min-height: 300px;
+}
 
-@media screen and (min-width: 1024px) and (max-width: 2500px){
-  #logo-inicio{
-    margin-top:20px;
-    height: 50vh;
+.logo-modulo {
+    min-height: 210px;
     object-fit: cover;
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 40% 60%;
-    
-  }
-  #page-logo{
-    object-fit: cover;
-    background-repeat: no-repeat;
-    background-position: center;
-    
-  }
-  
+    background-size: 80% 80%;
 }
 
-@media screen and (min-width: 200px) and (max-width: 1023px){
-  #logo-inicio{
-    display: none;
-  }
+.descripcion-modulo {
+    min-height: 210px;
+}
+
+.texto-descripcion-modulo {
+    min-height: 176px;
+}
+
+.user-login-5 .login-container>.login-content {
+    margin-top: 0 !important;
+}
+
+@media screen and (min-width: 1024px) and (max-width: 2500px) {
+    #logo-inicio {
+        margin-top: 20px;
+        height: 50vh;
+        object-fit: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: 40% 60%;
+    }
+    #page-logo {
+        object-fit: cover;
+        background-repeat: no-repeat;
+        background-position: center;
+    }
+}
+
+@media screen and (min-width: 200px) and (max-width: 1023px) {
+    #logo-inicio {
+        display: none;
+    }
 }
 
 .fa-6x {
@@ -159,19 +163,38 @@ table.dataTable thead td {
     font-size: 8em;
 }
 
-.contenedor-icono{
-  max-height: 210px;
-  text-align: center;
-  padding: 15% 0;
+.contenedor-icono {
+    max-height: 210px;
+    text-align: center;
+    padding: 15% 0;
 }
 
-.panel.panel-dark .panel-heading{
-  color: #eef1f5;
-  background-color: #26344b;
-  border: 0;
+.panel.panel-dark .panel-heading {
+    color: #eef1f5;
+    background-color: #26344b;
+    border: 0;
 }
-
 
 .portlet.light>.portlet-title {
-  padding: 10px 0 !important;
+    padding: 10px 0 !important;
+}
+
+.campoArea {
+    width: 150px;
+    text-align: justify;
+    height: 50px;
+    overflow-y: scroll;
+    font-size: 11px;
+    -webkit-box-shadow: inset 0 0 4px rgba(126, 58, 58, 0.3);
+    padding: 4px
+}
+
+.campoAreaLargo {
+    width: 750px;
+    text-align: justify;
+    font-weight: bold;
+    height: 60px;
+    overflow-y: scroll;
+    font-size: 13px;
+    padding: 2px
 }

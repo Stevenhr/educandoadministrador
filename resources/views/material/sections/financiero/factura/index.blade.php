@@ -225,12 +225,12 @@ jQuery(document).ready(function () {
                                 
                                 tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
                                                 '<td class="text-center">' + (i+1) + '</td>' +
-                                                '<td><b>' + dataConcepto.vc_concepto + '</b></td>' +
+                                                '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
                                                 '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
-                                                '<td class="text-center">' + dataConcepto.id_factura + '</td>' +
+                                                '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
                                                 '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
                                             '</tr>';
 
@@ -244,7 +244,7 @@ jQuery(document).ready(function () {
                                 
                                 tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
                                                 '<td class="text-center">' + (i+1) + '</td>' +
-                                                '<td class="text-center"><b>' + dataFactura.i_pk_id + '</b></td>' +
+                                                '<td class="text-center font-purple-studio"><b>' + dataFactura.i_pk_id + '</b></td>' +
                                                 '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
                                                 '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
                                                 '<td class="text-center">' + dataFactura.tipo + '</td>' +
