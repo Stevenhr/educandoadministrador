@@ -31,8 +31,7 @@
 @section('page-title', 'Listado estudiantes por grupo')
 
 @section('content')
- <div class="col-md-12">
-
+<div class="col-xs-12">
     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Filtros de busqueda', 'color' => 'green'])
         <div class="row">
             <div class="col-md-12">
@@ -56,9 +55,15 @@
                 </div>
             </div>
         </div>
-        </div>                                 
+                                       
     @endcomponent
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+
+</div>
+
+
+<div class="col-xs-12">
+
+    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
     
     <div class="clearfix">
             <div class="col-md-12">
@@ -121,6 +126,10 @@
             </div>
         </div> 
     @endcomponent
+
+</div>
+
+    
 
 
 @endsection
