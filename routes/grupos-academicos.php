@@ -31,13 +31,36 @@ Route::group(['middleware' => 'auth'], function(){
         'uses' => $controller.'GruposAcademicosController@show'
     ]);
 
-    Route::post('/asignar-g', [
-        'as' => 'asignar_g',
-        'uses' => $controller.'GruposAcademicosController@asignar_grupo'
-    ]);
      Route::post('/asignar-grupo', [
         'as' => 'asignar_grupo',
         'uses' => $controller.'GruposAcademicosController@asignar_grupo'
+    ]);
+ // listado de estudintes por grupo
+    Route::get('/listado-estudiantes-grupo', [
+        'uses' => $controller.'GruposAcademicosController@listado_inicio',
+        'as' => 'listado_estudiantes_grupo'
+    ]);
+
+       Route::post('/busqueda-estudiantes', [
+       'uses' => $controller.'GruposAcademicosController@busqueda',
+        'as' => 'busqueda_estudiantes'
+    ]);
+        Route::post('/listar-grupos', [
+        'as' => 'listar_grupos',
+        'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado'
+    ]);
+        Route::get('/obtener-grupos/{id}', [
+        'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado',
+        'as' => 'obtener_grupos'
+    ]);
+
+    Route::post('/obtener-tabla', [
+        'uses' => $controller.'GruposAcademicosController@obtener_tabla',
+        'as' => 'obtener_tabla_listar_grupo'
+    ]);
+     Route::get('/eliminarEstudianteGrupo/{id}', [
+       'uses' => $controller.'GruposAcademicosController@eliminar',
+        'as' => 'eliminarestudiantegrupo'
     ]);
 
 

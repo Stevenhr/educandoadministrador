@@ -9,6 +9,7 @@ use educando\usuario\ParametroDetalles;
 use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use educando\usuario\User;
+use App\Modulos\Matricula\Matricula;
 
 class GruposAcademicosRepository implements GruposAcademicosInterface{
 
@@ -107,6 +108,67 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 			$result = array_unique($select, SORT_REGULAR);
 		}
         return $result;
+	}
+	public function obtenerTabla($request, $relaciones = []){
+			 $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+                $matriculas = Matricula::where('vc_grado',$request->idGrado)
+                ->where('vc_year',$request->idVigencia)
+                ->where('i_estado', $aprobacionMatricula)
+                ->with('matriculaDatos' , 'matriculaDatosAdicionales')->get();
+                $coleccion=collect([]);
+                $listado = collect([]);
+                foreach ($matriculas as $key => $matricula) {
+                    $matricula->tipoDocumento =ParametroDetalles::find($matricula->i_fk_tipo_documento);
+                    $matricula->grado =ParametroDetalles::find(intval($matricula->vc_grado));
+
+                    $matricula->estudiante = User::where('i_fk_grupo',$request->idGrupo)->where('id',$matricula->i_fk_user_estudiante)->first();
+
+                    if($matricula->estudiante != null){
+                          $matricula->grupo=GrupoAcademico::where('i_pk_id',$matricula->estudiante->i_fk_grupo)->first();
+                     $listado=$coleccion->push($matricula);
+                     $listado->all();
+                    }
+                }
+
+         return Datatables::of($listado->sortBy('i_pk_id'))
+            ->addColumn('nombre_estudiante', function ($row) {
+                return isset($row->estudiante->name)? $row->estudiante->name.' '.$row->estudiante->vc_primer_apellido
+                :'estudiante sin nombre ';
+            })
+            ->addColumn('tipo_documento', function ($row) {
+                return $row->tipoDocumento->vc_parametro_detalle;
+            })
+            ->addColumn('codigo_matricula', function ($row) {
+                return $row->vc_codigo_matricula;
+            })
+            ->addColumn('nombre_acudiente', function ($row) {
+            	$acudiente = User::where('id',$row->i_fk_id_user)->first();
+                return isset($row->matriculaDatosAdicionales) ? $row->matriculaDatosAdicionales->name_f1 .' '.$row->matriculaDatosAdicionales->vc_primer_apellido_f1 :isset($acudiente)?$acudiente->name.' '.
+                   $acudiente->vc_primer_apellido: 'sin nombre de acudiente' ;
+            })
+            ->addColumn('n_celular', function ($row) {
+            	$acudiente = User::where('id',$row->i_fk_id_user)->first();
+                return isset($row->matriculaDatosAdicionales)?$row->matriculaDatosAdicionales->vc_celular_f1 
+                :isset($acudiente) ?$acudiente->vc_celular:'sin celular';
+            })
+            ->addColumn('email', function ($row) {
+            	$acudiente = User::where('id',$row->i_fk_id_user)->first();
+                return isset($acudiente)?$acudiente->email:'sin email';
+            })
+            ->addColumn('grado', function ($row) {
+                return isset($row->grado) ?$row->grado->vc_parametro_detalle :'sin nombre de grado';
+            })
+            ->addColumn('grupo', function ($row) {
+                return isset($row->grupo) ?$row->grupo->vc_grupo:'sin nombre grupo';
+            })
+
+            ->addColumn('eliminar', function ($row) {
+            	$array=[ $row->grado->i_pk_id  ,$row->grupo->i_pk_id , intval($row->vc_year)];
+            	$array_separado = implode(",", $array);
+                $acciones = '
+                <a role="button" href="" data-gram="' . $array_separado. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
+                return $acciones;
+            })->rawColumns(['eliminar'])->make(true);
 	}
 
 
