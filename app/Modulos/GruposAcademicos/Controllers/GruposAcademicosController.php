@@ -54,7 +54,6 @@ class GruposAcademicosController extends Controller
         $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])->where('vc_year',$request['i_year'])->pluck('vc_grupo','i_pk_id');
 
         $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
-
         
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
