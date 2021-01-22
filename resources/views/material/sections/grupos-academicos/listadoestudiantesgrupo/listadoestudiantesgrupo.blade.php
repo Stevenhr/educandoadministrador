@@ -259,6 +259,7 @@ $(document).ready(function() {
                  var grado = arrayDeCadenas[0];
                  var grupo= arrayDeCadenas[1];
                  var vigencia =arrayDeCadenas[2];
+                 var idEstudiante = arrayDeCadenas[3];
 
                 console.log(idEstado);
                 swal({
@@ -272,7 +273,7 @@ $(document).ready(function() {
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
-                            "{{ url('/eliminarEstudianteGrupo') }}"+'/' + grupo
+                            "{{ url('/eliminarEstudianteGrupo') }}"+'/' + idEstudiante
                         ).done(function (data) {
                             //console.log(data.mensaje);
                             actualizarTabla(grado , grupo , vigencia );

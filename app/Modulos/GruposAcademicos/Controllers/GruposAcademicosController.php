@@ -196,7 +196,8 @@ class GruposAcademicosController extends Controller
         }
         public function eliminar($id){
 
-         $usuario= User::where('i_fk_grupo',$id)->first();
+         //$usuario= User::where('i_fk_grupo',$id)->first();
+         $usuario= User::find($id);
          $usuario->i_fk_grupo = null;
          if($usuario->save()){
             return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
