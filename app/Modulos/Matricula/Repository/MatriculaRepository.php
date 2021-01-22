@@ -257,7 +257,7 @@ class MatriculaRepository implements MatriculaInterface
 
 		if (count($relaciones))
             $data->load($relaciones);
-
+		
 		return $data;
 	}
 
