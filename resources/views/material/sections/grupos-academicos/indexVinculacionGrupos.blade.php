@@ -61,17 +61,6 @@
                                         </div>
                                     </div>
 
-                                    {{-- <div class="col-md-12 form-group form-md-line-input has-success">
-                                        <div class="input-icon">
-                                            <label class="mdb-main-label">Grupo:</label>
-                                                {!!Form::select('i_grupos',  []   , [ 'required'], [
-                                                'id' => 'i_grupos',
-                                                'class'=>'form-control selectpicker',
-                                                'data-live-search'=>'true',
-                                                'title'=>'Seleccione Grupo',
-                                                ])!!}
-                                        </div>
-                                    </div> --}}
                                 </div>                                
                             </div>                                
 
@@ -293,7 +282,7 @@
                     dataType: "json",
                     success: function (data) {
 
-                        toastr.success(data.mensaje);
+                        toastr.info(data.mensaje);
 
 
                     }

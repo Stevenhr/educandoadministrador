@@ -18,6 +18,7 @@ use App\Modulos\GruposAcademicos\GrupoAcademico;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Matricula\Matricula;
 use educando\usuario\ParametroDetalles;
+use Illuminate\Support\Facades\DB;
 class GruposAcademicosController extends Controller
 {
     protected $parametroRepository;
@@ -129,17 +130,35 @@ class GruposAcademicosController extends Controller
     }
     public function asignar_grupo(Request $request)
     {
-
+         $now = new \DateTime();
         $usuarios_id = explode(",", $request['id_usuario']);
+        if($request['id_usuario'] === null){
+            return response()->json(["mensaje" => "No selecciono ningun usuario para asignar grupo"], 200);
+        }else{
         foreach ($usuarios_id as $key => $id) {
-             $usuario = User::find($id);
-             $usuario->i_fk_grupo=intval($request['i_fk_grupo']);
-             $usuario->save();
 
+               $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->where('deleted_at' , null)->first();
+                if($grupousuarios != null){
+                   DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->update(["deleted_at" => $now]); 
+                }
+               
+                
+                 DB::table('tbl_grupo_usuario')->insert([
+                        'i_fk_id_usuario' => intval($id),
+                        'i_fk_id_grupo'=>intval($request['i_fk_grupo']),
+                        'created_at'=>$now,
+                        'updated_at'=>$now
+                    ]);
+
+
+              //$usuario = User::find($id);
+             //$usuario->i_fk_grupo=intval($request['i_fk_grupo']);
+             //$usuario->save();
+
+         }
+
+         return response()->json(["mensaje" => "Grupo asignado correctamente"], 200); 
         }
-
-        return response()->json(["mensaje" => "Grupo asignado correctamente "], 200);
-
           
     }
 
@@ -149,41 +168,10 @@ class GruposAcademicosController extends Controller
                  'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
                  'grupos'=>null
                  ];
-    
+
              return view('material.sections.grupos-academicos.listadoestudiantesgrupo.listadoestudiantesgrupo', $data);
         }
 
-
-        public function busqueda(Request $request){
-
-               $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
-                $matriculas = Matricula::where('vc_grado',$request->grado)
-                ->where('vc_year',$request->vigencia)
-                ->where('i_estado', $aprobacionMatricula)
-                ->with('matriculaDatos','matriculaDatosAdicionales')->get();
-                $coleccion=collect([]);
-                $listado = collect([]);
-                foreach ($matriculas as $key => $matricula) {
-                    $matricula->tipoDocumento =ParametroDetalles::find($matricula->i_fk_tipo_documento);
-                    $matricula->grado =ParametroDetalles::find(intval($matricula->vc_grado));
-
-                    $matricula->estudiante = User::where('i_fk_grupo',$request->grupo)->where('id',$matricula->i_fk_user_estudiante)->first();
-
-                    if($matricula->estudiante != null){
-                          $matricula->grupo=GrupoAcademico::where('i_pk_id',$matricula->estudiante->i_fk_grupo)->first();
-                     $listado=$coleccion->push($matricula);
-                     $listado->all();
-                    }
-                }
-
-                dd($listado);
-              $data =[
-                 'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
-                 'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-                 'listado'=>$listado
-                 ];
-          return view('material.sections.grupos-academicos.listadoestudiantesgrupo.listadoestudiantesgrupo', $data);
-        }
 
         public function obtener_grupos_por_grado($idGrado){
             return response()->json(GrupoAcademico::where('i_fk_grado',$idGrado)->get());
@@ -196,16 +184,28 @@ class GruposAcademicosController extends Controller
         }
         public function eliminar($id){
 
-         //$usuario= User::where('i_fk_grupo',$id)->first();
-         $usuario= User::find($id);
-         $usuario->i_fk_grupo = null;
-         if($usuario->save()){
-            return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
-         }else{
-            return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
+                 /*$usuario= User::find($id);
+                 $usuario->i_fk_grupo = null;
+                 if($usuario->save()){
+                    return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
+                 }else{
+                    return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
+                 }*/
+
+               $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->where('deleted_at' , null)->first();
+                if($grupousuarios != null){
+                   if(DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->update(["deleted_at" => new \DateTime()]))
+                   {
+
+                    return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
+                   }else{
+
+                    return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
+                   } 
+                }
+               
+
+
          }
-
-
-    }
 
 }

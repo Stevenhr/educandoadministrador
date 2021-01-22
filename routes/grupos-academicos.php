@@ -41,15 +41,12 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'listado_estudiantes_grupo'
     ]);
 
-       Route::post('/busqueda-estudiantes', [
-       'uses' => $controller.'GruposAcademicosController@busqueda',
-        'as' => 'busqueda_estudiantes'
-    ]);
-        Route::post('/listar-grupos', [
+    Route::post('/listar-grupos', [
         'as' => 'listar_grupos',
         'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado'
     ]);
-        Route::get('/obtener-grupos/{id}', [
+    
+    Route::get('/obtener-grupos/{id}', [
         'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado',
         'as' => 'obtener_grupos'
     ]);

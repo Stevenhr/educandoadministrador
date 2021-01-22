@@ -121,13 +121,18 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                     $matricula->tipoDocumento =ParametroDetalles::find($matricula->i_fk_tipo_documento);
                     $matricula->grado =ParametroDetalles::find(intval($matricula->vc_grado));
 
-                    $matricula->estudiante = User::where('i_fk_grupo',$request->idGrupo)->where('id',$matricula->i_fk_user_estudiante)->first();
-
+                   /* $matricula->estudiante = User::where('i_fk_grupo',$request->idGrupo)->where('id',$matricula->i_fk_user_estudiante)->first();*/
+                    $matricula->estudiante = User::where('id',$matricula->i_fk_user_estudiante)->first();
                     if($matricula->estudiante != null){
-                          $matricula->grupo=GrupoAcademico::where('i_pk_id',$matricula->estudiante->i_fk_grupo)->first();
-                     $listado=$coleccion->push($matricula);
-                     $listado->all();
+
+                     $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $matricula->estudiante->id)->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at' , null)->first();
+                     	if($grupousuarios!= null ){
+                         $matricula->grupo=GrupoAcademico::where('i_pk_id',$grupousuarios->i_fk_id_grupo)->first();$listado=$coleccion->push($matricula);
+		                     $listado->all();
+                   		}
                     }
+
+                    
                 }
 
          return Datatables::of($listado->sortBy('i_pk_id'))

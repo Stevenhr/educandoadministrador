@@ -10,6 +10,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use App\Modulos\Usuario\User;
+use Illuminate\Support\Facades\DB;
 
 class MatriculaRepository implements MatriculaInterface
 {
@@ -317,12 +318,12 @@ class MatriculaRepository implements MatriculaInterface
 		foreach ($data as $key => $matricula) {
 
 
-			//$student= User::where('i_cedula',$matricula->matriculaDatos->vc_num_documento)->first();
-			$student= User::where('id',$matricula->i_fk_user_estudiante)
-							->where('i_fk_grupo', null)
-							->first();
 
-			if($student != null){
+
+			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
+			$grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $student->id)->where('deleted_at', null)->first();
+
+			if($student != null && $grupousuarios === null){
 				$select[] = [
 
 	            'id'   =>  $student['id'],
