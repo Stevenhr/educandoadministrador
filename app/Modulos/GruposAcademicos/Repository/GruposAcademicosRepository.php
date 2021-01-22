@@ -163,10 +163,10 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             })
 
             ->addColumn('eliminar', function ($row) {
-            	$array=[ $row->grado->i_pk_id  ,$row->grupo->i_pk_id , intval($row->vc_year)];
-            	$array_separado = implode(",", $array);
+            	$datos=[ $row->grado->i_pk_id  ,$row->grupo->i_pk_id , intval($row->vc_year) , $row->estudiante->id];
+            	$datos_string = implode(",", $datos);
                 $acciones = '
-                <a role="button" href="" data-gram="' . $array_separado. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
+                <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
                 return $acciones;
             })->rawColumns(['eliminar'])->make(true);
 	}

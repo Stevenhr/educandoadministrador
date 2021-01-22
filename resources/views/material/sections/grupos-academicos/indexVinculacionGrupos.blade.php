@@ -117,7 +117,7 @@
                                 @php
                                    // dd($estudiantes);   
                                 @endphp
-                                <?php $estado="checked"; ?>
+                                <?php $estado=""; ?>
                                
                                 <tr data-row="{{ $estudiante['id'] }}">
                                

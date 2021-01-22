@@ -54,7 +54,6 @@ class GruposAcademicosController extends Controller
         $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])->where('vc_year',$request['i_year'])->pluck('vc_grupo','i_pk_id');
 
         $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
-
         
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
@@ -197,7 +196,8 @@ class GruposAcademicosController extends Controller
         }
         public function eliminar($id){
 
-         $usuario= User::where('i_fk_grupo',$id)->first();
+         //$usuario= User::where('i_fk_grupo',$id)->first();
+         $usuario= User::find($id);
          $usuario->i_fk_grupo = null;
          if($usuario->save()){
             return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
