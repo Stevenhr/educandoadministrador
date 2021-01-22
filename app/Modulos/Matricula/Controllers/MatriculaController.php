@@ -240,7 +240,16 @@ class MatriculaController  extends Controller {
         $dataUser = User::with('tiposPersona')->find($id);
         $tipo_Persona = $dataUser->tiposPersona->where('i_fk_id_modulo',Configuracion::MODULO_ADMINISTRADOR)->pluck('vc_tipo', 'i_pk_id')->toArray(); 
         $proceso = $this->matriculaRepository->registro_aprobacion_matricula($request->all(),[]);
-    
+        
+        
+        $porcionesObservaciones = explode("\n", $proceso->tx_observacion);
+        $obser='';
+        foreach($porcionesObservaciones as $observacion){
+            $obser=$obser.'<li> '.$observacion.'</li>';
+        }
+        
+
+
         $data=[  
             'grados'       =>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'        =>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
@@ -248,7 +257,7 @@ class MatriculaController  extends Controller {
             'id_grado'     =>$request['i_fk_grado'],
             'id_vigencia'  =>$request['i_fk_years'],
             'proceso'      => $proceso,
-            'mensaje_aprobacion' =>$request['tx_observacion_estado_aprobacion'],   
+            'mensaje_aprobacion' =>$obser,   
                 
         ];
         
