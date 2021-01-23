@@ -45,7 +45,7 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'listar_grupos',
         'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado'
     ]);
-    
+
     Route::get('/obtener-grupos/{id}', [
         'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado',
         'as' => 'obtener_grupos'
@@ -58,6 +58,11 @@ Route::group(['middleware' => 'auth'], function(){
      Route::get('/eliminarEstudianteGrupo/{id}', [
        'uses' => $controller.'GruposAcademicosController@eliminar',
         'as' => 'eliminarestudiantegrupo'
+    ]);
+
+     Route::post('/descarga-pdf',[
+        'uses' => $controller.'GruposAcademicosController@pdf',
+        'as'=>'descarga_pdf'
     ]);
 
 

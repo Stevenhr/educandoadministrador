@@ -126,7 +126,30 @@
             </div>
         </div> 
     @endcomponent
+       <div id="pdf">
+           @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Descargar pdf', 'color' => 'green'])  
 
+           {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('descarga_pdf') ]) }}       <div class="row">
+                    <input type="hidden" name="grado_p" id="grado_p" value="0">
+                    <input type="hidden" name="grupo_p" id="grupo_p" value="0">
+                    <input type="hidden" name="vigencia_p" id="vigencia_p" value="0">
+                    <div class="col-md-12 form-group form-md-line-input has-success">
+                        <div class="form-actions noborder">
+                            {{ Form::submit('Descargar pdf', [
+                                'class' => 'btn btn-block green', 
+                                'id' => 'descarga_pdf']) }}
+                        </div>
+                    </div>
+                </div>      
+                           
+            {{ Form::close() }}
+
+        @endcomponent 
+
+
+
+       </div>
+       
 </div>
 
     
@@ -170,8 +193,16 @@
 @push('functions')
 <script> 
 $(document).ready(function() {
-
-
+        @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
+        });
+    @endif  
+    $('#pdf').hide(1000);
     $('#tbl_listado').DataTable();
 
 
@@ -182,6 +213,10 @@ $(document).ready(function() {
                   var idVigencia=$("#vigencia").val();   
 
                 actualizarTabla(idGrado , idGrupo , idVigencia);
+                    $("#grado_p").val(idGrado);
+                    $("#grupo_p").val(idGrupo);
+                    $("#vigencia_p").val(idVigencia);
+                    $('#pdf').show(1000);
                 
         });
 
@@ -258,6 +293,7 @@ $(document).ready(function() {
               
                 $('#grupo').val(null).empty().change();
                 $('#grupo').append('<option value="">Seleccione un grupo </option>');
+                $(".selectpicker").selectpicker('refresh');
     });
             
             

@@ -19,6 +19,8 @@ use Yajra\DataTables\DataTables;
 use App\Modulos\Matricula\Matricula;
 use educando\usuario\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
+use PDF;
+use Illuminate\Support\Carbon;
 class GruposAcademicosController extends Controller
 {
     protected $parametroRepository;
@@ -182,16 +184,8 @@ class GruposAcademicosController extends Controller
         return $this->gruposAcademicosRepository->obtenerTabla($request);
         
         }
+
         public function eliminar($id){
-
-                 /*$usuario= User::find($id);
-                 $usuario->i_fk_grupo = null;
-                 if($usuario->save()){
-                    return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
-                 }else{
-                    return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
-                 }*/
-
                $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->where('deleted_at' , null)->first();
                 if($grupousuarios != null){
                    if(DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->update(["deleted_at" => new \DateTime()]))
@@ -204,6 +198,69 @@ class GruposAcademicosController extends Controller
                    } 
                 }
                
+
+
+         }
+
+         public function pdf(Request $request){
+           // dd($request);
+
+            if($request->grado_p != "0" && $request->grupo_p != "0"  && $request->vigencia_p !="0"){
+                           $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+                $matriculas = Matricula::where('vc_grado',$request->grado_p)
+                ->where('vc_year',$request->vigencia_p)
+                ->where('i_estado', $aprobacionMatricula)
+                ->with('matriculaDatos' , 'matriculaDatosAdicionales')->get();
+                $coleccion=collect([]);
+                $listado = collect([]);
+                foreach ($matriculas as $key => $matricula) {
+                    $matricula->tipoDocumento =ParametroDetalles::find($matricula->i_fk_tipo_documento);
+                    $matricula->grado =ParametroDetalles::find(intval($matricula->vc_grado));
+
+                   /* $matricula->estudiante = User::where('i_fk_grupo',$request->idGrupo)->where('id',$matricula->i_fk_user_estudiante)->first();*/
+                    $matricula->estudiante = User::where('id',$matricula->i_fk_user_estudiante)->first();
+
+                    if($matricula->estudiante != null){
+
+                     $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $matricula->estudiante->id)->where('i_fk_id_grupo' , $request->grupo_p)->where('deleted_at' , null)->first();
+                        if($grupousuarios!= null ){
+                         $matricula->grupo=GrupoAcademico::where('i_pk_id',$grupousuarios->i_fk_id_grupo)->first();
+                         $matricula->director_curso=User::where('id' , $matricula->grupo->i_fk_id_user_director)->first();
+                         $listado=$coleccion->push($matricula);
+                             $listado->all();
+                        }
+                    }
+
+                    
+                }
+                if($listado->count()){
+                        $fecha=Carbon::now()->toDateString();;
+                         $grado=$listado->first()->grado->vc_parametro_detalle;
+                        $grupo=$listado->first()->grupo->vc_grupo;
+                         $directorCurso=$listado->first()->director_curso->name.' '
+                        .$listado->first()->director_curso->vc_segundo_nombre.' '.
+                        $listado->first()->director_curso->vc_primer_apellido
+                        .' '.$listado->first()->director_curso->vc_segundo_apellido;
+
+
+                    $view =  view('material.sections.grupos-academicos.listadoestudiantesgrupo.pdf_lista_estudiantes',['data'=>$listado ,'grado'=>$grado ,'fecha'=>$fecha,'grupo'=>$grupo , 'directorCurso'=>$directorCurso])->render();
+                      $pdf = PDF::loadHTML($view);
+                    //return $pdf->stream();
+                    return $pdf->download("Lista estudiantes Grado ".$grado." Grupo ".$grupo.".pdf"); 
+                }else{
+                    $mensajes = [
+                'message'=>'Este grupo no tiene estudiantes',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+                     ];
+                    return back()->with($mensajes)->withInput();
+                }
+            
+            //dd($datos);
+            //return $view;
+            //exit();
+              
+            }
 
 
          }
