@@ -260,6 +260,13 @@ class GruposAcademicosController extends Controller
             //return $view;
             //exit();
               
+            }else{
+                 $mensajes = [
+                'message'=>'Por favor seleccione los campos de busqueda',
+                'title'=>'No se puede realizar la operacion',
+                'type'=>'error'
+                     ];
+                return back()->with($mensajes)->withInput();
             }
 
 

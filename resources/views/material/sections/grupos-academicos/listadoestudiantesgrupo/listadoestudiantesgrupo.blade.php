@@ -202,7 +202,7 @@ $(document).ready(function() {
             type: "{{ session('type') }}",
         });
     @endif  
-    $('#pdf').hide(1000);
+   // $('#pdf').hide(1000);
     $('#tbl_listado').DataTable();
 
 
@@ -216,7 +216,7 @@ $(document).ready(function() {
                     $("#grado_p").val(idGrado);
                     $("#grupo_p").val(idGrupo);
                     $("#vigencia_p").val(idVigencia);
-                    $('#pdf').show(1000);
+                    //$('#pdf').show(1000);
                 
         });
 
