@@ -13,13 +13,18 @@ class Matricula extends Model
     protected $dates = ['deleted_at'];
 
     protected $fillable = [
-        'i_fk_id_user', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula', 'i_estado', 'vc_nombre_estudiante','i_fk_tipo_documento','vc_numero_documento'
+        'i_fk_id_user', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula', 'i_estado', 'vc_nombre_estudiante','i_fk_tipo_documento','vc_numero_documento','tx_observacion','i_fk_user_estudiante'
     ];
     public $timestamps = true;
 
     public function usuario()
     {
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
+    }
+
+    public function estudiante()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_user_estudiante', 'id');
     }
 
     public function grados()

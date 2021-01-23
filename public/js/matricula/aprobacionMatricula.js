@@ -181,11 +181,15 @@ jQuery(document).ready(function() {
         }
         botonEnviar.disabled = true;
         botonEnviar.value = 'Espere por favor...';
+
         $.post(
             URL_techo + '/service/registrarAprobacion', { paas: num_check, tx_observacion_estado_aprobacion: observacion, i_estado_aprobacion_registrar: estado, i_tipo_persona: i_tipo_persona, i_vigencia_busc, i_grado_busc },
             function(data) {
 
+
+
                 if (data) {
+
                     //console.log(data);
                     if (data.proceso.mensaje) {
 
@@ -257,6 +261,7 @@ jQuery(document).ready(function() {
 
                     });
                 }
+
             }, 'json');
 
 
