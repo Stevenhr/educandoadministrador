@@ -73,25 +73,34 @@
     <br>
 </div> 
 
-<div class="col-md-12"></div> 
-<div class="col-md-4 text-center"></div>
+<div class="col-md-12"><hr></div> 
+<div class="col-md-2 text-center"></div>
 <div class="col-md-4 text-center">
-    <H3>DESCARGAR MATRICULA</H3>
-
-    <br><br>
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR ARCHIVO DE MATRICULA</H3>
+</div> 
+<div class="col-md-4 text-center">
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR ARCHIVO FIRMAS FORMALIZAR MATRICULA</H3>
+</div>
+<div class="col-md-2 text-center"></div>
+<div class="col-md-12"></div>
+<div class="col-md-2 text-center"></div>
+<div class="col-md-4 text-center">
     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => route('pdf-matricula')]) !!}
 
         <input type="hidden" name="id_matricula_revision" id="id_matricula_revision" value="{{$matricula['i_pk_id']}}">
-        {{ Form::submit('Descargar', ['class' => 'form-control btn purple']) }}
+        {{ Form::submit('Descargar', ['class' => 'form-control btn green-meadow']) }}
     {!! Form::close() !!}
-    <br>
 </div> 
-<div class="col-md-4 text-center"></div>
+<div class="col-md-4 text-center">
+    <a href="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA.pdf')}}" download="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+</div>
+<div class="col-md-2 text-center"></div>
 
-
-<div class="col-xs-12">
-    <h3 style = "text-align: center"><b>RECUERDE, PARA FINALIZAR PROCESO!! </b><br> </h3>
-    <h4 style = "text-align: center">Recuerde que debe hacer llegar estos documentos firmados a la institución, o acercarse a la institución a firmarlos. </h4>
+<div class="col-xs-12" style = "text-align: center">
+    <br><br>
+    <h3 style = "text-align: center"><b>¡RECUERDE PARA FINALIZAR PROCESO! </b><br> </h3>
+    <h4 style = "text-align: center">Recuerde que debe descargar e imprimir los archivos que se generan de los 2 botones de color verde y hacer llegar estos documentos firmados a la institución, o acercarse a la institución a firmarlos. </h4>
+    <img src="{{asset('assets/global/img/proceso.jpeg')}}"  with="80%" alt="">
     <h2 style = "text-align: center"><b>MUCHAS GRACIAS!! </b><br> </h2>
     <br><br>
 </div>
