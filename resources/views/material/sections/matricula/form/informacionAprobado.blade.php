@@ -96,8 +96,9 @@
     ])
     @slot('body')  
      
-            <iframe width="100%" height="100%" src="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2021.pdf')}}" frameborder="0"></iframe>
-            <!--  <embed src="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2021.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
+            <iframe width="100%" height="100%" src="https://docs.google.com/document/d/e/2PACX-1vRJcAeBksxlIT2citXKvfgW2YmZXjoUiKe2v-4xlcTHz-FJ4WwBha2YRYQTte3c-A/pub?embedded=true" frameborder="0"></iframe>
+            <!--<embed src="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2021.pdf')}}" type="application/pdf" width="100%" height="600px" /> 
+            <iframe  width="100%" height="100%" src="http://docs.google.com/gview?url=https://drive.google.com/file/d/1qC8hxcxAl44lQJwmnF-VOxOrGuaQ40Il/view?usp=sharing&embedded=true"  frameborder="0"></iframe> -->
 
     @endslot 
     @slot('footer')
@@ -119,7 +120,7 @@
     ])
     @slot('body')  
        
-            <iframe width="100%" height="100%" src="{{asset('assets/documentos/F-GD-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES.pdf')}}" frameborder="0"></iframe>
+            <iframe width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vSpuOg9J8oaAWhq3HB9lWvYaAotItm_btUPctDka-x8W0ohK_i7Se_8brikCalJoA/pub?embedded=true" frameborder="0"></iframe>
             <!--  <embed src="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2021.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
        
     @endslot 
@@ -141,7 +142,7 @@
     ])
     @slot('body')  
         
-            <iframe width="100%" height="100%" src="{{asset('assets/documentos/POLÍTICA USO DE DATOS PERSONALES Y ADMIN BASES DE DATOS.pdf')}}" frameborder="0"></iframe>
+            <iframe width="100%" height="100%" src="https://docs.google.com/document/d/e/2PACX-1vQFkJEDx9S4u-O87wxVV0uBgwFcNGmOoM9LcZ8PsGCuvOuDbJB0zjoDt6S9oWHpbw/pub?embedded=true" frameborder="0"></iframe>
             <!--  <embed src="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2021.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
        
     @endslot 
@@ -160,7 +161,8 @@
     ])
     @slot('body')  
        
-            <iframe width="100%" height="100%" src="{{asset('assets/documentos/MANUAL DE CONVIVENCIA COLEGIO FINLANDÉS JUAN PABLO II  AÑO 2021.pdf')}}" frameborder="0"></iframe>
+            
+            <iframe  width="100%" height="100%" src="https://docs.google.com/document/d/e/2PACX-1vQt0R5L0OT32qk0QE1AyQABsRmDcQ6Z1HPOKJBkn6QcqMNxR6B8e1iKdw2IDdCfgw/pub?embedded=true"  frameborder="0"></iframe>
          
     @endslot 
     @slot('footer')
