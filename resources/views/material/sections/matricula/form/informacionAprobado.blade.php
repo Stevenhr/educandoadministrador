@@ -90,7 +90,7 @@
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-doc',
-        'title' => 'Visualización Documento',
+        'title' => 'Visualización Documento CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA',
         'class'=>'modalParametro',
         'icon'=>'icon-settings font-green-haze'
     ])
@@ -114,7 +114,7 @@
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-pagare',
-        'title' => 'Visualización Documento',
+        'title' => 'Visualización Documento PAGARE-Y-CARTA-DE-INSTRUCCIONES',
         'class'=>'modalParametro',
         'icon'=>'icon-settings font-green-haze'
     ])
@@ -136,7 +136,7 @@
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-politicas',
-        'title' => 'Visualización Documento',
+        'title' => 'Visualización Documento POLÍTICA USO DE DATOS PERSONALES',
         'class'=>'modalParametro',
         'icon'=>'icon-settings font-green-haze'
     ])
@@ -155,7 +155,7 @@
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-manual',
-        'title' => 'Visualización Documento',
+        'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
         'class'=>'modalParametro',
         'icon'=>'icon-settings font-green-haze'
     ])
