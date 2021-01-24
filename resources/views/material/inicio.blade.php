@@ -42,7 +42,7 @@
 |
 |
 --}}
-@section('page-title', 'SIMID')
+@section('page-title', 'EDUCANDO')
 {{--
 |--------------------------------------------------------------------------
 | Page Description
@@ -56,7 +56,7 @@
 | @section('page-description', 'Título')
 --}}
 
-@section('page-description', 'módulos con permisos para gestiónar procesos educativos.')
+@section('page-description', 'Colegio Finlandes Juan Pablo II')
 
 {{--
 |--------------------------------------------------------------------------

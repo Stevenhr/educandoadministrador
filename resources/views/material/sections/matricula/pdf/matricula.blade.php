@@ -252,25 +252,25 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> <b>HOJA DE MATRICULA {{$data->i_pk_id}}</b> <br> AÑO ELECTIVO 2021</td>
             </tr>
             <tr  >
-              <td  Colspan="5" style="width: 20%; height: 20pt; text-align: center"></td>
-              <td  Colspan="2" style="width: 20%; height: 20pt; text-align: center"><img src="{{$data->matriculaDatos->vc_imagen_foto}}" alt="" width="200px"  HEIGHT="200px"/><br>Foto Estudiante</td>
-              <td  Colspan="5" style="width: 20%; height: 20pt; text-align: center"></td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: center"></td>
+              <td  Colspan="2" style="width: 20%; height: 15pt; text-align: center"><img src="{{$data->matriculaDatos->vc_imagen_foto}}" alt="" width="150px"  HEIGHT="150px"/></td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: center"></td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 20pt; text-align: right; font-weight: bold;">INSTITUCIÓN</td>
-              <td  Colspan="7" style="width: 20%; height: 20pt; text-align: center">COLEGIO FINLANDES JUAN PABLO II INSTITUCION EDUCATIVA PRIVADA</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">INSTITUCIÓN</td>
+              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">COLEGIO FINLANDES JUAN PABLO II INSTITUCION EDUCATIVA PRIVADA</td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 20pt; text-align: right; font-weight: bold;">DANE</td>
-              <td  Colspan="7" style="width: 20%; height: 20pt; text-align: center">325430001368</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">DANE</td>
+              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">325430001368</td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 20pt; text-align: right; font-weight: bold;">JORNADA</td>
-              <td  Colspan="7" style="width: 20%; height: 20pt; text-align: center">COMPLETA</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">JORNADA</td>
+              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">COMPLETA</td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 20pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2021:</td>
-              <td  Colspan="7" style="width: 20%; height: 20pt; text-align: center">{{$data->vc_grado}}</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2021:</td>
+              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">{{$data->grado->vc_parametro_detalle}}</td>
             </tr>
             
   </tbody>
@@ -284,46 +284,46 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="12" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">1.1 DATOS DEL ESTUDIANTE</td>
             </tr>
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Tipo de documento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->tipoDocumento->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Numero de documento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_num_documento}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Tipo de documento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->tipoDocumento->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Numero de documento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_num_documento}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Primer Apellido</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_primer_apellido}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Segundo Apellido</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_segundo_apellido}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Primer Apellido</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_primer_apellido}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Segundo Apellido</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_segundo_apellido}}</td>
             </tr>
 
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Primer Nombre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->name}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Segundo Nombre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_segundo_nombre}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Primer Nombre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->name}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Segundo Nombre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_segundo_nombre}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Departamento Expedición</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->departamento->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Municipio Expedición</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->municipio->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Departamento Expedición</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->departamento->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Municipio Expedición</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->municipio->vc_parametro_detalle}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Genero</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->genero->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Fecha de nacimiento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->dt_fecha_nacimiento}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Genero</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->genero->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Fecha de nacimiento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->dt_fecha_nacimiento}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Departamento Nacimiento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->departamento_naci->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Municipio Nacimiento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->municipio_naci->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Departamento Nacimiento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->departamento_naci->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Municipio Nacimiento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->municipio_naci->vc_parametro_detalle}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -331,24 +331,24 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Dirección</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_direccion}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Departamento Residencia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->departamento_reci->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Dirección</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_direccion}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Departamento Residencia</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->departamento_reci->vc_parametro_detalle}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Municipio Residencia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->municipio_reci->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Basrrio Residencia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_barrio}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Municipio Residencia</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->municipio_reci->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Basrrio Residencia</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_barrio}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Zona</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_zona}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Telefono</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_telefono}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Zona</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_zona}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Telefono</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_telefono}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -356,17 +356,17 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">EPS</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->eps->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">IPS</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_ips}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">EPS</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->eps->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">IPS</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_ips}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">ARS</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_ars}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Tipo de sangre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->tipoSangre->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">ARS</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_ars}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Tipo de sangre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->tipoSangre->vc_parametro_detalle}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -374,17 +374,17 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Población victima del conflicto </td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_poblacion_victima}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Fecha de expulsión</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->dt_fecha_expulsion}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Población victima del conflicto </td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->i_poblacion_victima}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Fecha de expulsión</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->dt_fecha_expulsion}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Departamento expulsión</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{(isset($data->matriculaDatos->departamento_expu))?$data->matriculaDatos->departamento_expu->vc_parametro_detalle:'N.A'}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Municipio expulsión</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{(isset($data->matriculaDatos->municipio_expu))?$data->matriculaDatos->municipio_expu->vc_parametro_detalle:'N.A'}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Departamento expulsión</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{(isset($data->matriculaDatos->departamento_expu))?$data->matriculaDatos->departamento_expu->vc_parametro_detalle:'N.A'}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Municipio expulsión</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{(isset($data->matriculaDatos->municipio_expu))?$data->matriculaDatos->municipio_expu->vc_parametro_detalle:'N.A'}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -392,38 +392,38 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">SISBEN</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_sisben}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Numero de SISBEN</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_num_sisben}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">SISBEN</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->i_sisben}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Numero de SISBEN</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_num_sisben}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Numero de carnet</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->vc_num_carnet_sisben}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Nivel de SISBEN</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_nivel_sisben}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Numero de carnet</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->vc_num_carnet_sisben}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Nivel de SISBEN</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->i_nivel_sisben}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Estrato</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatos->i_estrato}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center"></td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center"></td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Estrato</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatos->i_estrato}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center"></td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center"></td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Alumno madre cabeza de familia?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p1_alumno_madre)}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Beneficiarios hijos dependientes madre cabeza de familia?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_madre)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Alumno madre cabeza de familia?</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p1_alumno_madre)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Beneficiarios hijos dependientes madre cabeza de familia?</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_madre)}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Beneficiarios veteranos fuerza publica?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_vetera)}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Beneficiarios héroes nación</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_heroe)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Beneficiarios veteranos fuerza publica?</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_vetera)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Beneficiarios héroes nación</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_heroe)}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -431,10 +431,10 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Resguardo?</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_resguardo)}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: right">Etnia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{($data->matriculaDatos->i_etnia)?$data->matriculaDatos->etnia->vc_parametro_detalle:''}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Resguardo?</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_resguardo)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Etnia</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{($data->matriculaDatos->i_etnia)?$data->matriculaDatos->etnia->vc_parametro_detalle:''}}</td>
             </tr>
   </tbody>
 
@@ -444,18 +444,18 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="12" style="background:#d9fbe5; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> 2. HISTORIA ACADEMICA</td>
             </tr>
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">GRADO</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">AÑO</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">INSTITUCIÓN</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">TIPO DE INSTITUCIÓN</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center; font-weight: bold;">GRADO</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center; font-weight: bold;">AÑO</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center; font-weight: bold;">INSTITUCIÓN</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center; font-weight: bold;">TIPO DE INSTITUCIÓN</td>
             </tr>
 
             @foreach($data->matriculaDatosAcademicos as $academico)      
               <tr>
-                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->grados->vc_parametro_detalle}}</td>
-                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->vc_year}}</td>
-                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->vc_institucion}}</td>
-                <td  Colspan="3" style="width: 20%; height: 20pt;">{{$academico->tipo_institucion->vc_parametro_detalle}}</td>
+                <td  Colspan="3" style="width: 20%; height: 15pt;">{{$academico->grados->vc_parametro_detalle}}</td>
+                <td  Colspan="3" style="width: 20%; height: 15pt;">{{$academico->vc_year}}</td>
+                <td  Colspan="3" style="width: 20%; height: 15pt;">{{$academico->vc_institucion}}</td>
+                <td  Colspan="3" style="width: 20%; height: 15pt;">{{$academico->tipo_institucion->vc_parametro_detalle}}</td>
               </tr>
             @endforeach
            
@@ -471,16 +471,16 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Limitaciones</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">
+              <td  Colspan="3" style="width: 20%; height: 15pt;">Limitaciones</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt;">
                 @if($datosComple['limitaciones'])
                 @foreach($datosComple['limitaciones'] as $limit)
                   {{$limit}},
                 @endforeach
                 @endif
               </td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Capacidades</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">
+              <td  Colspan="3" style="width: 20%; height: 15pt;">Capacidades</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt;">
                 @if($datosComple['capacidades'])
                 @foreach($datosComple['capacidades'] as $limit)
                   {{$limit}},
@@ -494,25 +494,25 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Problematicas de salud presentadas por el estudiante </td>
-              <td  Colspan="9" style="width: 20%; height: 20pt;">{{$data->matriculaDatosAdicionales->tx_problematicas}}</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">Problematicas de salud presentadas por el estudiante </td>
+              <td  Colspan="9" style="width: 20%; height: pt;">{{$data->matriculaDatosAdicionales->tx_problematicas}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
               <td  Colspan="12" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">3.3 Información adcional de la matricula ::</td>
             </tr>
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Proviene del un colegio privado</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Proviene de otro municipio</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Institucion de bienestar</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">Situación academica </td>
+              <td  Colspan="3" style="width: 20%; height: pt;">Proviene del un colegio privado</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">Proviene de otro municipio</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">Institucion de bienestar</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">Situación academica </td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">{{Configuracion::respuestaSN($data->matriculaDatosAdicionales->vc_sector_privado)}}, - {{$data->matriculaDatosAdicionales->vc_sector_privado_cual}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">{{Configuracion::respuestaSN($data->matriculaDatosAdicionales->vc_otro_municipio)}}, - {{$data->matriculaDatosAdicionales->vc_otro_municipio_cual}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">{{Configuracion::respuestaSN($data->matriculaDatosAdicionales->vc_institu_bienestar)}}, - {{$data->matriculaDatosAdicionales->vc_institu_bienestar_cual}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt;">{{$data->matriculaDatosAdicionales->vc_situa_anterior}}</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">{{Configuracion::respuestaSN($data->matriculaDatosAdicionales->vc_sector_privado)}}, - {{$data->matriculaDatosAdicionales->vc_sector_privado_cual}}</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">{{Configuracion::respuestaSN($data->matriculaDatosAdicionales->vc_otro_municipio)}}, - {{$data->matriculaDatosAdicionales->vc_otro_municipio_cual}}</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">{{Configuracion::respuestaSN($data->matriculaDatosAdicionales->vc_institu_bienestar)}}, - {{$data->matriculaDatosAdicionales->vc_institu_bienestar_cual}}</td>
+              <td  Colspan="3" style="width: 20%; height: pt;">{{$data->matriculaDatosAdicionales->vc_situa_anterior}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -520,52 +520,52 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Tipo de documento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->tipo_documento1->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Numero de documento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_num_documento_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Tipo de documento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->tipo_documento1->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Numero de documento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_num_documento_f1}}</td>
             </tr>
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Departamento de Expedición</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->departamento1->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Municipio de Expedición</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->municipio1->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Departamento de Expedición</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->departamento1->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Municipio de Expedición</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->municipio1->vc_parametro_detalle}}</td>
             </tr>
             
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Primer Apellido</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_primer_apellido_f1}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Segundo Apellido</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_apellido_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Primer Apellido</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_primer_apellido_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Segundo Apellido</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_apellido_f1}}</td>
             </tr>
 
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Primer Nombre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->name_f1}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Segundo Nombre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_nombre_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Primer Nombre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->name_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Segundo Nombre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_nombre_f1}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Dirección Residencia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_direccion_f1}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Numero Telefonico</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_telefono_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Dirección Residencia</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_direccion_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Numero Telefonico</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_telefono_f1}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Numero Celular</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_celular_f1}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Parentesco</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_parentesco_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Numero Celular</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_celular_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Parentesco</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_parentesco_f1}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Pais (Si es extranjero)</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_pais_f1}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Fecha de vencimiento (Si es extranjero)</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->d_fecha_vencimiento_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Pais (Si es extranjero)</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_pais_f1}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Fecha de vencimiento (Si es extranjero)</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->d_fecha_vencimiento_f1}}</td>
             </tr>
 
 
@@ -574,56 +574,56 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
             
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Tipo de documento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->tipo_documento2->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Numero de documento</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_num_documento_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Tipo de documento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->tipo_documento2->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Numero de documento</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_num_documento_f2}}</td>
             </tr>
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Departamento de Expedición</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->departamento2->vc_parametro_detalle}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Municipio de Expedición</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->municipio2->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Departamento de Expedición</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->departamento2->vc_parametro_detalle}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Municipio de Expedición</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->municipio2->vc_parametro_detalle}}</td>
             </tr>
             
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Primer Apellido</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_primer_apellido_f2}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Segundo Apellido</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_apellido_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Primer Apellido</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_primer_apellido_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Segundo Apellido</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_apellido_f2}}</td>
             </tr>
 
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Primer Nombre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->name_f2}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Segundo Nombre</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_nombre_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Primer Nombre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->name_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Segundo Nombre</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_segundo_nombre_f2}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Dirección Residencia</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_direccion_f2}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Numero Telefonico</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_telefono_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Dirección Residencia</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_direccion_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Numero Telefonico</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_telefono_f2}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Numero Celular</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_celular_f2}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Parentesco</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_parentesco_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Numero Celular</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_celular_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Parentesco</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_parentesco_f2}}</td>
             </tr>
 
             <tr>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Pais (Si es extranjero)</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_pais_f2}}</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">Fecha de vencimiento (Si es extranjero)</td>
-              <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center">{{$data->matriculaDatosAdicionales->d_fecha_vencimiento_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Pais (Si es extranjero)</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->vc_pais_f2}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">Fecha de vencimiento (Si es extranjero)</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{$data->matriculaDatosAdicionales->d_fecha_vencimiento_f2}}</td>
             </tr>
 
             <tr  >
-              <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"><br><br><br>
+              <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"><br>
               
                 ACEPTAMOS CUMPLIR CON EL PROYECTO EDUCATIVO INSTITUCIONAL (PEI), EL MANUAL DE CONVIVENCIA Y DEMÁS DISPOSICIONES.
 
@@ -634,7 +634,7 @@ use App\Modulos\Configuracion\Configuracion;
                 Certificamos que la información entregada es verdadera y legal.
 
                 En caso de información falsa se hará el debido proceso jurídico.
-                <br><br><br>
+                <br>
               </td>
             </tr>
 
