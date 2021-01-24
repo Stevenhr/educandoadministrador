@@ -297,7 +297,7 @@ jQuery(document).ready(function () {
 					
                     validador(data.errors);
                     swal("Buen trabajo!", "Registro de Datos del Estudiante con éxito!", "success")
-				
+                    $('#form-datos-personales  input[name="id"]').val(data.i_pk_id);
 				}
         	 
             }
@@ -590,6 +590,7 @@ jQuery(document).ready(function () {
 
                                 validador3(data.errors);
                                 swal("Buen trabajo!", "Registro de Datos académicos con éxito!", "success")
+                                $('#form-datos-adicionales input[name="id"]').val(data.i_pk_id);
                             
                             }
                             

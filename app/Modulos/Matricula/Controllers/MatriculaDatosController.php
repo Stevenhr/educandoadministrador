@@ -112,9 +112,11 @@ class MatriculaDatosController  extends Controller {
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
         if($request->input('id') == '0'){
+            //dd("hols");
             return $this->matriculaDatosRepository->crear($request->all());
         }
         else{
+           
             return $this->matriculaDatosRepository->actualizar($request->all(), $request['id']);
         }
         

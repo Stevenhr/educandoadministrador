@@ -46,7 +46,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 	public function actualizar($request, $id)
 	{
         $modulo = MatriculaDatos::find($id);
-
+        
 		return $this->procesar($modulo, $request);
 	}
 
@@ -109,7 +109,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 
 	private function procesar($modulo, $request)
 	{
-		
+		//dd("hols3");
     
 		$modulo->i_fk_id_user = Auth::id();
         $modulo->i_fk_id_matricula = $request['id_matricula'];
