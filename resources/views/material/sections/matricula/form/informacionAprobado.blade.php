@@ -73,6 +73,20 @@
     <br>
 </div> 
 
+<div class="col-md-12"></div> 
+<div class="col-md-4 text-center"></div>
+<div class="col-md-4 text-center">
+    <H3>DESCARGAR MATRICULA</H3>
+
+    <br><br>
+    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => route('pdf-matricula')]) !!}
+
+        <input type="hidden" name="id_matricula_revision" id="id_matricula_revision" value="{{$matricula['i_pk_id']}}">
+        {{ Form::submit('Descargar', ['class' => 'form-control btn purple']) }}
+    {!! Form::close() !!}
+    <br>
+</div> 
+<div class="col-md-4 text-center"></div>
 
 
 <div class="col-xs-12">
