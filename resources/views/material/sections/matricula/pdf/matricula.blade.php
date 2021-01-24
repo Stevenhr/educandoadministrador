@@ -270,7 +270,7 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
             <tr>
               <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2021:</td>
-              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">{{$data->grado->vc_parametro_detalle}}</td>
+              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">{{$data->grados->vc_parametro_detalle}}</td>
             </tr>
             
   </tbody>
