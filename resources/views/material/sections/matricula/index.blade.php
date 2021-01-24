@@ -701,6 +701,26 @@ jQuery(document).ready(function () {
                 );
         });
 
+        $('#doc_contrato').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-doc').modal('show');
+        });
+
+        $('#doc_pagare').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-pagare').modal('show');
+        });
+
+        $('#doc_politicas').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-politicas').modal('show');
+        });
+
+        $('#doc_manual').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-manual').modal('show');
+        });
+
 
         $('.upload_formulario').submit(function(e) {
 

@@ -65,7 +65,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 					    	->whereIn('i_fk_grado',$array)
 						    ->where('i_estado','>=',1)
 						    ->get();
-		
+            $table=[];
 			foreach ($gruposAcademicos as $key => $grupoAcademico) {
                
                 $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idyear="'.$grupoAcademico->vc_year.'" data-iduser="'.$grupoAcademico->i_fk_id_user.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
