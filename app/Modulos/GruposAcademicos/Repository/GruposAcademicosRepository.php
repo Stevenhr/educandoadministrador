@@ -38,11 +38,10 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($modulo, $request){
-        
-        //dd($modulo->usuarios);
-        if($request['i_estado']==2){
+
+        if($modulo->usuarios == NULL && $request['i_estado']==2){
             $modulo->delete();
-			return $modulo;
+            return $modulo;
         }
     
 		$modulo->vc_grupo = $request['vc_grupo'];
