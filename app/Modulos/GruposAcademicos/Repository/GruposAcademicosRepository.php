@@ -38,9 +38,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($modulo, $request){
-
+        
         if($request['i_estado']==2){
-			$modulo->delete();
+            $modulo->delete();
 			return $modulo;
         }
     
@@ -63,7 +63,8 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
         
 		$gruposAcademicos = GrupoAcademico::with($relaciones)
 					    	->whereIn('i_fk_grado',$array)
-						    ->where('i_estado','>=',1)
+                            ->where('i_estado','>=',1)
+                            ->where('deleted_at', null)
 						    ->get();
             $table=[];
 			foreach ($gruposAcademicos as $key => $grupoAcademico) {
