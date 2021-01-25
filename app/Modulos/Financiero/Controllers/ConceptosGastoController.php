@@ -130,12 +130,24 @@ class ConceptosGastoController extends Controller
           return response()->json(["mensaje" => "Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el"], 200);
         }else{
             if ($this->conceptoRepository->eliminar($id)) {
-            return response()->json(["mensaje" => "Datos eliminados correctamente "], 200);
+            //return response()->json(["mensaje" => "Datos eliminados correctamente "], 200);
+              $mensajes = [
+                     'message'=>'Exito en la operacion',
+                        'title'=>'Datos eliminados correctamente',
+                        'type'=>'success'
+                             ];
+
+                    return $mensajes;
             
              } else {
-           
+                    $mensajes = [
+                    'message'=>'Ocurrio un problema al eliminar los datos ',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error'
+                     ];
+                    return $mensajes;
 
-              return response()->json(["mensaje" => "Ocurrio un problema al eliminar los datos "], 200);
+             // return response()->json(["mensaje" => "Ocurrio un problema al eliminar los datos "], 200);
 
            
              }

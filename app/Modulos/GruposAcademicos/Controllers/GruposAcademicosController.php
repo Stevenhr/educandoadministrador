@@ -138,7 +138,13 @@ class GruposAcademicosController extends Controller
          $now = new \DateTime();
         $usuarios_id = explode(",", $request['id_usuario']);
         if($request['id_usuario'] === null){
-            return response()->json(["mensaje" => "No selecciono ningun usuario para asignar grupo"], 200);
+            $mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'No selecciono ningun usuario para asignar grupo',
+                'type'=>'error'
+                     ];
+            return $mensajes;
+            //return response()->json(["mensaje" => "No selecciono ningun usuario para asignar grupo"], 200);
         }else{
         foreach ($usuarios_id as $key => $id) {
 
@@ -155,14 +161,15 @@ class GruposAcademicosController extends Controller
                         'updated_at'=>$now
                     ]);
 
-
-              //$usuario = User::find($id);
-             //$usuario->i_fk_grupo=intval($request['i_fk_grupo']);
-             //$usuario->save();
-
          }
+         $mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Grupo asignado correctamente',
+                'type'=>'success'
+                     ];
 
-         return response()->json(["mensaje" => "Grupo asignado correctamente"], 200); 
+            return $mensajes;
+         //return response()->json(["mensaje" => "Grupo asignado correctamente"], 200); 
         }
           
     }
@@ -193,11 +200,22 @@ class GruposAcademicosController extends Controller
                 if($grupousuarios != null){
                    if(DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->update(["deleted_at" => new \DateTime()]))
                    {
+                     $mensajes = [
+                     'message'=>'Exito en la operacion',
+                        'title'=>'Estudiante eliminado del grupo',
+                        'type'=>'success'
+                             ];
 
-                    return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
+                    return $mensajes;
+                  //  return response()->json(["mensaje" => "Estudiante eliminado del grupo"], 200);
                    }else{
-
-                    return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
+                    $mensajes = [
+                    'message'=>'Ocurrio un problema al eliminar al estudiante del grupo',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error'
+                     ];
+                    return $mensajes;
+                   // return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
                    } 
                 }
                

@@ -238,10 +238,26 @@ $(document).ready(function() {
                                  var id =$("#i_pk_id").val(); 
                                    if(id === '0'){
                                      actualizarTablaGestor();
-                                     toastr.info(data.mensaje);
+                                     //toastr.info(data.mensaje);
+                                       swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
                                    }else{
                                    actualizarTablaGestor();            
-                                    toastr.info(data.mensaje);
+                                    //toastr.info(data.mensaje);
+                                    swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
                                         function redireccion() {
                                            location.href="{{ url('/financiero/gestion-de-conceptos')}}";
                                         }

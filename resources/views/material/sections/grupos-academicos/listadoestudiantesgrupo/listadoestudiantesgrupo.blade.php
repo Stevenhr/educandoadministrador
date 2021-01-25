@@ -322,7 +322,14 @@ $(document).ready(function() {
                         ).done(function (data) {
                             //console.log(data.mensaje);
                             actualizarTabla(grado , grupo , vigencia );
-                             toastr.info(data.mensaje);
+                             //toastr.info(data.mensaje);
+                              swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
 
                         });
                     }

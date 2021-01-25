@@ -281,10 +281,16 @@
                     processData: false,
                     dataType: "json",
                     success: function (data) {
-
-                        toastr.info(data.mensaje);
-
-
+                        console.log(data.message);
+                      //  toastr.info(data.mensaje);
+           
+                          swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
                     }
                 });
             });
