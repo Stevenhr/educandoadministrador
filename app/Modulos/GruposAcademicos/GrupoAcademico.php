@@ -29,7 +29,8 @@ class GrupoAcademico extends Model
 
     public function usuarios()
     {
-        return $this->belongsToMany(config('usuarios.modelo_user'), 'tbl_grupo_usuario', 'i_fk_id_usuario', 'i_fk_id_grupo');
+        return $this->belongsToMany('App\Modulos\Usuario\User', 'tbl_grupo_usuario', 'i_fk_id_grupo','i_fk_id_usuario');
+        
     }
 
 }

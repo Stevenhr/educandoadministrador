@@ -42,9 +42,9 @@ class GruposAcademicosController extends Controller
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'directores'=>$this->usuarioRepository->obtenerUser(Configuracion::DIRECTOR)->pluck('full_name','id')->toArray(),
+            'directores'=>$this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::DIRECTOR_USER)->pluck('full_name','id')->toArray(),
         ];
-        
+
         return view("material.sections.grupos-academicos.index",$data);
     }
 
@@ -54,7 +54,10 @@ class GruposAcademicosController extends Controller
 
     public function show(Request $request){
         //dd($request->all());
-        $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])->where('vc_year',$request['i_year'])->pluck('vc_grupo','i_pk_id');
+        $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])
+                                ->where('vc_year',$request['i_year'])
+                                ->where('deleted_at', null)
+                                ->pluck('vc_grupo','i_pk_id');
 
         $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
         
@@ -176,7 +179,7 @@ class GruposAcademicosController extends Controller
 
 
         public function obtener_grupos_por_grado($idGrado){
-            return response()->json(GrupoAcademico::where('i_fk_grado',$idGrado)->get());
+            return response()->json(GrupoAcademico::where('i_fk_grado',$idGrado)->where('deleted_at', null)->get());
         }
 
         public function obtener_tabla(Request $request) {

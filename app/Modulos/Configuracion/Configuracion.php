@@ -32,6 +32,8 @@ class Configuracion
     const AREA_ESTUDIANTE = 1293;
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;
+    // Tipo
+    const DIRECTOR_USER = 6;
 
     static function tipoUsuario($tipo)
     {

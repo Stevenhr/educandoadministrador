@@ -21,7 +21,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
     }
 	public function actualizar($request, $id){
 
-        $modulo = GrupoAcademico::find($request['i_pk_id']);
+        $modulo = GrupoAcademico::with('usuarios')->find($request['i_pk_id']);
 		return $this->procesar($modulo, $request);
     }
 	public function obtener($id, $relaciones = []){}
@@ -39,6 +39,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
     public function procesar($modulo, $request){
         
+        //dd($modulo->usuarios);
         if($request['i_estado']==2){
             $modulo->delete();
 			return $modulo;
@@ -92,7 +93,8 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
 		$data = GrupoAcademico::with($relaciones)
 			->where('i_fk_grado',$request->val_grado)
-			->where('vc_year',$request->val_vigencia)
+            ->where('vc_year',$request->val_vigencia)
+            ->where('deleted_at', null)
 			->where('i_estado','>=',1)
 			->get();
 		
