@@ -43,7 +43,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 			$modulo->delete();
 			return $modulo;
         }
-        
+    
 		$modulo->vc_grupo = $request['vc_grupo'];
         $modulo->vc_descripcion = $request['vc_descripcion'];
 		$modulo->i_fk_grado = $request['i_fk_grado'];
@@ -77,7 +77,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 					'i_fk_grado' => ParametroDetalles::find($grupoAcademico->i_fk_grado)->vc_parametro_detalle,
 					'vc_year' => ParametroDetalles::find($grupoAcademico->vc_year)->vc_parametro_detalle,
 					'i_estado' => Configuracion::estado($grupoAcademico->i_estado),
-					'i_fk_id_user' => $grupoAcademico->i_fk_id_user ? User::find($grupoAcademico->i_fk_id_user)->fullname:'No registra',
+					'i_fk_id_user' => $grupoAcademico->i_fk_id_user_director ? User::find($grupoAcademico->i_fk_id_user_director)->fullname:'No registra',
 					'link' => $actions
 				];
 			}
