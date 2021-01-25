@@ -219,6 +219,7 @@ class MatriculaRepository implements MatriculaInterface
 		$matriculas = 	Matricula::with($relaciones)
 						->whereIn('i_fk_id_user',$array)
 						->where('i_estado','>=',1)
+						->where('deleted_at', null)
 						->get();
 					
 			foreach ($matriculas as $key => $matricula) {
