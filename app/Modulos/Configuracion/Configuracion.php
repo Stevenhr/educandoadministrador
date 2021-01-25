@@ -8,20 +8,28 @@ use Illuminate\Support\Facades\DB;
 class Configuracion
 {
 
+    //Parametros
     const TIPO_DOCUMENTO = 1; 
     const CIUDAD = 2;
     const ETNIA = 3;
     const EPS = 4;
     const GENERO = 5;
     const AREA = 6;
+    const JORNADA = 20;
+    const SEDE = 19;
+    const PERIODO = 21;
+    const CONCEPTOS = 22;
+    const DIMENSIONES = 23;
+    const AREAS_ACADEMICAS = 25;
+    const APROBADOMATRICULA = 5;
+    const TIPO_PAGO = 21;
+    const TIPO_ESTUDIANTE = 3;
+
+    //areas
     const ACUDIENTE = 2472;
     const DIRECTOR = 2480;
     const ESTUDIANTE = 1293;
-    const APROBADOMATRICULA = 5;
-    const TIPO_PAGO = 21;
     const AREA_ESTUDIANTE = 1293;
-    const TIPO_ESTUDIANTE = 3;
-
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;
 
