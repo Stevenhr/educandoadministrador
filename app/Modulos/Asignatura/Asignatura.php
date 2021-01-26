@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Modulos\Asignatura;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Asignatura extends Model
+{
+    use SoftDeletes;
+    protected $table = 'tbl_asignaturas';
+    protected $primaryKey= 'i_pk_id';
+    protected $dates = ['deleted_at'];
+
+    protected $fillable = [
+        'vc_nombre', 
+        'vc_descripcion',
+        'i_fk_id_areas', 
+        'i_estado'
+    ];
+    public $timestamps = true;
+
+}

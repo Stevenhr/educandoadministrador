@@ -222,6 +222,7 @@ return [
         App\Modulos\Financiero\Providers\ConceptosGastoProvider::class,
         App\Modulos\Financiero\Providers\FacturaProvider::class,
         App\Modulos\Parametrizable\Providers\ParametroDetalleProvider::class,
+        App\Modulos\Asignatura\Providers\AsignaturaServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
 
