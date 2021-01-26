@@ -101,6 +101,8 @@ class AsignaturaController extends Controller
     }
 
     public function asignar_asignatura(Request $request){
+
+        
          $now = new \DateTime();
         $asignaturas_id = explode(",", $request['id_asignaturas']);
         if($request['id_asignaturas'] === null){
@@ -135,4 +137,38 @@ class AsignaturaController extends Controller
             return $mensajes;
         }
     }
+
+
+    public function eliminar_asignatura_grado($idGrado , $idAsignatura){
+
+               
+                $asignaturas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado ))->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->first();
+
+                //dd($asignaturas);
+                if($asignaturas != null){
+                   if(DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado))->where('i_fk_id_asignatura',intval($idAsignatura))->update(["deleted_at" => new \DateTime()]))
+                   {
+                     $mensajes = [
+                     'message'=>'Exito en la operacion',
+                        'title'=>'Asignatura eliminada  del grado',
+                        'type'=>'success'
+                             ];
+
+                    return $mensajes;
+
+                   }else{
+                    $mensajes = [
+                    'message'=>'Ocurrio un problema al eliminar la asignatura del grado',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error'
+                     ];
+                    return $mensajes;
+
+                   }
+                }
+             
+               
+
+
+         }
 }

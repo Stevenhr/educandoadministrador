@@ -354,21 +354,21 @@ class MatriculaRepository implements MatriculaInterface
 		$select =[];
 		foreach ($data as $key => $matricula) {
 
-
-
-
 			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
-			$grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $student->id)->where('deleted_at', null)->first();
+			if($student!=null){
+				$grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $student->id)->where('deleted_at', null)->first();
 
-			if($student != null && $grupousuarios === null){
-				$select[] = [
+					if(  $grupousuarios === null){
+						$select[] = [
 
-	            'id'   =>  $student['id'],
-	            'name' =>  $student['full_name'],
-	            'grupo'=>  $student['i_fk_grupo']
+			            'id'   =>  $student['id'],
+			            'name' =>  $student['full_name'],
+			            'grupo'=>  $student['i_fk_grupo']
 
-	        ];
+			        ];
+					}
 			}
+			
 
 		}
 		

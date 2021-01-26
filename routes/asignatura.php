@@ -27,4 +27,8 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'asignar_asignaturas'
         
     ]);
+     Route::get('/eliminarasignaturaGrado/{idGrado}/{idAsignatura}', [
+       'uses' => $controller.'AsignaturaController@eliminar_asignatura_grado',
+        'as' => 'eliminarasignaturaGrado'
+    ]);
 }); 

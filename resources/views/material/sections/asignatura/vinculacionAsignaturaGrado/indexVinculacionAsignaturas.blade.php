@@ -101,18 +101,18 @@
                     <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_asignaturas'>
                          <thead>
                             <tr>
-                               <th>Check</th>
-                               <th>ID</th>
-                               <th>Nombre asignatura</th>
-                               <th>Descripcion asignatura</th>            
+                               <th>Acciones</th>            
+                               <th>Asignatura</th>
+                               <th>Descripcion </th>
+                               <th>Estado</th>            
                             </tr>
                         </thead>
                          <tfoot>
                             <tr>
-                               <th>Check</th>            
-                               <th>ID</th>
-                               <th>Nombre asignatura</th>
-                               <th>Descripcion asignatura</th> 
+                               <th>Acciones</th>            
+                               <th>Asignatura</th>
+                               <th>Descripcion </th>
+                               <th>Estado</th>  
                             </tr>
                         </tfoot>
 
@@ -211,10 +211,10 @@
             type: "{{ session('type') }}",
         });
     @endif  
-    $('#tabla').hide(1000);
-     $('#asignacion').hide(1000);
+      $('#tabla').hide(500);
+     $('#asignacion').hide(500);
 
-   // $('#tbl_listado').DataTable();
+
 
 
      $('#buscar').on('submit', function (e) {
@@ -265,9 +265,9 @@
                     },
                     columns: [
                         {data: 'check', name: 'check', orderable: false, searchable: false},
-                        {data: 'id', name: 'id'},
                         {data: 'nombre', name: 'nombre'},
-                        {data: 'descripcion', name: 'descripcion'} 
+                        {data: 'descripcion', name: 'descripcion'}, 
+                        {data: 'estado', name: 'estado'} 
                     ],
                 });
             }
@@ -316,6 +316,47 @@
                             });
                     }
                 });
+            });
+
+             $('#tbl_asignaturas').delegate('a[data-target="#eliminar_asignatura"]', 'click', function (e) {
+                e.preventDefault();
+                 let array = $(this).data('g');
+                 var arrayDeCadenas = array.split(',');
+                 var grado = arrayDeCadenas[0];
+                 var asignatura= arrayDeCadenas[1];
+
+
+
+                swal({
+                    title: "¿Seguro de eliminar esta asignatura del grado?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/eliminarasignaturaGrado') }}"+'/' + grado +'/'+ asignatura
+                        ).done(function (data) {
+                            console.log(data.message);
+                            
+                             //toastr.info(data.mensaje);
+                            swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+
+                            actualizarTabla(grado);
+
+                        });
+                    }
+                });
+
             });
 
 });
