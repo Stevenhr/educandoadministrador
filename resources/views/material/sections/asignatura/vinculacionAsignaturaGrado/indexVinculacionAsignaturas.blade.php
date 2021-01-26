@@ -286,6 +286,12 @@
                 $("#id_asignaturas").val(id);
             }
 
+
+            $('#grado').change(function(e) {
+                 var idGrado=$("#grado").val();
+                 actualizarTabla(idGrado);
+
+            });
             
              $('#id_form_grupos').on('submit', function (e) {
                 e.preventDefault();
