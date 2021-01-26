@@ -21,6 +21,7 @@ use PDF;
 use Illuminate\Support\Carbon;
 use App\Modulos\Asignatura\Repository\AsignaturaInterface;
 use App\Modulos\Asignatura\Asignatura;
+use App\Modulos\Estado\Estado;
 
 class AsignaturaController extends Controller
 {
@@ -82,4 +83,56 @@ class AsignaturaController extends Controller
     public function destroy($id){}
 
     public function show(Request $request){}
+
+     public function inicio_vinculacion(){
+        $asignaturas=Asignatura::all();
+        //dd($asignaturas);
+
+
+         $data = [
+            'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+        ]; 
+        
+        return view("material.sections.asignatura.vinculacionAsignaturaGrado.indexVinculacionAsignaturas" , $data);
+    }
+
+    public function obtener_tabla(Request $request){
+        return $this->asignaturaRepository->obtenerTablaAsignaturas($request);
+    }
+
+    public function asignar_asignatura(Request $request){
+         $now = new \DateTime();
+        $asignaturas_id = explode(",", $request['id_asignaturas']);
+        if($request['id_asignaturas'] === null){
+            $mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'No selecciono ninguna asignatura para asignar al grado',
+                'type'=>'error'
+                     ];
+            return $mensajes;
+        }else{
+        foreach ($asignaturas_id as $key => $id) {
+               $asignaturas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , $request['id_grado'])->where('i_fk_id_asignatura',$id)->where('deleted_at' , null)->first();
+                if($asignaturas != null){
+                   DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , $request['id_grado'])->where('i_fk_id_asignatura',$id)->update(["deleted_at" => $now]); 
+                }
+               
+                
+                 DB::table('tbl_grados_asignatura')->insert([
+                        'i_fk_id_grado' => intval($request['id_grado']),
+                        'i_fk_id_asignatura'=>intval($id),
+                        'created_at'=>$now,
+                        'updated_at'=>$now
+                    ]);
+
+         }
+         $mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Asignaturas asignadas correctamente',
+                'type'=>'success'
+                     ];
+
+            return $mensajes;
+        }
+    }
 }
