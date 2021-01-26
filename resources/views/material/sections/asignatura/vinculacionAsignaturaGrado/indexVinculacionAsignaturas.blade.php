@@ -1,0 +1,364 @@
+@extends('material.layouts.dashboard')
+
+
+@push('styles')
+<!-- Datatables Styles -->
+    <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
+<!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+
+<!-- Toaster Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
+
+<!-- Select picker -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+@endpush
+
+@section('page-title', 'Vincular asignaturas a grados')
+
+
+
+
+@section('content')
+    <div class="col-md-12">
+
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Vincular asignaturas a grados', 'color' => 'purple'])
+
+
+            <div class="row">
+                <div class="col-md-6 col-md-offset-3">
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                            <div class="form-body">
+
+                                    <div class="row">
+
+     
+                                          <div class="col-md-12">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Grado (*)</label> 
+
+                                                {!!Form::select('grado',$grados,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'grado', 
+                                                    'title'=>'Seleccione un grado',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                 
+                                                    ])!!}
+                                            </div>
+                        
+                                         </div>
+                         
+                                    
+                                   
+                                    <div class="row">
+                                        
+                                        <div class="col-md-12 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder">
+                                                {{ Form::submit('Buscar Asignaturas', [
+                                                    'class' => 'btn btn-block green', 
+                                                    'id' => 'busqueda_reporte']) }}
+                                            </div>
+                                        </div>
+                                    </div>   
+
+                                     </div>
+                                </div>
+
+                            {{ Form::close() }}
+                        
+                    </form>
+                </div>
+            </div>
+
+                
+        @endcomponent
+
+
+
+           <div id="tabla">
+              @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+
+             <div class="row">
+                                    
+                <div class="col-xs-12 col-md-12 ">
+
+                    <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_asignaturas'>
+                         <thead>
+                            <tr>
+                               <th>Acciones</th>            
+                               <th>Asignatura</th>
+                               <th>Descripcion </th>
+                               <th>Estado</th>            
+                            </tr>
+                        </thead>
+                         <tfoot>
+                            <tr>
+                               <th>Acciones</th>            
+                               <th>Asignatura</th>
+                               <th>Descripcion </th>
+                               <th>Estado</th>  
+                            </tr>
+                        </tfoot>
+
+                                
+                     </table>
+                </div>
+            </div>
+                       
+
+            @endcomponent  
+           </div>
+
+
+
+           <div id="asignacion">
+   
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Asignacion de asignaturas'])
+
+         
+                <div class="row">
+
+                <div class="col-md-6 col-md-offset-3">
+                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_grupos', 'method' => 'POST'  ]) }}
+                     <div class="form-body">
+                       
+                        <input type="hidden" name="id_asignaturas" id="id_asignaturas" value="0">
+                        <input type="hidden" name="id_grado" id="id_grado" value="0">
+
+                                                               
+                            </div>                                
+
+                            <div class="form-actions text-center">
+                               {{ Form::submit('Asignar asignaturas', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                            </div>
+                            {{ Form::close() }}
+
+              
+                 
+                </div>
+            </div>                              
+                                  
+            @endcomponent
+ 
+
+
+           </div>
+   
+    </div>
+        
+    
+@endsection
+
+
+@push('functions')
+<!-- Toastr Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/ui-toastr.js') }}" type="text/javascript"></script>
+<!-- Datatables Scripts -->
+    <script src="{{ asset('assets/global/scripts/datatable.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/datatables.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/table-datatable.js') }}" type="text/javascript"></script>
+<!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+        <!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}"
+            type="text/javascript"></script>
+
+<!-- Validation Scripts -->
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/additional-methods.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/localization/messages_es.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/form-validation-md.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/general-request.js') }}" type="text/javascript"></script>
+<!-- Select2 Script -->
+    <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
+
+<!-- Select picker -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
+@endpush
+
+
+@push('functions')
+<script>
+    $(document).ready(function() {
+        @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
+        });
+    @endif  
+      $('#tabla').hide(500);
+     $('#asignacion').hide(500);
+
+
+
+
+     $('#buscar').on('submit', function (e) {
+                e.preventDefault();
+                  var idGrado=$("#grado").val();
+                    $('#tabla').show(1000);
+                    $('#asignacion').show(1000);
+                    actualizarTabla(idGrado);    
+                
+        });
+
+       function actualizarTabla(grado) {
+          var idGrado=grado;   
+
+                $('#tbl_asignaturas').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('obtener_tabla_asignaturas') }}',
+                        "type": 'POST',
+                        "data": {'idGrado': idGrado }
+                    },
+                    columns: [
+                        {data: 'check', name: 'check', orderable: false, searchable: false},
+                        {data: 'nombre', name: 'nombre'},
+                        {data: 'descripcion', name: 'descripcion'}, 
+                        {data: 'estado', name: 'estado'} 
+                    ],
+                });
+            }
+
+             valor_checkbox();
+
+            function valor_checkbox() {
+                 var id = [];
+                     $('input[type=checkbox]:checked').each(function() {
+                            if($(this).val()!= 'on'){
+                                  id.push($(this).val());
+                            }
+                  
+                     });
+
+                $("#id_asignaturas").val(id);
+            }
+
+            
+             $('#id_form_grupos').on('submit', function (e) {
+                e.preventDefault();
+                valor_checkbox();
+                var idasignaturas =$("#id_asignaturas").val();
+                var idGrado =$("#grado").val();
+                $("#id_grado").val(idGrado);
+                //console.log($("#id_grado").val());
+                var formData = new FormData(document.getElementById('id_form_grupos'));
+                $.ajax({
+                    url: '{{ route('asignar_asignaturas') }}',
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    dataType: "json",
+                    success: function (data) {
+                        console.log(data.message);
+                      //  toastr.info(data.mensaje);
+                          actualizarTabla(idGrado);
+                          swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+                    }
+                });
+            });
+
+             $('#tbl_asignaturas').delegate('a[data-target="#eliminar_asignatura"]', 'click', function (e) {
+                e.preventDefault();
+                 let array = $(this).data('g');
+                 var arrayDeCadenas = array.split(',');
+                 var grado = arrayDeCadenas[0];
+                 var asignatura= arrayDeCadenas[1];
+
+
+
+                swal({
+                    title: "¿Seguro de eliminar esta asignatura del grado?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/eliminarasignaturaGrado') }}"+'/' + grado +'/'+ asignatura
+                        ).done(function (data) {
+                            console.log(data.message);
+                            
+                             //toastr.info(data.mensaje);
+                            swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+
+                            actualizarTabla(grado);
+
+                        });
+                    }
+                });
+
+            });
+
+});
+</script>
+@endpush
