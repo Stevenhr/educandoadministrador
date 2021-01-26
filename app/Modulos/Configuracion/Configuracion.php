@@ -24,6 +24,7 @@ class Configuracion
     const APROBADOMATRICULA = 5;
     const TIPO_PAGO = 21;
     const TIPO_ESTUDIANTE = 3;
+    const TIPO_ACUDIENTE = 5;
 
     //areas
     const ACUDIENTE = 2472;

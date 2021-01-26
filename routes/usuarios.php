@@ -2,8 +2,9 @@
     	
 
     Route::group(['middleware' => 'auth'], function(){
-        //$controller = "\\App\\Modulos\\Usuario\\Controllers\\";
-        $controller = "\\educando\\usuario\\Controllers\\";
+        $controller = "\\App\\Modulos\\Usuario\\Controllers\\";
+        //$controller = "\\educando\\usuario\\Controllers\\";
+        
 
         Route::resource('usuarios', $controller .'UsuarioController'); 
 
