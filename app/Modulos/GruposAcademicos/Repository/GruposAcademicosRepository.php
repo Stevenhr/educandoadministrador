@@ -117,6 +117,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                 ->where('vc_year',$request->idVigencia)
                 ->where('i_estado', $aprobacionMatricula)
                 ->with('matriculaDatos' , 'matriculaDatosAdicionales')->get();
+               
                 $coleccion=collect([]);
                 $listado = collect([]);
                 foreach ($matriculas as $key => $matricula) {

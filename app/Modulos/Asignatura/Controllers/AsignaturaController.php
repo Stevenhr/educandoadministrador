@@ -17,6 +17,7 @@ use Yajra\DataTables\DataTables;
 use App\Modulos\Matricula\Matricula;
 use educando\usuario\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
+use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use PDF;
 use Illuminate\Support\Carbon;
 use App\Modulos\Asignatura\Repository\AsignaturaInterface;
@@ -26,11 +27,13 @@ use App\Modulos\Estado\Estado;
 class AsignaturaController extends Controller
 {
     protected $parametroRepository;
+    protected $gruposAcademicosRepository;
     protected $AsignaturaRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, AsignaturaInterface $asignaturaRepository){
+    public function __construct(ParametroDetalleRepository $configuracion, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
         $this->parametrosRepository=$configuracion;
         $this->asignaturaRepository = $asignaturaRepository;
+        $this->gruposAcademicosRepository = $gruposAcademicosRepository;
     }
 
     public function index()
@@ -166,9 +169,24 @@ class AsignaturaController extends Controller
 
                    }
                 }
-             
-               
-
 
          }
+
+
+        public function inicio_vinculacion_docente(){
+            $data = [
+                'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+                'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            ]; 
+            return view("material.sections.asignatura.vinvulacionAsignaturaDocente.vinvulacionAsignaturaDocente" , $data);
+        }
+
+        public function api_grupos(Request $request)
+        {
+            return  $this->gruposAcademicosRepository->obtenerGrupo($request);
+        }
+
+        public function obtener_tabla_asignaturas_grupo(Request $request){
+            return $this->asignaturaRepository->obtenerTablaAsignaturasGrupoDocente($request);
+        }
 }
