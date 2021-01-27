@@ -135,7 +135,9 @@
                          <thead>
                             <tr>
                                <th>Acciones</th>            
+                               <th>Grupo</th>
                                <th>Asignatura</th>
+                               <th>Descripción Asignatura</th>
                                <th>Docente </th>
                                <th>IHS</th>            
                                <th>%</th>            
@@ -144,7 +146,9 @@
                          <tfoot>
                             <tr>
                                 <th>Acciones</th>            
+                               <th>Grupo</th>
                                <th>Asignatura</th>
+                               <th>Descripción Asignatura</th>
                                <th>Docente </th>
                                <th>IHS</th>            
                                <th>%</th>  
@@ -254,10 +258,10 @@
 
      $('#buscar').on('submit', function (e) {
                 e.preventDefault();
-                  var idGrado=$("#grado").val();
+                  var idGrupo=$("#grupo").val();
                     $('#tabla').show(1000);
                     $('#asignacion').show(1000);
-                    actualizarTabla(idGrado);    
+                    actualizarTabla(idGrupo);    
                 
         });
 
@@ -300,10 +304,12 @@
                     },
                     columns: [
                         {data: 'check', name: 'check', orderable: false, searchable: false},
+                        {data: 'grupo', name: 'grupo'},
                         {data: 'nombre', name: 'nombre'},
                         {data: 'descripcion', name: 'descripcion'}, 
-                        {data: 'estado', name: 'estado'} ,
-                        {data: 'estado', name: 'estado'} 
+                        {data: 'docente', name: 'docente'} ,
+                        {data: 'otro', name: 'otro'} ,
+                        {data: 'otro', name: 'otro'} 
                     ],
                 });
             }

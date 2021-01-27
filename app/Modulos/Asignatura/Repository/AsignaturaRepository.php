@@ -65,10 +65,10 @@ class AsignaturaRepository implements AsignaturaInterface{
                              <span class="label label-danger" id="'.$row->i_pk_id.'_id_label_dele"></span>
                           </div>';*/
                          	 //$check='DISABLED';
-                $datos=[ $row->grado ,$row->i_pk_id ];
-            	$datos_string = implode(",", $datos);
-                          $check ='
-                <a role="button" href="" data-g="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
+                    $datos=[ $row->grado ,$row->i_pk_id ];
+                    $datos_string = implode(",", $datos);
+                            $check ='
+                    <a role="button" href="" data-g="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
 
          		}
                
@@ -101,38 +101,25 @@ class AsignaturaRepository implements AsignaturaInterface{
     	//dd($request->idGrado);
         //$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
         $grupo = GrupoAcademico::with('grado.asignaturas')->find($request->idGrupo);
-   
-         return Datatables::of($grupo->grado->asignaturas->sortBy('i_pk_id'))
-         	->addColumn('check', function ($row) {
-               
-                 $estado="";
-                 $check ="";
-         		if($row->estado === 0){
-         			 $check ='
+        $data = $grupo->grado->asignaturas->filter(function ($value, $key) {
+            return $value->pivot->deleted_at === null;
+        });;
+         return Datatables::of( $data->sortBy('i_pk_id'))
+          ->addColumn('check', function ($row) use ($grupo){
+                    
+                $check ='
                           <label class="mt-checkbox"> 
-                           <input type="checkbox" id="check #'.$row->i_pk_id.'" value="'.$row->i_pk_id.'" name="check #'.$row->i_pk_id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'">
+                           <input type="checkbox" id="check #'.$row->i_pk_id.'" value="'.$row->i_pk_id.'"  name="check #'.$row->i_pk_id.'"  data-target="#check" data-grupo="'.$grupo->i_pk_id.'">
                                 <span></span>
                            </label>    
                              
                         ';
-         		}else if($row->estado === 1){
-         			/* $check ='<div class="mt-checkbox-list" disabled>
-                          <label class="mt-checkbox"> 
-                           <input type="checkbox" id="check #'.$row->i_pk_id.'" value="'.$row->i_pk_id.'" name="check #'.$row->i_pk_id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.' "  disabled>
-                                                <span class="label label-danger"></span>
-                           </label>    
-                             <span class="label label-success" id="'.$row->i_pk_id.'_id_label_ok"></span>
-                             <span class="label label-danger" id="'.$row->i_pk_id.'_id_label_dele"></span>
-                          </div>';*/
-                         	 //$check='DISABLED';
-                $datos=[ $row->grado ,$row->i_pk_id ];
-            	$datos_string = implode(",", $datos);
-                          $check ='
-                <a role="button" href="" data-g="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
-
-         		}
-               
                 return $check;
+        
+         })    
+         ->addColumn('grupo', function ($row) use ($grupo) {
+                
+                return $grupo->vc_grupo;
            
             })
             ->addColumn('nombre', function ($row) {
@@ -141,19 +128,16 @@ class AsignaturaRepository implements AsignaturaInterface{
             ->addColumn('descripcion', function ($row) {
                 return $row->vc_descripcion;
 
-            })->addColumn('estado', function ($row) {
+            })->addColumn('docente', function ($row) {
                 $estado='';
-            	if($row->estado === 0){
-
-                 $estado='<span class="label label-success" id="'.$row->i_pk_id.'_id_label_ok">Sin asignar </span>';
-         
-            	}else if($row->estado === 1){
-            	 $estado ='<span class="label label-default" id="'.$row->i_pk_id.'_id_label_dele">Asignada</span>';
-            	}
-
                 return $estado;
 
-            })->rawColumns(['check' , 'estado'])->make(true);
+            })->addColumn('otro', function ($row) {
+                $estado='otro';
+            	
+                return $estado;
+
+            })->rawColumns(['check'])->make(true);
 
     }
     

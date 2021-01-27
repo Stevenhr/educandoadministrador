@@ -22,7 +22,7 @@ class Asignatura extends Model
 
     public function grados()
     {
-        return $this->belongsToMany(config('modelos.parametroDetalles'), 'tbl_grados_asignatura', 'i_fk_id_asignatura','i_fk_id_grado');
+        return $this->belongsToMany(config('modelos.parametroDetalles'), 'tbl_grados_asignatura', 'i_fk_id_asignatura','i_fk_id_grado')->withPivot('deleted_at','created_at');
         
     }
 
