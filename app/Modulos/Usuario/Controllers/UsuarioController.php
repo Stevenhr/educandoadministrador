@@ -67,10 +67,16 @@ class UsuarioController extends Controller
     public function store(CrearUsuarioRequest $request) 
     { 
         $areaAcudiente = Configuracion::ACUDIENTE;
-        $idTipoPersona = Configuracion::TIPO_ACUDIENTE;
+        $areaDocente = Configuracion::AREA_ACADEMICOPEDAGOGICO;
+
         $idUsuario=$this->usuarioRepository->crear($request);
         if($idUsuario!=-1){
             if ($request['i_fk_area'] == $areaAcudiente) {
+                $idTipoPersona = Configuracion::TIPO_ACUDIENTE;
+                $tipoPersona = $this->usuarioRepository->vincularTipoAcudiente($idUsuario, $idTipoPersona);
+            }
+            if ($request['i_fk_area'] == $areaDocente) {
+                $idTipoPersona = Configuracion::TIPO_DOCENTE;
                 $tipoPersona = $this->usuarioRepository->vincularTipoAcudiente($idUsuario, $idTipoPersona);
             }
             $mensajes= [
