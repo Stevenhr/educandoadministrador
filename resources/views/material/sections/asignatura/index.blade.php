@@ -8,74 +8,78 @@
 <!-- Modal Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
-<!-- SweetAlert Styles -->
-    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet" type="text/css" />
+
 <!-- Toaster Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
-<!-- Select2 Style -->
-    <link href="{{ asset('assets/global/plugins/select2material/css/select2.min.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/global/plugins/select2material/css/select2-bootstrap.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/global/plugins/select2material/css/pmd-select2.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
+
+<!-- Select picker -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
 @endpush
 
 @section('page-title', 'Gestión de Asignaturas')
 
-
-@section('page-description', 'registro de asignaturas')
-
 @section('content')
-    <div class="col-md-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de asignaturas', 'color' => 'purple'])
-            {{-- Datatable --}}
-            @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Grupo','Descripción','Grado','Vigencia','Director de Curso','Estado','Acciones'])
-            @endcomponent
-
-            {{-- Modal Crear --}}
-            @component('themes.bootstrap.components.modal', ['id' => 'create-asignado', 'title' => 'Gestión de asignaturas.'])
-                    @slot('body')
-                    <div class="row">
-                        <div class="col-md-6 col-md-offset-3">
-                            {!! Form::open(['role' => 'form', 'id' => 'form-create-relacion', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_asignatura')]) !!} 
-
-                            <div class="form-body">
-                                {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
-
-                                {!! Field::text('vc_nombre', null ,[ 'class'=>'form-control','id' => 'vc_nombre','label' => 'Nombre de la asignatura','data-live-search'=>'true']) !!} 
-
-                                {!! Field::text('vc_descripcion', null ,[ 'class'=>'form-control','id' => 'vc_descripcion','label' => 'Descripción de la asignatura','data-live-search'=>'true']) !!} 
-
-                                {!! Field::select('i_fk_id_areas', $areas ,[ 'class'=>'form-control pmd-select2','id' => 'i_fk_id_areas','label' => 'Area o Dimensión','data-live-search'=>'true']) !!} 
-
-                                {!! Field::number('i_ser', null ,[ 'class'=>'form-control','id' => 'i_ser','label' => 'Porcentaje Saber Ser','data-live-search'=>'true','step'=>'any']) !!} 
-
-                                {!! Field::number('i_saber', null ,[ 'class'=>'form-control','id' => 'i_saber','label' => 'Porcentaje Saber Saber','data-live-search'=>'true','step'=>'any']) !!} 
-
-                                {!! Field::number('i_hacer', null ,[ 'class'=>'form-control','id' => 'i_hacer','label' => 'Porcentaje Saber Hacer','data-live-search'=>'true','step'=>'any']) !!} 
-
-                                {!! Field::select('i_estado', [0 => 'Inactivo', 1 => 'Activo', 2 => 'Eliminar'],['label' => 'Estado', 'id' => 'i_estado']) !!}
-
-                            </div>
-                            <div class="form-actions">
-                                {{ Form::button('Cancelar', ['class' => 'btn red', 'data-dismiss' =>"modal", 'id' => 'btn_cancel_create']) }}
-                                {{ Form::button('Crear', ['class' => 'btn green', 'id' => 'btn_create']) }}
-                            </div>
-                            {!! Form::close() !!} 
-                        </div>
-                    </div>
-                @endslot
-                @slot('footer')
-                    <div class="progress progress-striped active" style="display: none;">
-                        <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
-                            <span class="sr-only"> </span>
-                        </div>
-                    </div>
-                @endslot
-            @endcomponent
-
-        @endcomponent
+<div class="col-xs-12">
+    <div class="portlet light " id="main" data-url="{{URL::to('/')}}">
+     <div class="portlet-title">
+        <div class="caption font-red-sunglo">
+            <span class="caption-subject bold uppercase"> Gestión de Asignaturas</span>
+        </div>
     </div>
+     <div class="portlet-body form"> 
+
+        @if(isset($asignatura))
+            {!!Form::model($asignatura,['route'=>['save_concepto_gasto',$asignatura->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-concepto-gasto'])!!} 
+        @else
+            {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('create_concepto_gasto')]) }}
+        @endif              
+
+           @include('material.sections.asignatura.form.formulario')
+        {{ Form::close() }}
+
+             
+        
+        <div class="tab-pane" id="portlet_tab2">
+            <div class="portlet light">
+                <div class="portlet-title">
+                    <div class="caption font-green">
+                        <i class="icon-settings font-green"></i>
+                        <span class="caption-subject bold uppercase"> Consulta de asignaturas</span>
+                    </div>
+                </div>
+                <div class="portlet-body form"> 
+                 @if($asignaturas->count()) 
+                 @include('material.sections.asignatura.form.tablaGestorAsignaturas')
+              
+                 @else
+                 <h6>Lo sentimos no existen registros que mostrar</h6>
+                 @endif
+                      
+                </div>
+                
+            </div>
+        </div>
+     </div>
+
+</div>
+</div>
+
+
+        
+
+
 @endsection
 
 
@@ -91,8 +95,10 @@
 <!-- Modal Scripts -->
     <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
-<!-- SweetAlert Scripts -->
-    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}" type="text/javascript"></script>
+        <!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}"
+            type="text/javascript"></script>
+
 <!-- Validation Scripts -->
     <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/global/plugins/jquery-validation/js/additional-methods.min.js') }}" type="text/javascript"></script>
@@ -104,160 +110,175 @@
     <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
 
-    <!-- DatePicker --> 
-    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script> 
+<!-- Select picker -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
 @endpush
 
 
 @push('functions')
-<script>
-    jQuery(document).ready(function () {
-        //const number = document.querySelector('.number');
-        $(".pmd-select2").select2({
-            width: null,
-            placeholder: "Selecccionar",
-        });
 
-        var validateRules = {
-            'vc_nombre': {  required: true },
-            'vc_descripcion':  {  required: true },
-            'i_fk_id_areas':    {  required: true },
-            'i_ser':  {  required: true },
-            'i_saber':  {  required: true },
-            'i_hacer':  {  required: true },
-            'i_estado':  {  required: true }
-        };
-        var validateMessage = {};
+<script> 
+var vURL = null;
+$(document).ready(function() {
+    //vURL = $('#main').data('url');
 
-        var table, url, columns, modal;
 
-        table = $('#modulo-table');
-        url = "{{ route('table_grupos') }}";
-        columns = [
+    actualizarTablaGestor();
 
-            {data: 'i_pk_id', name: 'i_pk_id'},
-            {data: 'vc_nombre', name: 'vc_nombre'},
-            {data: 'vc_descripcion', name: 'vc_descripcion'},
-            {data: 'i_fk_id_areas', name: 'i_fk_id_areas'},
-            {data: 'i_ser', name: 'i_ser'},
-            {data: 'i_saber', name: 'i_saber'},
-            {data: 'i_hacer', name: 'i_hacer'},
-            {data: 'i_estado', name: 'i_estado'},
-            {
-                data: 'link',
-                name: 'link',
-                orderable: false,
-                searchable: false,
-                exportable: false,
-                printable: false,
-                className: 'text-right',
-                render: null,
-                responsivePriority:2
-            },
-
-        ];
-       modal = 'create-asignado';
-       dataTableServer.init(table, url, columns, modal);
-       var table = table.DataTable(); 
-
-       table.on('click', '.edit', function () {
-            
-            var validateForm = $('#form-create-relacion');
-            validateForm[0].reset();
-            $('.progress').hide();
-            $('#btn_cancel_create').removeAttr('disabled');
-            $('#btn_create').removeAttr('disabled');
-
-        
-            $('#i_pk_id').val($(this).data('id'));
-
-            $('#vc_nombre').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('vcgrupo')).trigger('change');
-
-            $('#vc_descripcion').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('vcdescripcion')).trigger('change');
-
-            $('#i_fk_id_areas').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idgrado')).trigger('change');
-
-            $('#i_ser').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idyear')).trigger('change');
-
-            $('#i_saber').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('iduser')).trigger('change');
-
-            $('#i_hacer').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('iduser')).trigger('change');
-
-            $('#i_estado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estado')).trigger('change');
-
-            $('#create-asignado').modal('show');
-            
-
-            var sendAjax = function () {
-                var dataRequest = function () {
-                    var route, type;
-                    route = '{{ route('crear_asignatura') }}';
-                    type = 'POST';
-                   
-                    var data = new FormData();
-                    data.append('_method', 'PUT')
-                    data.append("i_pk_id", $('#i_pk_id').val());
-                    data.append("vc_nombre", $('#vc_nombre').val());
-                    data.append("vc_descripcion", $('#vc_descripcion').val());
-                    data.append("i_fk_id_areas", $('#i_fk_id_areas').val());
-                    data.append("i_ser", $('#i_ser').val());
-                    data.append("i_saber", $('#i_saber').val());
-                    data.append("i_hacer", $('#i_hacer').val());
-                    data.append("i_estado", $('#i_estado').val());
-                    
-                    $('#btn_cancel_create').attr('disabled', 'disabled');
-                    $('#btn_create').attr('disabled', 'disabled');
-                    var table = $('#modulo-table');
-                    var modal = 'edit-school';
-                    var tableRoute = "{{ route('table_grupos') }}";
-                    $('.progress').show();
-                    ajaxRequest.init(route, type, data, modal, validateForm, table, tableRoute, true);
-                }
+     function actualizarTablaGestor() {
                 
-                return {
-                    init: function () {
-                        dataRequest();
-                    }
-                }
-            }();
-            FormValidationMd.init(validateForm, validateRules, validateMessage, sendAjax);
-        });
-
-       //Create a record
-        $('#btn_create').unbind('click').click(function (e) {
-            e.preventDefault();
-
-            var validateForm = $('#form-create-relacion');
-            FormValidationMd.init(validateForm, validateRules, false, false);
-            
-            if(validateForm.valid()) {
-                $('.progress').show();
-                $('#btn_cancel_create').attr('disabled', 'disabled');
-                $('#btn_create').attr('disabled', 'disabled');
-                var route, type;
-                route = '{{ route('crear_asignatura') }}';
-                type = 'POST';
-                var data = new FormData();
-
-                data.append("i_pk_id", $('#i_pk_id').val());
-                data.append("vc_nombre", $('#vc_nombre').val());
-                data.append("vc_descripcion", $('#vc_descripcion').val());
-                data.append("i_fk_id_areas", $('#i_fk_id_areas').val());
-                data.append("i_ser", $('#i_ser').val());
-                data.append("i_saber", $('#i_saber').val());
-                data.append("i_hacer", $('#i_hacer').val());
-                data.append("i_estado", $('#i_estado').val());
-
-                var form = $('#form-create-relacion');
-                var table = $('#modulo-table');
-                var tableRoute = "{{ route('table_grupos') }}";
-                ajaxRequest.init(route, type, data, modal, form, table, tableRoute, true);
-                $('#btn_cancel_create').removeAttr("disabled");
-                $('#btn_create').removeAttr("disabled");
-                $('.progress').hide();
+            var usuario = $('#i_fk_id_user').val();
+                $('#tbl_gestor').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('obtener_tabla_conceptos') }}',
+                        "type": 'POST',
+                        "data": {'i_fk_id_user': usuario}
+                    },
+                    columns: [
+                        {data: 'i_pk_id', name: 'i_pk_id'},
+                        {data: 'vc_concepto', name: 'vc_concepto'},
+                        {data: 'vc_parametro_detalle', name: 'vc_parametro_detalle'},
+                        {data: 'vc_parametro_detalle_grado', name: 'vc_parametro_detalle_grado'},
+                        {data: 'i_valor', name: 'i_valor'},
+                        {data: 'i_descuento', name: 'i_descuento'},
+                        {data: 'i_valor_descuento', name: 'i_valor_descuento'},
+                        {data: 'i_dias_descuento', name: 'i_dias_descuento'},
+                        {data: 'vc_parametro_detalle_2', name: 'vc_parametro_detalle_2'},
+                        {data: 'editar', name: 'editar', orderable: false, searchable: false},
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
+                        {data: 'i_estado', name: 'i_estado'},
+                 
+                        
+                    ],
+                });
             }
+     @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
         });
+    @endif  
+    //$('#tbl_gestor').DataTable();
    
-    });
+    
+ 
+     $("#i_descuento").blur(function () {
+            var value = $(this).val();
+            
+            if(value>0){
+                var suma= Number(value);
+                var value2 =$("#i_valor").val();
+                var porcentaje=suma/100; 
+                var valor_parcial=value2*porcentaje;
+                var valor_descuento=value2-valor_parcial;
+                var label = 'El valor con '+suma+'%'+' de descuento es: $ '+valor_descuento;
+                $( "#label" ).text(label); 
+            }
+            
+            
+        });
+        
+ 
+      $('#tbl_gestor').delegate('a[data-target="#eliminar_concepto"]', 'click', function (e) {
+                e.preventDefault();
+                let idEstado = $(this).data('gram');
+                console.log(idEstado);
+                swal({
+                    title: "¿Seguro de eliminar este Concepto?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/financiero/eliminarGestionConceptos') }}"+'/' + idEstado
+                        ).done(function (data) {
+                            //console.log(data.mensaje);
+                            if(data.mensaje === 'Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el'){
+                                actualizarTablaGestor();
+                             toastr.info(data.mensaje);
+
+                            }else{
+
+                                 var id =$("#i_pk_id").val(); 
+                                   if(id === '0'){
+                                     actualizarTablaGestor();
+                                     //toastr.info(data.mensaje);
+                                       swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
+                                   }else{
+                                   actualizarTablaGestor();            
+                                    //toastr.info(data.mensaje);
+                                    swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
+                                        function redireccion() {
+                                           location.href="{{ url('/financiero/gestion-de-conceptos')}}";
+                                        }
+
+                                    setInterval(redireccion, 2000);
+                                   }  
+                            }
+                           
+                          
+
+
+                        });
+                    }
+                });
+
+            });
+ 
+
+});
+
 </script>
+
 @endpush
+
