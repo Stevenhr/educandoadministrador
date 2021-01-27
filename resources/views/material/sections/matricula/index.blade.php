@@ -187,12 +187,7 @@
             
         </div>
 
-            @if($matricula['i_estado']==Estado::APROBADO  && $revision )
-            <div class="row" >
-                @include('material.sections.matricula.form.informacionAprobado')
-            </div>
-            @endif
-     
+          
         @elseif($matricula['i_estado']==Estado::CANCELADO )
         <div class="row" >
             <div class="col-xs-4">
