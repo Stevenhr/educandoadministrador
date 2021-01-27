@@ -39,19 +39,29 @@
         </div>
         @endcomponent
     </div>
+
+       
    
     @if($matricula)
-
-    <div class="col-xs-12">
+        <div class="col-xs-12">
+    
         @php
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
          //dd($matricula['tx_observacion']);
          $porcionesObservaciones = explode("\n", $matricula['tx_observacion']);
          //dd($porcionesObservaciones);
         @endphp
+
+
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
-        @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision  || $matricula['i_estado']==Estado::REVISION)
+        @if($matricula['i_estado']==Estado::APROBADO)
+        <div class="row" >
+            @include('material.sections.matricula.form.informacionAprobado')
+        </div>
+        @endif
+
+        @if($matricula['i_estado']==Estado::PENDIENTE  || $matricula['i_estado']==Estado::DEVUELTO  || $revision  || $matricula['i_estado']==Estado::REVISION  || $matricula['i_estado']==Estado::APROBADO)
         <div class="row" >
           @if($matricula['tx_observacion']!= "" && !empty($matricula['tx_observacion']))
             <div class="col-xs-12">
@@ -191,11 +201,10 @@
                 <br><br>
             </div>
         </div>
-        @elseif($matricula['i_estado']==Estado::APROBADO)
-        <div class="row" >
-            @include('material.sections.matricula.form.informacionAprobado')
-        </div>
         @endif
+
+
+       
 
         @endcomponent
     </div>
