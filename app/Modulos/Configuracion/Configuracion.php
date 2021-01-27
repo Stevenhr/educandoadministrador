@@ -25,12 +25,14 @@ class Configuracion
     const TIPO_PAGO = 21;
     const TIPO_ESTUDIANTE = 3;
     const TIPO_ACUDIENTE = 5;
+    const TIPO_DOCENTE = 6;
 
     //areas
     const ACUDIENTE = 2472;
     const DIRECTOR = 2480;
     const ESTUDIANTE = 1293;
     const AREA_ESTUDIANTE = 1293;
+    const AREA_ACADEMICOPEDAGOGICO = 1292;
     // Modulos
     const MODULO_ADMINISTRADOR  = 1;
     // Tipo
