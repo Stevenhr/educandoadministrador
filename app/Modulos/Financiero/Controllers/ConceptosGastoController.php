@@ -44,7 +44,7 @@ class ConceptosGastoController extends Controller
             'descuento'=>$descuento
 
         ]; 
-
+        //dd($data);
 
         return view('material.sections.financiero.gestorConceptos',$data);
     }

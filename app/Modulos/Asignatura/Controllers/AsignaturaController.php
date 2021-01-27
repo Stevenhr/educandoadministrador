@@ -35,10 +35,18 @@ class AsignaturaController extends Controller
 
     public function index()
     {
-        $data =[
-            'areas'=>$this->parametrosRepository->obtenerParametro(Configuracion::AREAS_ACADEMICAS),
-        ];
-        
+        $id_usuario=auth()->user()->id;
+        //$conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
+        $asignaturas = Asignatura::all();
+
+        $data = [
+            'asignaturas'=>$asignaturas,
+            'vigencia' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'areas'    => $this->parametrosRepository->obtenerParametro(Configuracion::AREAS_ACADEMICAS),
+            'usuario'=>$id_usuario,
+
+        ]; 
+        //dd($data);
         return view("material.sections.asignatura.index",$data);
     }
 
