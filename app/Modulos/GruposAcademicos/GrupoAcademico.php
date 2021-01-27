@@ -33,4 +33,9 @@ class GrupoAcademico extends Model
         
     }
 
+    public function grado()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_grado', 'i_pk_id');
+    }
+
 }

@@ -31,4 +31,23 @@ Route::group(['middleware' => 'auth'], function(){
        'uses' => $controller.'AsignaturaController@eliminar_asignatura_grado',
         'as' => 'eliminarasignaturaGrado'
     ]);
+
+
+    //Vinculacion asignaturas docente
+    Route::get('/vinculacion-asignaturas-docente', [
+        'uses' => $controller.'AsignaturaController@inicio_vinculacion_docente',
+        'as' => 'vinculacion_asignaturas_grado'
+    ]);
+
+    Route::post('/obtener-grupos', [
+        'uses' => $controller.'AsignaturaController@api_grupos',
+        'as' => 'api_grupos'
+    ]);
+
+    Route::post('/obtener-asignaturas-grupo', [
+        'uses' => $controller.'AsignaturaController@obtener_tabla_asignaturas_grupo',
+        'as' => 'obtener_tabla_asignaturas_grupo'
+    ]);
+
+
 }); 

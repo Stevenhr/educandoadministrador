@@ -9,4 +9,5 @@ return array(
   'matricula_datos_documentos'=>'App\Modulos\Matricula\MatriculaDatosDocumentos',
   'gruposAcademicos' => 'App\Modulos\GruposAcademicos\GrupoAcademico',
   'factura' => 'App\Modulos\Financiero\Facturas',
+  'asignatura' => 'App\Modulos\Asignatura\Asignatura',
 );
