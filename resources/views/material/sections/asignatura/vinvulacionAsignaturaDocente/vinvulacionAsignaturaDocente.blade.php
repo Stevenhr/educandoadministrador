@@ -59,8 +59,7 @@
                                                     'required'=>'true',
                                                  
                                                     ])!!}
-                                            </div>
-                        
+                                            </div>                        
                                          </div>
 
                                           <div class="col-md-4">
@@ -168,34 +167,74 @@
 
            <div id="asignacion">
    
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Asignacion de asignaturas'])
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Asignacion de Docente y Intencidad Horaria'])
 
-         
-                <div class="row">
+            
+                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_docente_grup_asig', 'method' => 'POST'  ]) }}
+                    <div class="row">
+                        
+                        <div class="col-md-2"></div>
+                        <div class="col-md-4">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_2">Docente (*)</label> 
 
-                <div class="col-md-8 col-md-offset-2">
-                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_grupos', 'method' => 'POST'  ]) }}
-                     <div class="form-body">
-                       
-                        <input type="hidden" name="id_asignaturas" id="id_asignaturas" value="0">
-                        <input type="hidden" name="id_grado" id="id_grado" value="0">
+                                {!!Form::select('docente',$docentes,null,[
+                                    'class'=>'selectpicker form-control',
+                                    'data-live-search'=>'true',
+                                    'id'=>'docente', 
+                                    'title'=>'Seleccione un docente',                               
+                                    'data-live-search'=>'true',
+                                    'required'=>'true',
+                                    
+                                    ])!!}
+                            </div>                        
+                        </div>
 
-                                                               
-                            </div>                                
 
-                            <div class="form-actions text-center">
-                               {{ Form::submit('Asignar asignaturas', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
-                            </div>
-                            {{ Form::close() }}
+                        <div class="col-md-2">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_2">IHS (*)</label> 
 
-              
-                 
-                </div>
-            </div>                              
-                                  
-            @endcomponent
- 
+                                {!!Form::text('ihs',null,[
+                                    'class'=>' form-control',
+                                    'id'=>'ihs', 
+                                    'title'=>'Registre un intencidad horaria',                               
+                                    'required'=>'true',
+                                    
+                                    ])!!}
+                            </div>                        
+                        </div>
 
+                        <div class="col-md-2">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_2">% (*)</label> 
+
+                                {!!Form::text('porcentaje',null,[
+                                    'class'=>' form-control',
+                                    'id'=>'porcentaje', 
+                                    'title'=>'Registre un porcentaje',                               
+                                    'required'=>'true',
+                                    
+                                    ])!!}
+                            </div>                        
+                        </div>
+                        <div class="col-md-2"></div>
+                        <div class="col-md-8 col-md-offset-2">
+                                
+                                <div class="form-body">
+                                    <input type="hidden" name="id_asignaturas" id="id_asignaturas" value="0">
+                                    <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
+                                </div>                                
+
+                                <div class="form-actions text-center">
+                                    {{ Form::submit('Asignar asignaturas', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                                </div>
+
+                        </div>
+                    </div>                              
+                    {{ Form::close() }}
+                                    
+                @endcomponent
 
            </div>
    
@@ -308,8 +347,8 @@
                         {data: 'nombre', name: 'nombre'},
                         {data: 'descripcion', name: 'descripcion'}, 
                         {data: 'docente', name: 'docente'} ,
-                        {data: 'otro', name: 'otro'} ,
-                        {data: 'otro', name: 'otro'} 
+                        {data: 'ihs', name: 'ihs'} ,
+                        {data: 'porcentaje', name: 'porcentaje'} 
                     ],
                 });
             }
@@ -360,16 +399,16 @@
             });
 
             
-             $('#id_form_grupos').on('submit', function (e) {
+             $('#id_form_docente_grup_asig').on('submit', function (e) {
                 e.preventDefault();
                 valor_checkbox();
                 var idasignaturas =$("#id_asignaturas").val();
-                var idGrado =$("#grado").val();
-                $("#id_grado").val(idGrado);
-                //console.log($("#id_grado").val());
-                var formData = new FormData(document.getElementById('id_form_grupos'));
+                var grupo =$("#grupo").val();
+                $("#id_grupo").val(grupo);
+
+                var formData = new FormData(document.getElementById('id_form_docente_grup_asig'));
                 $.ajax({
-                    url: '{{ route('asignar_asignaturas') }}',
+                    url: '{{ route('asignar_asignaturas_docente_grupo') }}',
                     type: 'POST',
                     data: formData,
                     contentType: false,
@@ -378,8 +417,8 @@
                     dataType: "json",
                     success: function (data) {
                         console.log(data.message);
-                      //  toastr.info(data.mensaje);
-                          actualizarTabla(idGrado);
+                        //  toastr.info(data.mensaje);
+                          actualizarTabla(grupo);
                           swal({
                             title:  data.title,
                             text: data.message ,

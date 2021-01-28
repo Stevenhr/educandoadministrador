@@ -26,4 +26,10 @@ class Asignatura extends Model
         
     }
 
+    public function docentes()
+    {
+        return $this->belongsToMany(config('usuarios.modelo_user'), 'tbl_asignatura_docente_grupo', 'i_fk_id_asignatura','i_fk_id_docente')->withPivot('deleted_at','created_at','i_fk_id_grupo','i_ihs','i_porcentaje','i_fk_id_usu_accion');
+        
+    }
+
 }

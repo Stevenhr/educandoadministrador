@@ -11,6 +11,7 @@ use educando\usuario\User;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use Illuminate\Support\Facades\Auth;
 
 class AsignaturaRepository implements AsignaturaInterface{
 
@@ -103,7 +104,8 @@ class AsignaturaRepository implements AsignaturaInterface{
         $grupo = GrupoAcademico::with('grado.asignaturas')->find($request->idGrupo);
         $data = $grupo->grado->asignaturas->filter(function ($value, $key) {
             return $value->pivot->deleted_at === null;
-        });;
+        });
+        
          return Datatables::of( $data->sortBy('i_pk_id'))
           ->addColumn('check', function ($row) use ($grupo){
                     
@@ -128,16 +130,81 @@ class AsignaturaRepository implements AsignaturaInterface{
             ->addColumn('descripcion', function ($row) {
                 return $row->vc_descripcion;
 
-            })->addColumn('docente', function ($row) {
-                $estado='';
-                return $estado;
+            })->addColumn('docente', function ($row) use ($grupo){
+                $doc='';
+                $usu_doc = $row->docentes->filter(function ($value, $key) use ($grupo){
+                    return $value->pivot->i_fk_id_grupo === $grupo->i_pk_id;
+                })->first();
 
-            })->addColumn('otro', function ($row) {
-                $estado='otro';
+                if($usu_doc)
+                $doc = $usu_doc->full_name;
+
+                return $doc;
+
+            })->addColumn('ihs', function ($row) use ($grupo) {
+                $ihs='';
+
+                $usu_doc = $row->docentes->filter(function ($value, $key) use ($grupo){
+                    return $value->pivot->i_fk_id_grupo === $grupo->i_pk_id;
+                })->first();
+
+                if($usu_doc)
+                $ihs=$usu_doc->pivot->i_ihs;
             	
-                return $estado;
+                return $ihs;
+
+            })->addColumn('porcentaje', function ($row) use ($grupo){
+                $porcentaje='';
+
+                $usu_doc = $row->docentes->filter(function ($value, $key) use ($grupo){
+                    return $value->pivot->i_fk_id_grupo === $grupo->i_pk_id;
+                })->first();
+
+                if($usu_doc)
+                $porcentaje=$usu_doc->pivot->i_porcentaje;
+            	
+                return $porcentaje;
 
             })->rawColumns(['check'])->make(true);
+
+    }
+
+
+    public function asignarDocenteAsignaturagrupo($request){
+        $now = new \DateTime();
+        $asignaturas_id = explode(",", $request['id_asignaturas']);
+
+            if($request['id_asignaturas'] === null){
+               $mensajes = [
+                   'message'=>'No se puede realizar la operacion',
+                   'title'=>'No selecciono ninguna asignatura para asignar al grado',
+                   'type'=>'error'
+                        ];
+               return $mensajes;
+            }else{
+                foreach ($asignaturas_id as $key => $id) {
+                    
+
+                    $asignatura= Asignatura::find($id);
+
+                    $asignatura->docentes()->wherePivot('i_fk_id_grupo', $request['id_grupo'])->detach();
+                    
+                    $asignatura->docentes()->attach($request['docente'],[
+                        'i_fk_id_grupo'=>$request['id_grupo'],
+                        'i_ihs'=>$request['ihs'],
+                        'i_porcentaje'=>$request['porcentaje'],
+                        'i_fk_id_usu_accion'=> Auth::id()
+                        ]);
+    
+                }
+                $mensajes = [
+                    'message'=>'Exito en la operacion',
+                    'title'=>'Asignaturas asignadas correctamente',
+                    'type'=>'success'
+                            ];
+    
+                return $mensajes;
+            }
 
     }
     

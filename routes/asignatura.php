@@ -49,5 +49,10 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'obtener_tabla_asignaturas_grupo'
     ]);
 
+    Route::post('/asignar-asignaturas-docente-grupo', [
+        'uses' => $controller.'AsignaturaController@asignar_asignaturas_docente_grupo',
+        'as' => 'asignar_asignaturas_docente_grupo'        
+    ]);
+
 
 }); 

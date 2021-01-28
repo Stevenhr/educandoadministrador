@@ -24,16 +24,19 @@ use App\Modulos\Asignatura\Repository\AsignaturaInterface;
 use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Estado\Estado;
 
+
 class AsignaturaController extends Controller
 {
     protected $parametroRepository;
     protected $gruposAcademicosRepository;
     protected $AsignaturaRepository;
+    protected $usuarioRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
+    public function __construct(ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
         $this->parametrosRepository=$configuracion;
         $this->asignaturaRepository = $asignaturaRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
+        $this->usuarioRepository = $usuarioRepository;
     }
 
     public function index()
@@ -185,6 +188,7 @@ class AsignaturaController extends Controller
             $data = [
                 'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
                 'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                'docentes' => $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray(),
             ]; 
             return view("material.sections.asignatura.vinvulacionAsignaturaDocente.vinvulacionAsignaturaDocente" , $data);
         }
@@ -197,4 +201,8 @@ class AsignaturaController extends Controller
         public function obtener_tabla_asignaturas_grupo(Request $request){
             return $this->asignaturaRepository->obtenerTablaAsignaturasGrupoDocente($request);
         }
+
+        public function asignar_asignaturas_docente_grupo(Request $request){
+            return $this->asignaturaRepository->asignarDocenteAsignaturagrupo($request);
+       }
 }
