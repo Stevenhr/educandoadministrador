@@ -75,5 +75,12 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'asignar_asignaturas_docente_grupo'        
     ]);
 
+    //Mis asignaturas
+    Route::get('/mis-asignaturas', [
+        'uses' => $controller.'AsignaturaController@inicio_mis_asignaturas',
+        'as' => 'mis_asignaturas'
+    ]);
+
+
 
 }); 

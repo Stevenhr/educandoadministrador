@@ -24,7 +24,6 @@ use App\Modulos\Asignatura\Repository\AsignaturaInterface;
 use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Estado\Estado;
 
-
 class AsignaturaController extends Controller
 {
     protected $parametroRepository;
@@ -257,5 +256,61 @@ class AsignaturaController extends Controller
         {
             
         }
+
+        public function inicio_mis_asignaturas(){
+
+            $id_usuario=auth()->user()->id;
+            
+            $estudiante = User::where('id' ,$id_usuario )->first();
+            $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first();
+            
+            if($grupousuarios != null){
+                 $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first();
+                 $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('deleted_at' , null)->get();
+                 foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
+                        $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first();
+                   
+                        $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first();
+                        if($asignaturagrupo->asignatura != null){
+                             $asignaturagrupo->trabajos =DB::table('tbl_trabajos')->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('i_fk_id_asignatura' , $asignaturagrupo->asignatura->i_pk_id)->where('i_estado' , 1)->get();
+                         $asignaturagrupo->trabajos_pendientes=$asignaturagrupo->trabajos->count();
+                        }
+                       
+                        
+
+                 }
+
+            }
+            $data =[
+                'estudiante'=>$estudiante,
+                'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
+                'asignaturas'=>isset($asignaturadocentegrupo) ? $this->paginateCollection($asignaturadocentegrupo , 3) : null
+
+            ];
+           
+            return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
+        }
+
+       public function paginateCollection($collection, $perPage, $pageName = 'page', $fragment = null)
+            {
+                $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage($pageName);
+                $currentPageItems = $collection->slice(($currentPage - 1) * $perPage, $perPage);
+                parse_str(request()->getQueryString(), $query);
+                unset($query[$pageName]);
+                $paginator = new \Illuminate\Pagination\LengthAwarePaginator(
+                    $currentPageItems,
+                    $collection->count(),
+                    $perPage,
+                    $currentPage,
+                    [
+                        'pageName' => $pageName,
+                        'path' => \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPath(),
+                        'query' => $query,
+                        'fragment' => $fragment
+                    ]
+                );
+
+                return $paginator;
+            }
 
 }
