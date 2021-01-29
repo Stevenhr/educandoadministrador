@@ -16,6 +16,12 @@ class User extends UserM
     public function matriculas()
     {
         return $this->hasMany('App\Modulos\Matricula\Matricula', 'i_fk_id_user', 'id');
-    }   
+    }  
+    
+    public function grupos()
+    {
+        return $this->belongsToMany(config('modelos.gruposAcademicos'), 'tbl_asignatura_docente_grupo', 'i_fk_id_docente','i_fk_id_grupo')->withPivot('deleted_at','created_at','i_fk_id_grupo','i_ihs','i_porcentaje','i_fk_id_usu_accion');
+        
+    } 
 
 }
