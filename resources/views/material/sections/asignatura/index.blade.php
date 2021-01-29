@@ -41,7 +41,7 @@
      <div class="portlet-body form"> 
 
         @if(isset($asignatura))
-            {!!Form::model($asignatura,['route'=>['save_concepto_gasto',$asignatura->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-asignatura'])!!} 
+            {!!Form::model($asignatura,['route'=>['save_asignatura',$asignatura->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-asignatura'])!!} 
         @else
             {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('crear_asignatura')]) }}
         @endif              

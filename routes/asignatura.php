@@ -26,6 +26,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'obtenergestionasignaturas'
     ]);
 
+    Route::put('/save/{id}', [
+        'uses' => $controller.'AsignaturaController@update',
+        'as' => 'save_asignatura'
+    ]);
+
 
     //Vinculacion asignaturas grado
     Route::get('/vinculacion-asignaturas-grado', [
