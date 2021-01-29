@@ -45,12 +45,14 @@ class AsignaturaRepository implements AsignaturaInterface{
     }
 
 	public function actualizar($request, $id){}
-	public function obtener($id, $relaciones = []){}
+    public function obtener($id, $relaciones = []){}
+    
 	public function eliminar($id){
         $asignatura = Asignatura::find($id);
         DB::table('tbl_dimensiones_areas_asignaturas')->where('i_fk_id_asignatura' , intval($id))->update(["deleted_at" => new \DateTime()]);
 		return $asignatura->delete();
     }
+
     public function dataTable($relaciones = []){}
 
     public function procesar($asignaturas, $request){
@@ -295,7 +297,7 @@ class AsignaturaRepository implements AsignaturaInterface{
                 })
                 ->addColumn('editar', function ($row) {
                     $acciones = '
-                    <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/asignaturas/obtenerGestionAsignaturas/'.$row->i_pk_id) .'"></a>';
+                    <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/obtenerGestionAsignaturas'.'/'.$row->i_pk_id) .'"></a>';
                     return $acciones;
                 })
                 ->addColumn('eliminar', function ($row) {
