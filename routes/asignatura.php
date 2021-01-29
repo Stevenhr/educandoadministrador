@@ -11,6 +11,22 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'crear_asignatura'
     ]);
 
+    Route::post('/obtenerTablaAsignaturasAreas', [
+        'uses' => $controller.'AsignaturaController@obtener_tabla_asignaturas_areas',
+        'as' => 'obtener_tabla_asignaturas_areas'
+    ]);
+
+    Route::get('/eliminarGestionAsignaturas/{id}', [
+        'uses' => $controller.'AsignaturaController@destroy',
+        'as' => 'eliminargestionasignaturas'
+    ]);
+    
+    Route::get('/obtenerGestionAsignaturas/{id}', [
+        'uses' => $controller.'AsignaturaController@edit',
+        'as' => 'obtenergestionasignaturas'
+    ]);
+
+
     //Vinculacion asignaturas grado
     Route::get('/vinculacion-asignaturas-grado', [
         'uses' => $controller.'AsignaturaController@inicio_vinculacion',

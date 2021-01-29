@@ -15,12 +15,47 @@ use Illuminate\Support\Facades\Auth;
 
 class AsignaturaRepository implements AsignaturaInterface{
 
-    public function crear($data){}
+    public function crear($request){
+        
+        $modulo = new Asignatura;
+        
+        $modulo->vc_nombre = $request['vc_nombre'];
+        $modulo->vc_descripcion = $request['vc_descripcion'];
+        if (isset($request['i_estado'])) {
+            $modulo->i_estado = 1;
+        }else{
+            $modulo->i_estado = 0;
+        }
+        $modulo->i_ser = $request['i_ser'];
+        $modulo->i_saber = $request['i_saber'];
+        $modulo->i_hacer = $request['i_hacer'];
+        $modulo->i_vigencia = $request['i_vigencia'];
+        $modulo->save();
+
+        foreach ($request['i_fk_id_areas'] as $key => $id) {
+                    
+            $modulo->areas()->attach($id,[
+                'i_fk_id_usu_accion'=> Auth::id()
+            ]);
+    
+        }
+                
+        return $modulo;
+            
+    }
+
 	public function actualizar($request, $id){}
 	public function obtener($id, $relaciones = []){}
-	public function eliminar($id){}
+	public function eliminar($id){
+        $asignatura = Asignatura::find($id);
+        DB::table('tbl_dimensiones_areas_asignaturas')->where('i_fk_id_asignatura' , intval($id))->update(["deleted_at" => new \DateTime()]);
+		return $asignatura->delete();
+    }
     public function dataTable($relaciones = []){}
-    public function procesar($modulo, $request){}
+
+    public function procesar($asignaturas, $request){
+        
+    }
     public function obtenerTodo($relaciones = []){}
 
 
@@ -207,5 +242,81 @@ class AsignaturaRepository implements AsignaturaInterface{
             }
 
     }
+
+    public function obtenerTablaAsignaturasAreas($request){
+
+    	//dd($request->idGrado);
+    	//$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
+        $asignaturas=Asignatura::with('areas')->get();
+    	// $coleccion=collect([]);
+        // $listado = collect([]);
+         return Datatables::of($asignaturas->sortBy('i_pk_id'))
+                ->addColumn('i_pk_id', function ($row) {
+                    return $row->i_pk_id;
+                })
+                ->addColumn('asignatura', function ($row) {
+                    return $row->vc_nombre;
+                })
+                ->addColumn('descripcion', function ($row) {
+                    return $row->vc_descripcion;
+                })
+                ->addColumn('areas', function ($row) use ($asignaturas){
+                    $usu_doc = $row->areas->filter(function ($value, $key) use ($asignaturas){
+                        foreach ($asignaturas as $key => $asignatura) {
+                            return $value->pivot->i_fk_id_asignatura === $asignatura->i_pk_id;
+                        }
+                    });
+                    if($usu_doc){
+                        foreach ($usu_doc as $key => $value) {
+                            $asig[] = $value->vc_parametro_detalle;
+                        }
+                    }
+      
+                    return $asig;
     
+                })
+                ->addColumn('vigencia', function ($row) {
+                    $vigencia='';
+                    if($row->i_vigencia === 2470){
+                        $vigencia= '2021';
+                    }else{
+                        $vigencia='N/A'; 
+                    }
+                    return $vigencia;
+                })
+                ->addColumn('ser', function ($row) {
+                    return $row->i_ser.'%';
+                })
+                ->addColumn('saber', function ($row) {
+                    return $row->i_saber.'%';
+                })
+                ->addColumn('hacer', function ($row) {
+                    return $row->i_hacer.'%';
+                })
+                ->addColumn('editar', function ($row) {
+                    $acciones = '
+                    <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/asignaturas/obtenerGestionAsignaturas/'.$row->i_pk_id) .'"></a>';
+                    return $acciones;
+                })
+                ->addColumn('eliminar', function ($row) {
+                    $acciones = '
+                    <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
+                    return $acciones;
+                })
+                ->addColumn('i_estado', function ($row) {
+                    $estado='';
+                    if($row->i_estado === 1){
+                        $estado='<span class="label label-success">Activo</span>';
+                    
+
+                    }else{
+                    $estado='<span class="label label-danger">Inactivo</span>'; 
+
+                    }
+                    return $estado;
+                })->rawColumns(['i_estado','editar', 'eliminar'])->make(true);
+
+
+    }
+            
 }

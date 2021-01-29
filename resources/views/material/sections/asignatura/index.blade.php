@@ -41,9 +41,9 @@
      <div class="portlet-body form"> 
 
         @if(isset($asignatura))
-            {!!Form::model($asignatura,['route'=>['save_concepto_gasto',$asignatura->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-concepto-gasto'])!!} 
+            {!!Form::model($asignatura,['route'=>['save_concepto_gasto',$asignatura->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-asignatura'])!!} 
         @else
-            {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('create_concepto_gasto')]) }}
+            {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('crear_asignatura')]) }}
         @endif              
 
            @include('material.sections.asignatura.form.formulario')
@@ -159,25 +159,23 @@ $(document).ready(function() {
                         }
                     },
                     "ajax": {
-                        "url": '{{ route('obtener_tabla_conceptos') }}',
+                        "url": '{{ route('obtener_tabla_asignaturas_areas') }}',
                         "type": 'POST',
                         "data": {'i_fk_id_user': usuario}
                     },
+                    
                     columns: [
                         {data: 'i_pk_id', name: 'i_pk_id'},
-                        {data: 'vc_concepto', name: 'vc_concepto'},
-                        {data: 'vc_parametro_detalle', name: 'vc_parametro_detalle'},
-                        {data: 'vc_parametro_detalle_grado', name: 'vc_parametro_detalle_grado'},
-                        {data: 'i_valor', name: 'i_valor'},
-                        {data: 'i_descuento', name: 'i_descuento'},
-                        {data: 'i_valor_descuento', name: 'i_valor_descuento'},
-                        {data: 'i_dias_descuento', name: 'i_dias_descuento'},
-                        {data: 'vc_parametro_detalle_2', name: 'vc_parametro_detalle_2'},
+                        {data: 'asignatura', name: 'asignatura'},
+                        {data: 'descripcion', name: 'descripcion'},
+                        {data: 'areas', name: 'areas'},
+                        {data: 'vigencia', name: 'vigencia'},
+                        {data: 'ser', name: 'ser'},
+                        {data: 'saber', name: 'saber'},
+                        {data: 'hacer', name: 'hacer'},
                         {data: 'editar', name: 'editar', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
                         {data: 'i_estado', name: 'i_estado'},
-                 
-                        
                     ],
                 });
             }
@@ -211,12 +209,12 @@ $(document).ready(function() {
         });
         
  
-      $('#tbl_gestor').delegate('a[data-target="#eliminar_concepto"]', 'click', function (e) {
+      $('#tbl_gestor').delegate('a[data-target="#eliminar_asignatura"]', 'click', function (e) {
                 e.preventDefault();
                 let idEstado = $(this).data('gram');
                 console.log(idEstado);
                 swal({
-                    title: "¿Seguro de eliminar este Concepto?",
+                    title: "¿Seguro de eliminar esta Asignatura?",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#E11414",
@@ -226,7 +224,7 @@ $(document).ready(function() {
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
-                            "{{ url('/financiero/eliminarGestionConceptos') }}"+'/' + idEstado
+                            "{{ url('/eliminarGestionAsignaturas') }}"+'/' + idEstado
                         ).done(function (data) {
                             //console.log(data.mensaje);
                             if(data.mensaje === 'Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el'){
@@ -259,7 +257,7 @@ $(document).ready(function() {
                                         });
 
                                         function redireccion() {
-                                           location.href="{{ url('/financiero/gestion-de-conceptos')}}";
+                                           location.href="{{ url('/asignaturas')}}";
                                         }
 
                                     setInterval(redireccion, 2000);

@@ -48,7 +48,7 @@
             <div class="form-group form-md-line-input has-success"> 
                 <label for="form_control_1">Areas o Dimensiones</label>
 
-                {!!Form::select('i_fk_id_areas',$areas,(isset($asignatura))?$asignatura->i_grado:null,[
+                {!!Form::select('i_fk_id_areas[]',$areas,(isset($asignatura))?$asignatura->i_grado:null,[
                     'class'=>'selectpicker form-control',
                     'data-live-search'=>'true',
                     'id'=>'i_fk_id_areas',                                
@@ -148,7 +148,7 @@
             <div class="form-actions noborder">
                 {{ Form::submit('Guardar', [
                     'class' => 'btn btn-block green', 
-                    'id' => 'crear-concepto']) }}
+                    'id' => 'crear-asignatura']) }}
             </div>
         </div>
     </div>   
