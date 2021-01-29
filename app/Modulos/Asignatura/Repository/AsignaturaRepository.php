@@ -44,8 +44,45 @@ class AsignaturaRepository implements AsignaturaInterface{
             
     }
 
-	public function actualizar($request, $id){}
-    public function obtener($id, $relaciones = []){}
+    public function actualizar($request, $id){
+
+        $modulo = Asignatura::find($request['i_pk_id']);
+        
+        $modulo->vc_nombre = $request['vc_nombre'];
+        $modulo->vc_descripcion = $request['vc_descripcion'];
+        if (isset($request['i_estado'])) {
+            $modulo->i_estado = 1;
+        }else{
+            $modulo->i_estado = 0;
+        }
+        $modulo->i_ser = $request['i_ser'];
+        $modulo->i_saber = $request['i_saber'];
+        $modulo->i_hacer = $request['i_hacer'];
+        $modulo->i_vigencia = $request['i_vigencia'];
+        $modulo->save();
+        
+        $modulo->areas()->detach();
+
+        foreach ($request['i_fk_id_areas'] as $key => $id) {
+            $modulo->areas()->attach($id,[
+                'i_fk_id_usu_accion'=> Auth::id()
+            ]);
+    
+        }
+                
+        return $modulo;
+
+    }
+    
+    public function obtener($id, $relaciones = [])
+	{
+        $asignatura = Asignatura::find($id);
+
+		if (count($relaciones))
+            $asignatura->load($relaciones);
+
+		return $asignatura;
+	}
     
 	public function eliminar($id){
         $asignatura = Asignatura::find($id);
@@ -263,17 +300,13 @@ class AsignaturaRepository implements AsignaturaInterface{
                     return $row->vc_descripcion;
                 })
                 ->addColumn('areas', function ($row) use ($asignaturas){
-                    $usu_doc = $row->areas->filter(function ($value, $key) use ($asignaturas){
-                        foreach ($asignaturas as $key => $asignatura) {
-                            return $value->pivot->i_fk_id_asignatura === $asignatura->i_pk_id;
-                        }
-                    });
-                    if($usu_doc){
-                        foreach ($usu_doc as $key => $value) {
+                    $asig = [];
+                    if($row->areas){
+                        foreach ($row->areas as $key => $value) {
                             $asig[] = $value->vc_parametro_detalle;
                         }
                     }
-      
+                    
                     return $asig;
     
                 })

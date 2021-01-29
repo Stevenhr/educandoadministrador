@@ -4,7 +4,7 @@
         <th class="text-center">id</th>
         <th class="text-center">Asignatura</th>
         <th class="text-center">Descripción</th>
-        <th class="text-center">Areas o Dimensiones</th>
+        <th class="text-center">Areas</th>
         <th class="text-center">Vigencia</th>
         <th class="text-center">Porcentaje Saber Ser</th>
         <th class="text-center">Porcentaje Saber Saber</th>
@@ -22,7 +22,7 @@
         <th class="text-center">id</th>
         <th class="text-center">Asignatura</th>
         <th class="text-center">Descripción</th>
-        <th class="text-center">Areas o Dimensiones</th>
+        <th class="text-center">Areas</th>
         <th class="text-center">Vigencia</th>
         <th class="text-center">Porcentaje Saber Ser</th>
         <th class="text-center">Porcentaje Saber Saber</th>

@@ -41,8 +41,7 @@ class AsignaturaController extends Controller
     public function index()
     {
         $id_usuario=auth()->user()->id;
-        //$conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
-        $asignaturas = Asignatura::all();
+        $asignaturas = Asignatura::with(['areas'])->get();
 
         $data = [
             'asignaturas'=>$asignaturas,
@@ -80,10 +79,41 @@ class AsignaturaController extends Controller
     public function create(){}
 
     public function edit($id){
-        dd($id);
+
+        $asignatura = $this->asignaturaRepository->obtener($id, ['areas']);
+        $asignaturas = Asignatura::with(['areas'])->get();
+        $id_usuario=auth()->user()->id;
+
+        $data = [
+            'asignaturas'=>$asignaturas,
+            'asignatura'=>$asignatura,
+            'vigencia' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'areas'    => $this->parametrosRepository->obtenerParametro(Configuracion::AREAS_ACADEMICAS),
+            'usuario'=>$id_usuario,
+        ];
+
+        return view("material.sections.asignatura.index",$data);
     }
 
-    public function update(Request $request, $id){}
+    public function update(Request $request, $id){
+
+        if ($this->asignaturaRepository->actualizar($request->all() , $id)) {
+            $mensajes = [
+                'message'=>'Datos actualizados correctamente.',
+                'title'=>'¡Bien hecho!',
+                'type'=>'success'
+            ];
+            return redirect('/asignaturas')->with($mensajes);
+        } else {
+            $mensajes = [
+                'message'=>'No se pudo completar tu solicitud.',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+            return redirect('/asignaturas')->with($mensajes)->withInput();
+        }
+
+    }
 
     public function destroy($id){
         

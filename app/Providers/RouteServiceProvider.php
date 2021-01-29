@@ -15,7 +15,7 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     protected $namespace = 'App\Http\Controllers';
-    protected $namespaceFinanciero = 'App';
+    protected $namespaceApp = 'App';
 
     /**
      * Define your route model bindings, pattern filters, etc.
@@ -52,6 +52,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapGruposAcademicosRoutes();
         $this->mapFinancieroRoutes();
         $this->mapAsignaturasRoutes();
+        $this->mapDocenteRoutes();
 
         //
     }
@@ -144,7 +145,7 @@ class RouteServiceProvider extends ServiceProvider
     protected function mapFinancieroRoutes()
     {
         Route::middleware('web')
-             ->namespace($this->namespaceFinanciero)
+             ->namespace($this->namespaceApp)
              ->group(base_path('routes/financiero.php'));
     } 
 
@@ -153,6 +154,13 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespace)
              ->group(base_path('routes/asignatura.php'));
+    } 
+
+    protected function mapDocenteRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/docente.php'));
     } 
 
     /**
