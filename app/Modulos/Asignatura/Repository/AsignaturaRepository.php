@@ -60,13 +60,10 @@ class AsignaturaRepository implements AsignaturaInterface{
         $modulo->i_hacer = $request['i_hacer'];
         $modulo->i_vigencia = $request['i_vigencia'];
         $modulo->save();
+        
+        $modulo->areas()->detach();
 
         foreach ($request['i_fk_id_areas'] as $key => $id) {
-            
-            //dd($modulo->areas()->wherePivot('i_fk_id_asignatura', $request['i_pk_id']));
-            
-            $modulo->areas()->wherePivot('i_fk_id_asignatura', $request['i_pk_id'])->detach();
-
             $modulo->areas()->attach($id,[
                 'i_fk_id_usu_accion'=> Auth::id()
             ]);
@@ -303,17 +300,13 @@ class AsignaturaRepository implements AsignaturaInterface{
                     return $row->vc_descripcion;
                 })
                 ->addColumn('areas', function ($row) use ($asignaturas){
-                    $usu_doc = $row->areas->filter(function ($value, $key) use ($asignaturas){
-                        foreach ($asignaturas as $key => $asignatura) {
-                            return $value->pivot->i_fk_id_asignatura === $asignatura->i_pk_id;
-                        }
-                    });
-                    if($usu_doc){
-                        foreach ($usu_doc as $key => $value) {
+                    $asig = [];
+                    if($row->areas){
+                        foreach ($row->areas as $key => $value) {
                             $asig[] = $value->vc_parametro_detalle;
                         }
                     }
-      
+                    
                     return $asig;
     
                 })
