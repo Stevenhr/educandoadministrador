@@ -10,6 +10,7 @@ return array(
   'prefijo_ruta_modulo' => 'actividad', 
  
   'modelo_user' => 'educando\usuario\User',
+  'modelo_user_local' => 'App\Modulos\Usuario\User',
   'modelo_tipo' => 'educando\usuario\Tipo', 
   'modelo_darametrodetalles' => 'educando\usuario\ParametroDetalles', 
   'modelo_actividad' => 'educando\usuario\Actividad',  

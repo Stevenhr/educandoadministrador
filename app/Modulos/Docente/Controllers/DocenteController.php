@@ -15,7 +15,8 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use educando\usuario\Repository\UsuarioInterface;
 use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
-
+use App\Modulos\Parametrizable\ParametroDetalles;
+use App\Modulos\Estado\Estado;
 
 class DocenteController  extends Controller {
 
@@ -35,12 +36,19 @@ class DocenteController  extends Controller {
 	public function index()
     {
 
-        $id =Auth::id();
-        $docente = User::with('grupos')->find($id);
+          $id =Auth::id();
+          $grados = ParametroDetalles::with(['grupo.docentes' => function($query) use ($id) {
+            $query->with('asignaturas')->where('i_fk_id_docente', $id);
+          },'grupo.asignaturas'])->whereHas('grupo')->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
+
         
+        //$docente = User::with('grupos.grado')->find($id);
+        $data = [];
+    
+        
+       
         $data = [
-            'docente'=>$docente,
-            'grupos'=>$docente->grupos,
+            'grados'=>$grados,
         ];
 
         return view('material.sections.docente.index',$data);

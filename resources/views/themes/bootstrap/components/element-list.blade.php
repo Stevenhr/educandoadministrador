@@ -1,0 +1,87 @@
+                    
+                             <div class="mt-element-list">
+                                 <div class="mt-list-head list-todo dark">
+                                     <div class="list-head-title-container">
+                                         <h3 class="list-title"> {{ $title}}</h3>
+                                         <div class="list-head-count">
+                                             <div class="list-head-count-item">
+                                                 <i class="fa fa-check"></i> {{  count($grado->grupo->unique())  }} </div>
+                                         </div>
+                                     </div>
+                                     <a href="javascript:;">
+                                         <div class="list-count pull-right red-mint">
+                                             <i class="fa fa-plus"></i>
+                                         </div>
+                                     </a>
+                                 </div>
+                                 <div class="mt-list-container list-todo">
+                                     <div class="list-todo-line red"></div>
+                                     <ul> 
+                                         @foreach ($grado->grupo->unique() as $key => $grupoo)
+
+                                         <li class="mt-list-item">
+                                             <div class="list-todo-icon bg-white font-blue-steel">
+                                                 <i class="fa fa-database"></i>
+                                             </div>
+                                             <div class="list-todo-item blue-steel">
+                                                 <a class="list-toggle-container font-white" data-toggle="collapse" href="#task-1-{{$grupoo->i_pk_id}}" aria-expanded="false">
+                                                     <div class="list-toggle done uppercase">
+                                                         <div class="list-toggle-title bold">GRUPO: {{$grupoo->vc_grupo}}</div>
+                                                         <div class="badge badge-default pull-right bold">{{  count($grupoo->asignaturas->unique())  }}</div>
+                                                     </div>
+                                                 </a>
+                                                 <div class="task-list panel-collapse collapse " id="task-1-{{$grupoo->i_pk_id}}">
+                                                     <ul>
+                                                        @foreach ($grupoo->asignaturas->unique() as $key => $asignatura)
+                                                         <li class="task-list-item done">
+                                                             <div class="task-icon">
+                                                                 <a href="javascript:;">
+                                                                     <i class="fa fa-database"></i>
+                                                                 </a>
+                                                             </div>
+                                                             <div class="task-status">
+                                                                 <a class="done" href="javascript:;">
+                                                                     <i class="fa fa-check"></i>
+                                                                 </a>
+                                                                 <a class="pending" href="javascript:;">
+                                                                     <i class="fa fa-close"></i>
+                                                                 </a>
+                                                             </div>
+                                                             <div class="task-content">
+                                                                 <h4 class="uppercase bold">
+                                                                     <a href="javascript:;">ASIGNATURA: {{$asignatura->vc_nombre}}</a>
+                                                                 </h4>
+                                                                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec elementum gravida mauris, a tincidunt dolor porttitor eu. </p>
+                                                             </div>
+                                                         </li>
+                                                         @endforeach
+                                                        
+                                                     </ul>
+                                                     <div class="task-footer bg-grey">
+                                                         <div class="row">
+                                                             <div class="col-xs-6">
+                                                                 <a class="task-trash" href="javascript:;">
+                                                                     <i class="fa fa-trash"></i>
+                                                                 </a>
+                                                             </div>
+                                                             <div class="col-xs-6">
+                                                                 <a class="task-add" href="javascript:;">
+                                                                     <i class="fa fa-plus"></i>
+                                                                 </a>
+                                                             </div>
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                             </div>
+                                         </li>
+                                         @endforeach
+                                         
+                                      
+
+                                     </ul>
+                                 </div>
+                             </div>
+                   
+                       
+                 
+                            
