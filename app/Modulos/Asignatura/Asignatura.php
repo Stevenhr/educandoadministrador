@@ -15,7 +15,10 @@ class Asignatura extends Model
     protected $fillable = [
         'vc_nombre', 
         'vc_descripcion',
-        'i_fk_id_areas', 
+        'i_ser',
+        'i_saber',
+        'i_hacer',
+        'i_vigencia', 
         'i_estado'
     ];
     public $timestamps = true;
@@ -29,6 +32,20 @@ class Asignatura extends Model
     public function docentes()
     {
         return $this->belongsToMany(config('usuarios.modelo_user'), 'tbl_asignatura_docente_grupo', 'i_fk_id_asignatura','i_fk_id_docente')->withPivot('deleted_at','created_at','i_fk_id_grupo','i_ihs','i_porcentaje','i_fk_id_usu_accion');
+        
+    }
+
+    public function areas()
+    {
+        return $this->belongsToMany(config('modelos.parametroDetalles'), 'tbl_dimensiones_areas_asignaturas', 'i_fk_id_asignatura','i_fk_id_area')
+                    ->withPivot('deleted_at','created_at');
+        
+    }
+
+    public function dimensiones()
+    {
+        return $this->belongsToMany(config('modelos.parametroDetalles'), 'tbl_dimensiones_areas_asignaturas', 'i_fk_id_asignatura','i_fk_id_dimension')
+                    ->withPivot('i_porcentaje','deleted_at','created_at');
         
     }
 

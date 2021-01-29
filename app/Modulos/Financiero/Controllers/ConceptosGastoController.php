@@ -125,7 +125,7 @@ class ConceptosGastoController extends Controller
     }
     public function eliminar($id){
 
-         $conceptosFactura=ConceptosFacturas::where('i_fk_id_concepto',$id)->get();
+        $conceptosFactura=ConceptosFacturas::where('i_fk_id_concepto',$id)->get();
         if($conceptosFactura->count()){
           return response()->json(["mensaje" => "Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el"], 200);
         }else{
