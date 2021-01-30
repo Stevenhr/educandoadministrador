@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Modulos\Trabajo;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class Trabajo extends Model
+{
+    use SoftDeletes;
+    protected $table = 'tbl_trabajos';
+    protected $primaryKey= 'i_pk_id';
+    protected $dates = ['deleted_at'];
+
+    protected $fillable = [
+        'i_fk_id_grupo',
+        'i_fk_id_asignatura',
+        'i_fk_id_tema',
+        'i_fk_id_usu_accion',
+        'vc_tarea',
+        'tx_observacion',
+        'dt_fecha_entrega',
+        'i_estado'
+
+    ];
+    public $timestamps = true;
+
+
+    public function grupo()
+    {
+         return $this->belongsTo(config('modelos.gruposAcademicos'), 'i_fk_id_grupo', 'i_pk_id');
+    }
+
+    public function asignatura()
+    {
+         return $this->belongsTo(config('modelos.asignatura'), 'i_fk_id_asignatura', 'i_pk_id');
+    }
+
+}
