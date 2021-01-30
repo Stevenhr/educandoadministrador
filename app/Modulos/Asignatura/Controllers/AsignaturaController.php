@@ -284,11 +284,14 @@ class AsignaturaController extends Controller
                    if( $asignaturadocentegrupo->count() > 3){
                         $elementos_paginas =3;
                          $asignaturadocentegrupo = $this->paginateCollection($asignaturadocentegrupo ,$elementos_paginas);  
-                        } 
+                        }
+
+                   if($asignaturadocentegrupo->count() === 0){
+                    $asignaturadocentegrupo = null;
+                   } 
 
             }
             
-            //dd($asignaturadocentegrupo);
 
            // dd($elementos_paginas);
             $data =[
