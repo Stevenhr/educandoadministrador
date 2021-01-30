@@ -14,7 +14,7 @@ class AddIVigenciaToTblAsignaturas extends Migration
     public function up()
     {
         Schema::table('tbl_asignaturas', function (Blueprint $table) {
-            $table->integer('i_vigencia');
+            $table->integer('i_vigencia')->nullable();
         });
     }
 
