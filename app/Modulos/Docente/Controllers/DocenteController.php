@@ -17,6 +17,8 @@ use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Parametrizable\ParametroDetalles;
 use App\Modulos\Estado\Estado;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
 
 class DocenteController  extends Controller {
 
@@ -52,6 +54,51 @@ class DocenteController  extends Controller {
         ];
 
         return view('material.sections.docente.index',$data);
+    }
+
+
+    public function data_asignaturas_grupo(Request $request )
+    {
+        $trabajos =DB::table('tbl_trabajos')->where('i_fk_id_grupo' , $request->id_grupo)->where('i_fk_id_asignatura' , $request->id_asignatura)->get();
+
+  
+         return Datatables::of( $trabajos->sortBy('i_pk_id'))
+            ->addColumn('tema', function ($row) {
+                $tema ='Tema prueba';
+                return $tema;
+            })    
+            ->addColumn('tarea', function ($row)  {
+                return $row->vc_tarea;
+            })
+            ->addColumn('descripcion', function ($row) {
+                return $row->tx_observacion;
+            })
+            ->addColumn('tipo', function ($row) {
+                return 'Tarea';
+
+            })->addColumn('fecha_registro', function ($row) {
+                $doc='01/01/2021';
+                return $doc;
+
+            })->addColumn('fecha_entrega', function ($row)  {
+                $ihs='01/01/2021';
+                return $ihs;
+
+            })->addColumn('documento', function ($row)  {
+                $ihs='<a role="button" href="" data-g="" class="delete btn blue fa fa-file-pdf-o"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
+                return $ihs;
+
+            })->addColumn('soluciones', function ($row)  {
+                $ihs='14 de 25';
+                return $ihs;
+
+            })->addColumn('menu', function ($row)  {
+                $ihs='<a role="button" href="" data-g="" class="delete btn purple fa fa-eye"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>
+                <a role="button" href="" data-g="" class="delete btn green fa fa-edit"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
+                return $ihs;
+
+            })->rawColumns(['menu','documento'])->make(true);
+
     }
 
 }
