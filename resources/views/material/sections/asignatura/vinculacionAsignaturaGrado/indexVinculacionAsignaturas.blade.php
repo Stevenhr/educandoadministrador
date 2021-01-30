@@ -226,8 +226,8 @@
                 
         });
 
-       function actualizarTabla(grado) {
-          var idGrado=grado;   
+            function actualizarTabla(grado) {
+                var idGrado=grado;   
 
                 $('#tbl_asignaturas').DataTable({
                     processing: true,

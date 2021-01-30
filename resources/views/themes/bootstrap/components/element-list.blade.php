@@ -21,7 +21,7 @@
 
                                          <li class="mt-list-item">
                                              <div class="list-todo-icon bg-white font-blue-steel">
-                                                 <i class="fa fa-database"></i>
+                                                 <i class="glyphicon glyphicon-th-large"></i>
                                              </div>
                                              <div class="list-todo-item blue-steel">
                                                  <a class="list-toggle-container font-white" data-toggle="collapse" href="#task-1-{{$grupoo->i_pk_id}}" aria-expanded="false">
@@ -36,16 +36,19 @@
                                                          <li class="task-list-item done">
                                                              <div class="task-icon">
                                                                  <a href="javascript:;">
-                                                                     <i class="fa fa-database"></i>
+                                                                     <i class="glyphicon glyphicon-tags"></i>
                                                                  </a>
+                                                                 
                                                              </div>
                                                              <div class="task-status">
                                                                  <a class="done" href="javascript:;">
-                                                                     <i class="fa fa-check"></i>
+                                                                     <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-asignatura="{{ $asignatura->i_pk_id }}" ></i>
                                                                  </a>
-                                                                 <a class="pending" href="javascript:;">
-                                                                     <i class="fa fa-close"></i>
+                                                                 <a  class="done" href="javascript:;">
+                                                                     <i class="glyphicon glyphicon-plus add_grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-asignatura="{{ $asignatura->i_pk_id }}"></i>
                                                                  </a>
+
+                                                                 
                                                              </div>
                                                              <div class="task-content">
                                                                  <h4 class="uppercase bold">
@@ -59,16 +62,12 @@
                                                      </ul>
                                                      <div class="task-footer bg-grey">
                                                          <div class="row">
-                                                             <div class="col-xs-6">
+                                                             <div class="col-xs-12">
                                                                  <a class="task-trash" href="javascript:;">
-                                                                     <i class="fa fa-trash"></i>
+                                                                     <i class="glyphicon glyphicon-list-alt"></i>
                                                                  </a>
                                                              </div>
-                                                             <div class="col-xs-6">
-                                                                 <a class="task-add" href="javascript:;">
-                                                                     <i class="fa fa-plus"></i>
-                                                                 </a>
-                                                             </div>
+                                                            
                                                          </div>
                                                      </div>
                                                  </div>
@@ -84,4 +83,6 @@
                    
                        
                  
+                            
+
                             
