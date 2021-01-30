@@ -38,12 +38,14 @@
         
           
 
-                @if($asignaturas != null  && $asignaturas!= '')
+                @if($asignaturas != null)
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' =>"$estudiante->name  $estudiante->vc_primer_apellido , Grado $grupo" , 'color' => 'green']) 
                  <div class="row">
-
+                    
                 @foreach($asignaturas as $asignatura)
-
+                @php
+                    //dd($asignatura->i_fk_id_asignatura)
+                @endphp
                 <div class="col-md-4">
                     <hr>
                     <div class="card" style="width: 20rem;">
@@ -61,8 +63,12 @@
                         <div  align="center">
                            <h6 class="card-title"><strong>Trabajos Pendientes</strong></h6>
                            <span class="badge badge-warning rounded-circle">{{isset($asignatura->trabajos_pendientes) ? $asignatura->trabajos_pendientes : 0}}</span>
-                           <hr>
-                            <a href="#" class="btn btn-primary">Ir</a>
+                           @php
+                                $id_asignatura = $asignatura->i_fk_id_asignatura;
+                                $ruta_homework="homeworks/$id_asignatura"; 
+                           @endphp
+                           <hr>                        
+                            <a href="{{ $ruta_homework }}" class="btn btn-primary">Ir</a>
                         </div>
                         
                       </div>
@@ -95,14 +101,7 @@
                 </div> 
                      @endcomponent 
                 @endif
-           
-                  
-            
-            
-          
-
-           
-       
+    
     </div>
         
     
@@ -144,8 +143,8 @@
 
 @push('functions')
 <script>
-    $(document).ready(function() {
-        
+    jQuery(document).ready(function () {
+
     });
 </script>
 @endpush

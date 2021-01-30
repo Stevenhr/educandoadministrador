@@ -326,5 +326,19 @@ class AsignaturaController extends Controller
 
                 return $paginator;
             }
+        
+            public function showHomeworks($id_asisnatura){
+
+                $id_usuario=auth()->user()->id;
+                $estudiante = User::where('id' ,$id_usuario )->first();
+                    
+                $trabajos =DB::table('tbl_trabajos')->where('i_fk_id_asignatura' , $id_asisnatura)->where('i_estado' , 1)->get();
+                   
+                $data =[
+                    'trabajos'=>$trabajos,
+                ];
+               
+                return view("material.sections.asignatura.homeworks.index_homeworks",$data );
+            }
 
 }
