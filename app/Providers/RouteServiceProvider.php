@@ -53,6 +53,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapFinancieroRoutes();
         $this->mapAsignaturasRoutes();
         $this->mapDocenteRoutes();
+        $this->mapTrabajoRoutes();
 
         //
     }
@@ -161,6 +162,14 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/docente.php'));
+    } 
+
+
+    protected function mapTrabajoRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/trabajo.php'));
     } 
 
     /**

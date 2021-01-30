@@ -17,6 +17,7 @@ class Trabajo extends Model
         'i_fk_id_asignatura',
         'i_fk_id_tema',
         'i_fk_id_usu_accion',
+        'i_fk_id_tipo',
         'vc_tarea',
         'tx_observacion',
         'dt_fecha_entrega',
@@ -34,6 +35,11 @@ class Trabajo extends Model
     public function asignatura()
     {
          return $this->belongsTo(config('modelos.asignatura'), 'i_fk_id_asignatura', 'i_pk_id');
+    }
+
+    public function tipo()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
     }
 
 }

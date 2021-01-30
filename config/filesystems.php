@@ -165,6 +165,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'trabajos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/trabajos'),
+            'url' => env('APP_URL').'/educandoadministrador/storage/trabajos/',
+            'visibility' => 'public',
+        ],
+
     ],
 
 ];

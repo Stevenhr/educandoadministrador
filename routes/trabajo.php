@@ -1,0 +1,11 @@
+<?php
+
+// Gestor de Trabajo
+Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabajo' ], function (){
+        
+    Route::post('/guardar-trabajo', [
+        'uses' => 'TrabajoController@guardar_trabajo',
+        'as' => 'guardar_trabajo'
+    ]);
+
+});

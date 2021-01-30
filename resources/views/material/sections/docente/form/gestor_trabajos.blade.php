@@ -1,8 +1,10 @@
+{!! Form::open(['role' => 'form', 'id' => 'form-trabajo', 'novalidate' => 'novalidate', 'method' => 'POST', 'enctype'=>'multipart/form-data' ]) !!} 
 <div class="form-body">
 
                 <div class="row">
-                    <input type="hidden" class="form-control" value="" name="i_fk_id_user" id ="i_fk_id_user">
-                    <input type="hidden" class="form-control" value="0" name="i_valor_descuento" id ="i_valor_descuento">
+                    <input type="hidden" class="form-control" value="0" name="i_id_trabajo"       id ="i_id_trabajo">
+                    <input type="hidden" class="form-control" value="0" name="form_id_grupo"      id ="form_id_grupo">
+                    <input type="hidden" class="form-control" value="0" name="form_id_asignatura" id ="form_id_asignatura">
         
                 
                     <div class="col-md-12">
@@ -10,11 +12,11 @@
                             
                             <div class="input-icon">
                                 <label for="form_control_1">Tema</label>
-                            {!!Form::text('vc_concepto', null,[
+                            {!!Form::text('vc_tema', null,[
                                 'class'=>'form-control',
-                                'id'=>'vc_concepto', 
+                                'id'=>'vc_tema', 
                                  'required'=>'true', 
-                                'placeholder'=>'Escriba el concepto'])!!}
+                                'placeholder'=>'Escriba el tema'])!!}
                                 <span class="help-block"></span> 
                                 <i class="fa fa-file-text-o"></i>
                             </div>
@@ -25,12 +27,12 @@
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
-                                <label for="form_control_1">Titulo Tarea</label>
-                            {!!Form::text('vc_concepto', null,[
+                                <label for="form_control_1">Titulo Trabajo</label>
+                            {!!Form::text('vc_titulo', null,[
                                 'class'=>'form-control',
-                                'id'=>'vc_concepto', 
+                                'id'=>'vc_titulo', 
                                  'required'=>'true', 
-                                'placeholder'=>'Escriba el concepto'])!!}
+                                'placeholder'=>'Escriba el titulo'])!!}
                                 <span class="help-block"></span> 
                                 <i class="fa fa-file-text-o"></i>
                             </div>
@@ -39,22 +41,21 @@
 
                     <div class="col-md-12">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Descripción Tarea</label>
+                            <label for="form_control_1">Descripción Trabajo</label>
 
-                            {!!Form::textarea('tx_observaciones', null, ['class'=>'form-control','rows' => 2, 'title'=>'Registre Nombre del estudiante'])!!}  
+                            {!!Form::textarea('tx_descripcion', null, ['class'=>'form-control','rows' => 4, 'title'=>'Registre la descripción '])!!}  
                         </div>
                     </div>
 
 
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Tipo</label>
 
-                            {!!Form::select('i_fk_id_tipo',['Tarea','Actividad','Pregunta'],null,[
+                            {!!Form::select('i_fk_id_tipo',$tipo_trabajo,null,[
                                 'class'=>'selectpicker form-control',
                                 'data-live-search'=>'true',
                                 'id'=>'i_fk_id_tipo',                                
-                                'data-live-search'=>'true',
                                 'required'=>'true',
                                 'placeholder'=>'Seleccione el tipo'])!!}
                         </div>
@@ -63,16 +64,19 @@
 
              
                     
-                    <div class="col-md-12">
+                    <div class="col-md-6">
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
+                                <br>
                                 <label for="form_control_1">Fecha Entrega</label>
-                            {!!Form::text('vc_concepto', null,[
-                                'class'=>'form-control',
-                                'id'=>'vc_concepto', 
+                                
+                                {!!Form::text('dt_fecha_entrega', null,[
+                                'class'=>'form-control datepicker',
+                                'readonly'=>'readonly',
                                  'required'=>'true', 
-                                'placeholder'=>'Escriba el concepto'])!!}
+                                'placeholder'=>'Fecha de entrega'])!!}
+
                                 <span class="help-block"></span> 
                                 <i class="fa fa-file-text-o"></i>
                             </div>
@@ -80,19 +84,21 @@
                     </div>
 
                     <div class="col-md-12">
-                        <div class="form-group form-md-line-input has-success"> 
-                            
-                            <div class="input-icon">
-                                <label for="form_control_1">Documento</label>
-                            {!!Form::text('vc_concepto', null,[
-                                'class'=>'form-control',
-                                'id'=>'vc_concepto', 
-                                 'required'=>'true', 
-                                'placeholder'=>'Escriba el concepto'])!!}
-                                <span class="help-block"></span> 
-                                <i class="fa fa-file-text-o"></i>
+                       
+                            <div class="fileinput fileinput-new" data-provides="fileinput">
+                                <div class="input-group input-large">
+                                    <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                        <i class="fa fa-file fileinput-exists"></i>&nbsp;
+                                        <span class="fileinput-filename"> </span>
+                                    </div>
+                                            <span class="input-group-addon btn default btn-file">
+                                                <span class="fileinput-new"> Seleccionar archivo </span>
+                                                <span class="fileinput-exists"> Cambiar </span>
+                                                <input type="file" name="documento"  accept=".pdf"> 
+                                            </span>
+                                            <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
+                                </div>         
                             </div>
-                        </div>
                     </div>
 
 
@@ -111,3 +117,5 @@
                 </div>   
 
     </div>
+
+    {!! Form::close() !!} 

@@ -150,7 +150,7 @@
 <script> 
 var vURL = null;
 $(document).ready(function() {
-
+            $('.datepicker').datepicker();
             $(document).on('click','.grupo_asignatura',function(e){ 
             
                 $('#modal_informacion_grupo_asignatura').modal('show');
@@ -218,9 +218,45 @@ $(document).ready(function() {
 
 
             $(document).on('click','.add_grupo_asignatura',function(e){ 
-                
+                var id_grupo = $(this).data('grupo');
+                $('#form_id_grupo').val(id_grupo);
+                var id_asignatura = $(this).data('asignatura');
+                $('#form_id_asignatura').val(id_asignatura);
+                $('#i_id_trabajo').val(0);
                 $('#modal_add_grupo_asignatura').modal('show');
                         
+            });
+
+
+            $('#form-trabajo').on('submit', function (e) {
+                e.preventDefault();
+                    var id_grupo = $("#form_id_grupo").val();
+                    var id_asignatura = $("#form_id_asignatura").val();
+                    
+
+                    var formData = new FormData(document.getElementById('form-trabajo'));
+                    $.ajax({
+                        url: '{{ route('guardar_trabajo') }}',
+                        type: 'POST',
+                        data: formData,
+                        contentType: false,
+                        cache: false,
+                        processData: false,
+                        dataType: "json",
+                        success: function (data) {
+                            console.log(data);
+                            //actualizarTabla(id_grupo,id_asignatura);
+                            $('#modal_add_grupo_asignatura').modal('hide');
+                            swal({
+                                title:  data.title,
+                                text: data.message ,
+                                buttonsStyling: false,
+                                confirmButtonClass: "btn btn-success",
+                                type: data.type,
+                                });
+                        }
+                    });
+                
             });
 
 });

@@ -26,6 +26,7 @@ class Estado
     const CODIGO_TIPOS_DE_CONCEPTO_GASTO=16;
     const TIPO_TARIFA=2486;
     const TIPO_OTRO=2485;
+    const TIPO_TRABAJO=29;
     
 
     const TIPO_ASISTENCIAS = [

@@ -19,13 +19,14 @@ use App\Modulos\Parametrizable\ParametroDetalles;
 use App\Modulos\Estado\Estado;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+use  App\Modulos\Trabajo\Trabajo;
 
 class DocenteController  extends Controller {
 
 	protected $matriculaRepository;
     protected $matriculaDatosRepository;
     protected $usuarioRepository;
-    protected $parametrosRepository;
+    protected $parametrosRepositoryparametrosRepository;
 
     public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
         $this->matriculaRepository=$matriculaRepository;
@@ -51,6 +52,7 @@ class DocenteController  extends Controller {
        
         $data = [
             'grados'=>$grados,
+            'tipo_trabajo'   =>   $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO),
         ];
 
         return view('material.sections.docente.index',$data);
@@ -59,13 +61,12 @@ class DocenteController  extends Controller {
 
     public function data_asignaturas_grupo(Request $request )
     {
-        $trabajos =DB::table('tbl_trabajos')->where('i_fk_id_grupo' , $request->id_grupo)->where('i_fk_id_asignatura' , $request->id_asignatura)->get();
+        $trabajos =Trabajo::where('i_fk_id_grupo' , $request->id_grupo)->where('i_fk_id_asignatura' , $request->id_asignatura)->get();
 
   
          return Datatables::of( $trabajos->sortBy('i_pk_id'))
             ->addColumn('tema', function ($row) {
-                $tema ='Tema prueba';
-                return $tema;
+                return $row->i_fk_id_tema;
             })    
             ->addColumn('tarea', function ($row)  {
                 return $row->vc_tarea;
@@ -74,15 +75,13 @@ class DocenteController  extends Controller {
                 return $row->tx_observacion;
             })
             ->addColumn('tipo', function ($row) {
-                return 'Tarea';
+                return $row->tipo->vc_parametro_detalle;
 
             })->addColumn('fecha_registro', function ($row) {
-                $doc='01/01/2021';
-                return $doc;
+                return $row->dt_fecha_entrega;
 
             })->addColumn('fecha_entrega', function ($row)  {
-                $ihs='01/01/2021';
-                return $ihs;
+                return $row->dt_fecha_entrega;
 
             })->addColumn('documento', function ($row)  {
                 $ihs='<a role="button" href="" data-g="" class="delete btn blue fa fa-file-pdf-o"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';

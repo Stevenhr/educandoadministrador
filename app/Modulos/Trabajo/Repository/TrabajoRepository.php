@@ -1,0 +1,117 @@
+<?php
+
+namespace App\Modulos\Trabajo\Repository;
+
+use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
+use App\Modulos\Trabajo\Trabajo;
+use Illuminate\Support\Facades\Cache;
+use App\Modulos\Configuracion\Configuracion;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class TrabajoRepository implements TrabajoInterface
+{
+	public function __construct(){}
+
+	public function crear($data)
+	{
+		$modulo = new Trabajo;
+		return $this->procesar($modulo, $data);
+	}
+
+    public function dataTable($relaciones=[])
+    {
+
+            foreach (Trabajo::cursor() as $modulo) {
+                $actions = '<a href="javascript:;" data-id="'.$modulo->i_pk_id.'" data-nombre="'.$modulo->vc_modulo.'" data-estado="'.$modulo->i_estado.'"  data-direccion="'.$modulo->vc_redireccion.'" data-imagen="'.$modulo->vc_imagen.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                $table[] = [
+                    'i_pk_id'           => $modulo->i_pk_id,
+                    'vc_nombre'         => $modulo->vc_modulo,
+                    'vc_redireccion'    => $modulo->vc_redireccion,
+                    'vc_imagen'         => $modulo->vc_imagen,
+                    'vc_estado'         => Configuracion::estado($modulo->i_estado),
+                    'link'              => $actions
+                ];
+                $actions = null;
+            }
+
+        return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
+	}
+
+	public function actualizar($request, $id)
+	{
+        $modulo = Trabajo::find($id);
+        
+		return $this->procesar($modulo, $request);
+	}
+
+	public function obtener($id, $relaciones = [])
+	{
+        $modulo = Trabajo::find($id);
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
+    }
+    
+  
+
+	public function eliminar($id)
+	{
+        $modulo = Trabajo::find($id);
+
+		return $modulo->delete();
+	}
+
+	public function obtenerTodo( $relaciones = [])
+	{
+        $modulo = Trabajo::all();
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
+	}
+
+	private function procesar($modelo, $request)
+	{
+		
+        $modelo->i_fk_id_grupo = $request['form_id_grupo'];
+        $modelo->i_fk_id_asignatura= $request['form_id_asignatura'];
+        $modelo->i_fk_id_tema= $request['vc_tema'];
+        $modelo->i_fk_id_usu_accion= Auth::id();
+        $modelo->vc_tarea= $request['vc_titulo'];
+        $modelo->tx_observacion= $request['tx_descripcion'];
+        $modelo->dt_fecha_entrega= $request['dt_fecha_entrega'];
+        $modelo->i_fk_id_tipo= $request['i_fk_id_tipo'];
+        $modelo->i_estado = 1;
+
+        if(isset($request['documento'])){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['dt_fecha_entrega'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('trabajos')->exists($modelo->tx_documento);
+            
+                if($oldfileexists){
+                    \Storage::disk('trabajos')->delete( $modelo->tx_documento );
+                } 
+
+	        $modelo->tx_documento=$nombre;
+            \Storage::disk('trabajos')->put($nombre,  \File::get($file));
+        }
+
+
+		$modelo->save();
+		            
+        return $modelo;
+    }
+    
+
+    public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
+
+
+}
