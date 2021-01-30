@@ -263,28 +263,39 @@ class AsignaturaController extends Controller
             
             $estudiante = User::where('id' ,$id_usuario )->first();
             $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first();
-            
+            $elementos =0;
             if($grupousuarios != null){
                  $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first();
                  $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('deleted_at' , null)->get();
                  foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
                         $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first();
-                   
+                       
                         $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first();
                         if($asignaturagrupo->asignatura != null){
                              $asignaturagrupo->trabajos =DB::table('tbl_trabajos')->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('i_fk_id_asignatura' , $asignaturagrupo->asignatura->i_pk_id)->where('i_estado' , 1)->get();
                          $asignaturagrupo->trabajos_pendientes=$asignaturagrupo->trabajos->count();
                         }
-                       
+                    
                         
 
                  }
+                 //$asignaturadocentegrupo->elementos=$asignaturadocentegrupo->count();
+                 $elementos=$asignaturadocentegrupo->count();
+                   if( $asignaturadocentegrupo->count() > 3){
+                        $elementos_paginas =3;
+                         $asignaturadocentegrupo = $this->paginateCollection($asignaturadocentegrupo ,$elementos_paginas);  
+                        } 
 
             }
+            
+            //dd($asignaturadocentegrupo);
+
+           // dd($elementos_paginas);
             $data =[
                 'estudiante'=>$estudiante,
                 'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
-                'asignaturas'=>isset($asignaturadocentegrupo) ? $this->paginateCollection($asignaturadocentegrupo , 3) : null
+                'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
+                'elementos'=>$elementos
 
             ];
            
