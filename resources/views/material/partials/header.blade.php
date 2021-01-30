@@ -363,7 +363,7 @@
                      </li>
                     <li class="dropdown dropdown-user">
                         <a href="javascript:;" class="dropdown-toggle" data-toggle="dropdown" data-hover="dropdown" data-close-others="true">
-                            <img alt="{{ Auth::user()->name_last }}" class="img-circle user-profile-pic" src="" />
+                            <img alt="{{ Auth::user()->name_last }}" class="img-circle" src="{{ Auth::user()->vc_perfil_pic }}" />
                             <span class="username username-hide-on-mobile"> {{ Auth::user()->name_last }} </span>
                             <i class="fa fa-angle-down"></i>
                         </a>
