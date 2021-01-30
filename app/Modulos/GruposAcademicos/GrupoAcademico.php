@@ -29,8 +29,7 @@ class GrupoAcademico extends Model
 
     public function usuarios()
     {
-        return $this->belongsToMany('App\Modulos\Usuario\User', 'tbl_grupo_usuario', 'i_fk_id_grupo','i_fk_id_usuario');
-        
+        return $this->belongsToMany('App\Modulos\Usuario\User', 'tbl_grupo_usuario', 'i_fk_id_grupo','i_fk_id_usuario');   
     }
 
     public function grado()
@@ -43,7 +42,6 @@ class GrupoAcademico extends Model
         return $this->belongsToMany(config('usuarios.modelo_user_local'), 'tbl_asignatura_docente_grupo', 'i_fk_id_grupo','i_fk_id_docente')->withPivot('deleted_at','created_at','i_fk_id_asignatura','i_ihs','i_porcentaje','i_fk_id_usu_accion');
         
     }
-
 
     public function asignaturas()
     {

@@ -81,6 +81,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'mis_asignaturas'
     ]);
 
+    Route::get('/homeworks/{idAsignatura}', [
+        'uses' => $controller.'AsignaturaController@showHomeworks',
+        'as' => 'show_homework'
+    ]);
+
 
 
 }); 
