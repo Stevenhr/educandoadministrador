@@ -8,4 +8,9 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'as' => 'guardar_trabajo'
     ]);
 
+    Route::get('/delete_trabajo/{id}', [
+        'uses' => 'TrabajoController@delete_trabajo',
+        'as' => 'delete_trabajo'
+    ]);
+
 });

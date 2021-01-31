@@ -74,4 +74,10 @@ class TrabajoController  extends Controller {
         }
     }
 
+    public function delete_trabajo(Request $request, $id)
+    {
+
+        $this->trabajoRepository->eliminar($id);
+    }
+
 }

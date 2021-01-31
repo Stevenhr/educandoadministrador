@@ -90,7 +90,7 @@ class TrabajoRepository implements TrabajoInterface
 
         if(isset($request['documento'])){
 	        $file = $request['documento'];
-            $nombre = $this->generateRandomString(20,$request['dt_fecha_entrega'] ).".".$file->clientExtension();
+            $nombre = $this->generateRandomString(20, $modelo->i_pk_id )."_tarea.".$file->clientExtension();
                 
                 $oldfileexists = \Storage::disk('trabajos')->exists($modelo->tx_documento);
             

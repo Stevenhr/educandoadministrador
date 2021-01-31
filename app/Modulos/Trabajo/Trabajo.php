@@ -21,6 +21,7 @@ class Trabajo extends Model
         'vc_tarea',
         'tx_observacion',
         'dt_fecha_entrega',
+        'tx_documento',
         'i_estado'
 
     ];

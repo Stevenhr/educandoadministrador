@@ -42,10 +42,10 @@
                                                              </div>
                                                              <div class="task-status">
                                                                  <a class="done" href="javascript:;">
-                                                                     <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-asignatura="{{ $asignatura->i_pk_id }}" ></i>
+                                                                     <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"  data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
                                                                  </a>
                                                                  <a  class="done" href="javascript:;">
-                                                                     <i class="glyphicon glyphicon-plus add_grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-asignatura="{{ $asignatura->i_pk_id }}"></i>
+                                                                     <i class="glyphicon glyphicon-plus add_grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}" data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}" data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
                                                                  </a>
 
                                                                  

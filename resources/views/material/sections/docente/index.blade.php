@@ -46,6 +46,16 @@
     ])
     @slot('body')  
         <div class="row" id="contenido_informacion_grupo_asignatura"></div>
+        
+        <div class="col-xs-12 col-md-3 "></div>
+        <div class="col-xs-12 col-md-3 text-center">
+        <b class="font-red-flamingo" id="name_grupo_g"></b>
+        </div>
+        <div class="col-xs-12 col-md-3 text-center">
+        <b class="font-red-flamingo" id="name_asignatura_g"></b>
+        </div>
+        <div class="col-xs-12 col-md-12 "><hr></div>
+
         <div class="row">
                                     
                 <div class="col-xs-12 col-md-12 ">
@@ -98,6 +108,15 @@
     ])
     @slot('body')  
         <div class="row" id="contenido_add_grupo_asignatura"></div>
+        <div class="col-xs-12 col-md-3 "></div>
+        <div class="col-xs-12 col-md-3 text-center">
+        <b class="font-red-flamingo" id="name_grupo"></b>
+        </div>
+        <div class="col-xs-12 col-md-3 text-center">
+        <b class="font-red-flamingo" id="name_asignatura"></b>
+        </div>
+        <div class="col-xs-12 col-md-12 "><hr></div>
+
         <div class="col-xs-12 col-md-12 ">
         @include('material.sections.docente.form.gestor_trabajos')
         </div>
@@ -158,6 +177,11 @@ $(document).ready(function() {
                 
                 var id_grupo = $(this).data('grupo');
                 var id_asignatura = $(this).data('asignatura');
+
+                var grupoName = $(this).data('gruponame');
+                $('#name_grupo_g').html(grupoName);
+                var asignaturaName = $(this).data('asignaturaname');
+                $('#name_asignatura_g').html(asignaturaName);
             
                 actualizarTabla(id_grupo,id_asignatura)
                         
@@ -220,11 +244,58 @@ $(document).ready(function() {
             $(document).on('click','.add_grupo_asignatura',function(e){ 
                 var id_grupo = $(this).data('grupo');
                 $('#form_id_grupo').val(id_grupo);
+                var grupoName = $(this).data('gruponame');
+                $('#name_grupo').html(grupoName);
+                
                 var id_asignatura = $(this).data('asignatura');
                 $('#form_id_asignatura').val(id_asignatura);
+                var asignaturaName = $(this).data('asignaturaname');
+                $('#name_asignatura').html(asignaturaName);
+                
                 $('#i_id_trabajo').val(0);
                 $('#modal_add_grupo_asignatura').modal('show');
                         
+            });
+
+
+            $(document).on('click','.eliminar_tarea',function(e){ 
+                e.preventDefault();
+                $('#modal_informacion_grupo_asignatura').modal('hide');
+                var id_trabajo = $(this).data('id');
+                var id_grupo = $(this).data('grupo');
+                var id_asignatura = $(this).data('asignatura');
+                swal({
+                    title: "Estas seguro?",
+                    text: "Vas a eliminar el trabajo, estas seguro!",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonClass: "btn-danger",
+                    confirmButtonText: "Si, eliminar!",
+                    closeOnConfirm: true
+                    },
+                function(isConfirm){
+                    if (isConfirm) {
+                        var url = '{{ route("delete_trabajo", ":id") }}';
+                        url = url.replace(':id', id_trabajo);
+                        $.get(
+                            url,
+                            function(data)
+                            {
+                                $('#'+id_act+'_id_label_ok').text(data);
+                                setTimeout(function(){ 
+                                    $('#'+id_act+'_id_label_ok').text('');
+                                }, 3000);
+                            }
+                        );
+                        actualizarTabla(id_grupo,id_asignatura)
+                        $('#modal_informacion_grupo_asignatura').modal('show');
+                    } else {
+                        swal("Cancelado", "El trabajo no ha sido eliminado :)", "error");
+                    }
+                   
+                });
+                
+                
             });
 
 

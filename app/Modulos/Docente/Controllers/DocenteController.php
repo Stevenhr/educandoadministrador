@@ -84,7 +84,9 @@ class DocenteController  extends Controller {
                 return $row->dt_fecha_entrega;
 
             })->addColumn('documento', function ($row)  {
-                $ihs='<a role="button" href="" data-g="" class="delete btn blue fa fa-file-pdf-o"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
+                $ihs=' <a role="button" id="div_formulario_inscripcion"  href="'. route('ver_archivo', [ 'archivo' => isset($row['tx_documento'])?$row['tx_documento']:'', 'disk' => 'trabajos' ]) .'" class="btn green btn-xs" target="_blank">
+                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                            </a>';
                 return $ihs;
 
             })->addColumn('soluciones', function ($row)  {
@@ -92,8 +94,8 @@ class DocenteController  extends Controller {
                 return $ihs;
 
             })->addColumn('menu', function ($row)  {
-                $ihs='<a role="button" href="" data-g="" class="delete btn purple fa fa-eye"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>
-                <a role="button" href="" data-g="" class="delete btn green fa fa-edit"  title="ver" data-toggle="modal" data-target="#eliminar_asignatura" ></a>';
+                $ihs='<a role="button" href="" class="delete btn purple fa fa-eye"  title="ver evidencia"  data-target="#ver_registros" ></a>
+                <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
                 return $ihs;
 
             })->rawColumns(['menu','documento'])->make(true);
