@@ -23,6 +23,7 @@ use Illuminate\Support\Carbon;
 use App\Modulos\Asignatura\Repository\AsignaturaInterface;
 use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Estado\Estado;
+use Illuminate\Support\Facades\Crypt;
 
 class AsignaturaController extends Controller
 {
@@ -327,8 +328,10 @@ class AsignaturaController extends Controller
                 return $paginator;
             }
         
-            public function showHomeworks($id_asisnatura){
-
+            public function showHomeworks($id_asisnatura, $id_grupo){
+                $id_asisnatura=Crypt::decrypt($id_asisnatura);
+                $id_grupo=Crypt::decrypt($id_grupo);
+                
                 $id_usuario=auth()->user()->id;
                 $estudiante = User::where('id' ,$id_usuario )->first();
                     

@@ -29,171 +29,120 @@
 @section('page-title', 'Actividades, talleres, o trabajos')
 
 
-@section('page-description', 'Actividades, talleres, o trabajos')
+@section('page-description', '')
 
 @section('content')
-<?php
-    use App\Modulos\Configuracion\Configuracion;
-?>
-    
 
     <div class="col-md-12">
 
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Actividades', 'color' => 'purple'])
+        @component('themes.bootstrap.components.portlet', ['icon' => '', 'title' => '', 'color' => 'purple'])
         
-        <div class="tabbable-line">
-                    <div class="tab-content">
-                        
-                        <div class="tab-pane active" id="tab_15_1">
-                            <div class="clearfix">
-                                <div class="col-md-12">
-                                    <div class="panel panel-primary">
-                                        <div class="panel-heading">
-                                            <h3 class="panel-title"><b>REGISTROS ACTIVIDADES</b></h3>
-                                        </div>
-                                        <div class="panel-body">
-                                        
-                                        <div class="row">
-                                                <div class="col-xs-12 col-md-12 ">
-                                                    <div class="table-responsive">
-                                                    <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_registro_plan_accion'>
-                                                        <thead>
-                                                            <tr>
-                                                            <th>#</th>
-                                                            <th>Id</th>
-                                                            <th>Asignatura</th>
-                                                            <th>Tema</th>
-                                                            <th>Actividad</th>
-                                                            <th>Observación</th>
-                                                            <th>Fecha de Entrega</th>
-                                                            <th>Calificación</th>
-                                                            <th class="text-center">Enviar Actividad</th>
-                                                            </tr>
-                                                        </thead>
-                                                    <tfoot>
-                                                        <tr>
-                                                            <th>#</th>
-                                                            <th>Id</th>
-                                                            <th>Asignatura</th>
-                                                            <th>Tema</th>
-                                                            <th>Actividad</th>
-                                                            <th>Observación</th>
-                                                            <th>Fecha de Entrega</th>
-                                                            <th>Calificación</th>
-                                                            <th class="text-center">Enviar Actividad</th>
-                                                            </tr>
-
-                                                    </tfoot>
-
-                                                    <tbody>
-
-                                                        @php
-                                                            //dd($trabajos);
-                                                        @endphp
-
-                                                        @if($trabajos)
-                                                                @php
-                                                                    $cont = 1;
-                                                                @endphp
-                                                            @foreach($trabajos as $trabajo)
-                                                                
-                                                                <tr data-row="{{$trabajo->i_pk_id}}">
-                                                                 <td><small>{{$cont}}</small> <div id="{{$trabajo->i_pk_id}}mensaje"></div> </td>
-                                                                    <td><h5><b>{{$trabajo->i_pk_id}}</b></h5></td>
-                                                                    <td>{{$trabajo->i_fk_id_asignatura}}</td>
-                                                                    <td>
-                                                                        @if ($trabajo->i_fk_id_tema === 1)
-                                                                            Tarea
-                                                                        @endif
-                                                                        @if ($trabajo->i_fk_id_tema === 2)
-                                                                            Actividad
-                                                                        @endif
-                                                                        @if ($trabajo->i_fk_id_tema === 3)
-                                                                            Cuestionario
-                                                                        @endif
-                                                                    </td>
-                                                                    <td>{{$trabajo->vc_tarea}}</td>
-                                                                    <td>{{$trabajo->tx_observacion}}</td>
-                                                                    <td>{{$trabajo->dt_fecha_entrega}}</td>
-                                                                    <td>{{$trabajo->i_calificacion != null ? $trabajo->i_calificacion : 'Sin Calificación'}}</td>
-                                                                    <td class="text-center">
-                                                                        <button type="button" class="btn btn-warning mt-ladda-btn ladda-button" id="submit" data-style="zoom-in">
-                                                                            <i class="fa fa-cloud-upload"></i>
-                                                                            <span class="ladda-spinner"></span>
-                                                                        </button>
-                                                                    </td>    
-                                                                </tr>
-                                                                @php
-                                                                    $cont++;
-                                                                @endphp
-
-                                                            @endforeach
-                                                        @endif
-                                                    </tbody>
-                                                    </table>
-                                                    </div>
-                                                </div>
-                                        </div>
-                                        </div>
-
-                                    </div>
-                                </div>
-                            </div> 
+        <div class="row">
+            @php
+                //dd($trabajos);   
+            @endphp
+            <div class="col-lg-12">
+                <div class="portlet light portlet-fit bordered">
+                    <div class="portlet-title">
+                        <div class="caption">
+                            <i class=" icon-layers font-green"></i>
+                            <span class="caption-subject font-green bold uppercase">ACTIVIDADES</span>
+                            <div class="caption-desc font-grey-cascade"> Aca encontraras Actividades, tareas o cuestionarios que debes realizar. </div>
                         </div>
                     </div>
-
+                    <div class="portlet-body">
+                        <div class="mt-element-list">
+                            <div class="mt-list-head list-simple ext-1 font-white bg-blue-chambray">
+                                <div class="list-head-title-container">
+                                    <h3 class="list-title">Lista de actividades</h3>
+                                </div>
+                            </div>
+                            <div class="mt-list-container list-simple ext-1 group">
+                                <a class="list-toggle-container" data-toggle="collapse" href="#completed-simple" aria-expanded="false">
+                                    <div class="list-toggle done uppercase"> Completadas
+                                        <span class="badge badge-default pull-right bg-white font-green bold">2</span>
+                                    </div>
+                                </a>
+                                <div class="panel-collapse collapse in" id="completed-simple">
+                                    <ul>
+                                        <li class="mt-list-item done">
+                                            <div class="list-icon-container">
+                                                <i class="icon-check"></i>
+                                            </div>
+                                            <div class="list-datetime"> 8 Nov </div>
+                                            <div class="list-item-content">
+                                                <h3 class="uppercase">
+                                                    <a href="javascript:;">Concept Proof</a>
+                                                </h3>
+                                            </div>
+                                        </li>
+                                        <li class="mt-list-item done">
+                                            <div class="list-icon-container">
+                                                <i class="icon-check"></i>
+                                            </div>
+                                            <div class="list-datetimet"> <a href="#" class="">Detalles</a> </div>
+                                            <div class="list-item-content">
+                                                <h3 class="uppercase">
+                                                    <a href="javascript:;">Listings Feature</a>
+                                                </h3>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <a class="list-toggle-container" data-toggle="collapse" href="#pending-simple" aria-expanded="false">
+                                    <div class="list-toggle uppercase"> Pendientes
+                                        <span class="badge badge-default pull-right bg-white font-dark bold">3</span>
+                                    </div>
+                                </a>
+                                <div class="panel-collapse collapse" id="pending-simple">
+                                    <ul>
+                                        <li class="mt-list-item">
+                                            <div class="list-icon-container">
+                                                <i class="icon-close"></i>
+                                            </div>
+                                            <div class="list-datetime"> 8 Nov </div>
+                                            <div class="list-item-content">
+                                                <h3 class="uppercase">
+                                                    <a href="javascript:;">Listings Feature</a>
+                                                </h3>
+                                            </div>
+                                        </li>
+                                        <li class="mt-list-item">
+                                            <div class="list-icon-container">
+                                                <i class="icon-close"></i>
+                                            </div>
+                                            <div class="list-datetime"> 8 Nov </div>
+                                            <div class="list-item-content">
+                                                <h3 class="uppercase">
+                                                    <a href="javascript:;">Listings Feature</a>
+                                                </h3>
+                                            </div>
+                                        </li>
+                                        <li class="mt-list-item">
+                                            <div class="list-icon-container">
+                                                <i class="icon-close"></i>
+                                            </div>
+                                            <div class="list-datetime"> 8 Nov </div>
+                                            <div class="list-item-content">
+                                                <h3 class="uppercase">
+                                                    <a href="javascript:;">Listings Feature</a>
+                                                </h3>
+                                            </div>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+            </div>
+            
+        </div>
+        
             
            
 
         @endcomponent
-
-
-         {{-- Modal Crear --}}
-        @component('themes.bootstrap.components.modal', ['id' => 'modal_observaciones_presu', 'title' => 'Observaciones Registros Presupuestales Proyectos'])
-            @slot('body')
-                <div class="row">
-                    <div class="col-md-10 col-md-offset-1">
-                       <div class="panel-heading">Observaciones Registro N° <b><label class="NumPaa"></label></b></div>
-                        <div class="panel-body">
-                          <table class="table table-bordered table-responsive" id="datos_actividad" >
-                            <thead>
-                            <tr>
-                              <th>#</th>
-                              <th>Usuario</th>
-                              <th>Observación</th>
-                              <th>Fecha y Hora</th>
-                            </tr>
-                            </thead>
-                            <tbody id="registrosObser">
-                            </tbody>
-                          </table>
-                        </div>
-                    </div>
-                    <div class="col-md-10 col-md-offset-1">
-                        <div class="form-group">
-                            <textarea class="form-control" placeholder="Espacio para escribir observaciones.." name="observacio" id="observacio"></textarea>
-                        </div>
-                        <div class="form-group">
-                            <input type="hidden" name="paa_registro" id="paa_registro"></input>
-                            <a href="#"  id="regisgtrar_observacion" class="btn btn-block btn-primary btn-success"><span class="glyphicon glyphicon-ok"></span> Agregar Observación</a>
-                        </div>
-                        <div id="mjs_Observa" class="alert alert-info" style="display: none"></div>
-                    </div>
-
-                </div>
-            @endslot
-            @slot('footer')
-                <div class="progress progress-striped active" style="display: none;">
-                    <div class="progress-bar progress-bar-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" style="width: 100%">
-                        <span class="sr-only"> </span>
-                    </div>
-                </div>
-            @endslot
-        @endcomponent
-
-        
-
     </div>
 @endsection
 
