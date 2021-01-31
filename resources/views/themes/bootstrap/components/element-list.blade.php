@@ -33,6 +33,8 @@
                                                  <div class="task-list panel-collapse collapse " id="task-1-{{$grupoo->i_pk_id}}">
                                                      <ul>
                                                         @foreach ($grupoo->asignaturas->unique() as $key => $asignatura)
+
+                                                       
                                                          <li class="task-list-item done">
                                                              <div class="task-icon">
                                                                  <a href="javascript:;">
@@ -54,7 +56,7 @@
                                                                  <h4 class="uppercase bold">
                                                                      <a href="javascript:;">ASIGNATURA: {{$asignatura->vc_nombre}}</a>
                                                                  </h4>
-                                                                 <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec elementum gravida mauris, a tincidunt dolor porttitor eu. </p>
+                                                                 <p># Trabajos: <b>{{count($asignatura->trabajos->where('i_fk_id_grupo',$grupoo->i_pk_id))}} </b></p>
                                                              </div>
                                                          </li>
                                                          @endforeach

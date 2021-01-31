@@ -10,4 +10,6 @@ return array(
   'gruposAcademicos' => 'App\Modulos\GruposAcademicos\GrupoAcademico',
   'factura' => 'App\Modulos\Financiero\Facturas',
   'asignatura' => 'App\Modulos\Asignatura\Asignatura',
+  'nota' => 'App\Modulos\Nota\Nota',
+  'trabajo' => 'App\Modulos\Trabajo\Trabajo',
 );

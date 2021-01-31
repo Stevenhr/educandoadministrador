@@ -195,6 +195,7 @@ $(document).ready(function() {
                     serverSide: true,
                     responsive: true,
                     "destroy": true,
+                    "order": [[ 4, "desc" ]],
                     language: {
                         "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                         "sLengthMenu": "Mostrar _MENU_ registros",
@@ -281,14 +282,16 @@ $(document).ready(function() {
                             url,
                             function(data)
                             {
-                                $('#'+id_act+'_id_label_ok').text(data);
-                                setTimeout(function(){ 
-                                    $('#'+id_act+'_id_label_ok').text('');
-                                }, 3000);
+                                console.log(data);
+                                if(data!="Error"){
+                                    actualizarTabla(id_grupo,id_asignatura)
+                                    $('#modal_informacion_grupo_asignatura').modal('show');
+                                }else{
+                                    swal("Cancelado", "El trabajo no ha sido eliminado, tiene tareas registradas. ", "error");
+                                }
                             }
                         );
-                        actualizarTabla(id_grupo,id_asignatura)
-                        $('#modal_informacion_grupo_asignatura').modal('show');
+                        
                     } else {
                         swal("Cancelado", "El trabajo no ha sido eliminado :)", "error");
                     }

@@ -1,0 +1,21 @@
+<?php
+
+namespace App\Modulos\Nota;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Nota extends Model
+{
+    protected $table = 'tbl_notas';
+    protected $primaryKey= 'i_pk_id';
+    protected $fillable = [
+        'i_fk_id_trabajo', 'i_fk_id_usu_estudiante','tx_evidencia','tx_observacion','i_calificacion','dt_fecha_entrega',
+    ];
+    public $timestamps = true;
+
+    public function trabajo()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
+    }
+
+}

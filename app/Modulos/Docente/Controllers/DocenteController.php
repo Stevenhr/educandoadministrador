@@ -20,6 +20,7 @@ use App\Modulos\Estado\Estado;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 use  App\Modulos\Trabajo\Trabajo;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 
 class DocenteController  extends Controller {
 
@@ -41,7 +42,7 @@ class DocenteController  extends Controller {
 
           $id =Auth::id();
           $grados = ParametroDetalles::with(['grupo.docentes' => function($query) use ($id) {
-            $query->with('asignaturas')->where('i_fk_id_docente', $id);
+            $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
           },'grupo.asignaturas'])->whereHas('grupo')->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
 
         
@@ -61,8 +62,13 @@ class DocenteController  extends Controller {
 
     public function data_asignaturas_grupo(Request $request )
     {
-        $trabajos =Trabajo::where('i_fk_id_grupo' , $request->id_grupo)->where('i_fk_id_asignatura' , $request->id_asignatura)->get();
-
+        $trabajos =Trabajo::with('notas')
+                    ->where('i_fk_id_grupo' , $request->id_grupo)
+                    ->where('i_fk_id_asignatura' , $request->id_asignatura)
+                    ->orderBy('dt_fecha_entrega', 'ASC')
+                    ->get();
+        $grupo = GrupoAcademico::find($request->id_grupo);
+        $num_est = count($grupo->usuarios);
   
          return Datatables::of( $trabajos->sortBy('i_pk_id'))
             ->addColumn('tema', function ($row) {
@@ -72,7 +78,7 @@ class DocenteController  extends Controller {
                 return $row->vc_tarea;
             })
             ->addColumn('descripcion', function ($row) {
-                return $row->tx_observacion;
+                return '<div class="campoArea">'.$row->tx_observacion.'</div>';
             })
             ->addColumn('tipo', function ($row) {
                 return $row->tipo->vc_parametro_detalle;
@@ -89,16 +95,17 @@ class DocenteController  extends Controller {
                             </a>';
                 return $ihs;
 
-            })->addColumn('soluciones', function ($row)  {
-                $ihs='14 de 25';
-                return $ihs;
+            })->addColumn('soluciones', function ($row) use ($num_est) {
+                $evide = count($row->notas);
+
+                return $evide." de ".$num_est;
 
             })->addColumn('menu', function ($row)  {
                 $ihs='<a role="button" href="" class="delete btn purple fa fa-eye"  title="ver evidencia"  data-target="#ver_registros" ></a>
                 <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
                 return $ihs;
 
-            })->rawColumns(['menu','documento'])->make(true);
+            })->rawColumns(['menu','documento','descripcion'])->make(true);
 
     }
 

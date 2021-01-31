@@ -51,7 +51,7 @@ class Asignatura extends Model
 
     public function trabajos()
     {
-        return $this->belongsToMany('App\Modulos\GruposAcademicos\GrupoAcademico', 'tbl_grupo_usuario','i_fk_id_usuario', 'i_fk_id_grupo');   
+         return $this->hasMany(config('modelos.trabajo'), 'i_fk_id_asignatura', 'i_pk_id');
     }
 
 }

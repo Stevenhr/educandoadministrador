@@ -62,7 +62,13 @@ class TrabajoRepository implements TrabajoInterface
 	{
         $modulo = Trabajo::find($id);
 
-		return $modulo->delete();
+        if(count($modulo->notas)==0){
+            $modulo->delete();
+            return "Ok";
+        }
+        else{
+            return "Error";
+        }
 	}
 
 	public function obtenerTodo( $relaciones = [])
