@@ -127,6 +127,25 @@
 @endcomponent 
 
 
+@component('themes.bootstrap.components.modal-large', 
+    [
+        'id' => 'modal_lista_evidencia',
+        'title' => 'GESTOR DE CALIFICACIONES',
+        'class'=>'modalParametro',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+        <div class="row" id="contenido_add_grupo_asignatura"></div>
+        <div class="col-xs-12 col-md-12 ">
+           <a role="button" href=""  class="volver btn red glyphicon glyphicon-arrow-left"  title="volver"> Volver</a>
+        </div>
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+@endcomponent 
+
+
 @push('functions')
 <!-- Toastr Scripts -->
     <script src="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.js') }}" type="text/javascript"></script>
@@ -298,6 +317,20 @@ $(document).ready(function() {
                    
                 });
                 
+                
+            });
+
+            $(document).on('click','.ver_tarea',function(e){ 
+                e.preventDefault();
+                $('#modal_informacion_grupo_asignatura').modal('hide');      
+                $('#modal_lista_evidencia').modal('show');         
+                
+            });
+
+            $(document).on('click','.volver',function(e){ 
+                e.preventDefault();
+                $('#modal_lista_evidencia').modal('hide');         
+                $('#modal_informacion_grupo_asignatura').modal('show');      
                 
             });
 

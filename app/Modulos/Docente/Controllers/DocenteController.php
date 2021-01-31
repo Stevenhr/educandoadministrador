@@ -81,7 +81,7 @@ class DocenteController  extends Controller {
                 return '<div class="campoArea">'.$row->tx_observacion.'</div>';
             })
             ->addColumn('tipo', function ($row) {
-                return $row->tipo->vc_parametro_detalle;
+                return (isset($row->tipo))?$row->tipo->vc_parametro_detalle:'N.R';
 
             })->addColumn('fecha_registro', function ($row) {
                 return $row->dt_fecha_entrega;
@@ -101,7 +101,7 @@ class DocenteController  extends Controller {
                 return $evide." de ".$num_est;
 
             })->addColumn('menu', function ($row)  {
-                $ihs='<a role="button" href="" class="delete btn purple fa fa-eye"  title="ver evidencia"  data-target="#ver_registros" ></a>
+                $ihs='<a role="button" href="" class="ver_tarea btn purple fa fa-eye"  title="ver evidencia"  data-target="#ver_registros" ></a>
                 <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
                 return $ihs;
 
