@@ -6,4 +6,9 @@ Route::group(['prefix' => 'horario', 'middleware' => 'auth'], function(){
 
     Route::resource('horarios', $controller.'HorarioController');
 
+    Route::post('/obtenerTabla', [
+        'uses' => $controller.'HorarioController@data',
+        'as' => 'obtener_tabla_horarios'
+    ]);
+
 }); 

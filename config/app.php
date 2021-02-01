@@ -224,6 +224,7 @@ return [
         App\Modulos\Parametrizable\Providers\ParametroDetalleProvider::class,
         App\Modulos\Asignatura\Providers\AsignaturaServiceProvider::class,
         App\Modulos\Trabajo\Providers\TrabajoServiceProvider::class,
+        App\Modulos\Horario\Providers\HorarioServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
 

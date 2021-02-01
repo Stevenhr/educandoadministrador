@@ -2,9 +2,119 @@
 
 namespace App\Modulos\Horario\Controllers;
 
+use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
+use App\Modulos\Modulo\Requests\UpdateModuloRequest;
+use App\Modulos\Modulo\Requests\SaveModuloRequest;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Horario\Interfaces\HorarioInterface;
+use educando\usuario\Repository\UsuarioInterface;
+use educando\usuario\Requests\ActualizarUsuarioRequest; 
+use App\Modulos\Estado\Estado;
+use App\Modulos\Usuario\User;
+use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Horario\Horario;
+use App\Modulos\Asignatura\Asignatura;
+use Validator;
 
-class HorarioController extends Controller
-{
-    //
+class HorarioController  extends Controller {
+
+    protected $usuarioRepository;
+    protected $parametrosRepository;
+    protected $horarioRepository;
+
+    public function __construct(ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, HorarioInterface $horarioRepository){    
+        $this->parametrosRepository=$configuracion;
+        $this->usuarioRepository=$usuarioRepository;
+        $this->horarioRepository=$horarioRepository;
+    }  
+
+
+	public function index()
+    {
+
+        $id_usuario=auth()->user()->id;
+        $asignaturas = Asignatura::where('deleted_at' , null)->pluck('vc_nombre', 'i_pk_id')->toArray();
+        $horarios = Horario::where('deleted_at',null)->get();
+    
+        $data = [
+            'horarios' => $horarios, 
+            'asignaturas' => $asignaturas,
+            'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'horas'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_HORAS),
+            'vigencia' =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'usuario'=>$id_usuario,
+
+        ]; 
+        //dd($data);
+
+        return view('material.sections.horario.index',$data);
+    }
+
+    public function store(Request $request){
+        $messages = [
+		    'i_vigencia.required'    => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_grado.required'    => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_grupo.required' => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_asiLunes.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_asiMartes.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_asiMierco.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_asiJueves.required'      => 'El campo :attribute se encuentra vacio.',
+		    'i_fk_id_asiViernes.required'      => 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		    [
+				'i_vigencia' => 'required',
+                'i_fk_id_grado' => 'required',
+                'i_fk_id_grupo' => 'required',
+                'i_fk_id_horaIni' => 'required',
+                'i_fk_id_horaFin' => 'required',
+                'i_fk_id_asiLunes' => 'required',
+                'i_fk_id_asiMartes' => 'required',
+                'i_fk_id_asiMierco' => 'required',
+                'i_fk_id_asiJueves' => 'required',
+                'i_fk_id_asiViernes' => 'required',
+        	],$messages);
+        
+
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+
+        if ($this->horarioRepository->crear($request->all())) {
+            $mensajes = [
+                'message'=>'Datos creados correctamente.',
+                'title'=>'Éxito',
+                'type'=>'success'
+            ];
+
+            return redirect('/horario/horarios')->with($mensajes);
+        } else {
+            $mensajes = [
+                'message'=>'No se pudo completar tu solicitud.',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+
+
+            return redirect('/horario/horarios')->with($mensajes)->withInput();
+        }
+        
+
+    }
+
+    public function data(Request $request){
+        return $this->horarioRepository->obtenerTabla($request);
+    }
+
+    public function actualizar(UpdateModuloRequest $request){}
+    public function crear(SaveModuloRequest $request){}
+    public function show(){}
+
+
 }
