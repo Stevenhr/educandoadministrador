@@ -172,6 +172,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'evidencia' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/evidencia'),
+            'url' => env('APP_URL').'/educandoadministrador/storage/evidencia/',
+            'visibility' => 'public',
+        ],
+
     ],
 
 ];

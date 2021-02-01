@@ -21,6 +21,7 @@ use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 use  App\Modulos\Trabajo\Trabajo;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Modulos\Nota\Nota;
 
 class DocenteController  extends Controller {
 
@@ -101,7 +102,7 @@ class DocenteController  extends Controller {
                 return $evide." de ".$num_est;
 
             })->addColumn('menu', function ($row)  {
-                $ihs='<a role="button" href="" class="ver_tarea btn purple fa fa-eye"  title="ver evidencia"  data-target="#ver_registros" ></a>
+                $ihs='<a role="button" href="" class="ver_tarea btn purple fa fa-eye"  data-id="'.$row->i_pk_id.'" title="ver evidencia"  data-target="#ver_registros" ></a>
                 <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
                 return $ihs;
 
@@ -109,4 +110,61 @@ class DocenteController  extends Controller {
 
     }
 
+    public function data_evidencia(Request $request )
+    {
+        $trabajo =Trabajo::with('notas')->find($request->id_trabajo);
+        $grupo = GrupoAcademico::find($trabajo->i_fk_id_grupo);
+        $evidencias = $trabajo->notas;
+        $num_est = count($grupo->usuarios);
+        
+         return Datatables::of( $grupo->usuarios->sortBy('id'))
+            ->addColumn('id', function ($row) {
+                return $row->id;
+            })->addColumn('estudiante', function ($row) {
+                return $row->FullApellidos;
+            })->addColumn('observacion', function ($row) use ($evidencias) {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return '<div class="campoArea">'.$evi->tx_observacion.'</div>';
+                else
+                    return '';
+            })->addColumn('fecha', function ($row) use ($evidencias) {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return $evi->dt_fecha_entrega;
+                else
+                    return '';
+            })->addColumn('estado', function ($row) use ($evidencias)  {
+                return "";
+            })->addColumn('nota', function ($row) use ($evidencias)  {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota" value="'.$evi->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-nota="'.$evi->i_pk_id.'" > ';
+                else
+                    return '';
+            })->addColumn('evidencia', function ($row) use ($evidencias)  {
+
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($evi->tx_evidencia)?$evi->tx_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs" target="_blank">
+                        <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                    </a>';
+                else
+                    return '';
+
+            })->rawColumns(['evidencia','observacion','nota'])->make(true);
+
+    }
+
+    public function guardar_nota(Request $request )
+    {
+            $nota = Nota::find($request->nota);
+            $nota->i_calificacion = $request->calificacion;
+            $nota->save();
+            return 'ok';
+    }
 }

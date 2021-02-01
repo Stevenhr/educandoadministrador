@@ -58,40 +58,40 @@
 
         <div class="row">
                                     
-                <div class="col-xs-12 col-md-12 ">
+            <div class="col-xs-12 col-md-12 ">
 
-                    <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_trabajo'>
-                         <thead>
-                            <tr>
-                               <th>Tema</th>            
-                               <th>Tarea</th>
-                               <th>Descripcion </th>
-                               <th>Tipo</th>            
-                               <th>Fecha Registro</th>            
-                               <th>Fecha Entrega</th> 
-                               <th>Documento</th>  
-                               <th>Soluciones Registradas</th> 
-                               <th>Menu</th>               
-                            </tr>
-                        </thead>
-                         <tfoot>
-                            <tr>
-                               <th>Tema</th>            
-                               <th>Tarea</th>
-                               <th>Descripcion </th>
-                               <th>Tipo</th>            
-                               <th>Fecha Registro</th>            
-                               <th>Fecha Entrega</th>    
-                               <th>Documento</th>    
-                               <th>Soluciones Registradas</th> 
-                               <th>Menu</th>    
-                            </tr>
-                        </tfoot>
+                <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_trabajo'>
+                        <thead>
+                        <tr>
+                            <th>Tema</th>            
+                            <th>Tarea</th>
+                            <th>Descripcion </th>
+                            <th>Tipo</th>            
+                            <th>Fecha Registro</th>            
+                            <th>Fecha Entrega</th> 
+                            <th>Documento</th>  
+                            <th>Soluciones Registradas</th> 
+                            <th>Menu</th>               
+                        </tr>
+                    </thead>
+                        <tfoot>
+                        <tr>
+                            <th>Tema</th>            
+                            <th>Tarea</th>
+                            <th>Descripcion </th>
+                            <th>Tipo</th>            
+                            <th>Fecha Registro</th>            
+                            <th>Fecha Entrega</th>    
+                            <th>Documento</th>    
+                            <th>Soluciones Registradas</th> 
+                            <th>Menu</th>    
+                        </tr>
+                    </tfoot>
 
-                                
-                     </table>
-                </div>
+                            
+                    </table>
             </div>
+        </div>
     @endslot 
     @slot('footer')
 
@@ -135,9 +135,40 @@
         'icon'=>'icon-settings font-green-haze'
     ])
     @slot('body')  
-        <div class="row" id="contenido_add_grupo_asignatura"></div>
+        <div class="row" id="contenido_evidencia_grupo_asignatura"></div>
         <div class="col-xs-12 col-md-12 ">
-           <a role="button" href=""  class="volver btn red glyphicon glyphicon-arrow-left"  title="volver"> Volver</a>
+           <a role="button" href=""  class="volver btn red glyphicon glyphicon-arrow-left"  title="volver"> Volver a trabajos</a><br><br>
+        </div>
+
+        <div class="row">
+                                    
+            <div class="col-xs-12 col-md-12 ">
+
+                <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
+                        <thead>
+                        <tr>
+                            <th>Codigo</th>            
+                            <th>Estudiante</th>
+                            <th>observación</th>
+                            <th>Fecha</th>
+                            <th>Nota</th>
+                            <th>Evidencia</th>               
+                        </tr>
+                    </thead>
+                        <tfoot>
+                        <tr>
+                            <th>Codigo</th>                        
+                            <th>Estudiante</th>
+                            <th>observación</th>
+                            <th>Fecha</th>
+                            <th>Nota</th>
+                            <th>Evidencia</th>    
+                        </tr>
+                    </tfoot>
+
+                            
+                    </table>
+            </div>
         </div>
     @endslot 
     @slot('footer')
@@ -207,8 +238,7 @@ $(document).ready(function() {
             });
 
             function actualizarTabla(id_grupo,id_asignatura) {
-                 
-
+                
                 $('#tbl_trabajo').DataTable({
                     processing: true,
                     serverSide: true,
@@ -256,9 +286,11 @@ $(document).ready(function() {
                         {data: 'menu', name: 'menu'} 
                     ],
                 });
-
                 $('#contenido_informacion_grupo_asignatura').html('');
+
             }
+
+            
 
 
             $(document).on('click','.add_grupo_asignatura',function(e){ 
@@ -322,6 +354,9 @@ $(document).ready(function() {
 
             $(document).on('click','.ver_tarea',function(e){ 
                 e.preventDefault();
+                $('#contenido_evidencia_grupo_asignatura').html('<div class="loader">Loading...</div>');
+                var id_trabajo = $(this).data('id');
+                actualizarTablaEvidencia(id_trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
                 $('#modal_lista_evidencia').modal('show');         
                 
@@ -332,6 +367,74 @@ $(document).ready(function() {
                 $('#modal_lista_evidencia').modal('hide');         
                 $('#modal_informacion_grupo_asignatura').modal('show');      
                 
+            });
+
+            function actualizarTablaEvidencia(id_trabajo) {
+                
+                $('#tbl_evidencia_trabajo').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    "order": [[ 1, "ASC" ]],
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('data_evidencia') }}',
+                        "type": 'POST',
+                        "data": {'id_trabajo':id_trabajo}
+                    },
+                    columns: [
+                        {data: 'id', name: 'id', orderable: false, searchable: false},
+                        {data: 'estudiante', name: 'estudiante'},
+                        {data: 'observacion', name: 'observacion'} ,
+                        {data: 'fecha', name: 'fecha'} ,
+                        {data: 'nota', name: 'nota'} ,
+                        {data: 'evidencia', name: 'evidencia'} 
+
+                    ],
+                });
+                $('#contenido_evidencia_grupo_asignatura').html('');
+                
+            }
+
+         
+            $(document).on('blur','.califica_nota',function(e){ 
+                var nota = $(this).data('nota');
+                var calificacion = $(this).val();
+                    $.ajax({
+                        url: '{{ route('guardar_nota') }}',
+                        type: 'POST',
+                        data: {'nota':nota,'calificacion':calificacion},
+                  
+                        dataType: "json",
+                        success: function (data) {
+                            console.log(data);
+                         
+                        }
+                    });
             });
 
 

@@ -19,10 +19,12 @@ error_reporting(E_ALL);
     Auth::routes();
     $controller = "\\App\\Modulos\\Home\\Controllers\\";
     Route::match(['post','any'], '/permiso', $controller.'HomeController@permiso');
-    Route::get('/welcome', $controller.'HomeController@welcome');
     Route::post('logout', 'Auth\LoginController@logout')->name('logout');
     
-                           
+    Route::get('/welcome', [  
+        'uses' => $controller .'HomeController@welcome' ,
+        'as' => 'welcome' 
+    ]);       
 
 Route::group(['middleware' => 'auth'], function()
 {
