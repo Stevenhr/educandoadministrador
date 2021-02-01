@@ -45,7 +45,7 @@ class HorarioController  extends Controller {
             'asignaturas' => $asignaturas,
             'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'horas'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_HORAS),
-            'vigencia' =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'years' =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'usuario'=>$id_usuario,
 
         ]; 
@@ -56,9 +56,6 @@ class HorarioController  extends Controller {
 
     public function store(Request $request){
         $messages = [
-		    'i_vigencia.required'    => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_grado.required'    => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_grupo.required' => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_asiLunes.required'      => 'El campo :attribute se encuentra vacio.',
@@ -70,9 +67,6 @@ class HorarioController  extends Controller {
 
 		$validator = Validator::make($request->all(),
 		    [
-				'i_vigencia' => 'required',
-                'i_fk_id_grado' => 'required',
-                'i_fk_id_grupo' => 'required',
                 'i_fk_id_horaIni' => 'required',
                 'i_fk_id_horaFin' => 'required',
                 'i_fk_id_asiLunes' => 'required',

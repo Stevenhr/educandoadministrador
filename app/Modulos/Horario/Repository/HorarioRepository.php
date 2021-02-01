@@ -37,8 +37,8 @@ class HorarioRepository implements HorarioInterface
 	public function obtenerTodo( $relaciones = []){}
 
 	private function procesar($horario, $request){
-		
-		$horario->i_fk_id_grupo = $request['i_fk_id_grupo'];
+		//dd($horario);
+		$horario->i_fk_id_grupo = $request['id_grupo'];
         $horario->i_fk_id_asignatura_lun = $request['i_fk_id_asiLunes'];
 		$horario->i_fk_id_asignatura_mar = $request['i_fk_id_asiMartes'];
 		$horario->i_fk_id_asignatura_mier= $request['i_fk_id_asiMierco'];
@@ -46,48 +46,66 @@ class HorarioRepository implements HorarioInterface
 		$horario->i_fk_id_asignatura_vie= $request['i_fk_id_asiViernes'];
 		$horario->i_fk_id_hora_ini= $request['i_fk_id_horaIni'];
 		$horario->i_fk_id_hora_fin= $request['i_fk_id_horaFin'];
-		$horario->i_vigencia = $request['i_vigencia'];
+		$horario->i_vigencia = $request['id_vigencia'];
         if (isset($request['i_estado'])) {
             $horario->i_estado = 1;
         }else{
             $horario->i_estado = 0;
         }
-        $horario->save();
+		$horario->save();
 
-        return $horario;
+		if($horario->i_pk_id == 0){
+			$mensajes = [
+				'message'=>'No se puede realizar la operacion',
+				'title'=>'No selecciono ninguna asignatura para asignar al grado',
+				'type'=>'error'
+					 ];
+			return $mensajes;
+		}else{
+			$mensajes = [
+				'message'=>'Exito en la operacion',
+				'title'=>'Asignaturas asignadas correctamente',
+				'type'=>'success'
+						];
+
+			return $mensajes;
+		}
+
+       // return $horario;
 	}
 
 	public function obtenerTabla($request){
-		dd($request->all());
-		$conceptos = ConceptosGasto::where('i_fk_id_user',$request->i_fk_id_user)->with(['tipo', 'vigencia'])->get();
-
-        return Datatables::of($conceptos->sortBy('i_pk_id'))
-            ->addColumn('i_pk_id', function ($row) {
-                return $row->i_pk_id;
+		
+		
+		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
+		
+		return Datatables::of($horarios->sortBy('i_pk_id'))
+			->addColumn('i_pk_id', function ($row) {
+				return $row->i_pk_id;
             })
-            ->addColumn('vc_concepto', function ($row) {
-                return $row->vc_concepto;
+            ->addColumn('grupo', function ($row) {
+                return $row->grupo[0]->vc_grupo;
             })
-            ->addColumn('vc_parametro_detalle', function ($row) {
-                return isset($row->i_fk_id_tipo) ? $row->tipo->vc_parametro_detalle : '';
+            ->addColumn('i_fk_id_horaIni', function ($row) {
+                return $row->horaIni->vc_parametro_detalle;
             })
-            ->addColumn('vc_parametro_detalle_grado', function ($row) {
-                return isset($row->i_grado) ? $row->grado->vc_parametro_detalle : '';
+            ->addColumn('i_fk_id_horaFin', function ($row) {
+                return $row->horaFin->vc_parametro_detalle;
             })
-            ->addColumn('i_valor', function ($row) {
-                return number_format($row->i_valor);
+            ->addColumn('i_fk_id_asiLunes', function ($row) {
+                return $row->asiglunes->vc_nombre;
             })
-            ->addColumn('i_descuento', function ($row) {
-                return $row->i_descuento.'%';
+            ->addColumn('i_fk_id_asiMartes', function ($row) {
+                return $row->asigmart->vc_nombre;
             })
-            ->addColumn('i_valor_descuento', function ($row) {
-                return number_format($row->i_valor_descuento);
+            ->addColumn('i_fk_id_asiMierco', function ($row) {
+                return $row->asigmier->vc_nombre;
             })
-            ->addColumn('i_dias_descuento', function ($row) {
-                return $row->i_dias_descuento;
+            ->addColumn('i_fk_id_asiJueves', function ($row) {
+                return $row->asigjuev->vc_nombre;   
             })
-            ->addColumn('vc_parametro_detalle_2', function ($row) {
-                return isset($row->vigencia) ? $row->vigencia->vc_parametro_detalle : '';
+            ->addColumn('i_fk_id_asiViernes', function ($row) {
+                return $row->asigvier->vc_nombre;
             })
             ->addColumn('editar', function ($row) {
                 $acciones = '

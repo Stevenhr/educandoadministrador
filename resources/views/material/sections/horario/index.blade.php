@@ -28,53 +28,306 @@
 
 @endpush
 
-@section('page-title', 'Gestión de Horarios')
+@section('page-title', 'Gestion de Horarios')
+
+
+
 
 @section('content')
-<div class="col-xs-12">
-    <div class="portlet light " id="main" data-url="{{URL::to('/')}}">
-     <div class="portlet-title">
-        <div class="caption font-red-sunglo">
-            <span class="caption-subject bold uppercase"> Gestión de Horarios</span>
-        </div>
-    </div>
-     <div class="portlet-body form"> 
-        <input type="hidden" class="form-control" value="{{$usuario}}" name="i_fk_id_user" id ="i_fk_id_user">
-        @if(isset($horario))
-        {!!Form::model($horario,['route'=>['save_horario',$horario->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-horario'])!!} 
-        @else
-        {{ Form::open(['role' => 'form','id' => 'form-crear-horario', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('horarios.store')]) }}
-        @endif 
+    <div class="col-md-12">
 
-           @include('material.sections.horario.form.formulario')
-        {{ Form::close() }}
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestion de Grupos', 'color' => 'purple'])
 
-             
+
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                            <div class="form-body">
+
+                                    <div class="row">
+
+                                          <div class="col-md-4">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_2">Vigencia (*)</label> 
+
+                                                {!!Form::select('vigencia',$years,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'vigencia', 
+                                                    'title'=>'Seleccione una vigencia',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                 
+                                                    ])!!}
+                                            </div>                        
+                                         </div>
+
+                                          <div class="col-md-4">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Grado (*)</label> 
+
+                                                {!!Form::select('grado',$grados,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'grado', 
+                                                    'title'=>'Seleccione un grado',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                 
+                                                    ])!!}
+                                            </div>
+                        
+                                         </div>
+
+                                         <div class="col-md-4">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_2">Grupo (*)</label> 
+
+                                                {!!Form::select('val_grupo',[],null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'grupo', 
+                                                    'title'=>'Seleccione un grupo',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                 
+                                                    ])!!}
+                                            </div>
+                        
+                                         </div>
+                         
+                                    <div class="row">
+                                        
+                                        <div class="col-md-12 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder">
+                                                {{ Form::submit('Empezar a Registrar', [
+                                                    'class' => 'btn btn-block green', 
+                                                    'id' => 'busqueda_reporte']) }}
+                                            </div>
+                                        </div>
+                                    </div>   
+
+                                     </div>
+                                </div>
+
+                            {{ Form::close() }}
+                        
+                    </form>
+                </div>
+            </div>
+
+                
+        @endcomponent
+
+        <div id="asignacion">
+   
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Creación de Horario'])
+
         
-        <div class="tab-pane" id="portlet_tab2">
-            <div class="portlet light">
-                <div class="portlet-title">
-                    <div class="caption font-green">
-                        <i class="icon-settings font-green"></i>
-                        <span class="caption-subject bold uppercase"> Consulta de horarios</span>
+                {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_horario', 'method' => 'POST'  ]) }}
+                <div class="row">
+                    
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Hora de Inicio</label>
+        
+                            {!!Form::select('i_fk_id_horaIni',$horas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_horaIni',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Hora de Inicio'])!!}
+                        </div>
+                    </div>
+
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Hora Final</label>
+        
+                            {!!Form::select('i_fk_id_horaFin',$horas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_horaFin',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Hora de Finalización'])!!}
+                        </div>
+                    </div>
+        
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Lunes</label>
+        
+                            {!!Form::select('i_fk_id_asiLunes',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_asiLunes',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Asignatura'])!!}
+                        </div>
+                    </div>
+        
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Martes</label>
+        
+                            {!!Form::select('i_fk_id_asiMartes',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_asiMartes',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Asignatura'])!!}
+                        </div>
+                    </div>
+        
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Miercoles</label>
+        
+                            {!!Form::select('i_fk_id_asiMierco',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_asiMierco',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Asignatura'])!!}
+                        </div>
+                    </div>
+        
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Jueves</label>
+        
+                            {!!Form::select('i_fk_id_asiJueves',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_asiJueves',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Asignatura'])!!}
+                        </div>
+                    </div>
+        
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Viernes</label>
+        
+                            {!!Form::select('i_fk_id_asiViernes',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_asiViernes',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Asignatura'])!!}
+                        </div>
+                    </div>
+        
+                    <div class="col-md-3 form-group form-md-line-input has-success">
+                        <div class="input-icon">
+                            <label for="i_estado">Estado</label>  
+                            {!!Form::checkbox('i_estado',null, null,
+                                ['class'=>'make-switch',
+                                'data-on-color'=>'success',
+                                'data-on-text'=>'Activo',
+                                'data-off-color'=>'danger',
+                                'data-off-text'=>'Inactivo'])!!}
+                                <span class="help-block"></span>  
+                        </div>
+                    </div> 
+        
+            </div>
+            
+           
+            <div class="row">
+                
+                <div class="col-md-12 form-group form-md-line-input has-success">
+                    <div class="form-actions noborder">
+                        {{ Form::submit('Crear', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
                     </div>
                 </div>
-                <div class="portlet-body form"> 
-                    @if($horarios->count()) 
-                    @include('material.sections.horario.form.tablaGestorHorarios')
-                    @else
-                    <h6>Lo sentimos no existen registros que mostrar</h6>
-                    @endif   
-                </div>
-                
-            </div>
+            </div>   
+        
         </div>
-     </div>
 
-</div>
-</div>
+                    <div class="col-md-2"></div>
+                    <div class="col-md-8 col-md-offset-2">
+                            
+                            <div class="form-body">
+                                <input type="hidden" name="id_vigencia" id="id_vigencia" value="0">
+                                <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
+                            </div>                                
 
+                            
+
+                    </div>
+                </div>                              
+                {{ Form::close() }}
+                                
+            @endcomponent
+
+       </div>
+
+           <div id="tabla">
+              @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+
+             <div class="row">
+                                    
+                <div class="col-xs-12 col-md-12 ">
+
+                    <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
+                        <thead>
+                        <tr>
+                            <th class="text-center">id</th>
+                            <th class="text-center">Grupo</th>
+                            <th class="text-center">Hora Inicio</th>
+                            <th class="text-center">Hora Finalización</th>
+                            <th class="text-center">Lunes</th>
+                            <th class="text-center">Martes</th>
+                            <th class="text-center">Miercoles</th>
+                            <th class="text-center">Jueves</th>
+                            <th class="text-center">Viernes</th>
+                            <th class="text-center">Editar</th>
+                            <th class="text-center">Eliminar</th>
+                            <th class="text-center">Estado</th>
+                        </tr>
+                        </thead>
+                        <tbody >
+                    
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <th class="text-center">id</th>
+                            <th class="text-center">Grupo</th>
+                            <th class="text-center">Hora Inicio</th>
+                            <th class="text-center">Hora Finalización</th>
+                            <th class="text-center">Lunes</th>
+                            <th class="text-center">Martes</th>
+                            <th class="text-center">Miercoles</th>
+                            <th class="text-center">Jueves</th>
+                            <th class="text-center">Viernes</th>
+                            <th class="text-center">Editar</th>
+                            <th class="text-center">Eliminar</th>
+                            <th class="text-center">Estado</th>
+                        </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </div>
+                       
+
+            @endcomponent  
+           </div>
+
+
+   
+    </div>
+        
+    
 @endsection
+
 
 @push('functions')
 <!-- Toastr Scripts -->
@@ -108,17 +361,37 @@
     <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
 @endpush
 
+
 @push('functions')
+<script>
+    $(document).ready(function() {
+        @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
+        });
+    @endif  
+      $('#tabla').hide(500);
+     $('#asignacion').hide(500);
 
-<script> 
-var vURL = null;
-$(document).ready(function() {
-    //vURL = $('#main').data('url');
-    actualizarTablaGestor();
 
-     function actualizarTablaGestor() {
+
+
+     $('#buscar').on('submit', function (e) {
+                e.preventDefault();
+                  var idGrupo=$("#grupo").val();
+                    $('#tabla').show(1000);
+                    $('#asignacion').show(1000);
+                    actualizarTabla(idGrupo);    
                 
-            var usuario = $('#i_fk_id_user').val();
+        });
+
+       function actualizarTabla(grupo) {
+          var idGrupo=grupo;   
+
                 $('#tbl_gestor').DataTable({
                     processing: true,
                     serverSide: true,
@@ -151,14 +424,14 @@ $(document).ready(function() {
                     "ajax": {
                         "url": '{{ route('obtener_tabla_horarios') }}',
                         "type": 'POST',
-                        "data": {'i_fk_id_user': usuario}
+                        "data": {'idGrupo': idGrupo }
                     },
                     columns: [
                         {data: 'i_pk_id', name: 'i_pk_id'},
-                        {data: 'i_fk_id_grupo', name: 'i_fk_id_grupo'},
+                        {data: 'grupo', name: 'grupo'},
                         {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
                         {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
-                        {data: 'i_fk_id_asiLunes', name: 'i_fk_id_asiLunes'},
+                        {data: 'i_fk_id_asiLunes', name: 'i_fk_id_asiLunes'}, 
                         {data: 'i_fk_id_asiMartes', name: 'i_fk_id_asiMartes'},
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},
                         {data: 'i_fk_id_asiJueves', name: 'i_fk_id_asiJueves'},
@@ -166,29 +439,115 @@ $(document).ready(function() {
                         {data: 'editar', name: 'editar', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
                         {data: 'i_estado', name: 'i_estado'},
-                 
-                        
                     ],
                 });
             }
-     @if (session('message')) 
-        swal({
-            title: "{{ session('title') }}",
-            text: "{{ session('message') }}",
-            buttonsStyling: false,
-            confirmButtonClass: "btn btn-success",
-            type: "{{ session('type') }}",
-        });
-    @endif  
-    //$('#tbl_gestor').DataTable();
-);        
+
+            $('#grupo').change(function(e) {
+                 var idGrupo=$("#grupo").val();
+                 actualizarTabla(idGrupo);
+
+            });
+
+            $(document).on("change", "#grado", function(event) {
+
+                var datos = {
+                'val_vigencia' : $("#vigencia").val(),
+                'val_grado' : $("#grado").val(),
+                };
+                $.post(
+                    '{{ route('api_grupos') }}',
+                    datos,
+                    function(data)
+                    {  
+                        $options = '';
+                        $.each(data, function(index, dato) {
+                            $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                        });
+
+                        $("#grupo").html($options);
+                        $(".selectpicker").selectpicker('refresh');  
+
+                    }            
+                );        
+
+            });
+
+            
+             $('#id_form_horario').on('submit', function (e) {
+                e.preventDefault();
+                
+                var grupo =$("#grupo").val();
+                var vigencia =$("#vigencia").val();
+                
+                $("#id_grupo").val(grupo);
+                $("#id_vigencia").val(vigencia);
+
+                var formData = new FormData(document.getElementById('id_form_horario'));
+                $.ajax({
+                    url: '{{ route('horarios.store') }}',
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    dataType: "json",
+                    success: function (data) {
+                        console.log(data.message);
+                        //  toastr.info(data.mensaje);
+                          actualizarTabla(grupo);
+                          swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+                    }
+                });
+            });
+
+             $('#tbl_gestor').delegate('a[data-target="#eliminar_asignatura"]', 'click', function (e) {
+                e.preventDefault();
+                 let array = $(this).data('g');
+                 var arrayDeCadenas = array.split(',');
+                 var grado = arrayDeCadenas[0];
+                 var asignatura= arrayDeCadenas[1];
+
+
+
+                swal({
+                    title: "¿Seguro de eliminar esta asignatura del grado?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/eliminarasignaturaGrado') }}"+'/' + grado +'/'+ asignatura
+                        ).done(function (data) {
+                            console.log(data.message);
+                            
+                             //toastr.info(data.mensaje);
+                            swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+
+                            actualizarTabla(grado);
+
+                        });
+                    }
+                });
+
+            });
 
 });
- 
-
-});
-
 </script>
-
 @endpush
-
