@@ -142,7 +142,14 @@ class DocenteController  extends Controller {
                 $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
                 
                 if($evi)
-                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota" value="'.$evi->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-nota="'.$evi->i_pk_id.'" > ';
+                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota" value="'.$evi->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-nota="'.$evi->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label"> </span> ';
+                else
+                    return '';
+            })->addColumn('observacion_docente', function ($row) use ($evidencias)  {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return '<textarea  class="form-control observacion_nota"  name="form_id_asignatura" data-nota="'.$evi->i_pk_id.'"  > '.$evi->tx_observacion_docente.'</textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
                 else
                     return '';
             })->addColumn('evidencia', function ($row) use ($evidencias)  {
@@ -152,11 +159,11 @@ class DocenteController  extends Controller {
                 if($evi)
                     return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($evi->tx_evidencia)?$evi->tx_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs" target="_blank">
                         <i class="glyphicon glyphicon-circle-arrow-down"></i> 
-                    </a>';
+                    </a>  ';
                 else
                     return '';
 
-            })->rawColumns(['evidencia','observacion','nota'])->make(true);
+            })->rawColumns(['evidencia','observacion','nota','observacion_docente'])->make(true);
 
     }
 
@@ -165,6 +172,14 @@ class DocenteController  extends Controller {
             $nota = Nota::find($request->nota);
             $nota->i_calificacion = $request->calificacion;
             $nota->save();
-            return 'ok';
+            return $nota;
+    }
+
+    public function guardar_observacion(Request $request )
+    {
+            $nota = Nota::find($request->nota);
+            $nota->tx_observacion_docente = $request->observacion;
+            $nota->save();
+            return $nota;
     }
 }

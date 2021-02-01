@@ -149,19 +149,21 @@
                         <tr>
                             <th>Codigo</th>            
                             <th>Estudiante</th>
-                            <th>observación</th>
+                            <th>observación estudiante</th>
                             <th>Fecha</th>
                             <th>Nota</th>
+                            <th>observación docente</th>
                             <th>Evidencia</th>               
                         </tr>
                     </thead>
                         <tfoot>
                         <tr>
                             <th>Codigo</th>                        
-                            <th>Estudiante</th>
+                            <th>observación estudiante</th>
                             <th>observación</th>
                             <th>Fecha</th>
                             <th>Nota</th>
+                            <th>observación docente</th>
                             <th>Evidencia</th>    
                         </tr>
                     </tfoot>
@@ -412,6 +414,7 @@ $(document).ready(function() {
                         {data: 'observacion', name: 'observacion'} ,
                         {data: 'fecha', name: 'fecha'} ,
                         {data: 'nota', name: 'nota'} ,
+                        {data: 'observacion_docente', name: 'observacion_docente'} ,
                         {data: 'evidencia', name: 'evidencia'} 
 
                     ],
@@ -428,11 +431,29 @@ $(document).ready(function() {
                         url: '{{ route('guardar_nota') }}',
                         type: 'POST',
                         data: {'nota':nota,'calificacion':calificacion},
-                  
                         dataType: "json",
                         success: function (data) {
-                            console.log(data);
-                         
+                            document.getElementById(data.i_pk_id+"_label").style.display="block";
+                            setTimeout(function() {
+                                document.getElementById(data.i_pk_id+"_label").style.display="none";
+                            },2000);
+                        }
+                    });
+            });
+
+            $(document).on('blur','.observacion_nota',function(e){ 
+                var observacion = $(this).val();
+                var nota = $(this).data('nota');
+                    $.ajax({
+                        url: '{{ route('guardar_observacion') }}',
+                        type: 'POST',
+                        data: {'observacion':observacion, 'nota':nota},
+                        dataType: "json",
+                        success: function (data) {
+                            document.getElementById(data.i_pk_id+"_label_t").style.display="block";
+                            setTimeout(function() {
+                                document.getElementById(data.i_pk_id+"_label_t").style.display="none";
+                            },2000);
                         }
                     });
             });

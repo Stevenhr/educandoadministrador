@@ -18,4 +18,9 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'guardar_nota'
     ]);
 
+    Route::post('/guardar-observacion', [
+        'uses' => 'DocenteController@guardar_observacion',
+        'as' => 'guardar_observacion'
+    ]);
+
 });
