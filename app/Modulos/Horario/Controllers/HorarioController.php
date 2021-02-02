@@ -143,5 +143,9 @@ class HorarioController  extends Controller {
         return view('material.sections.horario.form.misHorarios');
     }
 
+    public function obtenerMiHorarioTabla(){
+        return $this->horarioRepository->obtenerTablaMiHorario();
+    }
+
 
 }

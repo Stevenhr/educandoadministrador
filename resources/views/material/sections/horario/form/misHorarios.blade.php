@@ -44,9 +44,8 @@
               <thead>
               <tr>
                   <th>id</th>
-                  <th class="text-center">Grupo</th>
                   <th class="text-center">Hora Inicio</th>
-                  <th class="text-center">Hora Finalización</th>
+                  <th class="text-center">Hora Fin</th>
                   <th class="text-center">Lunes</th>
                   <th class="text-center">Martes</th>
                   <th class="text-center">Miercoles</th>
@@ -60,9 +59,8 @@
               <tfoot>
               <tr>
                   <th>id</th>
-                  <th class="text-center">Grupo</th>
                   <th class="text-center">Hora Inicio</th>
-                  <th class="text-center">Hora Finalización</th>
+                  <th class="text-center">Hora Fin</th>
                   <th class="text-center">Lunes</th>
                   <th class="text-center">Martes</th>
                   <th class="text-center">Miercoles</th>
@@ -117,6 +115,7 @@
 @push('functions')
 <script>
     $(document).ready(function() {
+
         actualizarTablaGestor();
 
        function actualizarTabla() {
@@ -152,7 +151,7 @@
                         }
                     },
                     "ajax": {
-                        "url": '{{ route('obtener_tabla_horarios') }}',
+                        "url": '{{ route('obtener_tabla_mi_horario') }}',
                         "type": 'POST',
                         "data": {'idGrupo': idGrupo }
                     },

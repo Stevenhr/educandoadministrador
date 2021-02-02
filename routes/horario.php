@@ -21,4 +21,9 @@ Route::group(['prefix' => 'horario', 'middleware' => 'auth'], function(){
          'as' => 'miHorario'
      ]);
 
+     Route::post('/obtenerMiHorarioTabla', [
+        'uses' => $controller.'HorarioController@obtenerMiHorarioTabla',
+        'as' => 'obtener_tabla_mi_horario'
+    ]);
+
 }); 

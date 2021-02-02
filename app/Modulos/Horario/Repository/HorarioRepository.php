@@ -137,4 +137,54 @@ class HorarioRepository implements HorarioInterface
 
 	}
 
+	public function obtenerTablaMiHorario($request){
+		
+		
+		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
+		
+		return Datatables::of($horarios->sortBy('i_pk_id'))
+			->addColumn('i_pk_id', function ($row) {
+				return $row->i_pk_id;
+            })
+            ->addColumn('grupo', function ($row) {
+                return $row->grupo[0]->vc_grupo;
+            })
+            ->addColumn('i_fk_id_horaIni', function ($row) {
+                return $row->horaIni->vc_parametro_detalle;
+            })
+            ->addColumn('i_fk_id_horaFin', function ($row) {
+                return $row->horaFin->vc_parametro_detalle;
+            })
+            ->addColumn('i_fk_id_asiLunes', function ($row) {
+                return $row->asiglunes->vc_nombre;
+            })
+            ->addColumn('i_fk_id_asiMartes', function ($row) {
+                return $row->asigmart->vc_nombre;
+            })
+            ->addColumn('i_fk_id_asiMierco', function ($row) {
+                return $row->asigmier->vc_nombre;
+            })
+            ->addColumn('i_fk_id_asiJueves', function ($row) {
+                return $row->asigjuev->vc_nombre;   
+            })
+            ->addColumn('i_fk_id_asiViernes', function ($row) {
+                return $row->asigvier->vc_nombre;
+            })
+            ->addColumn('eliminar', function ($row) {
+                $acciones = '
+                <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_horario" ></a>';
+                return $acciones;
+            })
+             ->addColumn('i_estado', function ($row) {
+                $estado='';
+                if($row->i_estado === 1){
+                     $estado='<span class="label label-success">Activo</span>';
+                }else{
+                   $estado='<span class="label label-danger">Inactivo</span>'; 
+                }
+                return $estado;
+            })->rawColumns(['i_estado','editar', 'eliminar'])->make(true);
+
+	}
+
 }
