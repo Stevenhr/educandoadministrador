@@ -25,6 +25,7 @@ use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Estado\Estado;
 use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
+use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
 
 class AsignaturaController extends Controller
@@ -34,13 +35,15 @@ class AsignaturaController extends Controller
     protected $AsignaturaRepository;
     protected $usuarioRepository;
     protected $trabajoRepository;
+    protected $notaRepository;
 
-    public function __construct(TrabajoInterface $trabajoRepository,ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
+    public function __construct(TrabajoInterface $trabajoRepository,NotaInterface $notaRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
         $this->parametrosRepository=$configuracion;
         $this->asignaturaRepository = $asignaturaRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
         $this->usuarioRepository = $usuarioRepository;
         $this->trabajoRepository = $trabajoRepository;
+        $this->notaRepository = $notaRepository;
     }
 
     public function index()
@@ -344,6 +347,19 @@ class AsignaturaController extends Controller
                 ];
                
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );
+            }
+
+
+            public function guardar_trabajo_solucion(Request $request){
+            
+                if($request['id_nota']==0){
+                    $data = $this->notaRepository->crear($request->all());
+                }else{
+                    //dd($request->all());
+                    $data = $this->notaRepository->actualizar($request->all(),$request['i_pk_id']);
+                }
+               
+                return $data ;
             }
 
 }

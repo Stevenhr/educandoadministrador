@@ -161,10 +161,11 @@
                                                                     </div>
                                                                 
                                                                     <div class="col-md-12">
-                                                                        <h4 class="uppercase bold ">
+                                                                        <h5 class="uppercase bold ">
                                                                             <a class="font-blue" href="javascript:;">SOLUCIÓN</a>
-                                                                        </h4>
+                                                                        </h5>
                                                                     </div>
+                                                                    {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
                                                                     <div class="col-md-12">
                         
                                                                             <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -177,15 +178,42 @@
                                                                                                 <span class="fileinput-new"> Seleccionar archivo </span>
                                                                                                 <span class="fileinput-exists"> Cambiar </span>
                                                                                                 <input type="file" name="documento"  accept=".pdf"> 
+                                                                                                <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
+                                                                                                <input type="hidden" name="id_nota"  value="{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_pk_id:0 }}"> 
                                                                                             </span>
                                                                                             <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
                                                                                 </div>         
                                                                             </div>
                                                                     </div>
                                                                     <div class="col-md-12">
-                                                                        {!!Form::textarea('tx_observaciones', null,['class'=>'form-control','placeholder'=>'Observaciones: ','rows'=>2])!!}  
+                                                                        {!!Form::textarea('tx_observaciones', (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_observacion :"" ,['class'=>'form-control','placeholder'=>'Mis observaciones: ','rows'=>2])!!}  
+                                                                        <br>
+                                                                    </div>
+                                                                    <div class="col-md-3">
+                                                                        {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
+                                                                    </div>
+
+                                                                    <div class="col-md-3">
+                                                                 
+                                                                        @php
+                                                                            $styl = "display:none" ;
+                                                                        @endphp 
+
+                                                                        @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
+                                                                            @php
+                                                                                $styl = "" ;
+                                                                            @endphp 
+                                                                        @endif
+
+                                                                        <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
+                                                                            <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
+                                                                        </a>
+                                                                    </div>
+
+                                                                    <div class="col-md-12">
                                                                         <br><br>
                                                                     </div>
+                                                                    {!! Form::close() !!} 
                                                                 </div>
                                                              </div>
                                                          </li>
@@ -262,7 +290,38 @@
 @push('functions')
 <script>
     jQuery(document).ready(function () {
+        
+            $(document).on('click','.buton-crear-solucion',function(e){
+                e.preventDefault();
+                    
+                    var formm=$(this).data("form");
+                    var formData = new  FormData(document.getElementById(formm));
+        
 
+                    $.ajax({
+                        url: '{{ route('guardar_trabajo_solucion') }}',
+                        type: 'POST',
+                        data: formData,
+                        contentType: false,
+                        cache: false,
+                        processData: false,
+                        dataType: "json",
+                        success: function (data) {
+                            
+                            document.getElementById('evidencia_btn'+data.id_trabajo).style.display="block";
+                            document.getElementById('evidencia_btn'+data.id_trabajo).setAttribute('href', data.ruta);
+
+                            swal({
+                                title:  data.title,
+                                text: data.message ,
+                                buttonsStyling: false,
+                                confirmButtonClass: "btn btn-success",
+                                type: data.type,
+                                });
+                        }
+                    });
+                
+            });
     });
 </script>
 @endpush

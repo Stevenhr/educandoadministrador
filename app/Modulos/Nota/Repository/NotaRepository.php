@@ -1,0 +1,106 @@
+<?php
+
+namespace App\Modulos\Nota\Repository;
+
+use App\Modulos\Nota\Interfaces\NotaInterface;
+use App\Modulos\Nota\Nota;
+use Illuminate\Support\Facades\Cache;
+use App\Modulos\Configuracion\Configuracion;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+
+class NotaRepository implements NotaInterface
+{
+	public function __construct(){}
+
+	public function crear($data){
+
+		$nota = new Nota;
+		return $this->procesar($nota, $data);
+
+	}
+
+	public function dataTable($relaciones=[]){}
+	public function show($relaciones=[]){}
+
+	public function actualizar($request, $id){
+
+		$nota = Horario::find($request['i_pk_id']);
+		return $this->procesar($nota, $data);
+	}
+
+	public function obtener($id, $relaciones = []){
+
+		$nota = Horario::find($id);
+
+		if (count($relaciones))
+            $nota->load($relaciones);
+
+		return $nota;
+
+	}
+    
+	public function eliminar($id){
+		$nota = Horario::find($id);
+		return $nota->delete();
+	}
+
+	public function obtenerTodo( $relaciones = []){}
+
+	private function procesar($nota, $request){
+
+		$nota->i_fk_id_trabajo = $request['id_trabajo'];
+        $nota->i_fk_id_usu_estudiante =  Auth::id();
+		$nota->tx_observacion= $request['tx_observaciones'];
+        $nota->dt_fecha_entrega= now();
+        
+        if(isset($request['documento'])){
+            
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20, $nota->i_pk_id )."_evidencia.".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('evidencia')->exists($nota->tx_evidencia);
+            
+                if($oldfileexists){
+                    \Storage::disk('evidencia')->delete( $nota->tx_evidencia );
+                } 
+
+	        $nota->tx_evidencia=$nombre;
+            \Storage::disk('evidencia')->put($nombre,  \File::get($file));
+        }
+
+
+		$nota->save();
+
+		if($nota->i_pk_id != 0){
+
+			$mensajes = [
+				'message'=>'Exito en la operacion',
+				'title'=>'Solución agregada correctamente',
+                'type'=>'success',
+                'id_trabajo'=>$nota->i_fk_id_trabajo,
+                'ruta' => route('ver_archivo', [ 'archivo' => $nota->tx_evidencia, 'disk' => 'evidencia' ])
+			];
+			return $mensajes;
+		}else{
+			$mensajes = [
+				'message'=>'No se puede realizar la operacion',
+				'title'=>'No se ha podido cargar la solución',
+                'type'=>'error',
+                'id_trabajo'=>$nota->i_fk_id_trabajo,
+                'ruta' =>''
+			];
+								
+			return $mensajes;
+		}
+
+       // return $nota;
+    }
+    
+    public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
+
+
+}
