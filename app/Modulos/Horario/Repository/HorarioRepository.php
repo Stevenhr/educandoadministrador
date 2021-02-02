@@ -9,6 +9,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use educando\usuario\User;
 
 class HorarioRepository implements HorarioInterface
 {
@@ -30,9 +31,21 @@ class HorarioRepository implements HorarioInterface
 		return $this->procesar($horario, $data);
 	}
 
-	public function obtener($id, $relaciones = []){}
+	public function obtener($id, $relaciones = []){
+
+		$horario = Horario::find($id);
+
+		if (count($relaciones))
+            $horario->load($relaciones);
+
+		return $horario;
+
+	}
     
-	public function eliminar($id){}
+	public function eliminar($id){
+		$horario = Horario::find($id);
+		return $horario->delete();
+	}
 
 	public function obtenerTodo( $relaciones = []){}
 
@@ -54,20 +67,21 @@ class HorarioRepository implements HorarioInterface
         }
 		$horario->save();
 
-		if($horario->i_pk_id == 0){
-			$mensajes = [
-				'message'=>'No se puede realizar la operacion',
-				'title'=>'No selecciono ninguna asignatura para asignar al grado',
-				'type'=>'error'
-					 ];
-			return $mensajes;
-		}else{
+		if($horario->i_pk_id != 0){
+
 			$mensajes = [
 				'message'=>'Exito en la operacion',
 				'title'=>'Asignaturas asignadas correctamente',
 				'type'=>'success'
-						];
-
+			];
+			return $mensajes;
+		}else{
+			$mensajes = [
+				'message'=>'No se puede realizar la operacion',
+				'title'=>'No selecciono ninguna asignatura para asignar al grado',
+				'type'=>'error'
+			];
+								
 			return $mensajes;
 		}
 
@@ -75,7 +89,6 @@ class HorarioRepository implements HorarioInterface
 	}
 
 	public function obtenerTabla($request){
-		
 		
 		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
 		
@@ -107,28 +120,57 @@ class HorarioRepository implements HorarioInterface
             ->addColumn('i_fk_id_asiViernes', function ($row) {
                 return $row->asigvier->vc_nombre;
             })
-            ->addColumn('editar', function ($row) {
-                $acciones = '
-                 <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/financiero/obtenerGestionConceptos/'.$row->i_pk_id) .'"></a>';
-                return $acciones;
-            })
             ->addColumn('eliminar', function ($row) {
                 $acciones = '
-                <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_concepto" ></a>';
+                <a role="button" href="" data-gram="' . $row->i_pk_id . '"  data-grupo="' . $row->i_fk_id_grupo . '"  class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_horario" ></a>';
                 return $acciones;
             })
              ->addColumn('i_estado', function ($row) {
                 $estado='';
                 if($row->i_estado === 1){
                      $estado='<span class="label label-success">Activo</span>';
-                   
-
                 }else{
                    $estado='<span class="label label-danger">Inactivo</span>'; 
-
                 }
                 return $estado;
             })->rawColumns(['i_estado','editar', 'eliminar'])->make(true);
+
+	}
+
+	public function obtenerTablaMiHorario(){
+        
+        $id_usuario = auth()->user()->id;
+		$estudiante = User::where('id',$id_usuario)->with('grupo')->first();
+        
+        $horarios = Horario::where('i_fk_id_grupo',$estudiante->grupo[0]->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
+		
+		return Datatables::of($horarios->sortBy('i_pk_id'))
+            ->addColumn('i_fk_id_horaIni', function ($row) {
+                return $row->horaIni->vc_parametro_detalle;
+            })
+            ->addColumn('i_fk_id_horaFin', function ($row) {
+                return $row->horaFin->vc_parametro_detalle;
+            })
+            ->addColumn('i_fk_id_asiLunes', function ($row) {
+                $lunes ='<span style="color:'.$row->asiglunes->vc_color.'">'. $row->asiglunes->vc_nombre.'</span>';
+                return $lunes;
+            })
+            ->addColumn('i_fk_id_asiMartes', function ($row) {
+                $martes ='<span style="color:'.$row->asigmart->vc_color.'">'. $row->asigmart->vc_nombre.'</span>';
+                return $martes;
+            })
+            ->addColumn('i_fk_id_asiMierco', function ($row) {
+                $miercoles = '<span style="color:'.$row->asigmier->vc_color.'">'. $row->asigmier->vc_nombre.'</span>';
+                return $miercoles;
+            })
+            ->addColumn('i_fk_id_asiJueves', function ($row) {
+                $jueves = '<span style="color:'.$row->asigjuev->vc_color.'">'. $row->asigjuev->vc_nombre.'</span>';
+                return $jueves;   
+            })
+            ->addColumn('i_fk_id_asiViernes', function ($row) {
+                $viernes = '<span style="color:'.$row->asigvier->vc_color.'">'. $row->asigvier->vc_nombre.'</span>';
+                return $viernes;
+            })->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes'])->make(true);
 
 	}
 

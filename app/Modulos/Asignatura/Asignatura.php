@@ -19,7 +19,8 @@ class Asignatura extends Model
         'i_saber',
         'i_hacer',
         'i_vigencia', 
-        'i_estado'
+        'i_estado',
+        'vc_color'
     ];
     public $timestamps = true;
 

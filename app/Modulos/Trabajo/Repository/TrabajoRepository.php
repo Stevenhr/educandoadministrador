@@ -92,6 +92,7 @@ class TrabajoRepository implements TrabajoInterface
         $modelo->tx_observacion= $request['tx_descripcion'];
         $modelo->dt_fecha_entrega= $request['dt_fecha_entrega'];
         $modelo->i_fk_id_tipo= $request['i_fk_id_tipo'];
+        $modelo->i_fk_id_modulo= $request['i_modulo'];
         $modelo->i_estado = 1;
 
         if(isset($request['documento'])){
@@ -113,7 +114,15 @@ class TrabajoRepository implements TrabajoInterface
 		            
         return $modelo;
     }
-    
+
+    public function misTrabajos($idGrupo, $idAsignatura, $id)
+	{
+        $modulo = Trabajo::with(['notas' => function ($query) use ($id) {
+            $query->where('i_fk_id_usu_estudiante',$id);
+        },'modulo'])->where('i_fk_id_grupo',$idGrupo)->where('i_fk_id_asignatura',$idAsignatura)->orderBy('i_fk_id_grupo', 'ASC')->get();
+     
+		return $modulo;
+	}
 
     public function generateRandomString($length = 10, $id) { 
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 

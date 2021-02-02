@@ -81,9 +81,14 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'mis_asignaturas'
     ]);
 
-    Route::get('/homeworks/{idAsignatura}/{idGrupo}', [
-        'uses' => $controller.'AsignaturaController@showHomeworks',
-        'as' => 'show_homework'
+    Route::post('/trabajos_estudiante', [
+        'uses' => $controller.'AsignaturaController@trabajos_estudiante',
+        'as' => 'mis_trabajos_estudiante'
+    ]);
+
+    Route::post('/guardar-trabajo', [
+        'uses' => $controller.'AsignaturaController@guardar_trabajo_solucion',
+        'as' => 'guardar_trabajo_solucion'
     ]);
 
 

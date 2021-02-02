@@ -73,18 +73,18 @@
                                                 <div class="mt-card-social">
                                                     <ul>
                                                         <li>
-                                                            @php
-                                                                    $id_asignatura = Crypt::encrypt($asignatura->i_fk_id_asignatura);
-                                                                    $id_grupo = Crypt::encrypt($asignatura->i_fk_id_grupo);
-                                                                    $ruta_homework="homeworks/$id_asignatura/$id_grupo"; 
-                                                            @endphp
-                                                            <a href="{{ $ruta_homework }}">
+                                                            <a href="">
                                                                 <span class="badge badge-warning rounded-circle">{{isset($asignatura->trabajos_pendientes) ? $asignatura->trabajos_pendientes : 0}}</span>
-                     
-                    
-                                                                <p>Trabajos Pendientes</p>
                                                             </a>
                                                         </li>
+                                                     
+                                                        {!! Form::open([ 'method' => 'POST', 'url' => route('mis_trabajos_estudiante')]) !!}
+                                                            <input type="hidden" name="asignatura" value="{{ $asignatura->i_fk_id_asignatura }}">
+                                                            <input type="hidden" name="grupo" value="{{ $asignatura->i_fk_id_grupo }}">
+                                                          
+                                                            {{ Form::submit('Trabajos Pendietes', ['class' => 'btn btn-xs green', 'style' => 'background-color: #1eb1a6;']) }}
+
+                                                        {!! Form::close() !!}
                                                         
                                                     </ul>
                                                 </div>
@@ -152,22 +152,7 @@
     <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
 
 
-    <!-- BEGIN CORE PLUGINS -->
-    <script src="{{ asset('assets/global/plugins/jquery.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/global/plugins/bootstrap/js/bootstrap.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/global/plugins/js.cookie.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/global/plugins/jquery-slimscroll/jquery.slimscroll.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/global/plugins/jquery.blockui.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/global/plugins/bootstrap-switch/js/bootstrap-switch.min.js') }}" type="text/javascript"></script>
-        <!-- END CORE PLUGINS -->
-        <!-- BEGIN THEME GLOBAL SCRIPTS -->
-        <script src="{{ asset('assets/global/scripts/app.min.js') }}" type="text/javascript"></script>
-        <!-- END THEME GLOBAL SCRIPTS -->
-        <!-- BEGIN THEME LAYOUT SCRIPTS -->
-        <script src="{{ asset('assets/layouts/layout/scripts/layout.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/layouts/layout/scripts/demo.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/layouts/global/scripts/quick-sidebar.min.js') }}" type="text/javascript"></script>
-        <script src="{{ asset('assets/layouts/global/scripts/quick-nav.min.js') }}" type="text/javascript"></script>
+    
 @endpush
 
 

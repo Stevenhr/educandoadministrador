@@ -42,6 +42,8 @@ class GruposAcademicosController extends Controller
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'sedes'=>$this->parametrosRepository->obtenerParametro(Configuracion::SEDE),
+            'jornadas'=>$this->parametrosRepository->obtenerParametro(Configuracion::JORNADA),
             'directores'=>$this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::DIRECTOR_USER)->pluck('full_name','id')->toArray(),
         ];
 

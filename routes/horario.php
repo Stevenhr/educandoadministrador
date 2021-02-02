@@ -11,4 +11,19 @@ Route::group(['prefix' => 'horario', 'middleware' => 'auth'], function(){
         'as' => 'obtener_tabla_horarios'
     ]);
 
+    Route::get('/eliminarHorario/{idHorario}', [
+        'uses' => $controller.'HorarioController@eliminarHorario',
+         'as' => 'eliminarHorario'
+     ]);
+
+     Route::get('/mi-horario', [
+        'uses' => $controller.'HorarioController@miHorario',
+         'as' => 'miHorario'
+     ]);
+
+     Route::post('/obtenerMiHorarioTabla', [
+        'uses' => $controller.'HorarioController@obtenerMiHorarioTabla',
+        'as' => 'obtener_tabla_mi_horario'
+    ]);
+
 }); 

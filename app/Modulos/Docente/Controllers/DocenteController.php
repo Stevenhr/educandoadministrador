@@ -54,6 +54,7 @@ class DocenteController  extends Controller {
        
         $data = [
             'grados'=>$grados,
+            'modulos'=>$this->parametrosRepository->obtenerParametro(Estado::MODULOS),
             'tipo_trabajo'   =>   $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO),
         ];
 
@@ -83,6 +84,10 @@ class DocenteController  extends Controller {
             })
             ->addColumn('tipo', function ($row) {
                 return (isset($row->tipo))?$row->tipo->vc_parametro_detalle:'N.R';
+
+            })
+            ->addColumn('modulo', function ($row) {
+                return (isset($row->tipo))?$row->modulo->vc_parametro_detalle:'N.R';
 
             })->addColumn('fecha_registro', function ($row) {
                 return $row->dt_fecha_entrega;
