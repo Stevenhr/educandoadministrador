@@ -280,7 +280,7 @@
                     <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                         <tr>
-                            <th class="text-center">id</th>
+                            <th>id</th>
                             <th class="text-center">Grupo</th>
                             <th class="text-center">Hora Inicio</th>
                             <th class="text-center">Hora Finalización</th>
@@ -289,7 +289,6 @@
                             <th class="text-center">Miercoles</th>
                             <th class="text-center">Jueves</th>
                             <th class="text-center">Viernes</th>
-                            <th class="text-center">Editar</th>
                             <th class="text-center">Eliminar</th>
                             <th class="text-center">Estado</th>
                         </tr>
@@ -299,7 +298,7 @@
                         </tbody>
                         <tfoot>
                         <tr>
-                            <th class="text-center">id</th>
+                            <th>id</th>
                             <th class="text-center">Grupo</th>
                             <th class="text-center">Hora Inicio</th>
                             <th class="text-center">Hora Finalización</th>
@@ -308,7 +307,6 @@
                             <th class="text-center">Miercoles</th>
                             <th class="text-center">Jueves</th>
                             <th class="text-center">Viernes</th>
-                            <th class="text-center">Editar</th>
                             <th class="text-center">Eliminar</th>
                             <th class="text-center">Estado</th>
                         </tr>
@@ -436,7 +434,6 @@
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},
                         {data: 'i_fk_id_asiJueves', name: 'i_fk_id_asiJueves'},
                         {data: 'i_fk_id_asiViernes', name: 'i_fk_id_asiViernes'},
-                        {data: 'editar', name: 'editar', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
                         {data: 'i_estado', name: 'i_estado'},
                     ],
@@ -494,7 +491,6 @@
                     dataType: "json",
                     success: function (data) {
                         console.log(data.message);
-                        //  toastr.info(data.mensaje);
                           actualizarTabla(grupo);
                           swal({
                             title:  data.title,
@@ -507,17 +503,12 @@
                 });
             });
 
-             $('#tbl_gestor').delegate('a[data-target="#eliminar_asignatura"]', 'click', function (e) {
+             $('#tbl_gestor').delegate('a[data-target="#eliminar_horario"]', 'click', function (e) {
                 e.preventDefault();
-                 let array = $(this).data('g');
-                 var arrayDeCadenas = array.split(',');
-                 var grado = arrayDeCadenas[0];
-                 var asignatura= arrayDeCadenas[1];
-
-
-
+                let idEstado = $(this).data('gram');;
+                
                 swal({
-                    title: "¿Seguro de eliminar esta asignatura del grado?",
+                    title: "¿Seguro de eliminar esta franja de horario?",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#E11414",
@@ -527,11 +518,8 @@
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
-                            "{{ url('/eliminarasignaturaGrado') }}"+'/' + grado +'/'+ asignatura
+                            "{{ url('horario/eliminarHorario') }}"+'/' + idEstado
                         ).done(function (data) {
-                            console.log(data.message);
-                            
-                             //toastr.info(data.mensaje);
                             swal({
                             title:  data.title,
                             text: data.message ,
@@ -539,9 +527,8 @@
                             confirmButtonClass: "btn btn-success",
                             type: data.type,
                             });
-
-                            actualizarTabla(grado);
-
+                            
+                            actualizarTabla(idEstado);
                         });
                     }
                 });

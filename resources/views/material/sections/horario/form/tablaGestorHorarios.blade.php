@@ -10,7 +10,6 @@
         <th class="text-center">Miercoles</th>
         <th class="text-center">Jueves</th>
         <th class="text-center">Viernes</th>
-        <th class="text-center">Editar</th>
         <th class="text-center">Eliminar</th>
         <th class="text-center">Estado</th>
     </tr>
@@ -29,7 +28,6 @@
         <th class="text-center">Miercoles</th>
         <th class="text-center">Jueves</th>
         <th class="text-center">Viernes</th>
-        <th class="text-center">Editar</th>
         <th class="text-center">Eliminar</th>
         <th class="text-center">Estado</th>
     </tr>

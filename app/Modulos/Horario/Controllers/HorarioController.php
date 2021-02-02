@@ -80,24 +80,7 @@ class HorarioController  extends Controller {
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
-        if ($this->horarioRepository->crear($request->all())) {
-            $mensajes = [
-                'message'=>'Datos creados correctamente.',
-                'title'=>'Éxito',
-                'type'=>'success'
-            ];
-
-            return redirect('/horario/horarios')->with($mensajes);
-        } else {
-            $mensajes = [
-                'message'=>'No se pudo completar tu solicitud.',
-                'title'=>'Lo sentimos',
-                'type'=>'error'
-            ];
-
-
-            return redirect('/horario/horarios')->with($mensajes)->withInput();
-        }
+            return $this->horarioRepository->crear($request);
         
 
     }
@@ -106,9 +89,54 @@ class HorarioController  extends Controller {
         return $this->horarioRepository->obtenerTabla($request);
     }
 
+    public function editar($id){
+
+        $asignaturas = Asignatura::where('deleted_at' , null)->pluck('vc_nombre', 'i_pk_id')->toArray();
+        $horarios = Horario::where('deleted_at',null)->get();
+        $horario = $this->horarioRepository->obtener($id, []);
+        $id_usuario=auth()->user()->id;
+    
+        $data = [
+            'horario'=>$horario,
+            'horarios' => $horarios, 
+            'asignaturas' => $asignaturas,
+            'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'horas'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_HORAS),
+            'years' =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'usuario'=>$id_usuario,
+
+        ]; 
+
+        return view('material.sections.horario.index',$data);
+        
+    }
+
     public function actualizar(UpdateModuloRequest $request){}
     public function crear(SaveModuloRequest $request){}
     public function show(){}
+
+    public function eliminarHorario($id){
+
+        if ($this->horarioRepository->eliminar($id)) {
+            $mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Datos eliminados correctamente',
+                'type'=>'success'
+            ];
+
+            return $mensajes;
+            
+        } else {
+            $mensajes = [
+                'message'=>'Ocurrio un problema al eliminar los datos ',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+        return $mensajes;
+           
+        }
+        
+    }
 
 
 }
