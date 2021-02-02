@@ -115,6 +115,13 @@ class TrabajoRepository implements TrabajoInterface
     }
     
 
+    public function misTrabajos($idGrupo, $idAsignatura, $id)
+	{
+        $modulo = Trabajo::with('notas','modulo')->where('i_fk_id_grupo',$idGrupo)->where('i_fk_id_asignatura',$idAsignatura)->get();
+        
+		return $modulo;
+	}
+
     public function generateRandomString($length = 10, $id) { 
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 

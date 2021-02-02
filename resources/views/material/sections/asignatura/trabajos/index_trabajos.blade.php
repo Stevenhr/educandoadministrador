@@ -1,0 +1,213 @@
+@extends('material.layouts.dashboard')
+
+
+@push('styles')
+<!-- Datatables Styles -->
+    <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
+<!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+
+<!-- Toaster Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
+
+<!-- Select picker -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+        <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/global/plugins/font-awesome/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/global/plugins/simple-line-icons/simple-line-icons.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap-rtl.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/global/plugins/bootstrap-switch/css/bootstrap-switch-rtl.min.css') }}" rel="stylesheet" type="text/css" />
+        <!-- BEGIN THEME GLOBAL STYLES -->
+        <link href="{{ asset('assets/global/css/components-rtl.min.css') }}" rel="stylesheet" id="style_components" type="text/css" />
+        <link href="{{ asset('assets/global/css/plugins-rtl.min.css') }}" rel="stylesheet" type="text/css" />
+        <!-- END THEME GLOBAL STYLES -->
+        <!-- BEGIN THEME LAYOUT STYLES -->
+        <link href="{{ asset('assets/layouts/layout/css/layout-rtl.min.css') }}" rel="stylesheet" type="text/css" />
+        <link href="{{ asset('assets/layouts/layout/css/themes/darkblue-rtl.min.css') }}" rel="stylesheet" type="text/css" id="style_color" />
+        <link href="{{ asset('assets/layouts/layout/css/custom-rtl.min.css') }}" rel="stylesheet" type="text/css" />
+
+@endpush
+
+@section('page-title', 'Mis trabajos')
+@section('page-description', 'Visualizacion de actividades y trabajos.')
+
+
+
+@section('content')
+    <div class="col-md-12">
+        
+            
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green']) 
+        <div class="row">
+            <div class="col-md-3">
+                ok
+            </div>
+            <div class="col-md-9">
+                                   
+                        <div class="mt-element-list">
+                                 <div class="mt-list-head list-todo dark">
+                                     <div class="list-head-title-container">
+                                         <h3 class="list-title"> MODULOS Y TRABAJOS</h3>
+                                         <div class="list-head-count">
+                                             <div class="list-head-count-item">
+                                                 <i class="fa fa-check"></i> 2 </div>
+                                         </div>
+                                     </div>
+                                     <a href="javascript:;">
+                                         <div class="list-count pull-right red-mint">
+                                             <i class="fa fa-plus"></i>
+                                         </div>
+                                     </a>
+                                 </div>
+                                 <div class="mt-list-container list-todo">
+                                     <div class="list-todo-line red"></div>
+                                     <ul> 
+                                         @foreach ($trabajos as $key => $modulos)
+
+                                        
+
+                                         <li class="mt-list-item">
+                                             <div class="list-todo-icon bg-white font-blue-steel">
+                                                 <i class="glyphicon glyphicon-th-large"></i>
+                                             </div>
+                                             <div class="list-todo-item blue-steel">
+                                                 <a class="list-toggle-container font-white" data-toggle="collapse" href="#task-1-{{$modulos[0]->i_fk_id_modulo}}" aria-expanded="false">
+                                                     <div class="list-toggle done uppercase">
+                                                         <div class="list-toggle-title bold">{{($modulos)?$modulos[0]->modulo->vc_parametro_detalle:'' }} </div>
+                                                         <div class="badge badge-default pull-right bold"></div>
+                                                     </div>
+                                                 </a>
+                                                 <div class="task-list panel-collapse collapse " id="task-1-{{$modulos[0]->i_fk_id_modulo}}">
+                                                     <ul>
+                                                        @foreach ($modulos as $key => $trabajo)
+                                                       
+                                                       
+                                                         <li class="task-list-item done">
+                                                             <div class="task-icon">
+                                                                 <a href="javascript:;">
+                                                                     <i class="glyphicon glyphicon-tags"></i>
+                                                                 </a>
+                                                                 
+                                                             </div>
+                                                             <div class="task-status">
+                                                                 <a class="done" href="javascript:;">
+                                                                     Nota
+                                                                 </a>
+                                                                 <br>
+                                                                 <a  class="done texc-center " href="javascript:;">
+                                                                    <h3><b>3.5</b></h3>
+                                                                 </a>
+
+                                                                 
+                                                             </div>
+                                                             <div class="task-content">
+                                                             
+                                                                 <h4 class="uppercase bold">
+                                                                     <a href="javascript:;">TEMA: {{$trabajo->i_fk_id_tema}}</a>
+                                                                 </h4>
+                                                                 <p><b>Trabajo:</b> {{$trabajo->vc_tarea}} </p>
+                                                                 <p><b>Descripción:</b> {{$trabajo->tx_observacion}}</p>
+                                                                 <div class="row">
+                                                                    <div class="col-md-4"><p><b>Fecha entrega :</b> {{$trabajo->dt_fecha_entrega}}</p></div>
+                                                                    <div class="col-md-4"> <p><b>Tipo:</b> {{$trabajo->tipo->vc_parametro_detalle}}</p></div>
+                                                                    <div class="col-md-4">
+                                                                        <a role="button" href="{{ route('ver_archivo', [ 'archivo' => isset($trabajo->tx_documento)?$trabajo->tx_documento:'', 'disk' => 'trabajos' ]) }}" class="btn btn-xs font-blue-sharp" target="_blank">
+                                                                            <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
+                                                                        </a>
+                                                                    </div>
+                                                                </div>
+                                                                <h4 class="uppercase bold ">
+                                                                     <a class="font-blue" href="javascript:;">SOLUCIÓN</a>
+                                                                 </h4>
+                                                             </div>
+                                                         </li>
+                                                         @endforeach
+                                                        
+                                                     </ul>
+                                                     <div class="task-footer bg-grey">
+                                                         <div class="row">
+                                                             <div class="col-xs-12">
+                                                               
+                                                             </div>
+                                                            
+                                                         </div>
+                                                     </div>
+                                                 </div>
+                                             </div>
+                                         </li>
+                                         @endforeach
+                                         
+                                      
+
+                                     </ul>
+                                 </div>
+                             </div>
+
+            </div>
+        </div>
+        @endcomponent 
+ 
+    
+    </div>
+        
+    
+@endsection
+
+
+@push('functions')
+<!-- Toastr Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/ui-toastr.js') }}" type="text/javascript"></script>
+<!-- Datatables Scripts -->
+    <script src="{{ asset('assets/global/scripts/datatable.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/datatables.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/table-datatable.js') }}" type="text/javascript"></script>
+<!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+        <!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}"
+            type="text/javascript"></script>
+
+<!-- Validation Scripts -->
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/additional-methods.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/localization/messages_es.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/form-validation-md.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/general-request.js') }}" type="text/javascript"></script>
+<!-- Select2 Script -->
+    <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
+
+<!-- Select picker -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
+
+
+    
+@endpush
+
+
+@push('functions')
+<script>
+    jQuery(document).ready(function () {
+
+    });
+</script>
+@endpush

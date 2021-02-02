@@ -22,7 +22,8 @@ class Trabajo extends Model
         'tx_observacion',
         'dt_fecha_entrega',
         'tx_documento',
-        'i_estado'
+        'i_estado',
+        'i_fk_id_modulo'
 
     ];
     public $timestamps = true;
@@ -46,6 +47,11 @@ class Trabajo extends Model
     public function notas()
     {
          return $this->hasMany(config('modelos.nota'), 'i_fk_id_trabajo', 'i_pk_id');
+    }
+
+    public function modulo()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_modulo', 'i_pk_id');
     }
 
 }

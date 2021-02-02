@@ -24,6 +24,8 @@ use App\Modulos\Asignatura\Repository\AsignaturaInterface;
 use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Estado\Estado;
 use Illuminate\Support\Facades\Crypt;
+use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
+use Illuminate\Support\Facades\Auth;
 
 class AsignaturaController extends Controller
 {
@@ -31,12 +33,14 @@ class AsignaturaController extends Controller
     protected $gruposAcademicosRepository;
     protected $AsignaturaRepository;
     protected $usuarioRepository;
+    protected $trabajoRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
+    public function __construct(TrabajoInterface $trabajoRepository,ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
         $this->parametrosRepository=$configuracion;
         $this->asignaturaRepository = $asignaturaRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
         $this->usuarioRepository = $usuarioRepository;
+        $this->trabajoRepository = $trabajoRepository;
     }
 
     public function index()
@@ -328,20 +332,15 @@ class AsignaturaController extends Controller
                 return $paginator;
             }
         
-            public function showHomeworks($id_asisnatura, $id_grupo){
-                $id_asisnatura=Crypt::decrypt($id_asisnatura);
-                $id_grupo=Crypt::decrypt($id_grupo);
+            public function trabajos_estudiante(Request $request){
+    
+                $id_usuario=Auth::id();
                 
-                $id_usuario=auth()->user()->id;
-                $estudiante = User::where('id' ,$id_usuario )->first();
-                    
-                $trabajos =DB::table('tbl_trabajos')->where('i_fk_id_asignatura' , $id_asisnatura)->where('i_estado' , 1)->get();
-                   
                 $data =[
-                    'trabajos'=>$trabajos,
+                    'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo,$request->asignatura,$id_usuario)->groupBy('i_fk_id_modulo'),
                 ];
                
-                return view("material.sections.asignatura.homeworks.index_homeworks",$data );
+                return view("material.sections.asignatura.trabajos.index_trabajos", $data );
             }
 
 }
