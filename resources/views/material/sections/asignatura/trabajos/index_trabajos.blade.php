@@ -39,7 +39,8 @@
         <link href="{{ asset('assets/layouts/layout/css/layout-rtl.min.css') }}" rel="stylesheet" type="text/css" />
         <link href="{{ asset('assets/layouts/layout/css/themes/darkblue-rtl.min.css') }}" rel="stylesheet" type="text/css" id="style_color" />
         <link href="{{ asset('assets/layouts/layout/css/custom-rtl.min.css') }}" rel="stylesheet" type="text/css" />
-
+        <!-- BEGIN PAGE LEVEL PLUGINS -->
+        <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
 @endpush
 
 @section('page-title', 'Mis trabajos')
@@ -158,10 +159,34 @@
                                                                             <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
                                                                         </a>
                                                                     </div>
+                                                                
+                                                                    <div class="col-md-12">
+                                                                        <h4 class="uppercase bold ">
+                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN</a>
+                                                                        </h4>
+                                                                    </div>
+                                                                    <div class="col-md-12">
+                        
+                                                                            <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                                                <div class="input-group input-large">
+                                                                                    <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                                                                        <i class="fa fa-file fileinput-exists"></i>&nbsp;
+                                                                                        <span class="fileinput-filename"> </span>
+                                                                                    </div>
+                                                                                            <span class="input-group-addon btn default btn-file">
+                                                                                                <span class="fileinput-new"> Seleccionar archivo </span>
+                                                                                                <span class="fileinput-exists"> Cambiar </span>
+                                                                                                <input type="file" name="documento"  accept=".pdf"> 
+                                                                                            </span>
+                                                                                            <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
+                                                                                </div>         
+                                                                            </div>
+                                                                    </div>
+                                                                    <div class="col-md-12">
+                                                                        {!!Form::textarea('tx_observaciones', null,['class'=>'form-control','placeholder'=>'Observaciones: ','rows'=>2])!!}  
+                                                                        <br><br>
+                                                                    </div>
                                                                 </div>
-                                                                <h4 class="uppercase bold ">
-                                                                     <a class="font-blue" href="javascript:;">SOLUCIÓN</a>
-                                                                 </h4>
                                                              </div>
                                                          </li>
                                                          @endforeach
@@ -227,7 +252,8 @@
 <!-- Select picker -->
     <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
-
+<!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}" type="text/javascript"></script>
 
     
 @endpush
