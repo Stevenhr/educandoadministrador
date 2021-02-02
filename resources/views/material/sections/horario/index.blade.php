@@ -28,7 +28,7 @@
 
 @endpush
 
-@section('page-title', 'Gestion de Horarios')
+@section('page-title', 'Gestión de Horarios')
 
 
 
@@ -36,7 +36,7 @@
 @section('content')
     <div class="col-md-12">
 
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestion de Grupos', 'color' => 'purple'])
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de Horarios', 'color' => 'purple'])
 
 
             <div class="row">
