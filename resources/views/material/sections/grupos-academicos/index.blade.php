@@ -29,7 +29,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de grupos', 'color' => 'purple'])
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['#', 'Grupo','Descripción','Grado','Vigencia','Director de Curso','Estado','Acciones'])
+                @slot('columns', ['#','Sede','Jornada','Grupo','Descripción','Grado','Vigencia','Director de Curso','Estado','Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -44,7 +44,11 @@
 
                                 {!! Field::text('vc_grupo', null ,[ 'class'=>'form-control','id' => 'vc_grupo','label' => 'Nombre del grupo','data-live-search'=>'true']) !!} 
 
-                                {!! Field::textarea('vc_descripcion', null ,[ 'class'=>'form-control','id' => 'vc_descripcion','label' => 'Descripción del grupo','data-live-search'=>'true']) !!} 
+                                {!! Field::text('vc_descripcion', null ,[ 'class'=>'form-control','id' => 'vc_descripcion','label' => 'Descripción del grupo','data-live-search'=>'true']) !!} 
+
+                                {!! Field::select('i_fk_sede', $sedes ,[ 'class'=>'form-control pmd-select2','id' => 'i_fk_sede','label' => 'Sede','data-live-search'=>'true']) !!} 
+
+                                {!! Field::select('i_fk_jornada', $jornadas ,[ 'class'=>'form-control pmd-select2','id' => 'i_fk_jornada','label' => 'Jornada','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_fk_grado', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_fk_grado','label' => 'Grado','data-live-search'=>'true']) !!} 
 
@@ -122,6 +126,8 @@
             'i_fk_grado':    {  required: true },
             'vc_year':  {  required: true },
             'i_fk_id_user':  {  required: true },
+            'i_fk_sede':  {  required: true },
+            'i_fk_jornada':  {  required: true },
             'i_estado':  {  required: true }
         };
         var validateMessage = {};
@@ -133,6 +139,8 @@
         columns = [
 
             {data: 'i_pk_id', name: 'i_pk_id'},
+            {data: 'i_fk_sede', name: 'i_fk_sede'},
+            {data: 'i_fk_jornada', name: 'i_fk_jornada'},
             {data: 'vc_grupo', name: 'vc_grupo'},
             {data: 'vc_descripcion', name: 'vc_descripcion'},
             {data: 'i_fk_grado', name: 'i_fk_grado'},
@@ -177,6 +185,10 @@
 
             $('#i_fk_id_user').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('iduser')).trigger('change');
 
+            $('#i_fk_sede').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idsede')).trigger('change');
+
+            $('#i_fk_jornada').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idjornada')).trigger('change');
+
             $('#i_estado').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estado')).trigger('change');
 
             $('#create-asignado').modal('show');
@@ -196,6 +208,8 @@
                     data.append("i_fk_grado", $('#i_fk_grado').val());
                     data.append("vc_year", $('#vc_year').val());
                     data.append("i_fk_id_user", $('#i_fk_id_user').val());
+                    data.append("i_fk_sede", $('#i_fk_sede').val());
+                    data.append("i_fk_jornada", $('#i_fk_jornada').val());
                     data.append("i_estado", $('#i_estado').val());
                     
                     $('#btn_cancel_create').attr('disabled', 'disabled');
@@ -238,6 +252,8 @@
                 data.append("i_fk_grado", $('#i_fk_grado').val());
                 data.append("vc_year", $('#vc_year').val());
                 data.append("i_fk_id_user", $('#i_fk_id_user').val());
+                data.append("i_fk_sede", $('#i_fk_sede').val());
+                data.append("i_fk_jornada", $('#i_fk_jornada').val());
                 data.append("i_estado", $('#i_estado').val());
 
                 var form = $('#form-create-relacion');

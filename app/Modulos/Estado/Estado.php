@@ -28,6 +28,7 @@ class Estado
     const TIPO_OTRO=2485;
     const TIPO_TRABAJO=29;
     const CODIGO_HORAS = 28;
+
     
 
     const TIPO_ASISTENCIAS = [

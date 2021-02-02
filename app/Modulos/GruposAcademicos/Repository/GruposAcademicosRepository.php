@@ -49,7 +49,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 		$modulo->i_fk_grado = $request['i_fk_grado'];
 		$modulo->vc_year = $request['vc_year'];
 		$modulo->i_estado = $request['i_estado'];
-		$modulo->i_fk_id_user_director = $request['i_fk_id_user'];
+        $modulo->i_fk_id_user_director = $request['i_fk_id_user'];
+        $modulo->i_fk_sede = $request['i_fk_sede'];
+        $modulo->i_fk_jornada = $request['i_fk_jornada'];
 		$modulo->save();
 
         return $modulo;
@@ -68,11 +70,13 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 						    ->get();
             $table=[];
 			foreach ($gruposAcademicos as $key => $grupoAcademico) {
-               
-                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idyear="'.$grupoAcademico->vc_year.'" data-iduser="'.$grupoAcademico->i_fk_id_user.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                
+                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idsede="'.$grupoAcademico->i_fk_sede.'" data-idjornada="'.$grupoAcademico->i_fk_jornada. '"data-idyear="'.$grupoAcademico->vc_year.'" data-iduser="'.$grupoAcademico->i_fk_id_user.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
                 
                 $table[] = [
-					'i_pk_id' => $grupoAcademico->i_pk_id,
+                    'i_pk_id' => $grupoAcademico->i_pk_id,
+                    'i_fk_sede' => $grupoAcademico->i_fk_sede ? ParametroDetalles::find($grupoAcademico->i_fk_sede)->vc_parametro_detalle:'No registra',
+                    'i_fk_jornada'=> $grupoAcademico->i_fk_jornada ? ParametroDetalles::find($grupoAcademico->i_fk_jornada)->vc_parametro_detalle:'No registra',
 					'vc_grupo' => $grupoAcademico->vc_grupo,
 					'vc_descripcion' => $grupoAcademico->vc_descripcion,
 					'i_fk_grado' => ParametroDetalles::find($grupoAcademico->i_fk_grado)->vc_parametro_detalle,
@@ -81,8 +85,8 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 					'i_fk_id_user' => $grupoAcademico->i_fk_id_user_director ? User::find($grupoAcademico->i_fk_id_user_director)->fullname:'No registra',
 					'link' => $actions
 				];
-			}
-		
+            }
+            
 			$actions = null;
         
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
