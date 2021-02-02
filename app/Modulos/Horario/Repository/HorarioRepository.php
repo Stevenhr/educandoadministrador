@@ -90,7 +90,6 @@ class HorarioRepository implements HorarioInterface
 
 	public function obtenerTabla($request){
 		
-		
 		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
 		
 		return Datatables::of($horarios->sortBy('i_pk_id'))
@@ -153,20 +152,25 @@ class HorarioRepository implements HorarioInterface
                 return $row->horaFin->vc_parametro_detalle;
             })
             ->addColumn('i_fk_id_asiLunes', function ($row) {
-                return $row->asiglunes->vc_nombre;
+                $lunes ='<span style="color:'.$row->asiglunes->vc_color.'">'. $row->asiglunes->vc_nombre.'</span>';
+                return $lunes;
             })
             ->addColumn('i_fk_id_asiMartes', function ($row) {
-                return $row->asigmart->vc_nombre;
+                $martes ='<span style="color:'.$row->asigmart->vc_color.'">'. $row->asigmart->vc_nombre.'</span>';
+                return $martes;
             })
             ->addColumn('i_fk_id_asiMierco', function ($row) {
-                return $row->asigmier->vc_nombre;
+                $miercoles = '<span style="color:'.$row->asigmier->vc_color.'">'. $row->asigmier->vc_nombre.'</span>';
+                return $miercoles;
             })
             ->addColumn('i_fk_id_asiJueves', function ($row) {
-                return $row->asigjuev->vc_nombre;   
+                $jueves = '<span style="color:'.$row->asigjuev->vc_color.'">'. $row->asigjuev->vc_nombre.'</span>';
+                return $jueves;   
             })
             ->addColumn('i_fk_id_asiViernes', function ($row) {
-                return $row->asigvier->vc_nombre;
-            })->rawColumns([])->make(true);
+                $viernes = '<span style="color:'.$row->asigvier->vc_color.'">'. $row->asigvier->vc_nombre.'</span>';
+                return $viernes;
+            })->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes'])->make(true);
 
 	}
 
