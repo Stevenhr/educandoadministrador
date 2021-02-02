@@ -53,8 +53,35 @@
             
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green']) 
         <div class="row">
+            <div class="col-md-12 text-center ">
+                <h2><b>{{$asignatura->vc_nombre}}</b></h2>
+                <h4 class="font-grey-gallery"><b>GRUPO {{$grupo->vc_grupo}}</b></h4><br><br>
+            </div>
             <div class="col-md-3">
-                ok
+                    <div class="mt-element-list">
+                        <div class="mt-list-head list-simple font-white bg-red">
+                            <div class="list-head-title-container">
+                                <div class="list-date">{{ date('d-m-y') }}</div>
+                                <h4 class="list-title">Alerta de pendientes</h4>
+                            </div>
+                        </div>
+                        <div class="mt-list-container list-simple">
+                            <ul>
+                                <li class="mt-list-item">
+                                    <div class="list-icon-container done">
+                                        <i class="glyphicon glyphicon-minus"></i>
+                                    </div>
+                                    <div class="list-datetime"> Modulo1 </div>
+                                    <div class="list-item-content">
+                                        <h5 >
+                                            <a href="javascript:;">Concept Proof</a>
+                                        </h5>
+                                    </div>
+                                </li>
+                               
+                            </ul>
+                        </div>
+                    </div>
             </div>
             <div class="col-md-9">
                                    
@@ -64,7 +91,7 @@
                                          <h3 class="list-title"> MODULOS Y TRABAJOS</h3>
                                          <div class="list-head-count">
                                              <div class="list-head-count-item">
-                                                 <i class="fa fa-check"></i> 2 </div>
+                                                 <i class="glyphicon glyphicon-th"></i> {{ count($trabajos) }} </div>
                                          </div>
                                      </div>
                                      <a href="javascript:;">
@@ -76,7 +103,7 @@
                                  <div class="mt-list-container list-todo">
                                      <div class="list-todo-line red"></div>
                                      <ul> 
-                                         @foreach ($trabajos as $key => $modulos)
+                                         @foreach ($trabajos->sort() as $key => $modulos)
 
                                         
 
@@ -88,14 +115,16 @@
                                                  <a class="list-toggle-container font-white" data-toggle="collapse" href="#task-1-{{$modulos[0]->i_fk_id_modulo}}" aria-expanded="false">
                                                      <div class="list-toggle done uppercase">
                                                          <div class="list-toggle-title bold">{{($modulos)?$modulos[0]->modulo->vc_parametro_detalle:'' }} </div>
-                                                         <div class="badge badge-default pull-right bold"></div>
+                                                         <div class="badge badge-default pull-right bold">{{count($modulos)}}</div>
                                                      </div>
                                                  </a>
                                                  <div class="task-list panel-collapse collapse " id="task-1-{{$modulos[0]->i_fk_id_modulo}}">
                                                      <ul>
                                                         @foreach ($modulos as $key => $trabajo)
                                                        
-                                                       
+                                                         @php 
+                                                           // dd($trabajo->notas);
+                                                         @endphp
                                                          <li class="task-list-item done">
                                                              <div class="task-icon">
                                                                  <a href="javascript:;">
@@ -109,7 +138,7 @@
                                                                  </a>
                                                                  <br>
                                                                  <a  class="done texc-center " href="javascript:;">
-                                                                    <h3><b>3.5</b></h3>
+                                                                    <h3><b>{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_calificacion :'' }}</b></h3>
                                                                  </a>
 
                                                                  

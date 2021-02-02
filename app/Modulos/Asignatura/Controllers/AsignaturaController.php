@@ -338,6 +338,9 @@ class AsignaturaController extends Controller
                 
                 $data =[
                     'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo,$request->asignatura,$id_usuario)->groupBy('i_fk_id_modulo'),
+                    'grupo' => GrupoAcademico::find($request->grupo),
+                    'asignatura' => Asignatura::find($request->asignatura),
+
                 ];
                
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );
