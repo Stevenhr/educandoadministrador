@@ -67,6 +67,7 @@
                             <th>Tarea</th>
                             <th>Descripcion </th>
                             <th>Tipo</th>            
+                            <th>Módulo</th>            
                             <th>Fecha Registro</th>            
                             <th>Fecha Entrega</th> 
                             <th>Documento</th>  
@@ -79,7 +80,8 @@
                             <th>Tema</th>            
                             <th>Tarea</th>
                             <th>Descripcion </th>
-                            <th>Tipo</th>            
+                            <th>Tipo</th>   
+                            <th>Módulo</th>                     
                             <th>Fecha Registro</th>            
                             <th>Fecha Entrega</th>    
                             <th>Documento</th>    
@@ -281,6 +283,7 @@ $(document).ready(function() {
                         {data: 'tarea', name: 'tarea'},
                         {data: 'descripcion', name: 'descripcion'}, 
                         {data: 'tipo', name: 'tipo'} ,
+                        {data: 'modulo', name: 'modulo'} ,
                         {data: 'fecha_registro', name: 'fecha_registro'} ,
                         {data: 'fecha_entrega', name: 'fecha_entrega'} ,
                         {data: 'documento', name: 'documento'} ,

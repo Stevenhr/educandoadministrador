@@ -86,6 +86,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'mis_trabajos_estudiante'
     ]);
 
+    Route::post('/guardar-trabajo', [
+        'uses' => $controller.'AsignaturaController@guardar_trabajo_solucion',
+        'as' => 'guardar_trabajo_solucion'
+    ]);
+
 
 
 }); 

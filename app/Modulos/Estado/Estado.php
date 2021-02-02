@@ -27,6 +27,7 @@ class Estado
     const TIPO_TARIFA=2486;
     const TIPO_OTRO=2485;
     const TIPO_TRABAJO=29;
+    const MODULOS=30;
     const CODIGO_HORAS = 28;
 
     

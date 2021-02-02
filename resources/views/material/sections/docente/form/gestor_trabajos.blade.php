@@ -7,7 +7,7 @@
                     <input type="hidden" class="form-control" value="0" name="form_id_asignatura" id ="form_id_asignatura">
         
                 
-                    <div class="col-md-12">
+                    <div class="col-md-9">
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
@@ -22,6 +22,21 @@
                             </div>
                         </div>
                     </div>
+
+                    
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Módulo</label>
+
+                            {!!Form::select('i_modulo',$modulos,null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_modulo',                                
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione el módulo'])!!}
+                        </div>
+                    </div>
+
 
                     <div class="col-md-12">
                         <div class="form-group form-md-line-input has-success"> 

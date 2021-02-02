@@ -92,6 +92,7 @@ class TrabajoRepository implements TrabajoInterface
         $modelo->tx_observacion= $request['tx_descripcion'];
         $modelo->dt_fecha_entrega= $request['dt_fecha_entrega'];
         $modelo->i_fk_id_tipo= $request['i_fk_id_tipo'];
+        $modelo->i_fk_id_modulo= $request['i_modulo'];
         $modelo->i_estado = 1;
 
         if(isset($request['documento'])){
@@ -113,7 +114,6 @@ class TrabajoRepository implements TrabajoInterface
 		            
         return $modelo;
     }
-    
 
     public function misTrabajos($idGrupo, $idAsignatura, $id)
 	{
