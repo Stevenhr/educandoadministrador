@@ -122,7 +122,7 @@ class HorarioRepository implements HorarioInterface
             })
             ->addColumn('eliminar', function ($row) {
                 $acciones = '
-                <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_horario" ></a>';
+                <a role="button" href="" data-gram="' . $row->i_pk_id . '"  data-grupo="' . $row->i_fk_id_grupo . '"  class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_horario" ></a>';
                 return $acciones;
             })
              ->addColumn('i_estado', function ($row) {
