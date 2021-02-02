@@ -28,7 +28,7 @@
 
 @endpush
 
-@section('page-title', 'Gestion de Horarios')
+@section('page-title', 'Mi Horarios')
 
 @section('content')
 
@@ -39,11 +39,11 @@
    <div class="row">
                           
       <div class="col-xs-12 col-md-12 ">
-
+        <h1 class="text-center"><b>{{ $estudiante->grupo[0]->vc_grupo }}<b></h1>
+          <br>
           <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
               <thead>
               <tr>
-                  <th>id</th>
                   <th class="text-center">Hora Inicio</th>
                   <th class="text-center">Hora Fin</th>
                   <th class="text-center">Lunes</th>
@@ -58,7 +58,6 @@
               </tbody>
               <tfoot>
               <tr>
-                  <th>id</th>
                   <th class="text-center">Hora Inicio</th>
                   <th class="text-center">Hora Fin</th>
                   <th class="text-center">Lunes</th>
@@ -116,10 +115,9 @@
 <script>
     $(document).ready(function() {
 
-        actualizarTablaGestor();
+        actualizarTabla();
 
        function actualizarTabla() {
-          var idGrupo=grupo;   
 
                 $('#tbl_gestor').DataTable({
                     processing: true,
@@ -153,11 +151,9 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_mi_horario') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo }
+                        //"data": {'idGrupo': idGrupo }
                     },
                     columns: [
-                        {data: 'i_pk_id', name: 'i_pk_id'},
-                        {data: 'grupo', name: 'grupo'},
                         {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
                         {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
                         {data: 'i_fk_id_asiLunes', name: 'i_fk_id_asiLunes'}, 
@@ -165,106 +161,9 @@
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},
                         {data: 'i_fk_id_asiJueves', name: 'i_fk_id_asiJueves'},
                         {data: 'i_fk_id_asiViernes', name: 'i_fk_id_asiViernes'},
-                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
-                        {data: 'i_estado', name: 'i_estado'},
                     ],
                 });
             }
-
-            $('#grupo').change(function(e) {
-                 var idGrupo=$("#grupo").val();
-                 actualizarTabla(idGrupo);
-
-            });
-
-            $(document).on("change", "#grado", function(event) {
-
-                var datos = {
-                'val_vigencia' : $("#vigencia").val(),
-                'val_grado' : $("#grado").val(),
-                };
-                $.post(
-                    '{{ route('api_grupos') }}',
-                    datos,
-                    function(data)
-                    {  
-                        $options = '';
-                        $.each(data, function(index, dato) {
-                            $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
-                        });
-
-                        $("#grupo").html($options);
-                        $(".selectpicker").selectpicker('refresh');  
-
-                    }            
-                );        
-
-            });
-
-            
-             $('#id_form_horario').on('submit', function (e) {
-                e.preventDefault();
-                
-                var grupo =$("#grupo").val();
-                var vigencia =$("#vigencia").val();
-                
-                $("#id_grupo").val(grupo);
-                $("#id_vigencia").val(vigencia);
-
-                var formData = new FormData(document.getElementById('id_form_horario'));
-                $.ajax({
-                    url: '{{ route('horarios.store') }}',
-                    type: 'POST',
-                    data: formData,
-                    contentType: false,
-                    cache: false,
-                    processData: false,
-                    dataType: "json",
-                    success: function (data) {
-                        console.log(data.message);
-                          actualizarTabla(grupo);
-                          swal({
-                            title:  data.title,
-                            text: data.message ,
-                            buttonsStyling: false,
-                            confirmButtonClass: "btn btn-success",
-                            type: data.type,
-                            });
-                    }
-                });
-            });
-
-             $('#tbl_gestor').delegate('a[data-target="#eliminar_horario"]', 'click', function (e) {
-                e.preventDefault();
-                let idEstado = $(this).data('gram');;
-                
-                swal({
-                    title: "¿Seguro de eliminar esta franja de horario?",
-                    type: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#E11414",
-                    confirmButtonCancel: "#2AE114",
-                    cancelButtonText: "Cancelar",
-                    confirmButtonText: "Eliminar"
-                }, function (isConfirm) {
-                    if (isConfirm) {
-                        $.get(
-                            "{{ url('horario/eliminarHorario') }}"+'/' + idEstado
-                        ).done(function (data) {
-                            swal({
-                            title:  data.title,
-                            text: data.message ,
-                            buttonsStyling: false,
-                            confirmButtonClass: "btn btn-success",
-                            type: data.type,
-                            });
-                            
-                            actualizarTabla(idEstado);
-                        });
-                    }
-                });
-
-            });
 
 });
 </script>

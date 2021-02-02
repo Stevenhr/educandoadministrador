@@ -140,7 +140,17 @@ class HorarioController  extends Controller {
 
     //funcion para mostrar Horario a estudiantes
     public function miHorario(){
-        return view('material.sections.horario.form.misHorarios');
+
+        $id_usuario = auth()->user()->id;
+        $estudiante = User::where('id',$id_usuario)->with('grupo')->first();
+
+        $data = [
+            'estudiante'=>$estudiante,
+            'usuario'=>$id_usuario,
+        ]; 
+
+        return view('material.sections.horario.form.misHorarios', $data);
+
     }
 
     public function obtenerMiHorarioTabla(){

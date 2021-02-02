@@ -490,7 +490,6 @@
                     processData: false,
                     dataType: "json",
                     success: function (data) {
-                        console.log(data.message);
                           actualizarTabla(grupo);
                           swal({
                             title:  data.title,
@@ -505,7 +504,8 @@
 
              $('#tbl_gestor').delegate('a[data-target="#eliminar_horario"]', 'click', function (e) {
                 e.preventDefault();
-                let idEstado = $(this).data('gram');;
+                let idEstado = $(this).data('gram');
+                let grupo = $(this).data('grupo');
                 
                 swal({
                     title: "¿Seguro de eliminar esta franja de horario?",
@@ -528,7 +528,7 @@
                             type: data.type,
                             });
                             
-                            actualizarTabla(idEstado);
+                            actualizarTabla(grupo);
                         });
                     }
                 });
