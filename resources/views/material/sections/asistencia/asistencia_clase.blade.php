@@ -61,6 +61,11 @@
              
                 @slot('body')
                     <div class="col-md-12">
+                        <div align="center">
+                          <h4 id="titulo" name="titulo" value=""></h4>  
+                        </div>
+                        
+
                         <form id="formulario_inasistencia"  role="form" method="POST" action="">
                             {{ csrf_field() }}
                             <input type="hidden" name="id_estudiantes" id="id_estudiantes" value= "0">
@@ -387,10 +392,12 @@
                  var Grupo = arrayDeCadenas[0];
                  var asignatura= arrayDeCadenas[1];
                  var fecha =arrayDeCadenas[2];
+                 var nombreGrupo =arrayDeCadenas[3];
 
                  $("#id_grupo").val(Grupo);
                  $("#id_asignatura").val(asignatura);
                  $("#fecha_inasistencia").val(fecha);
+                 $("#titulo").html('Grupo : ' + nombreGrupo);
                 actualizarTablaListado(Grupo , asignatura , fecha);
                $('#modal_listado_estudiantes_grupo').modal('toggle');
 

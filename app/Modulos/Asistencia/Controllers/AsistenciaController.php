@@ -73,7 +73,7 @@ class AsistenciaController extends Controller
                   return isset($row->docente->name)? $row->docente->name.' '.$row->docente->vc_primer_apellido
                 :'docente sin nombre ';
             })->addColumn('listado', function ($row) {
-            	$datos=[ $row->grupo->i_pk_id ,$row->asignatura->i_pk_id , $row->fecha];
+            	$datos=[ $row->grupo->i_pk_id ,$row->asignatura->i_pk_id , $row->fecha , $row->grupo->vc_grupo];
 
                 $datos_string = implode(",", $datos);
                 $acciones = '
