@@ -135,7 +135,12 @@ class HorarioController  extends Controller {
         return $mensajes;
            
         }
-        
+       
+    }
+
+    //funcion para mostrar Horario a estudiantes
+    public function miHorario(){
+        return view('material.sections.horario.form.misHorarios');
     }
 
 

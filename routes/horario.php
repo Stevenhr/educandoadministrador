@@ -16,4 +16,9 @@ Route::group(['prefix' => 'horario', 'middleware' => 'auth'], function(){
          'as' => 'eliminarHorario'
      ]);
 
+     Route::get('/mi-horario', [
+        'uses' => $controller.'HorarioController@miHorario',
+         'as' => 'miHorario'
+     ]);
+
 }); 
