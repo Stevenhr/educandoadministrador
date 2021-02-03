@@ -9,7 +9,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use educando\usuario\User;
+use App\Modulos\Usuario\User;
 
 class HorarioRepository implements HorarioInterface
 {
@@ -140,9 +140,8 @@ class HorarioRepository implements HorarioInterface
 	public function obtenerTablaMiHorario(){
         
         $id_usuario = auth()->user()->id;
-		$estudiante = User::where('id',$id_usuario)->with('grupo')->first();
-        
-        $horarios = Horario::where('i_fk_id_grupo',$estudiante->grupo[0]->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
+		$estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
+        $horarios = Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante[0]->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
 		
 		return Datatables::of($horarios->sortBy('i_pk_id'))
             ->addColumn('i_fk_id_horaIni', function ($row) {

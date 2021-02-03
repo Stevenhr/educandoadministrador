@@ -37,9 +37,8 @@
     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-map', 'title' => 'Mi Horario', 'color' => 'green'])    
 
    <div class="row">
-                          
       <div class="col-xs-12 col-md-12 ">
-        <h1 class="text-center"><b>{{ $estudiante->grupo[0]->vc_grupo }}<b></h1>
+        <h1 class="text-center"><b>{{$estudiante->grupo_estudiante[0]->vc_grupo}}<b></h1>
           <br>
           <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
               <thead>

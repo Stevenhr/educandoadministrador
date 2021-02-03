@@ -142,7 +142,7 @@ class HorarioController  extends Controller {
     public function miHorario(){
 
         $id_usuario = auth()->user()->id;
-        $estudiante = User::where('id',$id_usuario)->with('grupo')->first();
+        $estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
 
         $data = [
             'estudiante'=>$estudiante,

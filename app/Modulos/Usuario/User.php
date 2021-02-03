@@ -30,4 +30,11 @@ class User extends UserM
         
     } 
 
+    public function grupo_estudiante()
+    {
+        return $this->belongsToMany(config('modelos.gruposAcademicos'), 'tbl_grupo_usuario', 'i_fk_id_usuario','i_fk_id_grupo');
+        
+    } 
+
+
 }
