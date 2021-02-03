@@ -16,7 +16,8 @@ class Asistencia extends Model
         'i_fk_id_asignatura',
         'i_fk_id_estudiante',
         'i_fk_id_docente',
-        'dt_fecha_inasistencia'
+        'dt_fecha_inasistencia',
+        'tx_observacion'
 
 
     ];
