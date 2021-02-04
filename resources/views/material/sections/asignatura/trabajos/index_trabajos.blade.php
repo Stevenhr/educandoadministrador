@@ -159,61 +159,71 @@
                                                                             <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
                                                                         </a>
                                                                     </div>
-                                                                
+
+                                                                 
+                                                                    @if($trabajo->i_evidencia==1)
+                                                                    
                                                                     <div class="col-md-12">
                                                                         <h5 class="uppercase bold ">
                                                                             <a class="font-blue" href="javascript:;">SOLUCIÓN</a>
                                                                         </h5>
                                                                     </div>
                                                                     {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
-                                                                    <div class="col-md-12">
-                        
-                                                                            <div class="fileinput fileinput-new" data-provides="fileinput">
-                                                                                <div class="input-group input-large">
-                                                                                    <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
-                                                                                        <i class="fa fa-file fileinput-exists"></i>&nbsp;
-                                                                                        <span class="fileinput-filename"> </span>
-                                                                                    </div>
-                                                                                            <span class="input-group-addon btn default btn-file">
-                                                                                                <span class="fileinput-new"> Seleccionar archivo </span>
-                                                                                                <span class="fileinput-exists"> Cambiar </span>
-                                                                                                <input type="file" name="documento"  accept=".pdf"> 
-                                                                                                <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
-                                                                                                <input type="hidden" name="id_nota"  value="{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_pk_id:0 }}"> 
-                                                                                            </span>
-                                                                                            <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
-                                                                                </div>         
-                                                                            </div>
-                                                                    </div>
-                                                                    <div class="col-md-12">
-                                                                        {!!Form::textarea('tx_observaciones', (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_observacion :"" ,['class'=>'form-control','placeholder'=>'Mis observaciones: ','rows'=>2])!!}  
-                                                                        <br>
-                                                                    </div>
-                                                                    <div class="col-md-3">
-                                                                        {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
-                                                                    </div>
+                                                                        <div class="col-md-12">
+                            
+                                                                                <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                                                    <div class="input-group input-large">
+                                                                                        <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                                                                            <i class="fa fa-file fileinput-exists"></i>&nbsp;
+                                                                                            <span class="fileinput-filename"> </span>
+                                                                                        </div>
+                                                                                                <span class="input-group-addon btn default btn-file">
+                                                                                                    <span class="fileinput-new"> Seleccionar archivo </span>
+                                                                                                    <span class="fileinput-exists"> Cambiar </span>
+                                                                                                    <input type="file" name="documento"  accept=".pdf"> 
+                                                                                                    <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
+                                                                                                    <input type="hidden" name="id_nota"  value="{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_pk_id:0 }}"> 
+                                                                                                </span>
+                                                                                                <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
+                                                                                    </div>         
+                                                                                </div>
+                                                                        </div>
+                                                                        <div class="col-md-12">
+                                                                            {!!Form::textarea('tx_observaciones', (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_observacion :"" ,['class'=>'form-control','placeholder'=>'Mis observaciones: ','rows'=>2])!!}  
+                                                                            <br>
+                                                                        </div>
+                                                                        <div class="col-md-3">
+                                                                            {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
+                                                                        </div>
 
-                                                                    <div class="col-md-3">
-                                                                 
-                                                                        @php
-                                                                            $styl = "display:none" ;
-                                                                        @endphp 
-
-                                                                        @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
+                                                                        <div class="col-md-3">
+                                                                    
                                                                             @php
-                                                                                $styl = "" ;
+                                                                                $styl = "display:none" ;
                                                                             @endphp 
-                                                                        @endif
 
-                                                                        <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
-                                                                            <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
-                                                                        </a>
-                                                                    </div>
+                                                                            @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
+                                                                                @php
+                                                                                    $styl = "" ;
+                                                                                @endphp 
+                                                                            @endif
 
-                                                                    <div class="col-md-12">
-                                                                        <br><br>
-                                                                    </div>
+                                                                            <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
+                                                                                <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
+                                                                            </a>
+                                                                        </div>
+
+                                                                        <div class="col-md-12">
+                                                                            <br><br>
+                                                                        </div>
                                                                     {!! Form::close() !!} 
+                                                                    @else
+                                                                    <div class="col-md-12">
+                                                                        <h5 class="bold ">
+                                                                            NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
+                                                                        </h5>
+                                                                    </div>
+                                                                    @endif
                                                                 </div>
                                                              </div>
                                                          </li>

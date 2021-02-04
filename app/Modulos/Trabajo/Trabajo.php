@@ -23,7 +23,8 @@ class Trabajo extends Model
         'dt_fecha_entrega',
         'tx_documento',
         'i_estado',
-        'i_fk_id_modulo'
+        'i_fk_id_modulo',
+        'i_evidencia'
 
     ];
     public $timestamps = true;

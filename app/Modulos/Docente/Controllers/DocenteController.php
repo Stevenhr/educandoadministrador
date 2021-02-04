@@ -86,6 +86,10 @@ class DocenteController  extends Controller {
                 return (isset($row->tipo))?$row->tipo->vc_parametro_detalle:'N.R';
 
             })
+            ->addColumn('evidencia', function ($row) {
+                return ( (isset($row->i_evidencia)) ?'Si':'No');
+
+            })
             ->addColumn('modulo', function ($row) {
                 return (isset($row->tipo))?$row->modulo->vc_parametro_detalle:'N.R';
 
