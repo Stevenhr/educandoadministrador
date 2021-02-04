@@ -295,30 +295,19 @@ class AsistenciaController extends Controller
         		}
 
         		if($bandera === true){
-        			$bandera2 = false;
         			if($observaciones != null){
         				foreach ($observaciones as $key => $observacion_r) {
         				$newobservacion=explode("." ,$observacion_r);
         					if($newobservacion[1] === $id){
-        						$bandera2=true;
+        			
         						$observacion =$newobservacion[0];
         					}
         				}
         			}
         			
-
-        			if($bandera2 === true){
-        		
-        			  $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
+        			 $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
         		 	  $request['fecha_inasistencia'] , $observacion , $id);
-			                
-         			}else{
-
-        			  $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
-        		      $request['fecha_inasistencia'] , $observacion , $id);
-     
-         				
-         			}
+        	
          
         		}else{
 
