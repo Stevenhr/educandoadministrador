@@ -53,33 +53,50 @@ class ObservadorController  extends Controller {
     }
 
     public function store(Request $request){
-        /*$messages = [
-		    'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_asiLunes.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_asiMartes.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_asiMierco.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_asiJueves.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_asiViernes.required'      => 'El campo :attribute se encuentra vacio.',
+        $messages = [
+		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
+		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
+		    'fecha.required'      => 'El campo :attribute se encuentra vacio.',
+		    'observacion.required'      => 'El campo :attribute se encuentra vacio.',
+		    'acciones.required'      => 'El campo :attribute se encuentra vacio.',
+		    'seguimiento.required'      => 'El campo :attribute se encuentra vacio.',
+		    'obtenido.required'      => 'El campo :attribute se encuentra vacio.',
         ];
 
 		$validator = Validator::make($request->all(),
-		    [
-                'i_fk_id_horaIni' => 'required',
-                'i_fk_id_horaFin' => 'required',
-                'i_fk_id_asiLunes' => 'required',
-                'i_fk_id_asiMartes' => 'required',
-                'i_fk_id_asiMierco' => 'required',
-                'i_fk_id_asiJueves' => 'required',
-                'i_fk_id_asiViernes' => 'required',
-        	],$messages);
+		[
+                'grupo' => 'required',
+                'estudiante' => 'required',
+                'fecha' => 'required',
+                'observacion' => 'required',
+                'acciones' => 'required',
+                'seguimiento' => 'required',
+                'obtenido' => 'required',
+        ],$messages);
         
 
         if ($validator->fails())
-            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));*/
-            return $this->horarioRepository->crear($request);
-        
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
+        if ($this->observadorRepository->crear($request->all())) {
+            $mensajes = [
+                'message'=>'Datos creados correctamente.',
+                'title'=>'Éxito',
+                'type'=>'success'
+            ];
+
+            return redirect('/observador/anotaciones')->with($mensajes);
+        } else {
+            $mensajes = [
+                'message'=>'No se pudo completar tu solicitud.',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+
+
+            return redirect('/observador/anotaciones')->with($mensajes)->withInput();
+        }
+        
     }
 
     public function data(Request $request){}

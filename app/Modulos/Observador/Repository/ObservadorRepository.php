@@ -15,7 +15,10 @@ class ObservadorRepository implements ObservadorInterface
 {
 	public function __construct(){}
 
-	public function crear($data){}
+	public function crear($data){
+		$observacion = new Observador;
+		return $this->procesar($observacion, $data);
+	}
 
 	public function dataTable($relaciones=[]){}
 	public function show($relaciones=[]){}

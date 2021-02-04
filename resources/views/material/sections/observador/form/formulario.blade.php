@@ -114,7 +114,6 @@
                 [
                     'class'=>'form-control',
                     'id'=>'descargos', 
-                    'required'=>'true', 
                     'row'=>'2',
                     'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
                     'disabled' => 'disabled',
@@ -129,7 +128,6 @@
                 [
                     'class'=>'form-control',
                     'id'=>'compromisos', 
-                    'required'=>'true', 
                     'row'=>'2',
                     'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
                     'disabled' => 'disabled',
