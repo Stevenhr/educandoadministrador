@@ -69,6 +69,8 @@
                         <form id="formulario_inasistencia"  role="form" method="POST" action="">
                             {{ csrf_field() }}
                             <input type="hidden" name="id_estudiantes" id="id_estudiantes" value= "0">
+                            <input type="hidden" name="id_justificado" id="id_justificado" value= "0">
+                            <input type="hidden" name="id_observacion" id="id_observacion" value= "0">
                             <input type="hidden" name="id_grupo" id="id_grupo" value= "0">
                             <input type="hidden" name="id_asignatura" id="id_asignatura" value= "0">
                             <input type="hidden" name="fecha_inasistencia" id="fecha_inasistencia" value="0">
@@ -79,12 +81,16 @@
                                             <tr>
                                             <th>Estudiante</th>
                                             <th>No asistio</th>
+                                            <th>Justificada</th>
+                                            <th>Observacion</th>
                                             </tr>
                                         </thead>
                                         <tfoot>
                                             <tr>
                                             <th>Estudiante</th>
                                             <th>No asistio</th>
+                                            <th>Justificada</th>
+                                            <th>Observacion</th>
                                             </tr>
                                         </tfoot>
 
@@ -216,6 +222,8 @@
             type: "{{ session('type') }}",
         });
     @endif  
+  
+
     $('#tabla').hide(250);
      $('#buscar').on('submit', function (e) {
                 e.preventDefault();
@@ -231,8 +239,13 @@
      $('#formulario_inasistencia').on('submit', function (e) {
                 e.preventDefault();
                 valor_checkbox();
+
+
+                 console.log('antes de enviar e:'+$("#id_estudiantes").val());
+                 console.log('antes de enviar r:'+$("#id_justificado").val());
+                 console.log('antes de enviar o:'+$("#id_observacion").val());
+
                 var formData = new FormData(document.getElementById('formulario_inasistencia'));
-                console.log($("#id_estudiantes").val());
                 $.ajax({
                     url: '{{ route('asignar_inasistencia_estudiante') }}',
                     type: 'POST',
@@ -242,7 +255,6 @@
                     processData: false,
                     dataType: "json",
                     success: function (data) {
-                        console.log(data.message);
                         $("#modal_listado_estudiantes_grupo").modal('hide');
 
                           swal({
@@ -311,6 +323,8 @@
 
 
        function actualizarTablaListado(grupo , asignatura ,fecha) {
+
+
                 var idGrupo=grupo;
                 var idAsignatura=asignatura;
                 var fecha=fecha; 
@@ -352,20 +366,25 @@
                         
                         {data: 'estudiante', name: 'estudiante'},
                         {data: 'check', name: 'check', orderable: false, searchable: false},
+                        {data: 'justificacion', name: 'justificacion', orderable: false, searchable: false},
+                        {data: 'observacion', name: 'observacion', orderable: false, searchable: false},
+
+
 
                  
                         
                     ],
                 });
             }
-   
+
+
+
+
     $('#grupo').change(function(e) {
         var idGrupo=$("#grupo").val();
         var idDocente=$("#docente").val();
-        console.log(idGrupo);
-        console.log(idDocente);
         e.preventDefault();
-
+       
       $.get(
             "{{ url('asistencia/obtener-asignaturas-grupo') }}" +'/'+ idGrupo +'/'+idDocente
                 ).done(function (data) {
@@ -386,7 +405,6 @@
             
       $('#tbl_listado').delegate('a[data-target="#listar_estudiantes"]', 'click', function (e) {
                 e.preventDefault();
-                //let Grupo = $(this).data('gram');
                 let array = $(this).data('gram');
                  var arrayDeCadenas = array.split(',');
                  var Grupo = arrayDeCadenas[0];
@@ -402,20 +420,59 @@
                $('#modal_listado_estudiantes_grupo').modal('toggle');
 
             });
+ 
 
-      function valor_checkbox() {
+         function valor_checkbox() {
                  var id = [];
+                 var justificacion= [];
+                 var observaciones =[];
                      $('input[type=checkbox]:checked').each(function() {
-                                 if($(this).val()!= 'on'){
+                                 /*if($(this).val()!= 'on'){
                                   id.push($(this).val());
-                                  }
-                            
-                            
+
+                                  }*/
+                            if(contiene_letras($(this).val()) === 0){
+                                  id.push($(this).val());
+                                  
+
+                                  }else{
+                                    if($(this).val()!= 'on'){
+                                    var arrayDeCadenas = $(this).val().split('.');
+                                    justificacion.push(arrayDeCadenas[1]);
+                                    observaciones.push($("#o"+arrayDeCadenas[1]).val() + '.'+arrayDeCadenas[1]);
+
+
+                                     }
+                             }
                   
                      });
 
                 $("#id_estudiantes").val(id);
+                $("#id_justificado").val(justificacion);
+                $("#id_observacion").val(observaciones);
+
             }
+
+        function contiene_letras(texto){
+
+            var letras="abcdefghyjklmnñopqrstuvwxyz";
+            texto = texto.toLowerCase();
+             for(i=0; i<texto.length; i++){
+                if (letras.indexOf(texto.charAt(i),0)!=-1){
+                     return 1;
+                 }else{
+                     return 0;
+                 }
+                }
+               
+
+        }
+
+       
+
+   
+
+
 
 });
 
