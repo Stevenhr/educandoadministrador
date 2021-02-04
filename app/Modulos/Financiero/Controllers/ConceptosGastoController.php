@@ -100,7 +100,7 @@ class ConceptosGastoController extends Controller
      public function editar($id)
     {
         $concepto = $this->conceptoRepository->obtener($id, []);
-         $conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
+        $conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();
         $parametro=Parametro::where('vc_parametro','Tipos de Concepto gasto')->with('detalles')->first();
         $vigencia=Parametro::where('vc_parametro','Vigencia')->with('detalles')->first();
 

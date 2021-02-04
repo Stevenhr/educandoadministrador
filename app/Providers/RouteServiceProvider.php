@@ -56,6 +56,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapTrabajoRoutes();
         $this->mapHorarioRoutes();
         $this->mapAsistenciaRoutes();
+        $this->mapObservadorRoutes();
 
         //
     }
@@ -186,6 +187,13 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/asistencia.php'));
+    } 
+
+    protected function mapObservadorRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/observador.php'));
     } 
     /**
      * Define the "api" routes for the application.

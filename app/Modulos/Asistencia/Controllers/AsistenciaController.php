@@ -48,7 +48,8 @@ class AsistenciaController extends Controller
     public function obtener_tabla(Request $request) {
         	$docente=auth()->user()->id;
         	$date_act=date('l', strtotime($request->fecha));
-        	$listado = $this->busqueda_por_dia($date_act , $docente , $request->idGrupo , $request->idAsignatura);
+			$listado = $this->busqueda_por_dia($date_act , $docente , $request->idGrupo , $request->idAsignatura);
+			
         	foreach ($listado as $key => $elemento) {
         		$elemento->grupo=GrupoAcademico::where('i_pk_id' , $elemento->i_fk_id_grupo)->first();
         		$elemento->asignatura =Asignatura::where('i_pk_id' ,$elemento->i_fk_id_asignatura )->first();

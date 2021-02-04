@@ -1,0 +1,27 @@
+<?php
+
+Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
+
+    $controller = "\\App\\Modulos\\Observador\\Controllers\\";
+
+    Route::get('/anotaciones', [
+        'uses' => $controller.'ObservadorController@index',
+        'as' => 'anotaciones'
+    ]);
+
+    Route::post('/create', [
+        'uses' => $controller.'ObservadorController@store',
+        'as' => 'create_observacion'
+    ]);
+
+    Route::post('/obtenerTabla', [
+        'uses' => $controller.'ObservadorController@data',
+        'as' => 'obtener_tabla_observaciones'
+    ]);
+
+    Route::post('/obtener-estudiantes', [
+        'uses' => $controller.'ObservadorController@api_estudiantes',
+        'as' => 'api_estudiantes'
+    ]);
+
+}); 

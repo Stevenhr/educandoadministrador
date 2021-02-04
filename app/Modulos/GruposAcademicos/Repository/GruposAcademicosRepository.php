@@ -181,6 +181,10 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                 <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
                 return $acciones;
             })->rawColumns(['eliminar'])->make(true);
+    }
+    
+    public function obtenerEstudiantePorGrupo($request){
+        return GrupoAcademico::with('usuarios')->find($request['val_grupo']);
 	}
 
 
