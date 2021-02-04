@@ -93,6 +93,7 @@ class TrabajoRepository implements TrabajoInterface
         $modelo->dt_fecha_entrega= $request['dt_fecha_entrega'];
         $modelo->i_fk_id_tipo= $request['i_fk_id_tipo'];
         $modelo->i_fk_id_modulo= $request['i_modulo'];
+        $modelo->i_evidencia = (isset($request['evidencia'])) ? 1 : 0;
         $modelo->i_estado = 1;
 
         if(isset($request['documento'])){

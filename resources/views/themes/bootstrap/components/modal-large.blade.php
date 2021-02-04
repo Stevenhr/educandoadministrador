@@ -1,4 +1,4 @@
-<div id="{{ $id }}" class="modal container fade {{ $class }}" tabindex="-1" aria-hidden="false" style="height: 90%;">
+<div id="{{ $id }}" class="modal container fade {{ $class }}" tabindex="-1" aria-hidden="false" style="height: 95%;"  data-backdrop="static" data-keyboard="false">
     <div class="modal-header">
         <button type="button" class="close" data-dismiss="modal" aria-hidden="true"></button>
         <h4 class="modal-title">

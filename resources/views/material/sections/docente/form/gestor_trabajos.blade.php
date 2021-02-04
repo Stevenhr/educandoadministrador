@@ -77,9 +77,25 @@
                     </div>
 
 
-             
+                    <div class="col-md-2">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <div class="input-icon">
+                                <br>
+                                    <div class="md-checkbox-list">
+                                        <div class="md-checkbox">
+                                            <input type="checkbox" id="checkbox1" name="evidencia" class="md-check" checked>
+                                            <label for="checkbox1">
+                                                <span></span>
+                                                <span class="check"></span>
+                                                <span class="box"></span> Evidencia </label>
+                                        </div>
+                                    
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
                     
-                    <div class="col-md-6">
+                    <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
@@ -97,6 +113,9 @@
                             </div>
                         </div>
                     </div>
+
+                   
+
 
                     <div class="col-md-12">
                        

@@ -67,10 +67,11 @@
                             <th>Tarea</th>
                             <th>Descripcion </th>
                             <th>Tipo</th>            
+                            <th>Con Evidencia</th>            
                             <th>Módulo</th>            
                             <th>Fecha Registro</th>            
                             <th>Fecha Entrega</th> 
-                            <th>Documento</th>  
+                            <th>Pdf</th>  
                             <th>Soluciones Registradas</th> 
                             <th>Menu</th>               
                         </tr>
@@ -81,10 +82,11 @@
                             <th>Tarea</th>
                             <th>Descripcion </th>
                             <th>Tipo</th>   
+                            <th>Con Evidencia</th>  
                             <th>Módulo</th>                     
                             <th>Fecha Registro</th>            
                             <th>Fecha Entrega</th>    
-                            <th>Documento</th>    
+                            <th>Pdf</th>    
                             <th>Soluciones Registradas</th> 
                             <th>Menu</th>    
                         </tr>
@@ -246,7 +248,7 @@ $(document).ready(function() {
                 $('#tbl_trabajo').DataTable({
                     processing: true,
                     serverSide: true,
-                    responsive: true,
+                    responsive: false,
                     "destroy": true,
                     "order": [[ 4, "desc" ]],
                     language: {
@@ -283,6 +285,7 @@ $(document).ready(function() {
                         {data: 'tarea', name: 'tarea'},
                         {data: 'descripcion', name: 'descripcion'}, 
                         {data: 'tipo', name: 'tipo'} ,
+                        {data: 'evidencia', name: 'evidencia'} ,
                         {data: 'modulo', name: 'modulo'} ,
                         {data: 'fecha_registro', name: 'fecha_registro'} ,
                         {data: 'fecha_entrega', name: 'fecha_entrega'} ,
@@ -479,19 +482,64 @@ $(document).ready(function() {
                         dataType: "json",
                         success: function (data) {
                             console.log(data);
-                            //actualizarTabla(id_grupo,id_asignatura);
-                            $('#modal_add_grupo_asignatura').modal('hide');
-                            swal({
-                                title:  data.title,
-                                text: data.message ,
-                                buttonsStyling: false,
-                                confirmButtonClass: "btn btn-success",
-                                type: data.type,
-                                });
+
+                            if(data.status == 'error')
+                            {
+                                validador(data.errors);                                
+                            
+                            } 
+                            else 
+                            {
+                                
+                                validador(data.errors);
+                            
+                                $('#modal_add_grupo_asignatura').modal('hide');
+                                swal({
+                                    title:  data.title,
+                                    text: data.message ,
+                                    buttonsStyling: false,
+                                    confirmButtonClass: "btn btn-success",
+                                    type: data.type,
+                                    });
+                            }
                         }
                     });
                 
             });
+
+
+            var validador = function(data)
+            {
+
+                $('#form-trabajo .form-group').removeClass('has-error');
+                var selector = '';
+                for (var error in data){
+                    if (typeof data[error] !== 'function') {
+                        switch(error)
+                        {
+
+                            case 'vc_tema':
+                            case 'vc_titulo':
+                            case 'tx_descripcion':
+                            case 'dt_fecha_entrega':
+                         
+                                selector = 'input';
+                            break;
+
+                            case 'i_modulo':
+                            case 'i_fk_id_tipo':
+                                selector = 'select';
+                            break;
+
+
+                            case 'cades':
+                                selector = 'radio';
+                            break;
+                        }
+                        $('#form-trabajo '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
+                    }
+                }
+            }
 
 });
 
