@@ -148,115 +148,115 @@
 
             
                     {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_observacion', 'method' => 'POST'  ]) }}
-                    <div class="row">
+                        <div class="row">
 
-                        <div class="col-md-12">
-                            <div class="form-group form-md-line-input has-success"> 
-                                 <label for="form_control_1">Fecha de la observación (*)</label>
-                                {!!Form::date('fecha', null,[
-                                    'class'=>'form-control',
-                                    'id'=>'fecha', 
-                                    'required'=>'true', 
-                                    'placeholder'=>'Seleccione la fecha'])!!}
-                                    <span class="help-block"></span> 
-                            </div>
-                        </div>
-                
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Observación</label>
-                                {!!Form::textarea('observacion',null,
-                                [
-                                    'class'=>'form-control',
-                                    'id'=>'observacion', 
-                                    'required'=>'true', 
-                                    'row'=>'2',
-                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',   
-                                ])!!}
-                            </div>
-                        </div>
-                
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Acciones Pedagógicas</label>
-                                {!!Form::textarea('acciones',null,
-                                [
-                                    'class'=>'form-control',
-                                    'id'=>'acciones', 
-                                    'required'=>'true', 
-                                    'row'=>'2',
-                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',         
-                                ])!!}
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Seguimiento</label>
-                                {!!Form::textarea('seguimiento',null,
-                                [
-                                    'class'=>'form-control',
-                                    'id'=>'seguimiento', 
-                                    'required'=>'true', 
-                                    'row'=>'2',
-                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
-                                ])!!}
-                            </div>
-                        </div>
-                
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Resultado Obtenido</label>
-                                {!!Form::textarea('obtenido',null,
-                                [
-                                    'class'=>'form-control',
-                                    'id'=>'obtenido', 
-                                    'required'=>'true', 
-                                    'row'=>'2',
-                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
-                                ])!!}
-                            </div>
-                        </div>
-                
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Descargos del Estudiante</label>
-                                {!!Form::textarea('descargos',null,
-                                [
-                                    'class'=>'form-control',
-                                    'id'=>'descargos', 
-                                    'row'=>'2',
-                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
-                                    'disabled' => 'disabled',
-                                ])!!}
-                            </div>
-                        </div>
-                
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Compromisos del Estudiante</label>
-                                {!!Form::textarea('compromisos',null,
-                                [
-                                    'class'=>'form-control',
-                                    'id'=>'compromisos', 
-                                    'row'=>'2',
-                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
-                                    'disabled' => 'disabled',
-                                ])!!}
-                            </div>
-                        </div>                
-                                <div class="form-body">
-                                    <input type="hidden" name="id_estudiante" id="id_estudiante" value="0">
-                                    <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
-                                    <input type="hidden" name="i_pk_id" id="i_pk_id" value="0">  
-                                </div>                                
-
-                                <div class="form-actions text-center">
-                                    {{ Form::submit('Crear Observacion', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                            <div class="col-md-12">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Fecha de la observación (*)</label>
+                                    {!!Form::date('fecha', null,[
+                                        'class'=>'form-control',
+                                        'id'=>'fecha', 
+                                        'required'=>'true', 
+                                        'placeholder'=>'Seleccione la fecha'])!!}
+                                        <span class="help-block"></span> 
                                 </div>
+                            </div>
+                    
+                            <div class="col-md-6">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Observación</label>
+                                    {!!Form::textarea('observacion',null,
+                                    [
+                                        'class'=>'form-control',
+                                        'id'=>'observacion', 
+                                        'required'=>'true', 
+                                        'row'=>'2',
+                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',   
+                                    ])!!}
+                                </div>
+                            </div>
+                    
+                            <div class="col-md-6">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Acciones Pedagógicas</label>
+                                    {!!Form::textarea('acciones',null,
+                                    [
+                                        'class'=>'form-control',
+                                        'id'=>'acciones', 
+                                        'required'=>'true', 
+                                        'row'=>'2',
+                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',         
+                                    ])!!}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Seguimiento</label>
+                                    {!!Form::textarea('seguimiento',null,
+                                    [
+                                        'class'=>'form-control',
+                                        'id'=>'seguimiento', 
+                                        'required'=>'true', 
+                                        'row'=>'2',
+                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                    ])!!}
+                                </div>
+                            </div>
+                    
+                            <div class="col-md-6">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Resultado Obtenido</label>
+                                    {!!Form::textarea('obtenido',null,
+                                    [
+                                        'class'=>'form-control',
+                                        'id'=>'obtenido', 
+                                        'required'=>'true', 
+                                        'row'=>'2',
+                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                    ])!!}
+                                </div>
+                            </div>
+                    
+                            <div class="col-md-6">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Descargos del Estudiante</label>
+                                    {!!Form::textarea('descargos',null,
+                                    [
+                                        'class'=>'form-control',
+                                        'id'=>'descargos', 
+                                        'row'=>'2',
+                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                        'disabled' => 'disabled',
+                                    ])!!}
+                                </div>
+                            </div>
+                    
+                            <div class="col-md-6">
+                                <div class="form-group form-md-line-input has-success"> 
+                                    <label for="form_control_1">Compromisos del Estudiante</label>
+                                    {!!Form::textarea('compromisos',null,
+                                    [
+                                        'class'=>'form-control',
+                                        'id'=>'compromisos', 
+                                        'row'=>'2',
+                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                        'disabled' => 'disabled',
+                                    ])!!}
+                                </div>
+                            </div>                
+                                    <div class="form-body">
+                                        <input type="hidden" name="id_estudiante" id="id_estudiante" value="0">
+                                        <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
+                                        <input type="hidden" name="i_pk_id" id="i_pk_id" value="0">  
+                                    </div>                                
 
-                        </div>
-                    </div>                              
+                                    <div class="form-actions text-center">
+                                        {{ Form::submit('Crear Observacion', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                                    </div>
+
+                            </div>
+                        </div>                              
                     {{ Form::close() }}
                                     
                 @endcomponent
@@ -348,8 +348,7 @@
                   var idEstud = $("#estudiante").val();
                     $('#tabla').show(1000);
                     $('#asignacion').show(1000);
-                    actualizarTabla(idGrupo, idEstud);    
-                
+                    actualizarTabla(idGrupo, idEstud);
     });
 
        function actualizarTabla(grupo, estuduante) {
@@ -466,6 +465,13 @@
                             });
                     }
                 });
+                $("#fecha").val(' ');
+                $("#observacion").val(' ');
+                $("#acciones").val(' ');
+                $("#seguimiento").val(' ');
+                $("#obtenido").val(' ');
+                $("#descargos").val(' ');
+                $("#compromisos").val(' ');
             });
 
             $('#tbl_gestor').delegate('a[data-target="#eliminar_observacion"]', 'click', function (e) {
