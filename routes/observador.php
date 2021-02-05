@@ -24,4 +24,14 @@ Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
         'as' => 'api_estudiantes'
     ]);
 
+    Route::get('/obtenerObservacion/{id}', [
+        'uses' => $controller.'ObservadorController@editar',
+        'as' => 'obtener_observacion'
+    ]);
+
+    Route::get('/eliminarObservacion/{id}', [
+        'uses' => $controller.'ObservadorController@eliminar',
+        'as' => 'eliminar_observacion'
+    ]);
+
 }); 

@@ -23,9 +23,7 @@ class AsistenciaController extends Controller
             $grupos->push(GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->first());
 
         }
-        //$date='2021-02-18';
-        //$date_act=date('l', strtotime($date));
-        //dd($date_act);
+
         $data = [
 
             'docente'=>$id_docente,
@@ -36,6 +34,7 @@ class AsistenciaController extends Controller
         return view("material.sections.asistencia.asistencia_clase",$data);
     }
 
+
     public function obtener_asignaturas_por_grupo($idGrupo, $idDocente){
     	$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$idDocente)->where('i_fk_id_grupo',$idGrupo)->where('deleted_at' , null)->get();
     	 $asignaturas = collect([]);
@@ -44,6 +43,7 @@ class AsistenciaController extends Controller
     	}
     	return response()->json($asignaturas);
     }
+
 
     public function obtener_tabla(Request $request) {
         	$docente=auth()->user()->id;
@@ -83,6 +83,8 @@ class AsistenciaController extends Controller
             })->rawColumns(['listado'])->make(true);
         
     }
+
+
      public function obtener_tabla_estudiantes(Request $request) {
      	   $estudiantes =collect([]);
 
@@ -95,14 +97,20 @@ class AsistenciaController extends Controller
         		
         		if($inasistencias === null){
         			$estudiante->inasistencia= 1;
+        			$estudiante->justificacion=1;
+        		    $estudiante->observacion=null;
+
         		}else{
         			$estudiante->inasistencia= 0;
+        			if($inasistencias->tx_observacion != null){
+        				$estudiante->justificacion=0;
+        				$estudiante->observacion=$inasistencias->tx_observacion;
+        			}
         		}
+
         		$estudiantes->push($estudiante);
         	
         	}
-
-
 
          return Datatables::of($estudiantes->sortBy('id'))
             ->addColumn('estudiante', function ($row) {
@@ -113,15 +121,22 @@ class AsistenciaController extends Controller
             	     if($row->inasistencia === 1){
             	     	$check ='
                           <label class="mt-checkbox"> 
-                           <input type="checkbox" id="check #'.$row->id.'" value="'.$row->id.'" name="check #'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'">
+                           <input type="checkbox" id="'.$row->id.'" value="'.$row->id.'" name="'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'">
                                 <span></span>
                            </label>    
                              
                         ';
             	     }else{
-            	     	$check ='
+            	     	/*$check ='
                           <label class="mt-checkbox"> 
-                           <input type="checkbox" checked="checked" id="check #'.$row->id.'" value="'.$row->id.'" name="check #'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'" disabled>
+                           <input type="checkbox" checked="checked" id="check #'.$row->id.'" value="on" name="check #'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'" disabled>
+                                <span></span>
+                           </label>    
+                             
+                        ';*/
+                        $check ='
+                          <label class="mt-checkbox"> 
+                           <input type="checkbox" checked="checked" id="'.$row->id.'" value="'.$row->id.'" name="'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'"disabled>
                                 <span></span>
                            </label>    
                              
@@ -132,9 +147,52 @@ class AsistenciaController extends Controller
                
                 return $check;
            
-            })->rawColumns(['check'])->make(true);
+            })->addColumn('justificacion', function ($row) {
+            	if($row->observacion === null){
+            		$justificacion ='
+   
+                	     <label class="mt-checkbox"> 
+                           <input type="checkbox" id="j.'.$row->id.'" value="j.'.$row->id.'" name="j.'.$row->id.'"   data-target="#check" data-rel="'.$row->i_pk_id.'" >
+                                <span></span>
+                           </label> 
+  
+                        ';
+
+            	}else{
+            		$justificacion ='
+   
+                	     <label class="mt-checkbox"> 
+                           <input type="checkbox" checked="checked"  id="j.'.$row->id.'" value="j.'.$row->id.'" name="j.'.$row->id.'"   data-target="#check" data-rel="'.$row->i_pk_id.'" >
+                                <span></span>
+                           </label> 
+  
+                        ';
+            	}
+                
+                 return $justificacion;
+
+            })->addColumn('observacion', function ($row) {
+            	if($row->observacion === null){
+            		 $observacion ='
+   
+                	     <textarea id="o'.$row->id.'" name="o'.$row->id.'" value="0"rows="2" cols="25"></textarea>  
+                        ';
+                 return $observacion;
+            	}else{
+            		 $observacion ='
+   
+                	     <textarea id="o'.$row->id.'" name="o'.$row->id.'" value="0"rows="2" cols="25">'.$row->observacion.'</textarea>  
+                        ';
+                 return $observacion;
+
+            	}
+               
+
+            })->rawColumns(['check' , 'justificacion' , 'observacion'])->make(true);
         
     }
+
+
     public function busqueda_por_dia($date , $docente , $grupo , $asignatura){
 
 
@@ -211,8 +269,10 @@ class AsistenciaController extends Controller
 
 
     public function asignar_inasistencia(Request $request){
-    	$now = new \DateTime();
         $estudiantes_id = explode(",", $request['id_estudiantes']);
+        $justificaciones_id=explode(",",$request['id_justificado']);
+        $observaciones=explode("," ,$request['id_observacion']);
+
         if($request['id_estudiantes'] === null){
             $mensajes = [
                 'message'=>'No se puede realizar la operacion',
@@ -221,16 +281,71 @@ class AsistenciaController extends Controller
                      ];
             return $mensajes;
         }else{
-        foreach ($estudiantes_id as $key => $id) {
-        	    $inasistencias= Asistencia::where('i_fk_id_grupo' ,$request['id_grupo'])->where('i_fk_id_asignatura' ,$request['id_asignatura'])->where('dt_fecha_inasistencia',$request['fecha_inasistencia'])->where('i_fk_id_docente', auth()->user()->id)->where('i_fk_id_estudiante',$id)->where('deleted_at' , null)->first();
+        	foreach ($estudiantes_id as $key => $id) {
 
+        		$bandera=false;
+        		$observacion =null;
+        		if($justificaciones_id != null){
+        			foreach ($justificaciones_id as $key => $justificacion) {
+        				if($justificacion === $id){
+        					$bandera = true;
+        				}
+        			}
+
+        		}
+
+        		if($bandera === true){
+        			if($observaciones != null){
+        				foreach ($observaciones as $key => $observacion_r) {
+        				$newobservacion=explode("." ,$observacion_r);
+        					if($newobservacion[1] === $id){
+        			
+        						$observacion =$newobservacion[0];
+        					}
+        				}
+        			}
+        			
+        			 $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
+        		 	  $request['fecha_inasistencia'] , $observacion , $id);
+        	
+         
+        		}else{
+
+        	   	 $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
+        		 $request['fecha_inasistencia'] , $observacion , $id);
+   			}
+
+
+
+
+
+
+        	}
+        		
+        	return $mensajes;
+
+
+        }
+        
+
+        
+    }
+
+
+    public function guardarInasistencia($grupo, $asignatura, $fecha , $observacion , $id){
+    	$now = new \DateTime();
+    	$inasistencias= Asistencia::where('i_fk_id_grupo' ,$grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('dt_fecha_inasistencia',$fecha)->where('i_fk_id_docente', auth()->user()->id)->where('i_fk_id_estudiante',$id)->where('deleted_at' , null)->first();
+    			if($observacion === ''){
+			        $observacion = null;
+			        }
                if($inasistencias === null){
                	     $inasistencia= new Asistencia;
-               		 $inasistencia->i_fk_id_grupo =intval($request['id_grupo']);
-                	 $inasistencia->i_fk_id_asignatura =intval($request['id_asignatura']);
+               		 $inasistencia->i_fk_id_grupo =intval($grupo);
+                	 $inasistencia->i_fk_id_asignatura =intval($asignatura);
                      $inasistencia->i_fk_id_estudiante =$id;
                      $inasistencia->i_fk_id_docente =auth()->user()->id;
-                     $inasistencia->dt_fecha_inasistencia =$request['fecha_inasistencia'];
+                     $inasistencia->dt_fecha_inasistencia =$fecha;
+                     $inasistencia->tx_observacion =$observacion;
                      $inasistencia->created_at =$now;
                      $inasistencia->updated_at =$now;
                      $inasistencia->save();
@@ -239,20 +354,29 @@ class AsistenciaController extends Controller
                 		'title'=>'Inasistencias registradas con Exito',
                 		'type'=>'success'
                      ];
+                    
+                     return $mensajes;
                }else{
-               	$mensajes = [
+
+               	         $inasistencias->i_fk_id_grupo =intval($grupo);
+                	     $inasistencias->i_fk_id_asignatura =intval($asignatura);
+                         $inasistencias->i_fk_id_estudiante =$id;
+                         $inasistencias->i_fk_id_docente =auth()->user()->id;
+                         $inasistencias->dt_fecha_inasistencia =$fecha;
+                         $inasistencias->tx_observacion =$observacion;
+                         $inasistencias->updated_at =$now;
+                         $inasistencias->save();
+ 						$mensajes = [
                 		'message'=>'Exito en la operacion',
-                		'title'=>'Algunas inasistencias no fueron registradas puesto que ya se existen',
-                		'type'=>'warning'
+                		'title'=>'Datos guardados con Exito',
+                		'type'=>'success'
                      ];
+                     
+                    return $mensajes;
 
                }
-           
 
-         }
-         
 
-            return $mensajes;
-        }
+
     }
 }

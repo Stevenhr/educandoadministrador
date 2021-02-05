@@ -28,54 +28,243 @@
 
 @endpush
 
-@section('page-title', 'Observador Digital')
+@section('page-title', 'Observador Estudiantil Digital')
 
 @section('content')
-<div class="col-xs-12">
-    <div class="portlet light " id="main" data-url="{{URL::to('/')}}">
-     <div class="portlet-title">
-        <div class="caption font-red-sunglo">
-            <span class="caption-subject bold uppercase">Observador de Estudiante</span>
-        </div>
-    </div>
-     <div class="portlet-body form"> 
+    <div class="col-md-12">
 
-        @if(isset($observacion))
-            {!!Form::model($observacion,['route'=>['save_observacion',$observacion->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-observacion'])!!} 
-        @else
-            {{ Form::open(['role' => 'form','id' => 'form-crear-observacion', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('create_observacion')]) }}
-        @endif              
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Filtro Observaciones', 'color' => 'purple'])
 
-           @include('material.sections.observador.form.formulario')
-        {{ Form::close() }}
 
-             
-        
-        <div class="tab-pane" id="portlet_tab2">
-            <div class="portlet light">
-                <div class="portlet-title">
-                    <div class="caption font-green">
-                        <i class="icon-settings font-green"></i>
-                        <span class="caption-subject bold uppercase"> Consulta de anotaciones al observador</span>
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                            <div class="form-body">
+
+                                    <div class="row">
+
+                                        <div class="col-md-6">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Grupo (*)</label>
+                                                {!!Form::select('grupo',$grupos,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'grupo', 
+                                                    'title'=>'Seleccione un grupo.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',    
+                                                ])!!}
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Estudiante (*)</label>
+                                                {!!Form::select('estudiante',[],null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'estudiante', 
+                                                    'title'=>'Seleccione un estudiante.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',    
+                                                ])!!}
+                                            </div>
+                                        </div>
+
+                                    <div class="row">
+                                        
+                                        <div class="col-md-12 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder">
+                                                {{ Form::submit('Buscar Observaciones', [
+                                                    'class' => 'btn btn-block green', 
+                                                    'id' => 'busqueda_reporte']) }}
+                                            </div>
+                                        </div>
+                                    </div>   
+
+                                     </div>
+                                </div>
+
+                            {{ Form::close() }}
+                        
+                    </form>
+                </div>
+            </div>
+
+                
+        @endcomponent
+
+        <div id="tabla">
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+
+                <div class="row">             
+                    <div class="col-xs-12 col-md-12 ">
+                        <table id="tbl_gestor" class="stripe row-border order-column compact" style="width:100%">
+                            <thead>
+                            <tr>
+                                <th class="text-center">Grupo</th>
+                                <th class="text-center">Estudiante</th>
+                                <th class="text-center">Fecha de Observación</th>
+                                <th class="text-center">Observación</th>
+                                <th class="text-center">Acciones Pedagógicas</th>
+                                <th class="text-center">Seguimiento</th>
+                                <th class="text-center">Resultado Obtenido</th>
+                                <th class="text-center">Descargos del Estudiante</th>
+                                <th class="text-center">Compromisos del Estudiante</th>
+                                <th class="text-center">Editar</th>
+                                <th class="text-center">Eliminar</th>
+                            </tr>
+                            </thead>
+                            <tbody >
+                        
+                            </tbody>
+                            <tfoot>
+                            <tr>
+                                <th class="text-center">Grupo</th>
+                                <th class="text-center">Estudiante</th>
+                                <th class="text-center">Fecha de Observación</th>
+                                <th class="text-center">Observación</th>
+                                <th class="text-center">Acciones Pedagógicas</th>
+                                <th class="text-center">Seguimiento</th>
+                                <th class="text-center">Resultado Obtenido</th>
+                                <th class="text-center">Descargos del Estudiante</th>
+                                <th class="text-center">Compromisos del Estudiante</th>
+                                <th class="text-center">Editar</th>
+                                <th class="text-center">Eliminar</th>
+                            </tr>
+                            </tfoot>
+                        </table>
                     </div>
                 </div>
-                <div class="portlet-body form"> 
-                 
-                 @include('material.sections.observador.form.tablaObservaciones')
-              
-                 
-                 <h6>Lo sentimos no existen registros que mostrar</h6>
-                 
-                      
-                </div>
-                
-            </div>
+                       
+            @endcomponent  
         </div>
-     </div>
 
-</div>
-</div>
 
+
+           <div id="asignacion">
+   
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Registro de Observaciones'])
+
+            
+                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_observacion', 'method' => 'POST'  ]) }}
+                    <div class="row">
+
+                        <div class="col-md-12">
+                            <div class="form-group form-md-line-input has-success"> 
+                                 <label for="form_control_1">Fecha de la observación (*)</label>
+                                {!!Form::date('fecha', null,[
+                                    'class'=>'form-control',
+                                    'id'=>'fecha', 
+                                    'required'=>'true', 
+                                    'placeholder'=>'Seleccione la fecha'])!!}
+                                    <span class="help-block"></span> 
+                            </div>
+                        </div>
+                
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Observación</label>
+                                {!!Form::textarea('observacion',null,
+                                [
+                                    'class'=>'form-control',
+                                    'id'=>'observacion', 
+                                    'required'=>'true', 
+                                    'row'=>'2',
+                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',   
+                                ])!!}
+                            </div>
+                        </div>
+                
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Acciones Pedagógicas</label>
+                                {!!Form::textarea('acciones',null,
+                                [
+                                    'class'=>'form-control',
+                                    'id'=>'acciones', 
+                                    'required'=>'true', 
+                                    'row'=>'2',
+                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',         
+                                ])!!}
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Seguimiento</label>
+                                {!!Form::textarea('seguimiento',null,
+                                [
+                                    'class'=>'form-control',
+                                    'id'=>'seguimiento', 
+                                    'required'=>'true', 
+                                    'row'=>'2',
+                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                ])!!}
+                            </div>
+                        </div>
+                
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Resultado Obtenido</label>
+                                {!!Form::textarea('obtenido',null,
+                                [
+                                    'class'=>'form-control',
+                                    'id'=>'obtenido', 
+                                    'required'=>'true', 
+                                    'row'=>'2',
+                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                ])!!}
+                            </div>
+                        </div>
+                
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Descargos del Estudiante</label>
+                                {!!Form::textarea('descargos',null,
+                                [
+                                    'class'=>'form-control',
+                                    'id'=>'descargos', 
+                                    'row'=>'2',
+                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                    'disabled' => 'disabled',
+                                ])!!}
+                            </div>
+                        </div>
+                
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Compromisos del Estudiante</label>
+                                {!!Form::textarea('compromisos',null,
+                                [
+                                    'class'=>'form-control',
+                                    'id'=>'compromisos', 
+                                    'row'=>'2',
+                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',
+                                    'disabled' => 'disabled',
+                                ])!!}
+                            </div>
+                        </div>                
+                                <div class="form-body">
+                                    <input type="hidden" name="id_estudiante" id="id_estudiante" value="0">
+                                    <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
+                                </div>                                
+
+                                <div class="form-actions text-center">
+                                    {{ Form::submit('Crear Observacion', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                                </div>
+
+                        </div>
+                    </div>                              
+                    {{ Form::close() }}
+                                    
+                @endcomponent
+
+           </div>
+   
+    </div>
+        
+    
 @endsection
 
 
@@ -113,16 +302,59 @@
 
 
 @push('functions')
+<script>
+    $(document).ready(function() {
+        @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
+        });
+    @endif  
+      $('#tabla').hide(500);
+     $('#asignacion').hide(500);
 
-<script> 
-var vURL = null;
-$(document).ready(function() {
 
-    actualizarTablaGestor();
+    $(document).on("change", "#grupo", function(event) {
 
-     function actualizarTablaGestor() {
+            var datos = {
+            'val_grupo' : $("#grupo").val(),
+            };
+            $.post(
+                '{{ route('api_estudiantes') }}',
+                datos,
+                function(data)
+                {  
+                    $options = '';
+                    $.each(data.usuarios, function(index, dato) {
+                        $options += '<option value="' + dato.id + '">' + dato.full_name + '</option>';
+                    });
+
+                    $("#estudiante").html($options);
+                    $(".selectpicker").selectpicker('refresh');  
+
+                }            
+            );        
+
+    });
+
+
+    $('#buscar').on('submit', function (e) {
+                e.preventDefault();
+                  var idGrupo = $("#grupo").val();
+                  var idEstud = $("#estudiante").val();
+                    $('#tabla').show(1000);
+                    $('#asignacion').show(1000);
+                    actualizarTabla(idGrupo, idEstud);    
                 
-            var usuario = $('#i_fk_id_user').val();
+    });
+
+       function actualizarTabla(grupo, estuduante) {
+          var idGrupo = grupo;
+          var idEstud = estuduante;   
+
                 $('#tbl_gestor').DataTable({
                     processing: true,
                     serverSide: true,
@@ -155,42 +387,94 @@ $(document).ready(function() {
                     "ajax": {
                         "url": '{{ route('obtener_tabla_observaciones') }}',
                         "type": 'POST',
-                        "data": {'i_fk_id_user': usuario}
+                        "data": {'idGrupo': idGrupo,'idEstud': idEstud }
                     },
                     columns: [
-                        {data: 'i_pk_id', name: 'i_pk_id'},
-                        {data: 'vc_concepto', name: 'vc_concepto'},
-                        {data: 'vc_parametro_detalle', name: 'vc_parametro_detalle'},
-                        {data: 'vc_parametro_detalle_grado', name: 'vc_parametro_detalle_grado'},
-                        {data: 'i_valor', name: 'i_valor'},
-                        {data: 'i_descuento', name: 'i_descuento'},
-                        {data: 'i_valor_descuento', name: 'i_valor_descuento'},
-                        {data: 'i_dias_descuento', name: 'i_dias_descuento'},
-                        {data: 'vc_parametro_detalle_2', name: 'vc_parametro_detalle_2'},
+                        {data: 'grupo', name: 'grupo'},
+                        {data: 'estudiante', name: 'estudiante'},
+                        {data: 'fecha', name: 'fecha'}, 
+                        {data: 'observacion', name: 'observacion'}, 
+                        {data: 'acciones', name: 'acciones'},
+                        {data: 'seguimiento', name: 'seguimiento'},
+                        {data: 'resultado', name: 'resultado'},
+                        {data: 'descargos', name: 'descargos'},
+                        {data: 'compromisos', name: 'compromisos'},
                         {data: 'editar', name: 'editar', orderable: false, searchable: false},
-                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
-                        {data: 'i_estado', name: 'i_estado'},
-                 
-                        
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false}
                     ],
                 });
             }
-     @if (session('message')) 
-        swal({
-            title: "{{ session('title') }}",
-            text: "{{ session('message') }}",
-            buttonsStyling: false,
-            confirmButtonClass: "btn btn-success",
-            type: "{{ session('type') }}",
-        });
-    @endif  
-     
-      $('#tbl_gestor').delegate('a[data-target="#eliminar_concepto"]', 'click', function (e) {
+
+            /*$('#grupo').change(function(e) {
+                 var idGrupo=$("#grupo").val();
+                 actualizarTabla(idGrupo);
+
+            });*/
+
+            $(document).on("change", "#grado", function(event) {
+
+                var datos = {
+                'val_vigencia' : $("#vigencia").val(),
+                'val_grado' : $("#grado").val(),
+                };
+                $.post(
+                    '{{ route('api_grupos') }}',
+                    datos,
+                    function(data)
+                    {  
+                        $options = '';
+                        $.each(data, function(index, dato) {
+                            $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                        });
+
+                        $("#grupo").html($options);
+                        $(".selectpicker").selectpicker('refresh');  
+
+                    }            
+                );        
+
+            });
+
+            
+             $('#id_form_observacion').on('submit', function (e) {
                 e.preventDefault();
-                let idEstado = $(this).data('gram');
-                console.log(idEstado);
+
+                var estudiante =$("#estudiante").val();
+                var grupo =$("#grupo").val();
+                $("#id_grupo").val(grupo);
+                $("#id_estudiante").val(estudiante);
+
+                var formData = new FormData(document.getElementById('id_form_observacion'));
+                $.ajax({
+                    url: '{{ route('create_observacion') }}',
+                    type: 'POST',
+                    data: formData,
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    dataType: "json",
+                    success: function (data) {
+
+                          actualizarTabla(grupo, estudiante);
+                          swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+                    }
+                });
+            });
+
+             $('#tbl_gestor').delegate('a[data-target="#eliminar_observacion"]', 'click', function (e) {
+                e.preventDefault();
+                let idObservador = $(this).data('gram');
+                let grupo = $(this).data('grupo');
+                let estudiante = $(this).data('estudiante');
+                
                 swal({
-                    title: "¿Seguro de eliminar este Concepto?",
+                    title: "¿Seguro de eliminar esta observación del estudiante?",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#E11414",
@@ -200,82 +484,27 @@ $(document).ready(function() {
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
-                            "{{ url('/financiero/eliminarGestionConceptos') }}"+'/' + idEstado
+                            "{{ url('observador/eliminarObservacion') }}"+'/' + idObservador
                         ).done(function (data) {
-                            //console.log(data.mensaje);
-                            if(data.mensaje === 'Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el'){
-                                actualizarTablaGestor();
-                             toastr.info(data.mensaje);
+                            console.log(data.message);
+                            
+                             //toastr.info(data.mensaje);
+                            swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
 
-                            }else{
-
-                                 var id =$("#i_pk_id").val(); 
-                                   if(id === '0'){
-                                     actualizarTablaGestor();
-                                     //toastr.info(data.mensaje);
-                                       swal({
-                                        title:  data.title,
-                                        text: data.message ,
-                                        buttonsStyling: false,
-                                        confirmButtonClass: "btn btn-success",
-                                        type: data.type,
-                                        });
-
-                                   }else{
-                                   actualizarTablaGestor();            
-                                    //toastr.info(data.mensaje);
-                                    swal({
-                                        title:  data.title,
-                                        text: data.message ,
-                                        buttonsStyling: false,
-                                        confirmButtonClass: "btn btn-success",
-                                        type: data.type,
-                                        });
-
-                                        function redireccion() {
-                                           location.href="{{ url('/financiero/gestion-de-conceptos')}}";
-                                        }
-
-                                    setInterval(redireccion, 2000);
-                                   }  
-                            }
-                           
-                          
-
+                            actualizarTabla(grupo, estudiante);
 
                         });
                     }
                 });
 
             });
-    
-            $(document).on("change", "#grupo", function(event) {
-
-                    var datos = {
-                    'val_grupo' : $("#grupo").val(),
-                    };
-                    $.post(
-                        '{{ route('api_estudiantes') }}',
-                        datos,
-                        function(data)
-                        {  
-                            $options = '';
-                            $.each(data.usuarios, function(index, dato) {
-                                $options += '<option value="' + dato.id + '">' + dato.full_name + '</option>';
-                            });
-
-                            $("#estudiante").html($options);
-                            $(".selectpicker").selectpicker('refresh');  
-
-                        }            
-                    );        
-
-            });
-                    
 
 });
-
 </script>
-
 @endpush
-
