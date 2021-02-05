@@ -469,15 +469,12 @@
 
              $('#tbl_gestor').delegate('a[data-target="#eliminar_observacion"]', 'click', function (e) {
                 e.preventDefault();
-                 let array = $(this).data('g');
-                 var arrayDeCadenas = array.split(',');
-                 var grado = arrayDeCadenas[0];
-                 var asignatura= arrayDeCadenas[1];
-
-
-
+                let idObservador = $(this).data('gram');
+                let grupo = $(this).data('grupo');
+                let estudiante = $(this).data('estudiante');
+                
                 swal({
-                    title: "¿Seguro de eliminar esta asignatura del grado?",
+                    title: "¿Seguro de eliminar esta observación del estudiante?",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#E11414",
@@ -487,7 +484,7 @@
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
-                            "{{ url('observador/eliminarObservacion') }}"+'/' + grado +'/'+ asignatura
+                            "{{ url('observador/eliminarObservacion') }}"+'/' + idObservador
                         ).done(function (data) {
                             console.log(data.message);
                             
@@ -500,7 +497,7 @@
                             type: data.type,
                             });
 
-                            actualizarTabla(grado);
+                            actualizarTabla(grupo, estudiante);
 
                         });
                     }

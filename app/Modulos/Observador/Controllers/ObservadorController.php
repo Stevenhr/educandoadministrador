@@ -86,6 +86,29 @@ class ObservadorController  extends Controller {
     public function crear(SaveModuloRequest $request){}
     public function show(){}
 
+    public function eliminar($id)
+    {
+        if ($this->observadorRepository->eliminar($id)) {
+            $mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Datos eliminados correctamente',
+                'type'=>'success'
+            ];
+
+            return $mensajes;
+            
+        } else {
+            $mensajes = [
+                'message'=>'Ocurrio un problema al eliminar los datos ',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+        return $mensajes;
+           
+        }
+    
+    }
+
     public function api_estudiantes(Request $request)
     {
         return  $this->gruposAcademicosRepository->obtenerEstudiantePorGrupo($request);

@@ -27,7 +27,10 @@ class ObservadorRepository implements ObservadorInterface
 
 	public function obtener($id, $relaciones = []){}
     
-	public function eliminar($id){}
+	public function eliminar($id){
+		$observador = Observador::find($id);
+		return $observador->delete();
+	}
 
 	public function obtenerTodo( $relaciones = []){}
 
@@ -107,7 +110,7 @@ class ObservadorRepository implements ObservadorInterface
             })
             ->addColumn('eliminar', function ($row) {
                 $acciones = '
-                <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_observacion" ></a>';
+                <a role="button" href="" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_observacion" ></a>';
                 return $acciones;
             })
 			->rawColumns(['editar','eliminar'])->make(true);
