@@ -295,14 +295,14 @@
 
 
 
-     $('#buscar').on('submit', function (e) {
+    $('#buscar').on('submit', function (e) {
                 e.preventDefault();
                   var idGrupo=$("#grupo").val();
                     $('#tabla').show(1000);
                     $('#asignacion').show(1000);
                     actualizarTabla(idGrupo);    
                 
-        });
+    });
 
        function actualizarTabla(grupo) {
           var idGrupo=grupo;   

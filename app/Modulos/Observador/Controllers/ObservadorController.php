@@ -14,6 +14,7 @@ use Validator;
 use App\Modulos\Observador\Interfaces\ObservadorInterface;
 use educando\usuario\Repository\UsuarioInterface;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
+use App\Modulos\Observador\Observador;
 
 
 class ObservadorController  extends Controller {
@@ -46,7 +47,6 @@ class ObservadorController  extends Controller {
         $data = [
             'docente'=>$id_docente,
             'grupos'=>$grupos,
-            'observacion'=> null,
         ]; 
 
         return view('material.sections.observador.index', $data);
@@ -54,8 +54,6 @@ class ObservadorController  extends Controller {
 
     public function store(Request $request){
         $messages = [
-		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
-		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
 		    'fecha.required'      => 'El campo :attribute se encuentra vacio.',
 		    'observacion.required'      => 'El campo :attribute se encuentra vacio.',
 		    'acciones.required'      => 'El campo :attribute se encuentra vacio.',
@@ -65,8 +63,6 @@ class ObservadorController  extends Controller {
 
 		$validator = Validator::make($request->all(),
 		[
-                'grupo' => 'required',
-                'estudiante' => 'required',
                 'fecha' => 'required',
                 'observacion' => 'required',
                 'acciones' => 'required',
@@ -78,28 +74,13 @@ class ObservadorController  extends Controller {
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
-        if ($this->observadorRepository->crear($request->all())) {
-            $mensajes = [
-                'message'=>'Datos creados correctamente.',
-                'title'=>'Éxito',
-                'type'=>'success'
-            ];
-
-            return redirect('/observador/anotaciones')->with($mensajes);
-        } else {
-            $mensajes = [
-                'message'=>'No se pudo completar tu solicitud.',
-                'title'=>'Lo sentimos',
-                'type'=>'error'
-            ];
-
-
-            return redirect('/observador/anotaciones')->with($mensajes)->withInput();
-        }
-        
+        return $this->observadorRepository->crear($request->all());
+               
     }
 
-    public function data(Request $request){}
+    public function data(Request $request){
+        return $this->observadorRepository->obtenerTablaObservaciones($request);
+    }
     public function editar($id){}
     public function actualizar(UpdateModuloRequest $request){}
     public function crear(SaveModuloRequest $request){}
