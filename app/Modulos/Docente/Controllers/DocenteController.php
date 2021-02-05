@@ -51,11 +51,14 @@ class DocenteController  extends Controller {
         $data = [];
     
         
-       
+        $mod = $this->parametrosRepository->obtenerParametro(Estado::MODULOS);
+        ksort($mod);
+        $tip = $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO);
+        ksort($tip);
         $data = [
             'grados'=>$grados,
-            'modulos'=>$this->parametrosRepository->obtenerParametro(Estado::MODULOS),
-            'tipo_trabajo'   =>   $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO),
+            'modulos'=> $mod,
+            'tipo_trabajo'   =>   $tip,
         ];
 
         return view('material.sections.docente.index',$data);

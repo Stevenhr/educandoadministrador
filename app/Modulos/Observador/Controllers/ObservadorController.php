@@ -74,7 +74,13 @@ class ObservadorController  extends Controller {
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
-        return $this->observadorRepository->crear($request->all());
+        
+        if($request['i_pk_id']==0){
+            return $this->observadorRepository->crear($request->all());
+        }else{
+            return $this->observadorRepository->actualizarObservacion($request->all());
+        }
+        
                
     }
 

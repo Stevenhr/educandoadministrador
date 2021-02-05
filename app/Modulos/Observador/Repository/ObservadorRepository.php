@@ -25,6 +25,12 @@ class ObservadorRepository implements ObservadorInterface
 
 	public function actualizar($request, $id){}
 
+	public function actualizarObservacion($data){
+		$id = $data['i_pk_id'];
+		$observacion = Observador::find($id);
+		return $this->procesar($observacion, $data);
+	}
+
 	public function obtener($id, $relaciones = []){}
     
 	public function eliminar($id){
@@ -104,8 +110,8 @@ class ObservadorRepository implements ObservadorInterface
 				return isset($row->vc_compromisos) ? $row->vc_compromisos : 'Sin Registrar';
 			})
 			->addColumn('editar', function ($row) {
-                $acciones = '
-                 <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/observador/obtenerObservacion/'.$row->i_pk_id) .'"></a>';
+                $acciones ='
+                <a role="button" href="" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id . '"data-fecha="' . $row->dt_fecha_observacion .  '"data-acciones="' . $row->vc_acciones . '"data-observacion="' . $row->vc_observacion . '"data-seguimiento="' . $row->vc_seguimiento . '"data-resultado="' . $row->vc_resultado . '"data-compromisos="' . $row->vc_compromisos . '"data-descargos="' . $row->vc_descargos . '" class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion" ></a>';
                 return $acciones;
             })
             ->addColumn('eliminar', function ($row) {
