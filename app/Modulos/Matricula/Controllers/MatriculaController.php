@@ -87,6 +87,7 @@ class MatriculaController  extends Controller {
 
 
         $id =Auth::id();
+        $datosMatricula = $this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula);
         $data = [
             'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
             'matricula'=>($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null,
@@ -101,6 +102,10 @@ class MatriculaController  extends Controller {
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
             'departamentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_DEPARTAMENTO),
+            'municipio_resi' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento_resi)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
+            'municipio_naci' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento_naci)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
+            'municipio_expul' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento_expul)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
+            'municipio_expedi' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
             'tipo_sangre'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_SANGRE),
             'tipo_institucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
             'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
