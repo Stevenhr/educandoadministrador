@@ -87,7 +87,7 @@ class DocenteController  extends Controller {
 
             })
             ->addColumn('evidencia', function ($row) {
-                return ( (isset($row->i_evidencia)) ?'Si':'No');
+                return ( ($row->i_evidencia==1) ?'<span class="label label-success"> Si </span>':'<span class="label label-info"> No </span>');
 
             })
             ->addColumn('modulo', function ($row) {
@@ -100,22 +100,32 @@ class DocenteController  extends Controller {
                 return $row->dt_fecha_entrega;
 
             })->addColumn('documento', function ($row)  {
-                $ihs=' <a role="button" id="div_formulario_inscripcion"  href="'. route('ver_archivo', [ 'archivo' => isset($row['tx_documento'])?$row['tx_documento']:'', 'disk' => 'trabajos' ]) .'" class="btn green btn-xs" target="_blank">
-                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                $ihs=' <a role="button" id="div_formulario_inscripcion"  href="'. route('ver_archivo', [ 'archivo' => isset($row['tx_documento'])?$row['tx_documento']:'', 'disk' => 'trabajos' ]) .'" class="btn red-pink btn-xs" target="_blank">
+                                <i class="fa fa-file-pdf-o"></i> 
                             </a>';
                 return $ihs;
 
             })->addColumn('soluciones', function ($row) use ($num_est) {
+                
+                if($row->i_evidencia==0)
+                return "";
+
                 $evide = count($row->notas);
 
                 return $evide." de ".$num_est;
 
             })->addColumn('menu', function ($row)  {
-                $ihs='<a role="button" href="" class="ver_tarea btn purple fa fa-eye"  data-id="'.$row->i_pk_id.'" title="ver evidencia"  data-target="#ver_registros" ></a>
+
+                if($row->i_evidencia==1)
+                $ihs='<a role="button" href="" class="ver_tarea btn green fa fa-eye"  data-id="'.$row->i_pk_id.'" title="ver evidencia"  data-target="#ver_registros" ></a>
                 <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
+                else
+                $ihs='<a role="button" href="" class="ver_tarea_sin_evidencia btn blue glyphicon glyphicon-check"  data-id="'.$row->i_pk_id.'" title="ver evidencia"  data-target="#ver_registros" ></a>
+                <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
+
                 return $ihs;
 
-            })->rawColumns(['menu','documento','descripcion'])->make(true);
+            })->rawColumns(['menu','documento','descripcion','evidencia'])->make(true);
 
     }
 
@@ -191,4 +201,70 @@ class DocenteController  extends Controller {
             $nota->save();
             return $nota;
     }
+
+
+    public function data_sin_evidencia(Request $request )
+    {
+        $trabajo =Trabajo::with('notas')->find($request->id_trabajo);
+        $grupo = GrupoAcademico::find($trabajo->i_fk_id_grupo);
+        $evidencias = $trabajo->notas;
+        $num_est = count($grupo->usuarios);
+        
+         return Datatables::of( $grupo->usuarios->sortBy('id'))
+            ->addColumn('id', function ($row) {
+                return $row->id;
+            })->addColumn('estudiante', function ($row) {
+                return $row->FullApellidos;
+            })->addColumn('observacion', function ($row)  {
+                    return 'N/A';
+            })->addColumn('fecha', function ($row) {
+                    return 'N/A';
+            })->addColumn('estado', function ($row)  {
+                return "";
+            })->addColumn('nota', function ($row) use ($request,$evidencias)  {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota_sin_evidencia" value="'.$evi->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label"> </span> ';
+                else
+                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota_sin_evidencia" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label"> </span> ';
+                    
+            })->addColumn('observacion_docente', function ($row) use ($request,$evidencias)  {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                
+                if($evi)
+                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  > '.$evi->tx_observacion_docente.'</textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
+                else
+                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id=""> </span> ';
+
+            })->addColumn('evidencia', function ($row)  {
+                    return 'N/A';
+
+            })->rawColumns(['evidencia','observacion','nota','observacion_docente'])->make(true);
+
+    }
+
+
+    public function guardar_nota_sin_evidencia(Request $request )
+    {
+            $nota = Nota::where('i_fk_id_trabajo', $request->trabajo)->where( 'i_fk_id_usu_estudiante', $request->estudiante)->first();
+
+            if($nota)
+            {
+                $nota->i_calificacion = $request->calificacion;
+            }else{
+                
+                $nota =  new Nota();
+                $nota->i_fk_id_trabajo = $request->trabajo;
+                $nota->i_fk_id_usu_estudiante = $request->estudiante;
+                $nota->i_calificacion = $request->calificacion;
+           
+            }
+            
+            $nota->save();
+            
+            return $nota;
+    }
+
+
 }

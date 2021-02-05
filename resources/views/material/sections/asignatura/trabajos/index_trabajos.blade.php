@@ -54,6 +54,10 @@
             
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green']) 
         <div class="row">
+            <div class="col-xs-12 col-md-12 ">
+            <a role="button"href="{{ Route('mis_asignaturas') }}"  class="volver btn green-seagreen glyphicon glyphicon-arrow-left"  title="volver"> Volver</a><br><br>
+           
+            </div>
             <div class="col-md-12 text-center ">
                 <h2><b>{{$asignatura->vc_nombre}}</b></h2>
                 <h4 class="font-grey-gallery"><b>GRUPO {{$grupo->vc_grupo}}</b></h4><br><br>

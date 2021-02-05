@@ -138,5 +138,10 @@ class ParametroRepository implements ParametroInterface{
 
         return response()->json($select, 200);
 
+	}
+	
+	static function obtenerParametro($parametro){
+        return ParametroDetalles::where('i_fk_id_parametro',$parametro) 
+                ->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
     }
 }

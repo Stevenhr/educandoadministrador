@@ -13,9 +13,19 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'data_evidencia'
     ]);
 
+    Route::post('/data-sin-evidencia-trabajo', [
+        'uses' => 'DocenteController@data_sin_evidencia',
+        'as' => 'data_sin_evidencia'
+    ]);
+
     Route::post('/guardar-nota', [
         'uses' => 'DocenteController@guardar_nota',
         'as' => 'guardar_nota'
+    ]);
+
+    Route::post('/guardar-nota-sin-evidencia', [
+        'uses' => 'DocenteController@guardar_nota_sin_evidencia',
+        'as' => 'guardar_nota_sin_evidencia'
     ]);
 
     Route::post('/guardar-observacion', [

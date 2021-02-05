@@ -429,6 +429,68 @@ $(document).ready(function() {
                 
             }
 
+            $(document).on('click','.ver_tarea_sin_evidencia',function(e){ 
+                e.preventDefault();
+                $('#contenido_evidencia_grupo_asignatura').html('<div class="loader">Loading...</div>');
+                var id_trabajo = $(this).data('id');
+                actualizarTablaSinEvidencia(id_trabajo);
+                $('#modal_informacion_grupo_asignatura').modal('hide');      
+                $('#modal_lista_evidencia').modal('show');         
+                
+            });
+
+            function actualizarTablaSinEvidencia(id_trabajo) {
+                
+                $('#tbl_evidencia_trabajo').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    "order": [[ 1, "ASC" ]],
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('data_sin_evidencia') }}',
+                        "type": 'POST',
+                        "data": {'id_trabajo':id_trabajo}
+                    },
+                    columns: [
+                        {data: 'id', name: 'id', orderable: false, searchable: false},
+                        {data: 'estudiante', name: 'estudiante'},
+                        {data: 'observacion', name: 'observacion'} ,
+                        {data: 'fecha', name: 'fecha'} ,
+                        {data: 'nota', name: 'nota'} ,
+                        {data: 'observacion_docente', name: 'observacion_docente'} ,
+                        {data: 'evidencia', name: 'evidencia'} 
+
+                    ],
+                });
+                $('#contenido_evidencia_grupo_asignatura').html('');
+                
+            }
+
          
             $(document).on('blur','.califica_nota',function(e){ 
                 var nota = $(this).data('nota');
@@ -446,6 +508,26 @@ $(document).ready(function() {
                         }
                     });
             });
+
+            $(document).on('blur','.califica_nota_sin_evidencia',function(e){ 
+                
+                var trabajo = $(this).data('trabajo');
+                var estudiante = $(this).data('estudiante');
+                var calificacion = $(this).val();
+                    $.ajax({
+                        url: '{{ route('guardar_nota_sin_evidencia') }}',
+                        type: 'POST',
+                        data: {'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante},
+                        dataType: "json",
+                        success: function (data) {
+                            document.getElementById(data.i_pk_id+"_label").style.display="block";
+                            setTimeout(function() {
+                                document.getElementById(data.i_pk_id+"_label").style.display="none";
+                            },2000);
+                        }
+                    });
+            });
+
 
             $(document).on('blur','.observacion_nota',function(e){ 
                 var observacion = $(this).val();
