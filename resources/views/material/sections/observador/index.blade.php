@@ -248,6 +248,7 @@
                                 <div class="form-body">
                                     <input type="hidden" name="id_estudiante" id="id_estudiante" value="0">
                                     <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
+                                    <input type="hidden" name="i_pk_id" id="i_pk_id" value="0">  
                                 </div>                                
 
                                 <div class="form-actions text-center">
@@ -467,7 +468,7 @@
                 });
             });
 
-             $('#tbl_gestor').delegate('a[data-target="#eliminar_observacion"]', 'click', function (e) {
+            $('#tbl_gestor').delegate('a[data-target="#eliminar_observacion"]', 'click', function (e) {
                 e.preventDefault();
                 let idObservador = $(this).data('gram');
                 let grupo = $(this).data('grupo');
@@ -503,6 +504,31 @@
                     }
                 });
 
+            });
+
+            $('#tbl_gestor').delegate('a[data-target="#editar_observacion"]', 'click', function (e) {
+
+               
+                $('#i_pk_id').val($(this).data('gram'));
+
+                $('#id_grupo').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('grupo')).trigger('change');
+
+                $('#id_estudiante').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('estudiante')).trigger('change');
+
+                $('#fecha').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('fecha')).trigger('change');
+
+                $('#observacion').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('observacion')).trigger('change');
+
+                $('#acciones').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('acciones')).trigger('change');
+
+                $('#seguimiento').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('seguimiento')).trigger('change');
+
+                $('#obtenido').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('resultado')).trigger('change');
+
+                $('#compromisos').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('compromisos')).trigger('change');
+
+                $('#descargos').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('descargos')).trigger('change');
+            
             });
 
 });
