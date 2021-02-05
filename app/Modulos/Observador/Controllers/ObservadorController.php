@@ -114,5 +114,47 @@ class ObservadorController  extends Controller {
         return  $this->gruposAcademicosRepository->obtenerEstudiantePorGrupo($request);
     }
 
+    public function index_estudiante(){
+
+        $id_estudiante=auth()->user()->id;
+        $estudiante=User::where('id',$id_estudiante)->first();
+       $observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_estudiante',$id_estudiante)->where('deleted_at' , null)->get();
+   
+       $data=[
+
+            'anotaciones' =>$observaciones,
+            'estudiante'=>$estudiante
+       ];
+    
+
+
+
+        return view('material.sections.observador.index_anotaciones_estudiante', $data);
+    }
+
+
+    public function update_estudiante(Request $request){
+
+        $observacion = Observador::find($request['i_pk_id']);
+        $observacion->vc_descargos=$request['descargos'];
+        $observacion->vc_compromisos=$request['compromisos'];
+        if($observacion->save()){
+                    $mensajes = [
+                        'message'=>'Exito en la operacion',
+                        'title'=>'Datos guardados con Exito',
+                        'type'=>'success'
+                     ];
+        } else{
+                    $mensajes = [
+                        'message'=>'Lo sentimos no se pudo completar la operacion',
+                        'title'=>'Ocurrio un error',
+                        'type'=>'error'
+                     ];
+        }
+
+                     
+        return $mensajes;
+    }
+
    
 }

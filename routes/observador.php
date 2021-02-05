@@ -34,4 +34,14 @@ Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
         'as' => 'eliminar_observacion'
     ]);
 
+    Route::get('/anotaciones-estudiantes', [
+        'uses' => $controller.'ObservadorController@index_estudiante',
+        'as' => 'anotaciones_estudiantes'
+    ]);
+
+    Route::post('/update_estudiante', [
+        'uses' => $controller.'ObservadorController@update_estudiante',
+        'as' => 'edit_observacion_estudiante'
+    ]);
+
 }); 
