@@ -142,6 +142,6 @@ class ParametroRepository implements ParametroInterface{
 	
 	static function obtenerParametro($parametro){
         return ParametroDetalles::where('i_fk_id_parametro',$parametro) 
-                ->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
+                ->where('i_estado',1)->orderBy('i_pk_id', 'DESC')->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
     }
 }
