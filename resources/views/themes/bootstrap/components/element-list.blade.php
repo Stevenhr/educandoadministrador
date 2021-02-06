@@ -80,7 +80,7 @@
                                                         <div class="task-footer bg-grey">
                                                             <div class="row">
                                                                 <div class="col-xs-12">
-                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo]) }}"  target="_blank">
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id ]) }}"  target="_blank">
                                                                         <i class="glyphicon glyphicon-list-alt"> </i> Notas
                                                                     </a>
                                                                 </div>

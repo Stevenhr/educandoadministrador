@@ -15,7 +15,7 @@ use App\Modulos\Matricula\Repository\MatriculaInterface;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Matricula\Matricula;
-use educando\usuario\ParametroDetalles;
+use App\Modulos\Parametrizable\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use PDF;
@@ -365,7 +365,30 @@ class AsignaturaController extends Controller
 
             public function asignatura_nota(Request $request)
             {
-                dd($request->all());
+                
+                $id =Auth::id();
+                $id_grupo = $request->id_grupo;
+                $id_grado = $request->id_grado;
+                $grado = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id, $id_grupo ) {
+                    $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
+                },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->find($id_grado);
+                
+                    
+                
+                $filtered_collection =[];
+                $filtered_collection = $grado->grupo->unique()->filter(function($item)
+                                    {
+                                        if(count($item->docentes)>0)
+                                        {
+                                            return $item;
+                                        }
+                                    });
+                 
+                $data = [
+                    'grupo'=>$filtered_collection->first(),
+                ];
+                
+                return view("material.sections.asignatura.notas.index_notas", $data );
             }
 
 }
