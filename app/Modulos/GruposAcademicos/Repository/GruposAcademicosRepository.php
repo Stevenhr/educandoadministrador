@@ -20,12 +20,32 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
         
     }
 	public function actualizar($request, $id){
-
         $modulo = GrupoAcademico::with('usuarios')->find($request['i_pk_id']);
 		return $this->procesar($modulo, $request);
     }
-	public function obtener($id, $relaciones = []){}
-	public function eliminar($id){}
+    public function obtener($id, $relaciones = []){}
+    
+	public function eliminar($id){
+
+        $modulo = GrupoAcademico::with('usuarios')->find($id);
+        if($modulo->usuarios->count() == 0){
+            $modulo->delete();
+            $mensajes = [
+                'message'=>'¡Bien hecho!',
+                'title'=>'Se ha eliminado el grupo correctamente',
+                'type'=>'error'
+            ];
+            return $mensajes;
+        }else{
+            $mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'El grupo ya tiene asignados estudiantes',
+                'type'=>'error'
+            ];
+            return $mensajes;
+        }
+    }
+
 	public function obtenerTodo($relaciones = []){
 
 		$gruposAcademicos = GrupoAcademico::with($relaciones)
@@ -39,16 +59,15 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
     public function procesar($modulo, $request){
 
-        if($modulo->usuarios == NULL && $request['i_estado']==2){
-            $modulo->delete();
-            return $modulo;
-        }
-    
 		$modulo->vc_grupo = $request['vc_grupo'];
         $modulo->vc_descripcion = $request['vc_descripcion'];
 		$modulo->i_fk_grado = $request['i_fk_grado'];
-		$modulo->vc_year = $request['vc_year'];
-		$modulo->i_estado = $request['i_estado'];
+        $modulo->vc_year = $request['vc_year'];
+        if($request['i_estado'] == 2 || $request['i_estado'] == 0){
+            $modulo->i_estado = 1;
+        }else{
+            $modulo->i_estado = $request['i_estado'];
+        }
         $modulo->i_fk_id_user_director = $request['i_fk_id_user'];
         $modulo->i_fk_sede = $request['i_fk_sede'];
         $modulo->i_fk_jornada = $request['i_fk_jornada'];
@@ -71,7 +90,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             $table=[];
 			foreach ($gruposAcademicos as $key => $grupoAcademico) {
                 
-                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idsede="'.$grupoAcademico->i_fk_sede.'" data-idjornada="'.$grupoAcademico->i_fk_jornada. '"data-idyear="'.$grupoAcademico->vc_year.'" data-iduser="'.$grupoAcademico->i_fk_id_user.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                $actions = '<a href="javascript:;" data-id="'.$grupoAcademico->i_pk_id.'" data-vcgrupo="'.$grupoAcademico->vc_grupo.'" data-estado="'.$grupoAcademico->i_estado.'"  data-vcdescripcion="'.$grupoAcademico->vc_descripcion.'" data-idgrado="'.$grupoAcademico->i_fk_grado.'" data-idsede="'.$grupoAcademico->i_fk_sede.'" data-idjornada="'.$grupoAcademico->i_fk_jornada. '"data-idyear="'.$grupoAcademico->vc_year.'" data-iduser="'.$grupoAcademico->i_fk_id_user_director.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
                 
                 $table[] = [
                     'i_pk_id' => $grupoAcademico->i_pk_id,
