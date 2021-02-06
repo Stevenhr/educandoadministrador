@@ -91,6 +91,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'guardar_trabajo_solucion'
     ]);
 
+    Route::get('/asignatura_nota', [
+        'uses' => $controller.'AsignaturaController@asignatura_nota',
+        'as' => 'asignatura_nota'
+    ]);
+
 
 
 }); 

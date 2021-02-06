@@ -42,11 +42,14 @@ class DocenteController  extends Controller {
     {
 
           $id =Auth::id();
-          $grados = ParametroDetalles::with(['grupo.docentes' => function($query) use ($id) {
+          $grados = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id) {
             $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
-          },'grupo.asignaturas'])->whereHas('grupo')->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
+          },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
 
-        
+          /*$grados = ParametroDetalles::with(['grupo' => function($query) use ($id) {
+            $query->Has('docentes');
+          },'grupo.asignaturas'])->Has('grupo')->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();*/
+
         //$docente = User::with('grupos.grado')->find($id);
         $data = [];
     
@@ -60,7 +63,7 @@ class DocenteController  extends Controller {
             'modulos'=> $mod,
             'tipo_trabajo'   =>   $tip,
         ];
-
+        
         return view('material.sections.docente.index',$data);
     }
 
@@ -103,6 +106,8 @@ class DocenteController  extends Controller {
                 return $row->dt_fecha_entrega;
 
             })->addColumn('documento', function ($row)  {
+                $ihs='';
+                if(isset($row['tx_documento']))
                 $ihs=' <a role="button" id="div_formulario_inscripcion"  href="'. route('ver_archivo', [ 'archivo' => isset($row['tx_documento'])?$row['tx_documento']:'', 'disk' => 'trabajos' ]) .'" class="btn red-pink btn-xs" target="_blank">
                                 <i class="fa fa-file-pdf-o"></i> 
                             </a>';

@@ -362,4 +362,10 @@ class AsignaturaController extends Controller
                 return $data ;
             }
 
+
+            public function asignatura_nota(Request $request)
+            {
+                dd($request->all());
+            }
+
 }
