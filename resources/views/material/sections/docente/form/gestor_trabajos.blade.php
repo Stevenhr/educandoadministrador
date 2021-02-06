@@ -31,7 +31,9 @@
                             {!!Form::select('i_modulo',$modulos,null,[
                                 'class'=>'selectpicker form-control',
                                 'data-live-search'=>'true',
-                                'id'=>'i_modulo',                                
+                                'id'=>'i_modulo',            
+                                'data-size'=>"5",
+                                'data-actions-box'=>'true',                    
                                 'required'=>'true',
                                 'placeholder'=>'Seleccione el módulo'])!!}
                         </div>
@@ -72,6 +74,8 @@
                                 'data-live-search'=>'true',
                                 'id'=>'i_fk_id_tipo',                                
                                 'required'=>'true',
+                                'data-size'=>"5",
+                                'data-actions-box'=>'true',
                                 'placeholder'=>'Seleccione el tipo'])!!}
                         </div>
                     </div>
