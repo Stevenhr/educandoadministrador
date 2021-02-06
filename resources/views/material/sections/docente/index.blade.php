@@ -520,9 +520,9 @@ $(document).ready(function() {
                         data: {'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante},
                         dataType: "json",
                         success: function (data) {
-                            document.getElementById(data.i_pk_id+"_label").style.display="block";
+                            document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="block";
                             setTimeout(function() {
-                                document.getElementById(data.i_pk_id+"_label").style.display="none";
+                                document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="none";
                             },2000);
                         }
                     });
