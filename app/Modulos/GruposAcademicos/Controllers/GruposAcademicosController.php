@@ -87,6 +87,11 @@ class GruposAcademicosController extends Controller
 
     public function crearGrupoAcademico(Request $request)
     {
+        
+        if ($request['i_estado'] == 2){
+            return $this->gruposAcademicosRepository->eliminar($request['i_pk_id']);
+        }
+
         if($request['i_pk_id']==0){
             if ($this->gruposAcademicosRepository->crear($request->all()))
             {
