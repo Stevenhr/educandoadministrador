@@ -148,7 +148,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                 :'estudiante sin nombre ';
             })
             ->addColumn('tipo_documento', function ($row) {
-                return $row->tipoDocumento->vc_parametro_detalle;
+                return isset($row->tipoDocumento) ?$row->tipoDocumento->vc_parametro_detalle :'sin tipo de documento';
             })
             ->addColumn('codigo_matricula', function ($row) {
                 return $row->vc_codigo_matricula;

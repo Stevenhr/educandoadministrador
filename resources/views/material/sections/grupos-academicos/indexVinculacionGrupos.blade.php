@@ -259,18 +259,19 @@
             }
 
 
-        $('input[type=checkbox]').on('change', function() {
+        /*$('input[type=checkbox]').on('change', function() {
             if ($(this).is(':checked') ) {
 
             } else {
 
             }
             valor_checkbox();
-            });
+            });*/
 
 
             $('#id_form_grupos').on('submit', function (e) {
                 e.preventDefault();
+                valor_checkbox();
                 var formData = new FormData(document.getElementById('id_form_grupos'));
                 $.ajax({
                     url: '{{ route('asignar_grupo') }}',
