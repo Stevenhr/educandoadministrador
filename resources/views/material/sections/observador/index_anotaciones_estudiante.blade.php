@@ -169,13 +169,15 @@
                             </div>
                         </div>                
                                 <div class="form-body">
-
                                     <input type="hidden" id="i_pk_id" name="i_pk_id" value={{$anotacion->i_pk_id}}>
-
                                 </div>                                
 
-                                <div class="form-actions text-center">
-                                    {{ Form::submit('Guardar Cambios', ['class' => 'btn green', 'id' =>$anotacion->i_pk_id.'boton' ]) }}
+                                <div class="row">
+                                    <div class="col-md-12 form-group form-md-line-input has-success">
+                                        <div class="form-actions noborder text-center">
+                                            {{ Form::submit('Guardar Cambios', ['class' => 'btn green', 'id' =>$anotacion->i_pk_id.'boton' ]) }}
+                                        </div>
+                                    </div>
                                 </div>
 
                         </div>
