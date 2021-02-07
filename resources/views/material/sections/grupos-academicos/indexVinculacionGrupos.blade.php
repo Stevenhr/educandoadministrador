@@ -242,7 +242,12 @@
             });
         @endif
 
-        $('#TablaTipoActividad').DataTable();
+        $('#TablaTipoActividad').DataTable({
+            "lengthMenu": [[-1, 10, 15], ["All", 10, 15 ]]
+
+
+        });
+
 
         valor_checkbox();
 

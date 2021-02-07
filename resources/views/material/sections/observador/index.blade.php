@@ -82,8 +82,8 @@
                                         </div>
                                     </div>   
 
-                                     </div>
-                                </div>
+                                    </div>
+                            </div>
 
                             {{ Form::close() }}
                         
@@ -142,15 +142,13 @@
 
 
 
-           <div id="asignacion">
+        <div id="asignacion">
    
-                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Registro de Observaciones'])
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Registro de Observaciones'])
 
-            
-                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_observacion', 'method' => 'POST'  ]) }}
-                        <div class="row">
-
-                            <div class="col-md-12">
+                {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_observacion', 'method' => 'POST'  ]) }}
+                    <div class="row">
+                            <div class="col-md-3">
                                 <div class="form-group form-md-line-input has-success"> 
                                     <label for="form_control_1">Fecha de la observación (*)</label>
                                     {!!Form::date('fecha', null,[
@@ -161,7 +159,7 @@
                                         <span class="help-block"></span> 
                                 </div>
                             </div>
-                    
+                            <div class="col-md-12"></div>
                             <div class="col-md-6">
                                 <div class="form-group form-md-line-input has-success"> 
                                     <label for="form_control_1">Observación</label>
@@ -250,20 +248,19 @@
                                         <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
                                         <input type="hidden" name="i_pk_id" id="i_pk_id" value="0">  
                                     </div>                                
-
-                                    <div class="form-actions text-center">
-                                        {{ Form::submit('Crear Observacion', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                                    <div class="row">
+                                        <div class="col-md-12 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder text-center">
+                                                {{ Form::submit('Crear Observacion', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                                            </div>
+                                        </div>
                                     </div>
-
-                            </div>
-                        </div>                              
-                    {{ Form::close() }}
+                    </div>
+                {{ Form::close() }}
                                     
-                @endcomponent
-
-           </div>
+            @endcomponent
    
-    </div>
+        </div>
         
     
 @endsection
