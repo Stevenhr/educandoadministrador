@@ -42,7 +42,7 @@ class NotaRepository implements NotaInterface
 	}
     
 	public function eliminar($id){
-		$nota = Horario::find($id);
+		$nota = Nota::find($id);
 		return $nota->delete();
 	}
 
@@ -100,7 +100,12 @@ class NotaRepository implements NotaInterface
     
     public function generateRandomString($length = 10, $id) { 
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
-    } 
+	} 
 
-
+	public function get_nota($idtrabajo, $idEstudiante){
+		$nota = Nota::where('i_fk_id_trabajo',$idtrabajo)->where('i_fk_id_usu_estudiante',$idEstudiante)->first();
+		return $nota;
+	}
+	
+	
 }

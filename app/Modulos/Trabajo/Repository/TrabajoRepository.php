@@ -129,5 +129,12 @@ class TrabajoRepository implements TrabajoInterface
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 
 
+    public function obtenerPorGrupoAsignatura( $grupo, $asignatura, $relaciones = []){
+		$trabajo = Trabajo::with($relaciones)->where('i_fk_id_grupo',$grupo)->where('i_fk_id_asignatura',$asignatura)->get();
+		return $trabajo;
+	}
+
+
+
 
 }

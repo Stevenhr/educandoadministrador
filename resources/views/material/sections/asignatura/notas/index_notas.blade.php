@@ -40,9 +40,14 @@
                 {{--@ include('material.partials.theme-panel')--}}
                 {{-- END THEME PANEL --}}
                 {{-- BEGIN PAGE TITLE & DESCRIPTION --}}
-                <h1 class="page-title"> 3A
-                    <small>MIS CALIFICACIONES</small>
-                </h1>
+                <div class="col-xs-6 col-md-6 ">
+                    <h1 class="page-title"> GRUPO {{$grupo->vc_grupo}}
+                        <small>MIS CALIFICACIONES</small>
+                    </h1>
+                </div>
+                <div class="col-xs-6 col-md-6 float-right">
+                    <a role="button" href="window.close()"  class="volver btn red-sunglo glyphicon glyphicon-close "  onClick="self.close();" onKeyPress="self.close();" style = "float:right" title="volver"> Cerrar</a><br><br>
+                </div>
                 {{-- END PAGE TITLE & DESCRIPTION --}}
                 {{-- BEGIN BREADCRUMB --}}
               

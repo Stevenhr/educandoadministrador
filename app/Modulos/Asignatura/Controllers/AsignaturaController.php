@@ -391,4 +391,71 @@ class AsignaturaController extends Controller
                 return view("material.sections.asignatura.notas.index_notas", $data );
             }
 
+
+            public function mostrar_notas_asignatura(Request $request){
+                
+                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
+
+                $titulos = [];
+                $titulos [] = [
+                    "title"=> 'Estudiante', 
+                    "targets"=> 0
+                ];
+                if($trabajos){
+
+                    foreach ($trabajos as $key => $trabajo) {
+                        # code...
+                        $titulos [] = [
+                            "title"=> ''.$trabajo->i_pk_id, 
+                            "targets"=> $key+1
+                        ];
+                    }
+                    
+                }
+
+                $columnas = [];
+                foreach ($titulos as $key => $titulo) {
+                    # code...
+                        $columnas  [] = [
+                            "data" => "".$titulo['title'],
+                        ];
+                        
+                }
+
+
+                $grupo = GrupoAcademico::find($request->grupo);
+                $estdiantes = [];
+               
+                foreach ($grupo->usuarios->sortBy('id') as $key => $estudiante) {
+                    # code...
+                    
+                    
+                    foreach ($titulos as $key => $titulo) {
+                        # code...
+                        
+                        if($key>0){
+                            $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
+                            $estdian[''.$titulo['title']]= ($nota)?$nota->i_calificacion:'';
+                        }
+                        else{
+                            $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
+                        }
+                            
+                    }
+
+                    $estdiantes [] =$estdian;
+                }
+               
+                $data = [
+                    'titulos'=> $titulos,
+                    'datos'=> $estdiantes,
+                    'columnas'=> $columnas,
+
+                ];
+              
+
+                return response()->json($data) ;
+            }
+
+
 }
