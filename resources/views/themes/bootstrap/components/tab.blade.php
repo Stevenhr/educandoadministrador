@@ -18,9 +18,23 @@
             <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
                
-                <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tablaNotas{{$asignatura->i_pk_id}}'>
+                <table class="cell-border stripe"  width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
+
+                <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
+                
+                <ul>
+                @if($asignatura)
+                @foreach($asignatura->trabajos as $trabajoaAsig)
+                    <li> <b>{{$trabajoaAsig->i_pk_id}}</b> {{$trabajoaAsig->vc_tarea}} : {{$trabajoaAsig->tx_observacion}}</li>
+                @endforeach
+                @endif
+                </ul>
+              
+
             </div>
+
+            
         @endforeach
     </div>
 </div>
