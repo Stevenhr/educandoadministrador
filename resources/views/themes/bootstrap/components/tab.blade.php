@@ -16,12 +16,8 @@
             </div>
         @foreach($grupo->asignaturas as $asignatura)
             <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
-                <p>  {{$asignatura->vc_nombre}} </p>
-                <p> Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat. Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie
-                    consequat. Ut wisi enim ad minim veniam, quis nostrud exerci tation. </p>
-                <p>
-                    <a class="btn green" href="ui_tabs_accordions_navs.html#tab_1_1_2" target="_blank"> Activate this tab via URL </a>
-                </p>
+                <br><h3 class="uppercase"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
+               
                 <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
             </div>
