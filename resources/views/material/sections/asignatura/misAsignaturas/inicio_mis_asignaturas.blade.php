@@ -94,15 +94,7 @@
                             </div>
                         @endforeach 
 
-                        <div class="row">
-                        <div class="col-md-12">
-                            <div align="center">
-                                @if($elementos > 3)
-                                    {{ $asignaturas->links() }}
-                                @endif
-                            </div>
-                        </div>
-                        </div>
+                      
                     
                     </div> 
                     @endcomponent 

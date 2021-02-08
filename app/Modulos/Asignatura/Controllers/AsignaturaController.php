@@ -280,23 +280,23 @@ class AsignaturaController extends Controller
                        
                         $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first();
                         if($asignaturagrupo->asignatura != null){
-                             $asignaturagrupo->trabajos =DB::table('tbl_trabajos')->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('i_fk_id_asignatura' , $asignaturagrupo->asignatura->i_pk_id)->where('i_estado' , 1)->get();
-                         $asignaturagrupo->trabajos_pendientes=$asignaturagrupo->trabajos->count();
+                            
+                             $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_evidencia' , 1)->where('i_estado' , 1);
+                             $contNotas=0;
+                             foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
+                                 # code...
+                                 if(count($trabajo->notas)>0)
+                                 $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
+                             }
+                             
+                             $asignaturagrupo->trabajos_pendientes=$asignaturagrupo->trabajos->count()-$contNotas;
                         }
                     
                         
 
                  }
                  //$asignaturadocentegrupo->elementos=$asignaturadocentegrupo->count();
-                 $elementos=$asignaturadocentegrupo->count();
-                   if( $asignaturadocentegrupo->count() > 3){
-                        $elementos_paginas =3;
-                         $asignaturadocentegrupo = $this->paginateCollection($asignaturadocentegrupo ,$elementos_paginas);  
-                        }
-
-                   if($asignaturadocentegrupo->count() === 0){
-                    $asignaturadocentegrupo = null;
-                   } 
+             
 
             }
             
@@ -306,7 +306,6 @@ class AsignaturaController extends Controller
                 'estudiante'=>$estudiante,
                 'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
                 'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
-                'elementos'=>$elementos
 
             ];
            
