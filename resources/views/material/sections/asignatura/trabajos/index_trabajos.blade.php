@@ -182,6 +182,7 @@
                                                                                     $label = "" ;
                                                                                 @endphp 
                                                                             @endif
+
                                                                     
                                                                     <div class="col-md-12">
                                                                         <h5 class="uppercase bold ">
@@ -189,6 +190,8 @@
                                                                         </h5>
                                                                     </div>
                                                                     {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
+                                                                        
+                                                                        @if(empty($trabajo->notas->first()->i_calificacion))
                                                                         <div class="col-md-12">
                             
                                                                                 <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -215,7 +218,7 @@
                                                                         <div class="col-md-3">
                                                                             {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
                                                                         </div>
-
+                                                                        @endif
                                                                         <div class="col-md-3">
                                                                 
 
