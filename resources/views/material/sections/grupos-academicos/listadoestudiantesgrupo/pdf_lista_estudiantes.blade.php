@@ -252,6 +252,7 @@ use App\Modulos\Configuracion\Configuracion;
             <tr class="bordered">
                 <th style="background:#bae9ff">N</th>
                 <th style="background:#bae9ff">Nombre</th>
+                <th style="background:#bae9ff">Usuario Plataforma</th>
 
             </tr>                            
         </thead>
@@ -263,7 +264,7 @@ use App\Modulos\Configuracion\Configuracion;
                 .$d->estudiante->vc_segundo_nombre.' '.
                 $d->estudiante->vc_primer_apellido
                 .' '.$d->estudiante->vc_segundo_apellido }}</td>
-
+                <td>{{$d->estudiante->email}}</td>
             </tr>
             @endforeach
         </tbody>
