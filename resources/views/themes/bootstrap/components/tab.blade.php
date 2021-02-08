@@ -5,7 +5,7 @@
         </li>
         @foreach($grupo->asignaturas as $key => $asignatura)
         <li>
-            <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+            <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
         </li>
         @endforeach
     </ul>
@@ -16,7 +16,7 @@
             </div>
         @foreach($grupo->asignaturas as $asignatura)
             <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
-                <br><h3 class="uppercase"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
+                <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
                
                 <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
