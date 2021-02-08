@@ -275,24 +275,28 @@ class AsignaturaController extends Controller
             if($grupousuarios != null){
                  $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first();
                  $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('deleted_at' , null)->get();
+                 
                  foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
                         $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first();
                        
                         $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first();
+
                         if($asignaturagrupo->asignatura != null){
                             
-                             $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_evidencia' , 1)->where('i_estado' , 1);
+                             $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1);
                              $contNotas=0;
+                             $idPendeintes = '0';
                              foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
                                  # code...
                                  if(count($trabajo->notas)>0)
                                  $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
+                                 else
+                                 $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
                              }
                              
                              $asignaturagrupo->trabajos_pendientes=$asignaturagrupo->trabajos->count()-$contNotas;
+                             $asignaturagrupo->trabajos_pendientes_id =$idPendeintes;
                         }
-                    
-                        
 
                  }
                  //$asignaturadocentegrupo->elementos=$asignaturadocentegrupo->count();
@@ -306,8 +310,9 @@ class AsignaturaController extends Controller
                 'estudiante'=>$estudiante,
                 'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
                 'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
-
             ];
+
+            //dd($data);
            
             return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
         }
@@ -337,13 +342,17 @@ class AsignaturaController extends Controller
             public function trabajos_estudiante(Request $request){
     
                 $id_usuario=Auth::id();
+
+                $separada = explode(',', $request->idPendientes);
                 
                 $data =[
                     'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo,$request->asignatura,$id_usuario)->groupBy('i_fk_id_modulo'),
+                    'pendientes'=> $this->trabajoRepository->obtenerVarios($separada),
                     'grupo' => GrupoAcademico::find($request->grupo),
                     'asignatura' => Asignatura::find($request->asignatura),
 
                 ];
+               // dd($data);
                
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );
             }

@@ -55,6 +55,16 @@ class TrabajoRepository implements TrabajoInterface
 
 		return $modulo;
     }
+
+    public function obtenerVarios($ids, $relaciones = [])
+	{
+        $modulo = Trabajo::whereIn('i_pk_id',$ids)->get();
+
+		if (count($relaciones))
+            $modulo->load($relaciones);
+
+		return $modulo;
+    }
     
   
 
@@ -118,6 +128,7 @@ class TrabajoRepository implements TrabajoInterface
 
     public function misTrabajos($idGrupo, $idAsignatura, $id)
 	{
+       
         $modulo = Trabajo::with(['notas' => function ($query) use ($id) {
             $query->where('i_fk_id_usu_estudiante',$id);
         },'modulo'])->where('i_fk_id_grupo',$idGrupo)->where('i_fk_id_asignatura',$idAsignatura)->orderBy('i_fk_id_grupo', 'ASC')->get();
