@@ -55,7 +55,7 @@
        {{ Form::open(['class' => 'horizontal-form', 'id' => $anotacion->i_pk_id, 'method' => 'GET'  ]) }}
                     <div class="row">
 
-                        <div class="col-md-12">
+                        <div class="col-md-4">
                             <div class="form-group form-md-line-input has-success"> 
                                  <label for="form_control_1">Fecha de la observación (*)</label>
                                 {!!Form::date('fecha', $anotacion->dt_fecha_observacion,[
@@ -66,7 +66,7 @@
                                     <span class="help-block"></span> 
                             </div>
                         </div>
-                
+                        <div class="col-md-12"></div>
                         <div class="col-md-6">
                             <div class="form-group form-md-line-input has-success"> 
                                 <label for="form_control_1">Observación</label>
