@@ -59,7 +59,7 @@
            
             </div>
             <div class="col-md-12 text-center ">
-                <h2><b>{{$asignatura->vc_nombre}}</b></h2>
+                <h2 style="color:{{$asignatura->vc_color}}"><b>{{$asignatura->vc_nombre}}</b></h2>
                 <h4 class="font-grey-gallery"><b>GRUPO {{$grupo->vc_grupo}}</b></h4><br><br>
             </div>
             <div class="col-md-3">
@@ -72,17 +72,19 @@
                         </div>
                         <div class="mt-list-container list-simple">
                             <ul>
+                                @foreach ($pendientes as $key => $t_pendiente)
                                 <li class="mt-list-item">
                                     <div class="list-icon-container done">
-                                        <i class="glyphicon glyphicon-minus"></i>
+                                        <i >{{$t_pendiente->i_pk_id}}</i>
                                     </div>
-                                    <div class="list-datetime"> Modulo1 </div>
+                                    <div class="list-datetime">  <h6 >{{$t_pendiente->modulo->vc_parametro_detalle}} </h6></div>
                                     <div class="list-item-content">
                                         <h5 >
-                                            <a href="javascript:;">Concept Proof</a>
+                                            {{$t_pendiente->vc_tarea}}
                                         </h5>
                                     </div>
                                 </li>
+                                @endforeach
                                
                             </ul>
                         </div>
@@ -125,11 +127,10 @@
                                                  </a>
                                                  <div class="task-list panel-collapse collapse " id="task-1-{{$modulos[0]->i_fk_id_modulo}}">
                                                      <ul>
-                                                        @foreach ($modulos as $key => $trabajo)
                                                        
-                                                         @php 
-                                                           // dd($trabajo->notas);
-                                                         @endphp
+                                                        @foreach ($modulos->sortByDesc('dt_fecha_entrega') as $key => $trabajo)
+                                                       
+                                                      
                                                          <li class="task-list-item done">
                                                              <div class="task-icon">
                                                                  <a href="javascript:;">
@@ -151,7 +152,7 @@
                                                              <div class="task-content">
                                                              
                                                                  <h4 class="uppercase bold">
-                                                                     <a href="javascript:;">TEMA: {{$trabajo->i_fk_id_tema}}</a>
+                                                                     <a href="javascript:;"><b>{{$trabajo->i_pk_id}}.</b> TEMA: {{$trabajo->i_fk_id_tema}}</a>
                                                                  </h4>
                                                                  <p><b>Trabajo:</b> {{$trabajo->vc_tarea}} </p>
                                                                  <p><b>Descripción:</b> {{$trabajo->tx_observacion}}</p>
@@ -159,20 +160,38 @@
                                                                     <div class="col-md-4"><p><b>Fecha entrega :</b> {{$trabajo->dt_fecha_entrega}}</p></div>
                                                                     <div class="col-md-4"> <p><b>Tipo:</b> {{$trabajo->tipo->vc_parametro_detalle}}</p></div>
                                                                     <div class="col-md-4">
+                                                                        @if(isset($trabajo->tx_documento))
                                                                         <a role="button" href="{{ route('ver_archivo', [ 'archivo' => isset($trabajo->tx_documento)?$trabajo->tx_documento:'', 'disk' => 'trabajos' ]) }}" class="btn btn-xs font-blue-sharp" target="_blank">
                                                                             <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
                                                                         </a>
+                                                                        @endif
                                                                     </div>
 
                                                                  
                                                                     @if($trabajo->i_evidencia==1)
+
+
+                                                                            @php
+                                                                                $styl = "display:none" ;
+                                                                                $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
+                                                                            @endphp 
+
+                                                                            @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
+                                                                                @php
+                                                                                    $styl = "" ;
+                                                                                    $label = "" ;
+                                                                                @endphp 
+                                                                            @endif
+
                                                                     
                                                                     <div class="col-md-12">
                                                                         <h5 class="uppercase bold ">
-                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN</a>
+                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN </a> {!! $label !!}
                                                                         </h5>
                                                                     </div>
                                                                     {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
+                                                                        
+                                                                        @if(empty($trabajo->notas->first()->i_calificacion))
                                                                         <div class="col-md-12">
                             
                                                                                 <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -199,25 +218,18 @@
                                                                         <div class="col-md-3">
                                                                             {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
                                                                         </div>
-
+                                                                        @endif
                                                                         <div class="col-md-3">
-                                                                    
-                                                                            @php
-                                                                                $styl = "display:none" ;
-                                                                            @endphp 
-
-                                                                            @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
-                                                                                @php
-                                                                                    $styl = "" ;
-                                                                                @endphp 
-                                                                            @endif
+                                                                
 
                                                                             <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
                                                                                 <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
-                                                                            </a>
+                                                                            </a><br>
+                                                                           
                                                                         </div>
 
                                                                         <div class="col-md-12">
+                                                                        
                                                                             <br><br>
                                                                         </div>
                                                                     {!! Form::close() !!} 

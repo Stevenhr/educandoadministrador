@@ -68,21 +68,17 @@
                                                 </div>
                                             </div>
                                             <div class="mt-card-content">
-                                                <h3 class="mt-card-name">{{$asignatura->asignatura->vc_nombre}}</h3>
+                                                <h3 class="mt-card-name" style="color:{{$asignatura->asignatura->vc_color}}">{{$asignatura->asignatura->vc_nombre}}</h3>
                                                 <p class="mt-card-desc font-grey-mint">Docente : {{isset($asignatura->docente) ? $asignatura->docente->name . ' '.$asignatura->docente->vc_primer_apellido : 'Sin docente'}}</p>
                                                 <div class="mt-card-social">
                                                     <ul>
-                                                        <li>
-                                                            <a href="">
-                                                                <span class="badge badge-warning rounded-circle">{{isset($asignatura->trabajos_pendientes) ? $asignatura->trabajos_pendientes : 0}}</span>
-                                                            </a>
-                                                        </li>
-                                                     
+                                                                <h3 class="rounded-circle"><b>{{isset($asignatura->trabajos_pendientes) ? $asignatura->trabajos_pendientes : 0}}</b></h3>
                                                         {!! Form::open([ 'method' => 'POST', 'url' => route('mis_trabajos_estudiante')]) !!}
                                                             <input type="hidden" name="asignatura" value="{{ $asignatura->i_fk_id_asignatura }}">
                                                             <input type="hidden" name="grupo" value="{{ $asignatura->i_fk_id_grupo }}">
+                                                            <input type="hidden" name="idPendientes" value="{{$asignatura->trabajos_pendientes_id }}">
                                                           
-                                                            {{ Form::submit('Trabajos Pendietes', ['class' => 'btn btn-xs green', 'style' => 'background-color: #1eb1a6;']) }}
+                                                            {{ Form::submit('Trabajos Pendientes', ['class' => 'btn btn-xs green', 'style' => 'background-color: #1eb1a6;']) }}
 
                                                         {!! Form::close() !!}
                                                         
