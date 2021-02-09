@@ -11,6 +11,7 @@ use App\Modulos\Horario\Horario;
 use educando\usuario\User;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Asistencia\Asistencia;
+use Illuminate\Support\Carbon;
 class AsistenciaController extends Controller
 {
     public function inicio_asistencia_clase()
@@ -32,6 +33,35 @@ class AsistenciaController extends Controller
         ]; 
         
         return view("material.sections.asistencia.asistencia_clase",$data);
+    }
+
+    public function inicio_inasistencias_estudiante()
+    {
+        $id_estudiante=auth()->user()->id;
+        $inasistencias= Asistencia::where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
+        if($inasistencias->count()>0){
+
+            foreach ($inasistencias as $key => $inasistencia) {
+            setlocale(LC_TIME,'es_Es');
+            $fecha = Carbon::parse($inasistencia->dt_fecha_inasistencia);
+             $inasistencia->fecha =$fecha->formatLocalized('%A %d de %B del año %Y');
+             if($inasistencia->tx_observacion === null){
+              $inasistencia->tx_observacion = '';  
+             }
+             $inasistencia->asignatura=Asignatura::where('i_pk_id', $inasistencia->i_fk_id_asignatura)->first();
+            }
+        }
+
+
+
+
+        $estudiante=User::where('id',$id_estudiante)->first();
+        $data=[
+            'inasistencias'=>$inasistencias,
+            'estudiante'=>$estudiante
+
+        ];
+        return view("material.sections.asistencia.estudiante.inasistencias_estudiante",$data);
     }
 
 
@@ -127,13 +157,6 @@ class AsistenciaController extends Controller
                              
                         ';
             	     }else{
-            	     	/*$check ='
-                          <label class="mt-checkbox"> 
-                           <input type="checkbox" checked="checked" id="check #'.$row->id.'" value="on" name="check #'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'" disabled>
-                                <span></span>
-                           </label>    
-                             
-                        ';*/
                         $check ='
                           <label class="mt-checkbox"> 
                            <input type="checkbox" checked="checked" id="'.$row->id.'" value="'.$row->id.'" name="'.$row->id.'" '.$estado.'   data-target="#check" data-rel="'.$row->i_pk_id.'"disabled>

@@ -32,4 +32,10 @@ Route::group(['prefix' => 'asistencia', 'middleware' => 'auth'], function(){
         
     ]);
 
+    // inasistencias perfil estudiante
+    Route::get('/inasistencia-estudiante', [
+        'uses' => $controller.'AsistenciaController@inicio_inasistencias_estudiante',
+        'as' => 'inasistencia_estudiante'
+    ]);
+
 }); 
