@@ -69,7 +69,7 @@
 </div>
         @endforeach
         @else
-        <H6>El estudiante no cuenta con inasistencias registradas</H6>
+        <h5>El estudiante no cuenta con inasistencias registradas</h5>
         @endif
 
         @endcomponent
