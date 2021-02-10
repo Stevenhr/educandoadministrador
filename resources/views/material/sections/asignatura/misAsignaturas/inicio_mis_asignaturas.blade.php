@@ -92,9 +92,6 @@
                             @endforeach 
                         </div>
                       
-
-                      
-                    
                     </div> 
                     @endcomponent 
                 @else

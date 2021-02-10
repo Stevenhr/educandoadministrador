@@ -68,9 +68,8 @@ class PerfilController extends Controller
         ]);
 
 
-        $path =$request->file('file')->store('avatar','perfil');
-    //dd($path);
-        $url = asset('storage/assets/perfil/'.$path);
+        $path = $request->file('file')->store('avatar','perfil');
+        $url = "storage/assets/perfil/$path";
 
         return response($url, 200);
     }
@@ -80,7 +79,8 @@ class PerfilController extends Controller
         $targ_w = $targ_h = 400;
         $jpeg_quality = 90;
         $src = $request->url;
-
+//dd($src);
+//http://finlandesjp.educandoparaunfuturo.com/storage/assets/perfil/avatar/UAd1vpVFCmcrZOcXbBqZ2XJhnHmrGFpFxCpxF6yb.jpeg"
         $array = explode('.', $src);
         $extension = end($array);
 
@@ -106,7 +106,7 @@ class PerfilController extends Controller
         imagecopyresampled($dst_r,$img_r,0,0,intval($x),intval($y), $targ_w,$targ_h, intval($w),intval($h));
 
         Storage::delete(asset($src));
-        $filename = "storage/avatar/".md5_file($src).'.'.$extension;
+        $filename = $src;
         if( $image_type == IMAGETYPE_JPEG ) {
             imagejpeg($dst_r,$filename, $jpeg_quality);
         } elseif( $image_type == IMAGETYPE_GIF ) {
@@ -116,12 +116,14 @@ class PerfilController extends Controller
             imagepng($dst_r,$filename);
         }
 
-        $url = "storage/avatar/".md5_file($src).'.'.$extension;
+        
+        $datImg = file_get_contents($src);
+        $base64 = 'data:image/' . $image_type . ';base64,' . base64_encode($datImg);
         $user = User::find(auth()->user()->id);
-        $user->profile_pic = $url;
+        $user->vc_perfil_pic = $base64;
         $user->save();
 
-        return redirect()->route('profile.index')->with('title', '¡Bien Hecho!')
+        return redirect()->route('perfil.index')->with('title', '¡Bien Hecho!')
             ->with('message', 'Datos actualizados correctamente.')
             ->with('type', 'success');
     }
