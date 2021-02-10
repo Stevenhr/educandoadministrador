@@ -57,8 +57,10 @@
                             <h2><b>{{$estudiante->full_name}}</b></h2>
                             <h4 class="font-grey-gallery"><b>GRUPO {{$grupo}}</b></h4><br><br>
                         </div>
-                        @foreach($asignaturas as $asignatura)
-                            <div class="mt-element-card mt-card-round mt-element-overlay">
+                      
+                        <div class="mt-element-card  mt-element-overlay">
+                            @foreach($asignaturas as $asignatura)
+                                
                                     <div class="col-lg-3 col-md-3 col-sm-4 col-xs-6">
                                         <div class="mt-card-item">
                                             <div class="mt-card-avatar mt-overlay-1" >
@@ -87,8 +89,9 @@
                                             </div>
                                         </div>
                                     </div>
-                            </div>
-                        @endforeach 
+                            @endforeach 
+                        </div>
+                      
 
                       
                     
