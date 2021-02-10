@@ -70,7 +70,7 @@ class PerfilController extends Controller
 
         $path =$request->file('file')->store('avatar','perfil');
     
-        $url = Storage::disk('perfil')->url('app/public/assets/perfil/'. $path);
+        $url = Storage::disk('perfil')->url($path);
 
         return response($url, 200);
     }
