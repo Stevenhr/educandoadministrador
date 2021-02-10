@@ -75,17 +75,15 @@ class PerfilController extends Controller
         return response($url, 200);
     }
 
-    public function storePerfilPic(Request $request)
+    public function storeProfilePic(Request $request)
     {
         $targ_w = $targ_h = 400;
         $jpeg_quality = 90;
         $src = $request->url;
-        
+
         $array = explode('.', $src);
         $extension = end($array);
 
-        $src = str_replace('https://', 'http://', $src);
-        
         $image_info = getimagesize($src);
         $image_type = $image_info[2];
         if( $image_type == IMAGETYPE_JPEG ) {
@@ -108,30 +106,22 @@ class PerfilController extends Controller
         imagecopyresampled($dst_r,$img_r,0,0,intval($x),intval($y), $targ_w,$targ_h, intval($w),intval($h));
 
         Storage::delete(asset($src));
-
-        http://localhost:8300/public/storage/assets/perfil/avatar/42OSIEgNjATHnpRMsHMr6F9M9hZ1KeLBDRfo14Wm.jpeg"
-
-        $filename = $src;
-        
+        $filename = "storage/avatar/".md5_file($src).'.'.$extension;
         if( $image_type == IMAGETYPE_JPEG ) {
-
             imagejpeg($dst_r,$filename, $jpeg_quality);
-
         } elseif( $image_type == IMAGETYPE_GIF ) {
 
             imagegif($dst_r,$filename);
-
         } elseif( $image_type == IMAGETYPE_PNG ) {
-
             imagepng($dst_r,$filename);
         }
 
-        $url = '../storage/app/avatar/'.md5_file($src).'.'.$extension;
+        $url = "storage/avatar/".md5_file($src).'.'.$extension;
         $user = User::find(auth()->user()->id);
-        $user->vc_perfil_pic = $url;
+        $user->profile_pic = $url;
         $user->save();
 
-        return redirect()->route('perfil.index')->with('title', '¡Bien Hecho!')
+        return redirect()->route('profile.index')->with('title', '¡Bien Hecho!')
             ->with('message', 'Datos actualizados correctamente.')
             ->with('type', 'success');
     }
