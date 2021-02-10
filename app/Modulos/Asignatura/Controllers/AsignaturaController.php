@@ -148,7 +148,7 @@ class AsignaturaController extends Controller
     public function show(Request $request){}
 
      public function inicio_vinculacion(){
-        $asignaturas=Asignatura::all();
+        $asignaturas=Asignatura::where('i_pk_id','!=',Configuracion::ID_DESCANSO)->get();
         //dd($asignaturas);
 
 
