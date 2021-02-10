@@ -80,7 +80,7 @@ class PerfilController extends Controller
         $targ_w = $targ_h = 400;
         $jpeg_quality = 90;
         $src = $request->url;
-
+        
         $array = explode('.', $src);
         $extension = end($array);
 
@@ -109,7 +109,9 @@ class PerfilController extends Controller
 
         Storage::delete(asset($src));
 
-        $filename = storage_path('app').'/avatar/'.md5_file($src).'.'.$extension;
+        http://localhost:8300/public/storage/assets/perfil/avatar/42OSIEgNjATHnpRMsHMr6F9M9hZ1KeLBDRfo14Wm.jpeg"
+
+        $filename = $src;
         
         if( $image_type == IMAGETYPE_JPEG ) {
 
