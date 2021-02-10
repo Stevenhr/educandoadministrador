@@ -65,7 +65,7 @@ return [
         'perfil' => [
             'driver' => 'local',
             'root' => storage_path('app/public/assets/perfil'),
-            'url' => env('APP_URL').'/educandoadministrador/storage/perfil',
+            'url' => env('APP_URL').'/educandoadministrador/public/storage/assets/perfil',
             'visibility' => 'public',
         ],
         'perfilMatricula' => [
