@@ -75,7 +75,7 @@ class PerfilController extends Controller
         return response($url, 200);
     }
 
-    public function storeProfilePic(Request $request)
+    public function storePerfilPic(Request $request)
     {
         $targ_w = $targ_h = 400;
         $jpeg_quality = 90;
