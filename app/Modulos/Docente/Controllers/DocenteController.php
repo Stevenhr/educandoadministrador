@@ -42,15 +42,19 @@ class DocenteController  extends Controller {
     {
 
           $id =Auth::id();
-          $grados = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id) {
-            $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
-          },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
-
-          /*$grados = ParametroDetalles::with(['grupo' => function($query) use ($id) {
-            $query->Has('docentes');
-          },'grupo.asignaturas'])->Has('grupo')->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();*/
-
-        //$docente = User::with('grupos.grado')->find($id);
+          $grados = ParametroDetalles::has('grupo')->with(
+            [
+                'grupo' => function($query) use ($id) {
+                    $query->whereHas('docentes', function ($query)  use ($id){ 
+                        $query->where('i_fk_id_docente', $id);
+                    })->where('i_pk_id' ,'>' , 0);
+                }
+                /*'grupo.docentes' => function($query) use ($id) {
+                    $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
+                },'grupo.asignaturas'*/
+            
+            ])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
+        
         $data = [];
     
         

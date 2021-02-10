@@ -6,8 +6,11 @@ $var =  1;
 @foreach($grados as $key => $grado)
 <div class="col-lg-6">
 
-@component('themes.bootstrap.components.element-list', ['icon' => 'fa fa-user','grado' => $grado, 'title' => $var.' GRADO: '.$grado->vc_parametro_detalle])
-@endcomponent
+@if(count($grado->grupo)>0)
+
+    @component('themes.bootstrap.components.element-list', ['icon' => 'fa fa-user','grado' => $grado, 'title' => $var.' GRADO: '.$grado->vc_parametro_detalle])
+    @endcomponent
+@endif
 </div>
 
 

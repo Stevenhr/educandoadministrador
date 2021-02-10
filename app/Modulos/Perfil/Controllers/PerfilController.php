@@ -128,3 +128,4 @@ class PerfilController extends Controller
             ->with('type', 'success');
     }
 }
+

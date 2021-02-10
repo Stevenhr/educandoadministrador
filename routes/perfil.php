@@ -1,6 +1,7 @@
 <?php
 
 Route::group(['prefix' => 'perfil', 'middleware' => 'auth' ], function () {
+   
     Route::get('', [
         'as' => 'perfil.index',
         'uses' => '\App\Modulos\Perfil\Controllers\PerfilController@index'
