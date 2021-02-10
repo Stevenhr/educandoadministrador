@@ -38,6 +38,9 @@ class Configuracion
     // Tipo
     const DIRECTOR_USER = 6;
 
+    //IDS
+    const ID_DESCANSO = 29;
+
     static function tipoUsuario($tipo)
     {
         $estado = '';
