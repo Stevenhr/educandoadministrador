@@ -227,6 +227,7 @@ return [
         App\Modulos\Horario\Providers\HorarioServiceProvider::class,
         App\Modulos\Nota\Providers\NotaServiceProvider::class,
         App\Modulos\Observador\Providers\ObservadorServiceProvider::class,
+        App\Modulos\Sabana\Providers\SabanaServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
 
