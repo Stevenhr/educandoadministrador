@@ -47,33 +47,37 @@
                                                     </a>
                                                     <div class="task-list panel-collapse collapse " id="task-1-{{$grupoo->i_pk_id}}">
                                                         <ul>
-                                                            @foreach ($grupoo->asignaturas->unique() as $key => $asignatura)
-                                                        
-                                                        
-                                                            <li class="task-list-item done">
-                                                                <div class="task-icon">
-                                                                    <a href="javascript:;">
-                                                                        <i class="glyphicon glyphicon-tags"></i>
-                                                                    </a>
-                                                                    
-                                                                </div>
-                                                                <div class="task-status">
-                                                                    <a class="done" href="javascript:;">
-                                                                        <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"  data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
-                                                                    </a>
-                                                                    <a  class="done" href="javascript:;">
-                                                                        <i class="glyphicon glyphicon-plus add_grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}" data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}" data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
-                                                                    </a>
+                                                            
+                                                           
 
-                                                                    
-                                                                </div>
-                                                                <div class="task-content">
-                                                                    <h4 class="uppercase bold">
-                                                                        <a href="javascript:;">ASIGNATURA: {{$asignatura->vc_nombre}}</a>
-                                                                    </h4>
-                                                                    <p># Trabajos: <b>{{count($asignatura->trabajos->where('i_fk_id_grupo',$grupoo->i_pk_id))}} </b></p>
-                                                                </div>
-                                                            </li>
+                                                            @foreach ($grupoo->asignaturas->unique() as $key => $asignatura)
+                                                                @if($asignatura->pivot->i_fk_id_docente==$docente)
+                                                            
+                                                                <li class="task-list-item done">
+                                                                    <div class="task-icon">
+                                                                        <a href="javascript:;">
+                                                                            <i class="glyphicon glyphicon-tags"></i>
+                                                                        </a>
+                                                                        
+                                                                    </div>
+                                                                    <div class="task-status">
+                                                                        <a class="done" href="javascript:;">
+                                                                            <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"  data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
+                                                                        </a>
+                                                                        <a  class="done" href="javascript:;">
+                                                                            <i class="glyphicon glyphicon-plus add_grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}" data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}" data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
+                                                                        </a>
+
+                                                                        
+                                                                    </div>
+                                                                    <div class="task-content">
+                                                                        <h4 class="uppercase bold">
+                                                                            <a href="javascript:;">ASIGNATURA: {{$asignatura->vc_nombre}}</a>
+                                                                        </h4>
+                                                                        <p># Trabajos: <b>{{count($asignatura->trabajos->where('i_fk_id_grupo',$grupoo->i_pk_id))}} </b></p>
+                                                                    </div>
+                                                                </li>
+                                                                @endif
                                                             @endforeach
                                                             
                                                         </ul>

@@ -8,7 +8,7 @@ $var =  1;
 @if(count($grado->grupo)>0)
     <div class="col-lg-6">
 
-        @component('themes.bootstrap.components.element-list', ['icon' => 'fa fa-user','grado' => $grado, 'title' => $var.' GRADO: '.$grado->vc_parametro_detalle])
+        @component('themes.bootstrap.components.element-list', ['icon' => 'fa fa-user','grado' => $grado, 'title' => $var.' GRADO: '.$grado->vc_parametro_detalle, 'docente' => $docente])
         @endcomponent
     </div>
 

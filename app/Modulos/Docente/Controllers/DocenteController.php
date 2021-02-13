@@ -46,7 +46,7 @@ class DocenteController  extends Controller {
             [
                 'grupo' => function($query) use ($id) {
                     $query->whereHas('docentes', function ($query)  use ($id){ 
-                        $query->where('i_fk_id_docente', $id);
+                        $query->with('asignaturas')->where('i_fk_id_docente', $id);
                     })->where('i_pk_id' ,'>' , 0);
                 }
                 /*'grupo.docentes' => function($query) use ($id) {
@@ -65,6 +65,7 @@ class DocenteController  extends Controller {
         $data = [
             'grados'=>$grados,
             'modulos'=> $mod,
+            'docente'=> $id,
             'tipo_trabajo'   =>   $tip,
         ];
         

@@ -55,7 +55,7 @@
                 {{-- END PAGE HEADER --}}
                 {{-- BEGIN CUSTOM CONTENT --}}
                 <div class="row" id="sortable_portlets">
-                    @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo]) 
+                    @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente]) 
                 
                     @endcomponent 
                 </div>

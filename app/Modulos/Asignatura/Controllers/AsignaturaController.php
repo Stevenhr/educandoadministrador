@@ -394,6 +394,7 @@ class AsignaturaController extends Controller
                  
                 $data = [
                     'grupo'=>$filtered_collection->first(),
+                    'docente'=>$id,
                 ];
                 
                 return view("material.sections.asignatura.notas.index_notas", $data );
