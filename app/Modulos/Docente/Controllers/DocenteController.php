@@ -85,10 +85,10 @@ class DocenteController  extends Controller {
   
          return Datatables::of( $trabajos->sortBy('i_pk_id'))
             ->addColumn('tema', function ($row) {
-                return $row->i_fk_id_tema;
+                return '<div class="campoArea">'.$row->i_fk_id_tema.'</div>';
             })    
             ->addColumn('tarea', function ($row)  {
-                return $row->vc_tarea;
+                return '<div class="campoArea">'.$row->vc_tarea.'</div>';
             })
             ->addColumn('descripcion', function ($row) {
                 return '<div class="campoArea">'.$row->tx_observacion.'</div>';
@@ -138,7 +138,7 @@ class DocenteController  extends Controller {
 
                 return $ihs;
 
-            })->rawColumns(['menu','documento','descripcion','evidencia'])->make(true);
+            })->rawColumns(['menu','documento','descripcion','evidencia','tema','tarea'])->make(true);
 
     }
 

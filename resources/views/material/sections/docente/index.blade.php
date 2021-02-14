@@ -58,42 +58,43 @@
 
         <div class="row">
                                     
-            <div class="col-xs-12 col-md-12 ">
+            <div class="col-xs-12 col-md-12">
+               
+                    <table class="table table-striped table-hover dt-responsive display nowrap" cellspacing="0" width="100%" id='tbl_trabajo'>
+                            <thead>
+                            <tr>
+                                <th>Tema</th>            
+                                <th>Tarea</th>
+                                <th>Descripcion </th>
+                                <th>Tipo</th>            
+                                <th>Con Evidencia</th>            
+                                <th>Módulo</th>            
+                                <th>Fecha Registro</th>            
+                                <th>Fecha Entrega</th> 
+                                <th>Pdf</th>  
+                                <th>Soluciones Registradas</th> 
+                                <th>Menu</th>               
+                            </tr>
+                        </thead>
+                            <tfoot>
+                            <tr>
+                                <th>Tema</th>            
+                                <th>Tarea</th>
+                                <th>Descripcion </th>
+                                <th>Tipo</th>   
+                                <th>Con Evidencia</th>  
+                                <th>Módulo</th>                     
+                                <th>Fecha Registro</th>            
+                                <th>Fecha Entrega</th>    
+                                <th>Pdf</th>    
+                                <th>Soluciones Registradas</th> 
+                                <th>Menu</th>    
+                            </tr>
+                        </tfoot>
 
-                <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_trabajo'>
-                        <thead>
-                        <tr>
-                            <th>Tema</th>            
-                            <th>Tarea</th>
-                            <th>Descripcion </th>
-                            <th>Tipo</th>            
-                            <th>Con Evidencia</th>            
-                            <th>Módulo</th>            
-                            <th>Fecha Registro</th>            
-                            <th>Fecha Entrega</th> 
-                            <th>Pdf</th>  
-                            <th>Soluciones Registradas</th> 
-                            <th>Menu</th>               
-                        </tr>
-                    </thead>
-                        <tfoot>
-                        <tr>
-                            <th>Tema</th>            
-                            <th>Tarea</th>
-                            <th>Descripcion </th>
-                            <th>Tipo</th>   
-                            <th>Con Evidencia</th>  
-                            <th>Módulo</th>                     
-                            <th>Fecha Registro</th>            
-                            <th>Fecha Entrega</th>    
-                            <th>Pdf</th>    
-                            <th>Soluciones Registradas</th> 
-                            <th>Menu</th>    
-                        </tr>
-                    </tfoot>
-
-                            
-                    </table>
+                                
+                        </table>
+                
             </div>
         </div>
     @endslot 
