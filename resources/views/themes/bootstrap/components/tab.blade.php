@@ -20,7 +20,7 @@
             @if($asignatura->pivot->i_fk_id_docente==$docente)
             <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
-               
+                <div id="loading{{$asignatura->i_pk_id}}"></div>
                 <table class="cell-border stripe"  width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
 
@@ -76,6 +76,7 @@ $(document).ready(function() {
                 
                 var asignatura = $(this).data('asign');
                 var grupo = $(this).data('grupo');
+                $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
 
                 var nota = $(this).data('nota');
                     $.ajax({
@@ -116,6 +117,8 @@ $(document).ready(function() {
                                         "data": data.datos
                                     });
                                 }
+
+                                $('#loading'+asignatura).html('');
                                 
 
                                 
