@@ -225,6 +225,9 @@
                                                                             <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
                                                                                 <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
                                                                             </a><br>
+                                                                            @if(!empty($trabajo->notas->first()->tx_observacion_docente))
+                                                                            <p> <b>Observación: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
+                                                                            @endif
                                                                            
                                                                         </div>
 
@@ -322,7 +325,7 @@
                     
                     var formm=$(this).data("form");
                     var formData = new  FormData(document.getElementById(formm));
-        
+                    
 
                     $.ajax({
                         url: '{{ route('guardar_trabajo_solucion') }}',
@@ -336,6 +339,9 @@
                             
                             document.getElementById('evidencia_btn'+data.id_trabajo).style.display="block";
                             document.getElementById('evidencia_btn'+data.id_trabajo).setAttribute('href', data.ruta);
+                            console.log(data);
+                            document.getElementById(formm).elements['id_nota'].value=data.id_nota;
+                            
 
                             swal({
                                 title:  data.title,

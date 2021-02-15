@@ -364,7 +364,7 @@ class AsignaturaController extends Controller
                     $data = $this->notaRepository->crear($request->all());
                 }else{
                     //dd($request->all());
-                    $data = $this->notaRepository->actualizar($request->all(),$request['i_pk_id']);
+                    $data = $this->notaRepository->actualizar($request->all(),$request['id_nota']);
                 }
                
                 return $data ;

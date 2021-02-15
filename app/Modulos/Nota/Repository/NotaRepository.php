@@ -24,15 +24,15 @@ class NotaRepository implements NotaInterface
 	public function dataTable($relaciones=[]){}
 	public function show($relaciones=[]){}
 
-	public function actualizar($request, $id){
+	public function actualizar($data, $id){
 
-		$nota = Horario::find($request['i_pk_id']);
+		$nota = Nota::find($id);
 		return $this->procesar($nota, $data);
 	}
 
 	public function obtener($id, $relaciones = []){
 
-		$nota = Horario::find($id);
+		$nota = Nota::find($id);
 
 		if (count($relaciones))
             $nota->load($relaciones);
@@ -80,6 +80,7 @@ class NotaRepository implements NotaInterface
 				'title'=>'Solución agregada correctamente',
                 'type'=>'success',
                 'id_trabajo'=>$nota->i_fk_id_trabajo,
+				'id_nota'=>$nota->i_pk_id,
                 'ruta' => route('ver_archivo', [ 'archivo' => $nota->tx_evidencia, 'disk' => 'evidencia' ])
 			];
 			return $mensajes;
@@ -89,6 +90,7 @@ class NotaRepository implements NotaInterface
 				'title'=>'No se ha podido cargar la solución',
                 'type'=>'error',
                 'id_trabajo'=>$nota->i_fk_id_trabajo,
+                'id_nota'=>$nota->i_pk_id,
                 'ruta' =>''
 			];
 								

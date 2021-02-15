@@ -186,7 +186,7 @@ class DocenteController  extends Controller {
                     return '';
             })->addColumn('evidencia', function ($row) use ($evidencias)  {
 
-                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                $evi = $evidencias->Where('i_fk_id_usu_estudiante',$row->id)->first();
                 
                 if($evi)
                     return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($evi->tx_evidencia)?$evi->tx_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs" target="_blank">
