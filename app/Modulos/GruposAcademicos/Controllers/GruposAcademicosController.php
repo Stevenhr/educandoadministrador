@@ -241,19 +241,22 @@ class GruposAcademicosController extends Controller
                 ->with('matriculaDatos' , 'matriculaDatosAdicionales')->get();
                 $coleccion=collect([]);
                 $listado = collect([]);
+                $estudiante = collect([]);
+        
                 foreach ($matriculas as $key => $matricula) {
                     $matricula->tipoDocumento =ParametroDetalles::find($matricula->i_fk_tipo_documento);
                     $matricula->grado =ParametroDetalles::find(intval($matricula->vc_grado));
 
                    /* $matricula->estudiante = User::where('i_fk_grupo',$request->idGrupo)->where('id',$matricula->i_fk_user_estudiante)->first();*/
                     $matricula->estudiante = User::where('id',$matricula->i_fk_user_estudiante)->first();
-
+                    
                     if($matricula->estudiante != null){
 
                      $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $matricula->estudiante->id)->where('i_fk_id_grupo' , $request->grupo_p)->where('deleted_at' , null)->first();
                         if($grupousuarios!= null ){
                          $matricula->grupo=GrupoAcademico::where('i_pk_id',$grupousuarios->i_fk_id_grupo)->first();
                          $matricula->director_curso=User::where('id' , $matricula->grupo->i_fk_id_user_director)->first();
+                         $estudiante=$estudiante->push($matricula->estudiante);
                          $listado=$coleccion->push($matricula);
                              $listado->all();
                         }
@@ -269,9 +272,8 @@ class GruposAcademicosController extends Controller
                         .$listado->first()->director_curso->vc_segundo_nombre.' '.
                         $listado->first()->director_curso->vc_primer_apellido
                         .' '.$listado->first()->director_curso->vc_segundo_apellido;
-
-
-                    $view =  view('material.sections.grupos-academicos.listadoestudiantesgrupo.pdf_lista_estudiantes',['data'=>$listado ,'grado'=>$grado ,'fecha'=>$fecha,'grupo'=>$grupo , 'directorCurso'=>$directorCurso])->render();
+                    
+                    $view =  view('material.sections.grupos-academicos.listadoestudiantesgrupo.pdf_lista_estudiantes',['data'=>$estudiante ,'grado'=>$grado ,'fecha'=>$fecha,'grupo'=>$grupo , 'directorCurso'=>$directorCurso])->render();
                       $pdf = PDF::loadHTML($view);
                     //return $pdf->stream();
                     return $pdf->download("Lista estudiantes Grado ".$grado." Grupo ".$grupo.".pdf"); 

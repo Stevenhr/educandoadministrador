@@ -257,15 +257,19 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>                            
         </thead>
         <tbody>
+            @php
+              $data = $data->sortBy('vc_primer_apellido');
+              $cont = 1;
+            @endphp
             @foreach($data as $key => $d)
             <tr class="bordered">
-                <td>{{ $key+1 }}</td>
-                <td>{{ $d->estudiante->name.' '
-                .$d->estudiante->vc_segundo_nombre.' '.
-                $d->estudiante->vc_primer_apellido
-                .' '.$d->estudiante->vc_segundo_apellido }}</td>
-                <td>{{$d->estudiante->email}}</td>
+                <td>{{$cont}}</td>
+                <td>{{$d->vc_primer_apellido." ".$d->vc_segundo_apellido." ".$d->name." ".$d->vc_segundo_nombre}}</td>
+                <td>{{$d->email}}</td>
             </tr>
+            @php
+              $cont++;
+            @endphp
             @endforeach
         </tbody>
     </table>
