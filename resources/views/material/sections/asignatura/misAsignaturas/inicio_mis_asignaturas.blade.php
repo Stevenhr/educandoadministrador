@@ -74,7 +74,12 @@
                                                 <p class="mt-card-desc font-grey-mint">Docente : {{isset($asignatura->docente) ? $asignatura->docente->name . ' '.$asignatura->docente->vc_primer_apellido : 'Sin docente'}}</p>
                                                 <div class="mt-card-social">
                                                     <ul>
-                                                                <h3 class="rounded-circle"><b>{{isset($asignatura->trabajos_pendientes) ? $asignatura->trabajos_pendientes : 0}}</b></h3>
+                                                                @if($asignatura->trabajos_pendientes>0)
+                                                                    <h3 class="rounded-circle bg-red bg-font-red"><b>{{$asignatura->trabajos_pendientes}}</b></h3>
+                                                                @else
+                                                                    <h3 class="rounded-circle"><b>0</b></h3>
+                                                                @endif
+
                                                         {!! Form::open([ 'method' => 'POST', 'url' => route('mis_trabajos_estudiante')]) !!}
                                                             <input type="hidden" name="asignatura" value="{{ $asignatura->i_fk_id_asignatura }}">
                                                             <input type="hidden" name="grupo" value="{{ $asignatura->i_fk_id_grupo }}">

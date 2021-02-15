@@ -448,6 +448,7 @@ $(document).ready(function() {
                     serverSide: true,
                     responsive: true,
                     "destroy": true,
+                    "paging": false,
                     "order": [[ 1, "ASC" ]],
                     language: {
                         "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',

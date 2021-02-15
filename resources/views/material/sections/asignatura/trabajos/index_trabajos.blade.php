@@ -339,7 +339,6 @@
                             
                             document.getElementById('evidencia_btn'+data.id_trabajo).style.display="block";
                             document.getElementById('evidencia_btn'+data.id_trabajo).setAttribute('href', data.ruta);
-                            console.log(data);
                             document.getElementById(formm).elements['id_nota'].value=data.id_nota;
                             
 
