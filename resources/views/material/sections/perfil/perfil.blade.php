@@ -35,7 +35,7 @@
             <div class="portlet light profile-sidebar-portlet ">
                 <!-- SIDEBAR USERPIC -->
                 <div class="profile-userpic">
-                    <img src="" class="img-responsive user-profile-pic" alt="{{ auth()->user()->vc_perfil_pic }}"> </div>
+                    <img src="{{ auth()->user()->vc_perfil_pic }}" class="img-responsive user-profile-pic" alt="{{ auth()->user()->full_name }}"> </div>
                 <!-- END SIDEBAR USERPIC -->
                 <!-- SIDEBAR USER TITLE -->
                 <div class="profile-usertitle">
