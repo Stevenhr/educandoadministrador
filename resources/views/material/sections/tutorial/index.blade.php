@@ -46,7 +46,7 @@
             <div class="col-md-12"><br><H1>VIDEOTUTORIALES EDUCANDO</H1><br><hr></div>
         </div>
 {{-- INICIO FILTROS --}}
-        @component('themes.bootstrap.components.portlet', ['icon' => 'glyphicon glyphicon-user', 'title' => 'VIDEOTUTORIALES'])
+        @component('themes.bootstrap.components.portlet', ['icon' => 'glyphicon glyphicon-user', 'title' => 'VIDEOTUTORIALES DIRECTIVOS Y DOCENTES'])
                                         
         <div class="row">
                
