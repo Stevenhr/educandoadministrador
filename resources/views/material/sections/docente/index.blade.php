@@ -64,23 +64,21 @@
                             <thead>
                             <tr>
                                 <th>Tema</th>            
-                                <th>Tarea</th>
-                                <th>Descripcion </th>
+                                <th>Tarea y Descripcion</th>
                                 <th>Tipo</th>            
-                                <th>Con Evidencia</th>            
+                                <th>Con <br>Evidencia</th>            
                                 <th>Módulo</th>            
-                                <th>Fecha Registro</th>            
-                                <th>Fecha Entrega</th> 
+                                <th>Fecha <br>Registro</th>            
+                                <th>Fecha <br>Entrega</th> 
                                 <th>Pdf</th>  
-                                <th>Soluciones Registradas</th> 
+                                <th>Soluciones <br>Registradas</th> 
                                 <th>Menu</th>               
                             </tr>
                         </thead>
                             <tfoot>
                             <tr>
                                 <th>Tema</th>            
-                                <th>Tarea</th>
-                                <th>Descripcion </th>
+                                <th>Tarea y Descripcion</th>
                                 <th>Tipo</th>   
                                 <th>Con Evidencia</th>  
                                 <th>Módulo</th>                     
@@ -284,7 +282,6 @@ $(document).ready(function() {
                     columns: [
                         {data: 'tema', name: 'tema', orderable: false, searchable: false},
                         {data: 'tarea', name: 'tarea'},
-                        {data: 'descripcion', name: 'descripcion'}, 
                         {data: 'tipo', name: 'tipo'} ,
                         {data: 'evidencia', name: 'evidencia'} ,
                         {data: 'modulo', name: 'modulo'} ,
