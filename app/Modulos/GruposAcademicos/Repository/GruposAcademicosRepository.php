@@ -136,7 +136,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 	}
 	public function obtenerTabla($request, $relaciones = []){
 			 $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
-                $matriculas = Matricula::where('vc_grado',$request->idGrado)
+                $matriculas = Matricula::with('matriculaDatos')->where('vc_grado',$request->idGrado)
                 ->where('vc_year',$request->idVigencia)
                 ->where('i_estado', $aprobacionMatricula)
                 ->with('matriculaDatos' , 'matriculaDatosAdicionales')->get();
@@ -153,7 +153,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
                      $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $matricula->estudiante->id)->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at' , null)->first();
                      	if($grupousuarios!= null ){
-                         $matricula->grupo=GrupoAcademico::where('i_pk_id',$grupousuarios->i_fk_id_grupo)->first();$listado=$coleccion->push($matricula);
+                            
+                            $matricula->grupo=GrupoAcademico::where('i_pk_id',$grupousuarios->i_fk_id_grupo)->first();
+                            $listado=$coleccion->push($matricula);
 		                     $listado->all();
                    		}
                     }
@@ -165,6 +167,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             ->addColumn('nombre_estudiante', function ($row) {
                 return isset($row->estudiante->name)? $row->estudiante->name.' '.$row->estudiante->vc_primer_apellido
                 :'estudiante sin nombre ';
+            })
+            ->addColumn('foto_estudiante', function ($row) {
+                return ' <img src="'.$row->matriculaDatos->vc_imagen_foto.'" alt="Girl in a jacket" width="70" height="100">';
             })
             ->addColumn('tipo_documento', function ($row) {
                 return isset($row->tipoDocumento) ?$row->tipoDocumento->vc_parametro_detalle :'sin tipo de documento';
@@ -199,7 +204,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                 $acciones = '
                 <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
                 return $acciones;
-            })->rawColumns(['eliminar'])->make(true);
+            })->rawColumns(['eliminar','foto_estudiante'])->make(true);
     }
     
     public function obtenerEstudiantePorGrupo($request){
