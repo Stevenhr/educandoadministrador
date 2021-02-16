@@ -58,6 +58,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapAsistenciaRoutes();
         $this->mapObservadorRoutes();
         $this->mapSabanaRoutes();
+        $this->mapTutorialRoutes();
 
         //
     }
@@ -202,6 +203,13 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/sabana.php'));
+    } 
+
+    protected function mapTutorialRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/tutorial.php'));
     } 
     /**
      * Define the "api" routes for the application.
