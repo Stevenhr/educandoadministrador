@@ -64,7 +64,7 @@
                             <thead>
                             <tr>
                                 <th>Tema</th>            
-                                <th>Tarea y Descripcion</th>
+                                <th>Tarea y Descripción</th>
                                 <th>Tipo</th>            
                                 <th>Con <br>Evidencia</th>            
                                 <th>Módulo</th>            
@@ -78,7 +78,7 @@
                             <tfoot>
                             <tr>
                                 <th>Tema</th>            
-                                <th>Tarea y Descripcion</th>
+                                <th>Tarea y Descripción</th>
                                 <th>Tipo</th>   
                                 <th>Con Evidencia</th>  
                                 <th>Módulo</th>                     

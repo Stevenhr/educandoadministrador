@@ -182,7 +182,7 @@ table.dataTable thead td {
 .campoArea {
     width: 200px;
     text-align: justify;
-    height: 50px;
+    height: 60px;
     overflow-y: hidden;
     overflow-x: scroll;
     font-size: 12px;
