@@ -109,5 +109,4 @@ class NotaRepository implements NotaInterface
 		return $nota;
 	}
 	
-	
 }

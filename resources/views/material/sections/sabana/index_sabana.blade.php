@@ -79,7 +79,7 @@
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_2">Grupo (*)</label> 
 
-                                                {!!Form::select('val_grupo',[],null,[
+                                                {!!Form::select('grupo',[],null,[
                                                     'class'=>'selectpicker form-control',
                                                     'data-live-search'=>'true',
                                                     'id'=>'grupo', 
@@ -96,10 +96,10 @@
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_2">Periodo (*)</label> 
 
-                                                {!!Form::select('val_grupo',$periodos,null,[
+                                                {!!Form::select('periodo',$periodos,null,[
                                                     'class'=>'selectpicker form-control',
                                                     'data-live-search'=>'true',
-                                                    'id'=>'grupo', 
+                                                    'id'=>'periodo', 
                                                     'title'=>'Seleccione periodo',                               
                                                     'data-live-search'=>'true',
                                                     'required'=>'true',
@@ -125,10 +125,17 @@
                                      </div>
                                 </div>
 
-                            {{ Form::close() }}
+                        {{ Form::close() }}
                         
                     </form>
                 </div>
+            </div>
+
+            <div id="tabla">
+                <div class="tab-content">
+                    <table class="cell-border stripe"  width="100%"  id='tablaNotas'>
+                    </table>         
+                </div>  
             </div>
         
         @endcomponent
@@ -173,34 +180,72 @@
 
 
 @push('functions')
-<script>
-    $(document).ready(function() {
+    <script>
+        $(document).ready(function() {
 
-        $(document).on("change", "#grado", function(event) {
+            $('#tabla').hide(500);
 
-            var datos = {
-                'val_vigencia' : $("#vigencia").val(),
-                'val_grado' : $("#grado").val(),
-            };
+            $(document).on("change", "#grado", function(event) {
 
-            $.post(
-                '{{ route('api_grupos') }}',
-                datos,
-                function(data)
-                {  
-                    $options = '';
-                    $.each(data, function(index, dato) {
-                        $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                var datos = {
+                    'val_vigencia' : $("#vigencia").val(),
+                    'val_grado' : $("#grado").val(),
+                };
+
+                $.post(
+                    '{{ route('api_grupos') }}',
+                    datos,
+                    function(data)
+                    {  
+                        $options = '';
+                        $.each(data, function(index, dato) {
+                            $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                        });
+
+                        $("#grupo").html($options);
+                        $(".selectpicker").selectpicker('refresh');  
+                    }            
+                    );        
+            });
+
+            $('#buscar').on('submit', function (e) {
+                e.preventDefault();
+                    $('#tabla').show(1000);
+                    
+                var vigencia = $("#vigencia").val();;
+                var grado = $("#grado").val();
+                var grupo = $("#grupo").val();
+                var periodo = $("#periodo").val();
+                    $.ajax({
+                        url: '{{ route('descarga_planilla') }}',
+                        type: 'POST',
+                        data: {
+                            'vigencia':vigencia, 
+                            'grado':grado,
+                            'grupo':grupo,
+                            'periodo':periodo,
+                        },
+                        dataType: "json",
+                        success: function (data) {
+                            
+                                if ( $.fn.dataTable.isDataTable( '#tablaNotas') ) {
+                                    tablaDatos = $('#tablaNotas').DataTable();
+                                }
+                                else {
+                                    let tablaDatos = $('#tablaNotas').DataTable({
+                                        "pageLength": "25",
+                                        "columns": data.columnas,
+                                        "columnDefs": data.titulos,
+                                        "data": data.datos
+                                    });
+                                }
+
+                                $('#loading').html('');
+                                
+                        }
                     });
-
-                    $("#grupo").html($options);
-                    $(".selectpicker").selectpicker('refresh');  
-
-                }            
-                );        
+            });
 
         });
-
-    });
-</script>
+    </script>
 @endpush

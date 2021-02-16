@@ -206,5 +206,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
         return GrupoAcademico::with('usuarios')->find($request['val_grupo']);
 	}
 
+    public function obtenerGrupoAsignatura($grupo){
+        return GrupoAcademico::with('asignaturas')->find($grupo);
+	}
+
 
 }
