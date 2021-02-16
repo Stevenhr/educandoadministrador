@@ -50,21 +50,29 @@
                                         
         <div class="row">
                
-
-
-
-                <div class="col-md-3">
-                  
-                </div>
-
+                <div class="col-md-12"><hr></div>
 
                 <div class="col-md-3">
-                   
+                    <div class="mt-element-ribbon bg-grey-cararra" style="height:390px">
+                        <div class="ribbon ribbon-vertical-left ribbon-border-dash-vert ribbon-color-default uppercase">
+                            <div class="ribbon-sub ribbon-bookmark"></div>
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div class="ribbon ribbon-vertical-left ribbon-border-dash-vert ribbon-color-danger uppercase">
+                            <div class="ribbon-sub ribbon-bookmark"></div>
+                            <i class="fa fa-youtube"></i>
+                        </div>
+                       
+                        <p class="ribbon-content">Editar mi perfil. </p>
+
+                            <div class="video-responsive">
+                                <iframe  src="https://youtu.be/embed/pcTwHoc-cKQ" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+                            </div>
+                        
+                    </div>
                 </div>
 
-                <div class="col-md-12"><br><br><hr></div>
-
-
+        </div>
     
         @endcomponent
     {{-- END FILTROS --}}
