@@ -145,7 +145,4 @@ class TrabajoRepository implements TrabajoInterface
 		return $trabajo;
 	}
 
-
-
-
 }

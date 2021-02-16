@@ -289,7 +289,7 @@
             type: "{{ session('type') }}",
         });
     @endif  
-      $('#tabla').hide(500);
+     $('#tabla').hide(500);
      $('#asignacion').hide(500);
 
 
