@@ -66,12 +66,16 @@
                         <p class="ribbon-content">Editar mi perfil. </p>
 
                             <div class="video-responsive">
-                                <iframe  src="https://youtu.be/embed/pcTwHoc-cKQ" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+                                <iframe  src="https://www.youtube.com/embed/pcTwHoc-cKQ" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
                             </div>
                         
                     </div>
                 </div>
 
+        </div>
+
+        <div class="row">
+            <div class="col-md-12"><br><br><hr></div>
         </div>
     
         @endcomponent
