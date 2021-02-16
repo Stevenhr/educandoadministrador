@@ -88,10 +88,7 @@ class DocenteController  extends Controller {
                 return '<div class="campoArea">'.$row->i_fk_id_tema.'</div>';
             })    
             ->addColumn('tarea', function ($row)  {
-                return '<div class="campoArea">'.$row->vc_tarea.'</div>';
-            })
-            ->addColumn('descripcion', function ($row) {
-                return '<div class="campoArea">'.$row->tx_observacion.'</div>';
+                return '<div class="campoArea"><b>Tarea:</b>  '.$row->vc_tarea.' <br><b>Descrpción:</b> '.$row->tx_observacion.'</div>';
             })
             ->addColumn('tipo', function ($row) {
                 return (isset($row->tipo))?$row->tipo->vc_parametro_detalle:'N.R';
@@ -138,7 +135,7 @@ class DocenteController  extends Controller {
 
                 return $ihs;
 
-            })->rawColumns(['menu','documento','descripcion','evidencia','tema','tarea'])->make(true);
+            })->rawColumns(['menu','documento','evidencia','tema','tarea'])->make(true);
 
     }
 
