@@ -432,9 +432,9 @@ class AsignaturaController extends Controller
                 }
 
 
-                $grupo = GrupoAcademico::find($request->grupo);
+                $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
                 $estdiantes = [];
-               
+                
                 foreach ($grupo->usuarios->sortBy('id') as $key => $estudiante) {
                     # code...
                     

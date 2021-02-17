@@ -31,7 +31,7 @@ class GrupoAcademico extends Model
 
     public function usuarios()
     {
-        return $this->belongsToMany(config('usuarios.modelo_user_local'), 'tbl_grupo_usuario', 'i_fk_id_grupo', 'i_fk_id_usuario');
+        return $this->belongsToMany(config('usuarios.modelo_user_local'), 'tbl_grupo_usuario', 'i_fk_id_grupo', 'i_fk_id_usuario')->whereNull('tbl_grupo_usuario.deleted_at');
     }
 
     public function grado()
