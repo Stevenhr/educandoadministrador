@@ -185,7 +185,7 @@
     @slot('body')  
        
             
-            <iframe  width="100%" height="100%" src="https://docs.google.com/document/d/e/2PACX-1vQt0R5L0OT32qk0QE1AyQABsRmDcQ6Z1HPOKJBkn6QcqMNxR6B8e1iKdw2IDdCfgw/pub?embedded=true"  frameborder="0"></iframe>
+            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vSYgC2bIVsB00vBewMJy6Zv3a6-iEsJeOZjH3ByhrPKG7sZFpvFVvIOnXHozRHtxQ/pub?embedded=true"  frameborder="0"></iframe>
          
     @endslot 
     @slot('footer')
