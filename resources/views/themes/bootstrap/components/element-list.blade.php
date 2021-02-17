@@ -33,6 +33,13 @@
                                          @foreach ($filtered_collection as $key => $grupoo)
                                             @php
                                                 $id_grupo =$grupoo->i_pk_id;
+                                                $filtered_asign = $grupoo->asignaturas->unique()->filter(function($item) use ($docente)
+                                                                    {
+                                                                        if($item->pivot->i_fk_id_docente==$docente)
+                                                                        {
+                                                                            return $item;
+                                                                        }
+                                                                    });
                                             @endphp
                                             <li class="mt-list-item">
                                                 <div class="list-todo-icon bg-white font-blue-steel">
@@ -42,7 +49,7 @@
                                                     <a class="list-toggle-container font-white" data-toggle="collapse" href="#task-1-{{$grupoo->i_pk_id}}" aria-expanded="false">
                                                         <div class="list-toggle done uppercase">
                                                             <div class="list-toggle-title bold">GRUPO: {{$grupoo->vc_grupo}}</div>
-                                                            <div class="badge badge-default pull-right bold">{{  count($grupoo->asignaturas->unique())  }}</div>
+                                                            <div class="badge badge-default pull-right bold">{{  count($filtered_asign)  }}</div>
                                                         </div>
                                                     </a>
                                                     <div class="task-list panel-collapse collapse " id="task-1-{{$grupoo->i_pk_id}}">
