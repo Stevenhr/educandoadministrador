@@ -41,13 +41,13 @@ class GrupoAcademico extends Model
 
     public function docentes()
     {
-        return $this->belongsToMany(config('usuarios.modelo_user_local'), 'tbl_asignatura_docente_grupo', 'i_fk_id_grupo','i_fk_id_docente')->withPivot('deleted_at','created_at','i_fk_id_asignatura','i_ihs','i_porcentaje','i_fk_id_usu_accion');
+        return $this->belongsToMany(config('usuarios.modelo_user_local'), 'tbl_asignatura_docente_grupo', 'i_fk_id_grupo','i_fk_id_docente')->whereNull('tbl_asignatura_docente_grupo.deleted_at')->withPivot('deleted_at','created_at','i_fk_id_asignatura','i_ihs','i_porcentaje','i_fk_id_usu_accion');
         
     }
 
     public function asignaturas()
     {
-        return $this->belongsToMany(config('modelos.asignatura'), 'tbl_asignatura_docente_grupo', 'i_fk_id_grupo','i_fk_id_asignatura')->withPivot('deleted_at','created_at','i_fk_id_docente','i_ihs','i_porcentaje','i_fk_id_usu_accion');
+        return $this->belongsToMany(config('modelos.asignatura'), 'tbl_asignatura_docente_grupo', 'i_fk_id_grupo','i_fk_id_asignatura')->whereNull('tbl_asignatura_docente_grupo.deleted_at')->withPivot('deleted_at','created_at','i_fk_id_docente','i_ihs','i_porcentaje','i_fk_id_usu_accion');
         
     } 
 
