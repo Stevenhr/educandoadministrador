@@ -26,7 +26,7 @@ class User extends UserM
 
     public function asignaturas()
     {
-        return $this->belongsToMany(config('modelos.asignatura'), 'tbl_asignatura_docente_grupo', 'i_fk_id_docente','i_fk_id_asignatura')->withPivot('deleted_at','created_at','i_fk_id_grupo','i_ihs','i_porcentaje','i_fk_id_usu_accion');
+        return $this->belongsToMany(config('modelos.asignatura'), 'tbl_asignatura_docente_grupo', 'i_fk_id_docente','i_fk_id_asignatura')->whereNull('tbl_grupo_usuario.deleted_at')->withPivot('deleted_at','created_at','i_fk_id_grupo','i_ihs','i_porcentaje','i_fk_id_usu_accion');
         
     } 
 
