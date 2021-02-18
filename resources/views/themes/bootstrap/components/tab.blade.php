@@ -28,7 +28,7 @@
                 
                 <ul>
                 @if($asignatura)
-                @foreach($asignatura->trabajos as $trabajoaAsig)
+                @foreach($asignatura->trabajos->where('i_fk_id_grupo',$grupo->i_pk_id) as $trabajoaAsig)
                     <li> <b>{{$trabajoaAsig->i_pk_id}}</b> {{$trabajoaAsig->vc_tarea}} : {{$trabajoaAsig->tx_observacion}}</li>
                 @endforeach
                 @endif
