@@ -121,10 +121,10 @@ class MatriculaController  extends Controller {
 
     public function vincularMatricula()
     {   
-        $usuarios = User::where('i_fk_area',Configuracion::ACUDIENTE)->get();
+        //$usuarios = User::where('i_fk_area',Configuracion::ACUDIENTE)->get();
         
         $data =[
-            'usuarios'=>$usuarios->pluck('full_name','id')->toArray(),
+            'usuarios'=>$this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_ACUDIENTE)->pluck('full_name','id')->toArray(),
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
