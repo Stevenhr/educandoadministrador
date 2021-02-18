@@ -230,6 +230,11 @@ class GruposAcademicosController extends Controller
 
          }
 
+
+         public function descargarImg($id){
+            return $this->gruposAcademicosRepository->descargarImg($id);
+         } 
+
          public function pdf(Request $request){
            // dd($request);
 

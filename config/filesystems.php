@@ -179,6 +179,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'images_base64' => [
+            'driver' => 'local', 
+            'root' => storage_path('app/public/assets/fotosTem'), 
+            'url' => env('APP_URL').'/educandoadministrador/storage/fotosTem', 
+            'visibility' => 'public', 
+        ],
+
     ],
 
 ];

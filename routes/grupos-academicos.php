@@ -60,6 +60,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'eliminarestudiantegrupo'
     ]);
 
+    Route::get('/descargarImg/{id}', [
+        'uses' => $controller.'GruposAcademicosController@descargarImg',
+         'as' => 'descargarImg'
+     ]);
+
      Route::post('/descarga-pdf',[
         'uses' => $controller.'GruposAcademicosController@pdf',
         'as'=>'descarga_pdf'
