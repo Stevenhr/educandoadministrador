@@ -10,6 +10,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use educando\usuario\User;
 use App\Modulos\Matricula\Matricula;
+use App\Modulos\Matricula\MatriculaDatos;
 
 class GruposAcademicosRepository implements GruposAcademicosInterface{
 
@@ -169,7 +170,8 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                 :'estudiante sin nombre ';
             })
             ->addColumn('foto_estudiante', function ($row) {
-                return ' <img src="'.$row->matriculaDatos->vc_imagen_foto.'" alt="Girl in a jacket" width="70" height="100">';
+                $ruta = route('descargarImg',$row->matriculaDatos->i_pk_id);
+                return '<img src="'.$row->matriculaDatos->vc_imagen_foto.'" alt="Sin foto" width="70" height="100"/><br><a href="'.$ruta.'" target="_blank">Descargar</a>';
             })
             ->addColumn('tipo_documento', function ($row) {
                 return isset($row->tipoDocumento) ?$row->tipoDocumento->vc_parametro_detalle :'sin tipo de documento';
@@ -207,6 +209,43 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             })->rawColumns(['eliminar','foto_estudiante'])->make(true);
     }
     
+    public function descargarImg($id){  
+
+        $dato =  MatriculaDatos::find($id);
+
+        if($dato->vc_imagen_foto){
+            $img = $this->getB64Image($dato->vc_imagen_foto);
+            $img_extension = $this->getB64Extension($dato->vc_imagen_foto);
+            $img_name = 'user_avatar'. time() . '.' . $img_extension;   
+            \Storage::disk('images_base64')->put($img_name, $img);
+
+            
+            $exists = \Storage::disk('images_base64')->exists($img_name);
+        
+
+            //verificamos si el archivo existe y lo retornamos
+            if ($exists)
+            {
+                return \Storage::disk('images_base64')->download($img_name);
+               
+            }
+            abort(404);
+
+        }else{
+            return false; 
+        }
+    }
+
+    public function getB64Image($base64_image){  
+        $image_service_str = substr($base64_image, strpos($base64_image, ",")+1);
+        $image = base64_decode($image_service_str);   
+        return $image; 
+    }
+
+    public function getB64Extension($base64_image, $full=null){ 
+        return $extension = explode('/', mime_content_type($base64_image))[1];  
+    }
+
     public function obtenerEstudiantePorGrupo($request){
         return GrupoAcademico::with('usuarios')->find($request['val_grupo']);
 	}
