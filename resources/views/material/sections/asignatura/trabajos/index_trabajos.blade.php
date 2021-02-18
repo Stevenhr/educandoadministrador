@@ -201,7 +201,7 @@
                                                                                             <span class="fileinput-filename"> </span>
                                                                                         </div>
                                                                                                 <span class="input-group-addon btn default btn-file">
-                                                                                                    <span class="fileinput-new"> Seleccionar archivo </span>
+                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF </span>
                                                                                                     <span class="fileinput-exists"> Cambiar </span>
                                                                                                     <input type="file" name="documento"  accept=".pdf"> 
                                                                                                     <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
@@ -238,9 +238,9 @@
                                                                     {!! Form::close() !!} 
                                                                     @else
                                                                     <div class="col-md-12">
-                                                                        <h5 class="bold ">
+                                                                        <h6 class="bold ">
                                                                             NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
-                                                                        </h5>
+                                                                        </h6>
                                                                     </div>
                                                                     @endif
                                                                 </div>
