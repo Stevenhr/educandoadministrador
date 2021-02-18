@@ -66,7 +66,7 @@
                         <p class="ribbon-content">Gestión de mis asignaturas. </p>
 
                             <div class="video-responsive">
-                                <iframe  src="https://www.youtube.com/embed/yNN02fv0vlg" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+                                <iframe  src="https://www.youtube.com/embed/KA9aygBL7Xk" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
                             </div>
                         
                     </div>
