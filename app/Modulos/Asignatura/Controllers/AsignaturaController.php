@@ -206,7 +206,10 @@ class AsignaturaController extends Controller
 
                
                 $asignaturas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado ))->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->first();
-
+                $asignaGrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->first();
+                
+                if($asignaGrupo != null)
+                    $asignaturas=null;
                 //dd($asignaturas);
                 if($asignaturas != null){
                    if(DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado))->where('i_fk_id_asignatura',intval($idAsignatura))->update(["deleted_at" => new \DateTime()]))
@@ -225,9 +228,18 @@ class AsignaturaController extends Controller
                     'title'=>'Lo sentimos',
                     'type'=>'error'
                      ];
+                    
                     return $mensajes;
 
                    }
+                }else{
+                    $mensajes = [
+                        'message'=>'No se puede eliminar la asignatura del Grado, ya que tiene grupos enlazados',
+                        'title'=>'Lo sentimos',
+                        'type'=>'error'
+                    ];
+                        
+                        return $mensajes;
                 }
 
          }
