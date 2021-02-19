@@ -39,7 +39,7 @@ class HorarioController  extends Controller {
         $id_usuario=auth()->user()->id;
         $asignaturas = Asignatura::where('deleted_at' , null)->pluck('vc_nombre', 'i_pk_id')->toArray();
         $horarios = Horario::where('deleted_at',null)->get();
-    
+       
         $data = [
             'horarios' => $horarios, 
             'asignaturas' => $asignaturas,
@@ -55,6 +55,7 @@ class HorarioController  extends Controller {
     }
 
     public function store(Request $request){
+        //dd($request->all());
         $messages = [
 		    'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
