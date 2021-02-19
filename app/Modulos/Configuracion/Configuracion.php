@@ -40,6 +40,7 @@ class Configuracion
 
     //IDS
     const ID_DESCANSO = 29;
+    const ID_NA = 33;
 
     static function tipoUsuario($tipo)
     {
