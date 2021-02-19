@@ -11,6 +11,7 @@ use Yajra\DataTables\DataTables;
 use educando\usuario\User;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Matricula\MatriculaDatos;
+use Illuminate\Support\Facades\Auth;
 
 class GruposAcademicosRepository implements GruposAcademicosInterface{
 
@@ -201,10 +202,16 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             })
 
             ->addColumn('eliminar', function ($row) {
-            	$datos=[ $row->grado->i_pk_id  ,$row->grupo->i_pk_id , intval($row->vc_year) , $row->estudiante->id];
-            	$datos_string = implode(",", $datos);
-                $acciones = '
-                <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
+                $id_usuario=auth()->user()->id;
+
+                $acciones = '';
+                if($id_usuario!=1420){//catnet
+                    $datos=[ $row->grado->i_pk_id  ,$row->grupo->i_pk_id , intval($row->vc_year) , $row->estudiante->id];
+                    $datos_string = implode(",", $datos);
+                    $acciones = '
+                    <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
+                }
+            	
                 return $acciones;
             })->rawColumns(['eliminar','foto_estudiante'])->make(true);
     }
