@@ -36,19 +36,16 @@ class ObservadorController  extends Controller {
 
         $id_docente=auth()->user()->id;
         $docenteGrupos = User::with('grupos')->where('id', $id_docente)->where('deleted_at', null)->first();
-    
-        foreach ($docenteGrupos->grupos as $key => $grupo) {
-            $grupos = [
-                $grupo->i_pk_id => $grupo->vc_grupo, 
-            ];
+       
+        $grupos = [];
+        foreach ($docenteGrupos->grupos->unique() as $key => $grupo) {
+            $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
 
         }
-
         $data = [
             'docente'=>$id_docente,
             'grupos'=>$grupos,
         ]; 
-
         return view('material.sections.observador.index', $data);
     }
 
@@ -124,7 +121,7 @@ class ObservadorController  extends Controller {
 
         $id_estudiante=auth()->user()->id;
         $estudiante=User::where('id',$id_estudiante)->first();
-       $observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_estudiante',$id_estudiante)->where('deleted_at' , null)->get();
+        $observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_estudiante',$id_estudiante)->where('deleted_at' , null)->get();
    
        $data=[
 

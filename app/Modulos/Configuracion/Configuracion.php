@@ -187,5 +187,21 @@ class Configuracion
         }
         return $id_anualizacion;
     }
+
+    static function get_anio_vigencia($id_vigencia){
+        $vigencia=0;
+        switch ($id_vigencia) {
+            case 2470:
+                $vigencia=2021;
+                break;
+            case 2471:
+                $vigencia=2022;
+                break;
+            default:
+                $vigencia="0";
+                break;
+        }
+        return $vigencia;
+    }
     
 } 

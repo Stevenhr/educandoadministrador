@@ -9,6 +9,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Modulos\Parametrizable\ParametroDetalles;
 
 class TrabajoRepository implements TrabajoInterface
 {
@@ -140,8 +141,20 @@ class TrabajoRepository implements TrabajoInterface
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 
 
-    public function obtenerPorGrupoAsignatura( $grupo, $asignatura, $relaciones = []){
-		$trabajo = Trabajo::with($relaciones)->where('i_fk_id_grupo',$grupo)->where('i_fk_id_asignatura',$asignatura)->get();
+    public function obtenerPorGrupoAsignatura($asignatura, $grupo, $estudiante, $periodo, $vigencia, $relaciones = []){
+        $year = Configuracion::get_anio_vigencia($vigencia);
+        $modulos = ParametroDetalles::with('hijos')->where('i_pk_id',$periodo)->first();
+        foreach ($modulos->hijos as $key => $modul) {
+            $trabajo = Trabajo::with($relaciones)
+                    ->where('i_fk_id_grupo',$grupo)
+                    ->where('i_fk_id_asignatura',$asignatura)
+                    ->where('i_fk_id_asignatura',$asignatura)
+                    ->whereYear('created_at',$year)
+                    ->get();
+        }
+        dd($modulos->hijos);
+        
+        
 		return $trabajo;
 	}
 

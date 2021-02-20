@@ -79,7 +79,7 @@ class SabanaController  extends Controller {
         if($asignaturas){      
             foreach ($asignaturas->asignaturas as $key => $asignatura) {
                 $titulos [] = [
-                    "title"=> ''.$asignatura->i_pk_id, 
+                    "title"=> ''.$asignatura->vc_nombre,
                     "targets"=> $key+1
                 ];
             }
@@ -92,23 +92,22 @@ class SabanaController  extends Controller {
                         
                 }
                 
-            $grupo = GrupoAcademico::find($request->grupo);
+            $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
             $estdiantes = [];
             
                 foreach ($grupo->usuarios->sortBy('id') as $key => $estudiante) {
-                    
+            
                     foreach ($titulos as $key => $titulo) {
-                        if($key>0){
-                            $trabajo = $this->trabajoRepository->obtenerPorGrupoAsignatura($titulo['title'],$request->grupo,['notas']);   //enviar id asignatura, y id estudiante
-                            dd($trabajo);
-                            $estdian[''.$titulo['title']]= ($nota)?$nota->i_calificacion:'';
+                        foreach ($asignaturas->asignaturas as $key => $asig) {
+                            if($key>0){
+                                $trabajo = $this->trabajoRepository->obtenerPorGrupoAsignatura($asig->i_pk_id, $request->grupo, $estudiante->id, $request->periodo, $request->vigencia, ['notas','tipo']);
+                                //$estdian[''.$id['title']]= ($nota)?$nota->i_calificacion:'';
+                            }
+                            else{
+                                $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
+                            } 
                         }
-                        else{
-                            $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
-                        }
-                            
                     }
-
                     $estdiantes [] =$estdian;
                 }
                
@@ -118,7 +117,7 @@ class SabanaController  extends Controller {
                     'columnas'=> $columnas,
 
                 ];
-                dd($data);
+    
               
         return response()->json($data) ;
     }
