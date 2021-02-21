@@ -177,10 +177,19 @@
                                                                             @endphp 
 
                                                                             @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
-                                                                                @php
-                                                                                    $styl = "" ;
-                                                                                    $label = "" ;
-                                                                                @endphp 
+                                                                                @if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario)) >0 )
+                                                                                    @php
+
+                                                                                        $notaEstu = $trabajo->notas->firstWhere('i_fk_id_usu_estudiante' , $id_usuario);
+                                                                                        $styl = "" ;
+                                                                                        $label = ($notaEstu->i_calificacion!=null)? "<span class='label label-success'> Calificada </span>" :  "<span class='label label-warning'> En proceso de revisión </span>" ;
+                                                                                    @endphp 
+                                                                                @else
+                                                                                    @php
+                                                                                        $styl = "" ;
+                                                                                        $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
+                                                                                    @endphp 
+                                                                                @endif
                                                                             @endif
 
                                                                     

@@ -364,9 +364,8 @@ class AsignaturaController extends Controller
                     'pendientes'=> $this->trabajoRepository->obtenerVarios($separada),
                     'grupo' => GrupoAcademico::find($request->grupo),
                     'asignatura' => Asignatura::find($request->asignatura),
-
+                    'id_usuario' => $id_usuario,
                 ];
-               // dd($data);
                
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );
             }
