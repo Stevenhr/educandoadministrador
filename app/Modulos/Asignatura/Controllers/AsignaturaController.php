@@ -302,7 +302,7 @@ class AsignaturaController extends Controller
                              $idPendeintes = '0';
                              foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
                                  # code...
-                                 if(count($trabajo->notas)>0)
+                                 if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario))>0)
                                  $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
                                  else
                                  $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
@@ -326,7 +326,7 @@ class AsignaturaController extends Controller
                 'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
             ];
 
-            //dd($data);
+        
            
             return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
         }
