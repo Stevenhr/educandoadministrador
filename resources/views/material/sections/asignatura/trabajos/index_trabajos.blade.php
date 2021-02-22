@@ -255,7 +255,16 @@
                                                                     @else
                                                                     <div class="col-md-12">
                                                                         <h5 class="uppercase bold ">
-                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN </a> <span class='label label-success'> Calificada </span>
+                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN </a> 
+                                                                            @if(isset($trabajo->notas) && count($trabajo->notas)>0 ) 
+                                                                                @if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario)) >0 )
+                                                                                    <span class='label label-success'> Calificada </span> 
+                                                                                @else 
+                                                                                    <span class='label label-warning'> Calificando... </span> 
+                                                                                @endif
+                                                                            @else 
+                                                                                <span class='label label-warning'> Calificando... </span> 
+                                                                            @endif
                                                                         </h5>
                                                                         <h6 class="bold ">
                                                                             NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
