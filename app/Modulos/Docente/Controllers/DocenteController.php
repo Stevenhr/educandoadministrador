@@ -158,13 +158,19 @@ class DocenteController  extends Controller {
                     return '<div class="campoArea">'.$evi->tx_observacion.'</div>';
                 else
                     return '';
-            })->addColumn('fecha', function ($row) use ($evidencias) {
+            })->addColumn('fecha', function ($row) use ($evidencias, $trabajo) {
                 $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
                 
-                if($evi)
-                    return $evi->dt_fecha_entrega;
-                else
+                if($evi){
+
+                    if($trabajo->dt_fecha_entrega >= $evi->dt_fecha_entrega)
+                        return $evi->dt_fecha_entrega ;
+                    else
+                        return '<span class="bg-red bg-font-red uppercase">'.$evi->dt_fecha_entrega.'</span>' ;
+                
+                }else{
                     return '';
+                }
             })->addColumn('estado', function ($row) use ($evidencias)  {
                 return "";
             })->addColumn('nota', function ($row) use ($evidencias)  {
@@ -192,7 +198,7 @@ class DocenteController  extends Controller {
                 else
                     return '';
 
-            })->rawColumns(['evidencia','observacion','nota','observacion_docente'])->make(true);
+            })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha'])->make(true);
 
     }
 
