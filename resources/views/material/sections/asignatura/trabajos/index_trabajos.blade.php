@@ -247,6 +247,9 @@
                                                                     {!! Form::close() !!} 
                                                                     @else
                                                                     <div class="col-md-12">
+                                                                        <h5 class="uppercase bold ">
+                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN </a> <span class='label label-success'> Calificada </span>
+                                                                        </h5>
                                                                         <h6 class="bold ">
                                                                             NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
                                                                         </h6>

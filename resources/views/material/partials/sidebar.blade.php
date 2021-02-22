@@ -1,3 +1,10 @@
+
+@php
+if(!isset($_SESSION['menu'])){
+        header("Location: http://finlandesjp.educandoparaunfuturo.com");
+        exit();
+}
+@endphp
 <div class="page-sidebar-wrapper">
     {{-- BEGIN SIDEBAR --}}
     <div class="page-sidebar navbar-collapse collapse">
