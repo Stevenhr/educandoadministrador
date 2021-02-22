@@ -29,16 +29,6 @@
         <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
         <link href="{{ asset('assets/global/plugins/font-awesome/css/font-awesome.min.css') }}" rel="stylesheet" type="text/css" />
         <link href="{{ asset('assets/global/plugins/simple-line-icons/simple-line-icons.min.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap-rtl.min.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/global/plugins/bootstrap-switch/css/bootstrap-switch-rtl.min.css') }}" rel="stylesheet" type="text/css" />
-        <!-- BEGIN THEME GLOBAL STYLES -->
-        <link href="{{ asset('assets/global/css/components-rtl.min.css') }}" rel="stylesheet" id="style_components" type="text/css" />
-        <link href="{{ asset('assets/global/css/plugins-rtl.min.css') }}" rel="stylesheet" type="text/css" />
-        <!-- END THEME GLOBAL STYLES -->
-        <!-- BEGIN THEME LAYOUT STYLES -->
-        <link href="{{ asset('assets/layouts/layout/css/layout-rtl.min.css') }}" rel="stylesheet" type="text/css" />
-        <link href="{{ asset('assets/layouts/layout/css/themes/darkblue-rtl.min.css') }}" rel="stylesheet" type="text/css" id="style_color" />
-        <link href="{{ asset('assets/layouts/layout/css/custom-rtl.min.css') }}" rel="stylesheet" type="text/css" />
         <!-- BEGIN PAGE LEVEL PLUGINS -->
         <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
 @endpush
@@ -173,6 +163,7 @@
 
                                                                             @php
                                                                                 $styl = "display:none" ;
+                                                                                $fech_entrega = "" ;
                                                                                 $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
                                                                             @endphp 
 
@@ -183,6 +174,7 @@
                                                                                         $notaEstu = $trabajo->notas->firstWhere('i_fk_id_usu_estudiante' , $id_usuario);
                                                                                         $styl = "" ;
                                                                                         $label = ($notaEstu->i_calificacion!=null)? "<span class='label label-success'> Calificada </span>" :  "<span class='label label-warning'> En proceso de revisión </span>" ;
+                                                                                        $fech_entrega = ($notaEstu->dt_fecha_entrega!=null)? $notaEstu->dt_fecha_entrega :  "No registra" ;
                                                                                     @endphp 
                                                                                 @else
                                                                                     @php
@@ -192,12 +184,28 @@
                                                                                 @endif
                                                                             @endif
 
-                                                                    
-                                                                    <div class="col-md-12">
+                                                                    <div class="col-md-12"></div>
+                                                                    <div class="col-md-4">
                                                                         <h5 class="uppercase bold ">
                                                                             <a class="font-blue" href="javascript:;">SOLUCIÓN </a> {!! $label !!}
                                                                         </h5>
                                                                     </div>
+                                                                    <div class="col-md-4">
+                                                                        
+                                                                        <h5 class="uppercase  ">
+                                                                            <a class="font-blue bold " href="javascript:;">FECHA DE CARGUE </a> {!! $fech_entrega !!}
+                                                                            @if($fech_entrega!="")
+                                                                                @if($trabajo->dt_fecha_entrega >= $fech_entrega)
+                                                                                        <span class='label label-success'> a tiempo <i class="fa fa-thumbs-up"></i></span>
+                                                                                @else
+                                                                                    <span class='label label-danger'> tarde <i class="fa fa-thumbs-down"></i></span>
+                                                                                @endif
+                                                                            @endif
+
+                                                                        </h5>
+                                                                    </div>
+                                                                    <div class="col-md-4"></div>
+                                                                    <div class="col-md-12"></div>
                                                                     {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
                                                                         
                                                                         @if(empty($trabajo->notas->first()->i_calificacion))
@@ -234,16 +242,15 @@
                                                                             <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
                                                                                 <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
                                                                             </a><br>
-                                                                            @if(!empty($trabajo->notas->first()->tx_observacion_docente))
-                                                                            <p> <b>Observación: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
-                                                                            @endif
+                                                                            
                                                                            
                                                                         </div>
-
+                                                                        @if(!empty($trabajo->notas->first()->tx_observacion_docente))
                                                                         <div class="col-md-12">
-                                                                        
-                                                                            <br><br>
+                                                                            <p> <b>Observación docente: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
                                                                         </div>
+                                                                        @endif
+
                                                                     {!! Form::close() !!} 
                                                                     @else
                                                                     <div class="col-md-12">
@@ -337,7 +344,9 @@
                     
                     var formm=$(this).data("form");
                     var formData = new  FormData(document.getElementById(formm));
-                    
+                    let btuto = this;
+                    btuto.disabled = true;
+                    btuto.value = 'Espere por favor...';
 
                     $.ajax({
                         url: '{{ route('guardar_trabajo_solucion') }}',
@@ -353,6 +362,8 @@
                             document.getElementById('evidencia_btn'+data.id_trabajo).setAttribute('href', data.ruta);
                             document.getElementById(formm).elements['id_nota'].value=data.id_nota;
                             
+                            btuto.value = 'Guardar Solución';
+                            btuto.disabled = false;
 
                             swal({
                                 title:  data.title,
