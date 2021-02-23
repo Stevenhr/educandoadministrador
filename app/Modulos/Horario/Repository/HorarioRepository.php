@@ -26,9 +26,8 @@ class HorarioRepository implements HorarioInterface
 	public function show($relaciones=[]){}
 
 	public function actualizar($request, $id){
-
-		$horario = Horario::find($request['i_pk_id']);
-		return $this->procesar($horario, $data);
+		$horario = Horario::find($id);
+		return $this->procesar($horario, $request);
 	}
 
 	public function obtener($id, $relaciones = []){
@@ -50,7 +49,7 @@ class HorarioRepository implements HorarioInterface
 	public function obtenerTodo( $relaciones = []){}
 
 	private function procesar($horario, $request){
-		//dd($horario);
+		
 		$horario->i_fk_id_grupo = $request['id_grupo'];
         $horario->i_fk_id_asignatura_lun = $request['i_fk_id_asiLunes'];
 		$horario->i_fk_id_asignatura_mar = $request['i_fk_id_asiMartes'];
@@ -71,14 +70,14 @@ class HorarioRepository implements HorarioInterface
 
 			$mensajes = [
 				'message'=>'Exito en la operacion',
-				'title'=>'Asignaturas asignadas correctamente',
+				'title'=>'Horario creado o editado correctamente',
 				'type'=>'success'
 			];
 			return $mensajes;
 		}else{
 			$mensajes = [
 				'message'=>'No se puede realizar la operacion',
-				'title'=>'No selecciono ninguna asignatura para asignar al grado',
+				'title'=>'No se puede realizar la operacion de creación o edición',
 				'type'=>'error'
 			];
 								
@@ -167,6 +166,11 @@ class HorarioRepository implements HorarioInterface
                 return $viernes;
             })->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes'])->make(true);
 
+	}
+
+    public function editar($id){
+		$horario = Horario::find($id);
+		return $horario;
 	}
 
 }

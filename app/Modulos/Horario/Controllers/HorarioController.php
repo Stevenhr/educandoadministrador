@@ -55,7 +55,7 @@ class HorarioController  extends Controller {
     }
 
     public function store(Request $request){
-        //dd($request->all());
+        
         $messages = [
 		    'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
@@ -80,9 +80,12 @@ class HorarioController  extends Controller {
 
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
-
+            
+        if($request['id']==0){  
             return $this->horarioRepository->crear($request);
-        
+        }else{
+            return $this->horarioRepository->actualizar($request, $request['id']);
+        }
 
     }
 
@@ -160,24 +163,9 @@ class HorarioController  extends Controller {
 
     public function editarHorario($id){
 
-        if ($this->horarioRepository->eliminar($id)) {
-            $mensajes = [
-                'message'=>'Exito en la operacion',
-                'title'=>'Datos eliminados correctamente',
-                'type'=>'success'
-            ];
-
-            return $mensajes;
-            
-        } else {
-            $mensajes = [
-                'message'=>'Ocurrio un problema al eliminar los datos ',
-                'title'=>'Lo sentimos',
-                'type'=>'error'
-            ];
-        return $mensajes;
-           
-        }
+        $editarHorario = $this->horarioRepository->editar($id);
+        
+        return $editarHorario;
        
     }
 

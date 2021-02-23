@@ -126,6 +126,8 @@
         
                 {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_horario', 'method' => 'POST'  ]) }}
                 <div class="row">
+
+                    {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
                     
                     <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
@@ -535,31 +537,40 @@
 
             $('#tbl_gestor').delegate('a[data-target="#editar_horario"]', 'click', function (e) {
                 e.preventDefault();
+
                 let idEstado = $(this).data('gram');
                 let grupo = $(this).data('grupo');
                 
                 swal({
-                    title: "¿Seguro de eliminar esta franja de horario?",
+                    title: "¿Seguro de editar esta franja de horario?",
                     type: "warning",
                     showCancelButton: true,
                     confirmButtonColor: "#E11414",
                     confirmButtonCancel: "#2AE114",
                     cancelButtonText: "Cancelar",
-                    confirmButtonText: "Eliminar"
+                    confirmButtonText: "Editar"
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
                             "{{ url('horario/editarHorario') }}"+'/' + idEstado
                         ).done(function (data) {
-                            swal({
-                            title:  data.title,
-                            text: data.message ,
-                            buttonsStyling: false,
-                            confirmButtonClass: "btn btn-success",
-                            type: data.type,
-                            });
-                            
-                            actualizarTabla(grupo);
+
+                            $('#i_pk_id').val(data.i_pk_id);
+
+                            $('#i_fk_id_horaIni').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_hora_ini).trigger('change');
+
+                            $('#i_fk_id_horaFin').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_hora_fin).trigger('change');
+
+                            $('#i_fk_id_asiLunes').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_asignatura_lun).trigger('change');
+
+                            $('#i_fk_id_asiMartes').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_asignatura_mar).trigger('change');
+
+                            $('#i_fk_id_asiMierco').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_asignatura_mier).trigger('change');
+
+                            $('#i_fk_id_asiJueves').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_asignatura_jue).trigger('change');
+
+                            $('#i_fk_id_asiViernes').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_asignatura_vie).trigger('change');
+
                         });
                     }
                 });
