@@ -169,5 +169,10 @@ class ObservadorController  extends Controller {
         return view('material.sections.observador.Index_vista_docente', $data);
     }
 
+    public function dataCoor(Request $request){
+        dd($request);
+        return $this->observadorRepository->obtenerTablaObservacionesCoor($request);
+    }
+
    
 }

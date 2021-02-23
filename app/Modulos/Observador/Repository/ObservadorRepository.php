@@ -122,6 +122,43 @@ class ObservadorRepository implements ObservadorInterface
 			->rawColumns(['editar','eliminar'])->make(true);
 
 	}
+
+	public function obtenerTablaObservacionesCoor($request){
+		dd($request->all());
+		$observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_grupo', $request['idGrupo'])->where('i_fk_id_estudiante',$request['idEstud'])->get();
+       
+         return Datatables::of($observaciones->sortBy('i_pk_id'))
+          
+         	->addColumn('grupo', function ($row) {
+                return $row->grupo->vc_grupo;
+            })
+            ->addColumn('estudiante', function ($row) {
+                return $row->estudiante->FullApellidos;
+			})
+			->addColumn('fecha', function ($row) {
+				return $row->dt_fecha_observacion;
+            })
+            ->addColumn('observacion', function ($row) {
+				return $row->vc_observacion;
+			})
+			->addColumn('acciones', function ($row) {
+				return $row->vc_acciones;
+			})
+			->addColumn('seguimiento', function ($row) {
+				return $row->vc_seguimiento;
+			})
+			->addColumn('resultado', function ($row) {    
+				return $row->vc_resultado;
+			})
+			->addColumn('descargos', function ($row) {    
+				return isset($row->vc_descargos) ? $row->vc_descargos : 'Sin Registrar';
+			})
+			->addColumn('compromisos', function ($row) {    
+				return isset($row->vc_compromisos) ? $row->vc_compromisos : 'Sin Registrar';
+			})
+			->rawColumns([])->make(true);
+
+	}
 	
 
 }

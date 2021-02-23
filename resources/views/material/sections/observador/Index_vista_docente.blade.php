@@ -93,6 +93,7 @@
                                                     <label for="form_control_1">Fecha</label>
                                                     {!!Form::text('dt_fecha_entrega', null,[
                                                     'class'=>'form-control datepicker',
+                                                    'id'=>'dt_fecha_entrega',
                                                     'required'=>'true',
                                                     'readonly'=>'readonly', 
                                                     'placeholder'=>'Fecha'])!!}
@@ -180,24 +181,20 @@
                   <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_inasistencias'>
                        <thead>
                           <tr>
-                             <th>Acciones</th>            
-                             <th>Grupo</th>
-                             <th>Asignatura</th>
-                             <th>Descripción Asignatura</th>
-                             <th>Docente </th>
-                             <th>IHS</th>            
-                             <th>%</th>            
+                            <th class="text-center">Grupo</th>
+                            <th class="text-center">Estudiante</th>
+                            <th class="text-center">Fecha de Inasistencia</th>
+                            <th class="text-center">Asignatura</th>
+                            <th class="text-center">Docente </th>
                           </tr>
                       </thead>
                        <tfoot>
                           <tr>
-                              <th>Acciones</th>            
-                             <th>Grupo</th>
-                             <th>Asignatura</th>
-                             <th>Descripción Asignatura</th>
-                             <th>Docente </th>
-                             <th>IHS</th>            
-                             <th>%</th>  
+                            <th class="text-center">Grupo</th>
+                            <th class="text-center">Estudiante</th>
+                            <th class="text-center">Fecha de Inasistencia</th>
+                            <th class="text-center">Asignatura</th>
+                            <th class="text-center">Docente </th>
                           </tr>
                       </tfoot>
   
@@ -263,8 +260,8 @@
             type: "{{ session('type') }}",
         });
     @endif  
-      $('#tabla').hide(500);
-     $('#asignacion').hide(500);
+     $('#tablaObservacion').hide(500);
+     $('#tablaInasistencia').hide(500);
 
     $(document).on("change", "#grado", function(event) {
 
@@ -292,11 +289,66 @@
     $('#buscar').on('submit', function (e) {
                 e.preventDefault();
                   var idGrupo = $("#grupo").val();
-                  var idEstud = $("#estudiante").val();
-                    $('#tabla').show(1000);
-                    $('#asignacion').show(1000);
-                    actualizarTabla(idGrupo, idEstud);
+                  var fecha = $("#dt_fecha_entrega").val();
+                    $('#tablaObservacion').show(1000);
+                    $('#tablaInasistencia').show(1000);
+                    actualizarTablaObser(idGrupo, fecha);
+                    //actualizarTablaIna(idGrupo, idEstud);
     });
+
+    function actualizarTablaObser(grupo, fecha) {
+          var idGrupo = grupo;
+          var fecha = fecha;   
+
+                $('#tbl_observaciones').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('obtener_tabla_observaciones_coor') }}',
+                        "type": 'POST',
+                        "data": {'idGrupo': idGrupo,'fecha': fecha }
+                    },
+                    columns: [
+                        {data: 'grupo', name: 'grupo'},
+                        {data: 'estudiante', name: 'estudiante'},
+                        {data: 'fecha', name: 'fecha'}, 
+                        {data: 'observacion', name: 'observacion'}, 
+                        {data: 'acciones', name: 'acciones'},
+                        {data: 'seguimiento', name: 'seguimiento'},
+                        {data: 'resultado', name: 'resultado'},
+                        {data: 'descargos', name: 'descargos'},
+                        {data: 'compromisos', name: 'compromisos'},
+                        {data: 'editar', name: 'editar', orderable: false, searchable: false},
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false}
+                    ],
+                });
+        }
 
     $('.datepicker').datepicker();
        

@@ -348,7 +348,7 @@
                     actualizarTabla(idGrupo, idEstud);
     });
 
-       function actualizarTabla(grupo, estuduante) {
+        function actualizarTabla(grupo, estuduante) {
           var idGrupo = grupo;
           var idEstud = estuduante;   
 
@@ -400,7 +400,7 @@
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false}
                     ],
                 });
-            }
+        }
 
             /*$('#grupo').change(function(e) {
                  var idGrupo=$("#grupo").val();

@@ -49,4 +49,9 @@ Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
         'as' => 'vista-anotaciones'
     ]);
 
+    Route::post('/obtenerTablaCoor', [
+        'uses' => $controller.'ObservadorController@dataCoor',
+        'as' => 'obtener_tabla_observaciones_coor'
+    ]);
+
 }); 
