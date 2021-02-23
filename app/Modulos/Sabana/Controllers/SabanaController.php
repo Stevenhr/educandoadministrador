@@ -100,7 +100,7 @@ class SabanaController  extends Controller {
                     foreach ($titulos as $key => $titulo) {
                         foreach ($asignaturas->asignaturas as $key => $asig) {
                             if($key>0){
-                                $trabajo = $this->trabajoRepository->obtenerPorGrupoAsignatura($asig->i_pk_id, $request->grupo, $estudiante->id, $request->periodo, $request->vigencia, ['notas','tipo']);
+                                $trabajo = $this->trabajoRepository->obtenerPorGrupoAsignatura($asig->i_pk_id, $request->grupo, $estudiante->id, $request->periodo, $request->vigencia, []);
                                 //$estdian[''.$id['title']]= ($nota)?$nota->i_calificacion:'';
                             }
                             else{

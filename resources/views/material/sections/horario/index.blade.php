@@ -280,7 +280,6 @@
                     <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                         <tr>
-                            <th>id</th>
                             <th class="text-center">Grupo</th>
                             <th class="text-center">Hora Inicio</th>
                             <th class="text-center">Hora Finalización</th>
@@ -290,7 +289,7 @@
                             <th class="text-center">Jueves</th>
                             <th class="text-center">Viernes</th>
                             <th class="text-center">Eliminar</th>
-                            <th class="text-center">Estado</th>
+                            <th class="text-center">Editar</th>
                         </tr>
                         </thead>
                         <tbody >
@@ -298,7 +297,6 @@
                         </tbody>
                         <tfoot>
                         <tr>
-                            <th>id</th>
                             <th class="text-center">Grupo</th>
                             <th class="text-center">Hora Inicio</th>
                             <th class="text-center">Hora Finalización</th>
@@ -308,7 +306,7 @@
                             <th class="text-center">Jueves</th>
                             <th class="text-center">Viernes</th>
                             <th class="text-center">Eliminar</th>
-                            <th class="text-center">Estado</th>
+                            <th class="text-center">Editar</th>
                         </tr>
                         </tfoot>
                     </table>
@@ -425,7 +423,7 @@
                         "data": {'idGrupo': idGrupo }
                     },
                     columns: [
-                        {data: 'i_pk_id', name: 'i_pk_id'},
+                        //{data: 'i_pk_id', name: 'i_pk_id'},
                         {data: 'grupo', name: 'grupo'},
                         {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
                         {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
@@ -435,7 +433,7 @@
                         {data: 'i_fk_id_asiJueves', name: 'i_fk_id_asiJueves'},
                         {data: 'i_fk_id_asiViernes', name: 'i_fk_id_asiViernes'},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
-                        {data: 'i_estado', name: 'i_estado'},
+                        {data: 'editar', name: 'editar'},
                     ],
                 });
             }
@@ -502,7 +500,7 @@
                 });
             });
 
-             $('#tbl_gestor').delegate('a[data-target="#eliminar_horario"]', 'click', function (e) {
+            $('#tbl_gestor').delegate('a[data-target="#eliminar_horario"]', 'click', function (e) {
                 e.preventDefault();
                 let idEstado = $(this).data('gram');
                 let grupo = $(this).data('grupo');
@@ -519,6 +517,39 @@
                     if (isConfirm) {
                         $.get(
                             "{{ url('horario/eliminarHorario') }}"+'/' + idEstado
+                        ).done(function (data) {
+                            swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+                            
+                            actualizarTabla(grupo);
+                        });
+                    }
+                });
+
+            });
+
+            $('#tbl_gestor').delegate('a[data-target="#editar_horario"]', 'click', function (e) {
+                e.preventDefault();
+                let idEstado = $(this).data('gram');
+                let grupo = $(this).data('grupo');
+                
+                swal({
+                    title: "¿Seguro de eliminar esta franja de horario?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('horario/editarHorario') }}"+'/' + idEstado
                         ).done(function (data) {
                             swal({
                             title:  data.title,

@@ -143,17 +143,21 @@ class TrabajoRepository implements TrabajoInterface
 
     public function obtenerPorGrupoAsignatura($asignatura, $grupo, $estudiante, $periodo, $vigencia, $relaciones = []){
         $year = Configuracion::get_anio_vigencia($vigencia);
-        $modulos = ParametroDetalles::with('hijos')->where('i_pk_id',$periodo)->first();
-        foreach ($modulos->hijos as $key => $modul) {
-            $trabajo = Trabajo::with($relaciones)
-                    ->where('i_fk_id_grupo',$grupo)
-                    ->where('i_fk_id_asignatura',$asignatura)
-                    ->where('i_fk_id_asignatura',$asignatura)
-                    ->whereYear('created_at',$year)
-                    ->get();
-        }
-        dd($modulos->hijos);
+        $modulos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get();
+        $modulos = $modulos->pluck('i_pk_id')->toArray();
+        //dd($estudiante);
+        $trabajo = Trabajo::with(['tipo','notas'=>function($query) use($estudiante){
+            $query->where('i_fk_id_usu_estudiante',$estudiante);
+        }])
+            ->where('i_fk_id_grupo',$grupo)
+            ->where('i_fk_id_asignatura',$asignatura)
+            ->whereIn('i_fk_id_modulo',$modulos)
+            ->whereYear('created_at',$year)
+            ->whereHas('notas',function($query) use($estudiante){
+                $query->where('i_fk_id_usu_estudiante',$estudiante);
+            })->orderBy('i_fk_id_tipo')->get();
         
+        dd($trabajo->toArray());
         
 		return $trabajo;
 	}

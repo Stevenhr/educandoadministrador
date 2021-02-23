@@ -15,16 +15,17 @@ use App\Modulos\Observador\Interfaces\ObservadorInterface;
 use educando\usuario\Repository\UsuarioInterface;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use App\Modulos\Observador\Observador;
-
+use App\Modulos\Estado\Estado;
 
 class ObservadorController  extends Controller {
    
         protected $usuarioRepository;
         protected $observadorRepository;
         protected $gruposAcademicosRepository;
+        protected $parametrosRepository;
 
-    public function __construct(ObservadorInterface $observadorRepository, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository){
-
+    public function __construct(ParametroDetalleRepository $configuracion, ObservadorInterface $observadorRepository, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository){
+        $this->parametrosRepository=$configuracion;
         $this->observadorRepository = $observadorRepository;
         $this->usuarioRepository = $usuarioRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
@@ -157,6 +158,15 @@ class ObservadorController  extends Controller {
 
                      
         return $mensajes;
+    }
+
+    public function indexVistaDocente(){
+
+        $data = [
+            'years'  => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+        ]; 
+        return view('material.sections.observador.Index_vista_docente', $data);
     }
 
    

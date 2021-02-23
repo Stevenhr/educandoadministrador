@@ -26,4 +26,9 @@ Route::group(['prefix' => 'horario', 'middleware' => 'auth'], function(){
         'as' => 'obtener_tabla_mi_horario'
     ]);
 
+    Route::get('/editarHorario/{idHorario}', [
+        'uses' => $controller.'HorarioController@editarHorario',
+         'as' => 'editarHorario'
+     ]);
+
 }); 

@@ -50,7 +50,6 @@
         <hr>
         <div><h5><strong>&nbsp &nbsp &nbsp &nbsp&nbsp&nbspObservacion :</strong></h5></div>
        
-    
        <div align="center">
          <div class="mt-card-item" style="width: 100rem; height:13rem">
             <div align="left">

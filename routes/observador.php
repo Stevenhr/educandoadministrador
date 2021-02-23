@@ -44,4 +44,9 @@ Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
         'as' => 'edit_observacion_estudiante'
     ]);
 
+    Route::get('/vista-anotaciones', [
+        'uses' => $controller.'ObservadorController@indexVistaDocente',
+        'as' => 'vista-anotaciones'
+    ]);
+
 }); 
