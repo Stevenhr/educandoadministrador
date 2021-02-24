@@ -141,7 +141,7 @@ class TrabajoRepository implements TrabajoInterface
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 
 
-    public function obtenerPorGrupoAsignatura($asignatura, $grupo, $estudiante, $periodo, $vigencia, $relaciones = []){
+    public function obtenerPorGrupoAsignatura2($asignatura, $grupo, $estudiante, $periodo, $vigencia, $relaciones = []){
         $year = Configuracion::get_anio_vigencia($vigencia);
         $modulos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get();
         $modulos = $modulos->pluck('i_pk_id')->toArray();
@@ -159,6 +159,11 @@ class TrabajoRepository implements TrabajoInterface
         
         dd($trabajo->toArray());
         
+		return $trabajo;
+	}
+
+    public function obtenerPorGrupoAsignatura( $grupo, $asignatura, $relaciones = []){
+		$trabajo = Trabajo::with($relaciones)->where('i_fk_id_grupo',$grupo)->where('i_fk_id_asignatura',$asignatura)->get();
 		return $trabajo;
 	}
 
