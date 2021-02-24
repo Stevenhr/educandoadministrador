@@ -170,9 +170,11 @@ class ObservadorController  extends Controller {
     }
 
     public function dataCoor(Request $request){
-        dd($request);
         return $this->observadorRepository->obtenerTablaObservacionesCoor($request);
     }
 
-   
+    public function dataICoor(Request $request){
+        return $this->observadorRepository->obtenerTablaInasistenciasCoor($request);
+    }
+ 
 }

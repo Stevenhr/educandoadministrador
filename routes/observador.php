@@ -54,4 +54,9 @@ Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
         'as' => 'obtener_tabla_observaciones_coor'
     ]);
 
+    Route::post('/obtenerTablaICoor', [
+        'uses' => $controller.'ObservadorController@dataICoor',
+        'as' => 'obtener_tabla_inasistencia_coor'
+    ]);
+
 }); 

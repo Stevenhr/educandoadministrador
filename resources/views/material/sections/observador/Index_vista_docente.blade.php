@@ -293,7 +293,7 @@
                     $('#tablaObservacion').show(1000);
                     $('#tablaInasistencia').show(1000);
                     actualizarTablaObser(idGrupo, fecha);
-                    //actualizarTablaIna(idGrupo, idEstud);
+                    actualizarTablaIna(idGrupo, fecha);
     });
 
     function actualizarTablaObser(grupo, fecha) {
@@ -344,11 +344,57 @@
                         {data: 'resultado', name: 'resultado'},
                         {data: 'descargos', name: 'descargos'},
                         {data: 'compromisos', name: 'compromisos'},
-                        {data: 'editar', name: 'editar', orderable: false, searchable: false},
-                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false}
                     ],
                 });
-        }
+    }
+
+    function actualizarTablaIna(grupo, fecha) {
+          var idGrupo = grupo;
+          var fecha = fecha;   
+
+                $('#tbl_inasistencias').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('obtener_tabla_inasistencia_coor') }}',
+                        "type": 'POST',
+                        "data": {'idGrupo': idGrupo,'fecha': fecha }
+                    },
+                    columns: [
+                        {data: 'grupo', name: 'grupo'},
+                        {data: 'estudiante', name: 'estudiante'},
+                        {data: 'fecha', name: 'fecha'}, 
+                        {data: 'asignatura', name: 'asignatura'}, 
+                        {data: 'docente', name: 'docente'},
+                    ],
+                });
+    }
 
     $('.datepicker').datepicker();
        

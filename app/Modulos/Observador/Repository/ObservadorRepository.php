@@ -10,6 +10,8 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\Usuario\User;
+use Illuminate\Support\Carbon;
+use App\Modulos\Asistencia\Asistencia;
 
 class ObservadorRepository implements ObservadorInterface
 {
@@ -124,9 +126,13 @@ class ObservadorRepository implements ObservadorInterface
 	}
 
 	public function obtenerTablaObservacionesCoor($request){
-		dd($request->all());
-		$observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_grupo', $request['idGrupo'])->where('i_fk_id_estudiante',$request['idEstud'])->get();
-       
+
+		$date = Carbon::parse($request['fecha'])->format('Y-m-d');
+		$observaciones = Observador::with('estudiante','grupo')
+						 ->where('i_fk_id_grupo', $request['idGrupo'])
+						 ->whereDate('dt_fecha_observacion',$request['fecha'])
+						 ->get();
+		
          return Datatables::of($observaciones->sortBy('i_pk_id'))
           
          	->addColumn('grupo', function ($row) {
@@ -155,6 +161,35 @@ class ObservadorRepository implements ObservadorInterface
 			})
 			->addColumn('compromisos', function ($row) {    
 				return isset($row->vc_compromisos) ? $row->vc_compromisos : 'Sin Registrar';
+			})
+			->rawColumns([])->make(true);
+
+	}
+
+	public function obtenerTablaInasistenciasCoor($request){
+	
+		$date = Carbon::parse($request['fecha'])->format('Y-m-d');
+		$inasistencias = Asistencia::with('estudiante','grupo','asignatura','docente')
+						 ->where('i_fk_id_grupo', $request['idGrupo'])
+						 ->whereDate('dt_fecha_inasistencia',$request['fecha'])
+						 ->get();
+		
+         return Datatables::of($inasistencias->sortBy('i_pk_id'))
+          
+         	->addColumn('grupo', function ($row) {
+				return $row->grupo->vc_grupo;
+            })
+            ->addColumn('estudiante', function ($row) {
+                return $row->estudiante->FullApellidos;
+			})
+			->addColumn('fecha', function ($row) {
+				return $row->dt_fecha_inasistencia;
+            })
+            ->addColumn('asignatura', function ($row) {
+				return $row->asignatura->vc_nombre;
+			})
+			->addColumn('docente', function ($row) {
+				return $row->docente->full_name;
 			})
 			->rawColumns([])->make(true);
 
