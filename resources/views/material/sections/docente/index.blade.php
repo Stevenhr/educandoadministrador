@@ -365,11 +365,11 @@ $(document).ready(function() {
                 var id_trabajo = $(this).data('id');
                 
                 if(table!=null)
-                table.clear().draw();
+                table.clear();
 
                 if(table2!=null)
-                table2.clear().draw();
-                
+                table2.clear();
+
                 actualizarTablaEvidencia(id_trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
                 $('#modal_lista_evidencia').modal('show');         
@@ -444,10 +444,10 @@ $(document).ready(function() {
                 var id_trabajo = $(this).data('id');
 
                 if(table2!=null)
-                table2.clear().draw();
+                table2.clear();
 
                 if(table!=null)
-                table.clear().draw();
+                table.clear();
 
                 actualizarTablaSinEvidencia(id_trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
