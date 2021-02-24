@@ -329,6 +329,7 @@
                 var idAsignatura=asignatura;
                 var fecha=fecha; 
                 $('#tbl_estudiantes').DataTable({
+                    "lengthMenu": [[-1, 10, 15], ["All", 10, 15 ]],
                     processing: true,
                     serverSide: true,
                     responsive: true,
