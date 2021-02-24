@@ -138,7 +138,7 @@
         'icon'=>'icon-settings font-green-haze'
     ])
     @slot('body')  
-        <div class="row" id="contenido_evidencia_grupo_asignatura"></div>
+        <div class="row" ></div>
         <div class="col-xs-12 col-md-12 ">
            <a role="button" href=""  class="volver btn red glyphicon glyphicon-arrow-left"  title="volver"> Volver a trabajos</a><br><br>
         </div>
@@ -146,7 +146,7 @@
         <div class="row">
                                     
             <div class="col-xs-12 col-md-12 ">
-
+            <div id="contenido_evidencia_grupo_asignatura"></div>
                 <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
                         <thead>
                         <tr>
@@ -213,7 +213,7 @@
     <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js') }}" type="text/javascript"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/i18n/defaults-*.min.js"></script>
+    
     
 @endpush
 
@@ -357,11 +357,19 @@ $(document).ready(function() {
                 
                 
             });
+            var table = null;
 
             $(document).on('click','.ver_tarea',function(e){ 
                 e.preventDefault();
-                $('#contenido_evidencia_grupo_asignatura').html('<div class="loader">Loading...</div>');
+                $('#contenido_evidencia_grupo_asignatura').html('<h1>Espere por favor... </h1>');
                 var id_trabajo = $(this).data('id');
+                
+                if(table!=null)
+                table.clear().draw();
+
+                if(table2!=null)
+                table2.clear().draw();
+                
                 actualizarTablaEvidencia(id_trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
                 $('#modal_lista_evidencia').modal('show');         
@@ -375,9 +383,10 @@ $(document).ready(function() {
                 
             });
 
+    
             function actualizarTablaEvidencia(id_trabajo) {
                 
-                $('#tbl_evidencia_trabajo').DataTable({
+                table = $('#tbl_evidencia_trabajo').DataTable({
                     processing: true,
                     serverSide: true,
                     responsive: false,
@@ -428,10 +437,18 @@ $(document).ready(function() {
                 
             }
 
+            var table2 = null;
             $(document).on('click','.ver_tarea_sin_evidencia',function(e){ 
                 e.preventDefault();
                 $('#contenido_evidencia_grupo_asignatura').html('<div class="loader">Loading...</div>');
                 var id_trabajo = $(this).data('id');
+
+                if(table2!=null)
+                table2.clear().draw();
+
+                if(table!=null)
+                table.clear().draw();
+
                 actualizarTablaSinEvidencia(id_trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
                 $('#modal_lista_evidencia').modal('show');         
@@ -440,7 +457,7 @@ $(document).ready(function() {
 
             function actualizarTablaSinEvidencia(id_trabajo) {
                 
-                $('#tbl_evidencia_trabajo').DataTable({
+                table2 = $('#tbl_evidencia_trabajo').DataTable({
                     processing: true,
                     serverSide: true,
                     responsive: true,
