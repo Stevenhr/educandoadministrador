@@ -144,7 +144,7 @@ class AsistenciaController extends Controller
 
          return Datatables::of($estudiantes->sortBy('id'))
             ->addColumn('estudiante', function ($row) {
-                return $row->name . ' '. $row->vc_primer_apellido;
+                return $row->vc_primer_apellido . ' '. $row->name;
             })
             ->addColumn('check', function ($row) {
             	$estado ='';
@@ -211,7 +211,12 @@ class AsistenciaController extends Controller
             	}
                
 
-            })->rawColumns(['check' , 'justificacion' , 'observacion'])->make(true);
+            })->addColumn('eliminar', function ($row) {
+                $acciones = '
+                <a role="button" href="" data-gram="' . $row->id .'" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_inasistencia" ></a>';
+                return $acciones;
+            })
+			->rawColumns(['check' , 'justificacion' , 'observacion','eliminar'])->make(true);
         
     }
 
@@ -398,8 +403,24 @@ class AsistenciaController extends Controller
                     return $mensajes;
 
                }
+    }
 
+	public function eliminarInasistencia($id, $asignatura, $fecha)
+    {
+		
+		$inasistencia = Asistencia::where('i_fk_id_estudiante', $id)
+						->where('i_fk_id_asignatura', $asignatura)
+						->whereDate('dt_fecha_inasistencia',$fecha)
+						->first();
 
+		$inasistencia = $inasistencia->delete();
+        $mensajes = [
+            'message'=>'Exito en la operacion',
+            'title'=>'Datos eliminados correctamente',
+            'type'=>'success'
+        ];
 
+        return $mensajes;
+            
     }
 }

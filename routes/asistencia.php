@@ -38,4 +38,9 @@ Route::group(['prefix' => 'asistencia', 'middleware' => 'auth'], function(){
         'as' => 'inasistencia_estudiante'
     ]);
 
+    Route::get('/eliminarInasistencia/{id}/{asig}/{fech}', [
+        'uses' => $controller.'AsistenciaController@eliminarInasistencia',
+        'as' => 'eliminar_inasistencia'
+    ]);
+
 }); 
