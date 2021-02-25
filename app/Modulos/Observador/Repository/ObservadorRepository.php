@@ -126,11 +126,13 @@ class ObservadorRepository implements ObservadorInterface
 	}
 
 	public function obtenerTablaObservacionesCoor($request){
-
+		
 		$date = Carbon::parse($request['fecha'])->format('Y-m-d');
+		$dateFin = Carbon::parse($request['fin'])->format('Y-m-d');
+		
 		$observaciones = Observador::with('estudiante','grupo')
-						 ->where('i_fk_id_grupo', $request['idGrupo'])
-						 ->whereDate('dt_fecha_observacion',$request['fecha'])
+						 ->whereIn('i_fk_id_grupo', $request['idGrupo'])
+						 ->whereBetween('dt_fecha_observacion', array($date, $dateFin))
 						 ->get();
 		
          return Datatables::of($observaciones->sortBy('i_pk_id'))
@@ -169,9 +171,11 @@ class ObservadorRepository implements ObservadorInterface
 	public function obtenerTablaInasistenciasCoor($request){
 	
 		$date = Carbon::parse($request['fecha'])->format('Y-m-d');
+		$dateFin = Carbon::parse($request['fin'])->format('Y-m-d');
+
 		$inasistencias = Asistencia::with('estudiante','grupo','asignatura','docente')
-						 ->where('i_fk_id_grupo', $request['idGrupo'])
-						 ->whereDate('dt_fecha_inasistencia',$request['fecha'])
+						 ->whereIn('i_fk_id_grupo', $request['idGrupo'])
+						 ->whereBetween('dt_fecha_inasistencia', array($date, $dateFin))
 						 ->get();
 		
          return Datatables::of($inasistencias->sortBy('i_pk_id'))

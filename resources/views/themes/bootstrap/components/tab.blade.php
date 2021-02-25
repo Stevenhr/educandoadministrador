@@ -114,7 +114,8 @@ $(document).ready(function() {
                                         "pageLength": "25",
                                         "columns": data.columnas,
                                         "columnDefs": data.titulos,
-                                        "data": data.datos
+                                        "data": data.datos,
+                                        "paging": false
                                     });
                                 }
 

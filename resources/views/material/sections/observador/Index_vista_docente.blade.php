@@ -43,7 +43,7 @@
 
                                 <div class="row">
 
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
                                         <div class="form-group form-md-line-input has-success"> 
                                             <label for="form_control_2">Vigencia (*)</label> 
 
@@ -59,7 +59,7 @@
                                         </div>                        
                                      </div>
 
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
                                         <div class="form-group form-md-line-input has-success"> 
                                             <label for="form_control_1">Grado (*)</label>
                                             {!!Form::select('grado',$grados,null,[
@@ -73,7 +73,7 @@
                                         </div>
                                     </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-4">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_1">Grupo (*)</label>
                                                 {!!Form::select('grupo',[],null,[
@@ -82,18 +82,37 @@
                                                     'id'=>'grupo', 
                                                     'title'=>'Seleccione un grupo.',                               
                                                     'data-live-search'=>'true',
-                                                    'required'=>'true',    
+                                                    'required'=>'true',
+                                                    'multiple'=>'multiple',
+                                                    'multiple data-actions-box'=>'true',
                                                 ])!!}
                                             </div>
                                         </div>
 
-                                        <div class="col-md-3">
+                                        <div class="col-md-4">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <div class="input-icon">
-                                                    <label for="form_control_1">Fecha</label>
+                                                    <label for="form_control_1">Fecha Inicio</label>
                                                     {!!Form::text('dt_fecha_entrega', null,[
                                                     'class'=>'form-control datepicker',
                                                     'id'=>'dt_fecha_entrega',
+                                                    'required'=>'true',
+                                                    'readonly'=>'readonly', 
+                                                    'placeholder'=>'Fecha'])!!}
+                    
+                                                    <span class="help-block"></span> 
+                                                    <i class="fa fa-file-text-o"></i>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <div class="input-icon">
+                                                    <label for="form_control_1">Fecha Fin</label>
+                                                    {!!Form::text('dt_fecha_entrega_fin', null,[
+                                                    'class'=>'form-control datepicker',
+                                                    'id'=>'dt_fecha_entrega_fin',
                                                     'required'=>'true',
                                                     'readonly'=>'readonly', 
                                                     'placeholder'=>'Fecha'])!!}
@@ -127,7 +146,7 @@
         @endcomponent
 
         <div id="tablaObservacion">
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados observaciones de estudiantes', 'color' => 'green'])    
 
            <div class="row">
                                   
@@ -172,7 +191,7 @@
         </div>
 
         <div id="tablaInasistencia">
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados inasistencias estudiantes', 'color' => 'green'])    
 
            <div class="row">
                                   
@@ -290,15 +309,17 @@
                 e.preventDefault();
                   var idGrupo = $("#grupo").val();
                   var fecha = $("#dt_fecha_entrega").val();
+                  var fechaFin = $("#dt_fecha_entrega_fin").val();
                     $('#tablaObservacion').show(1000);
                     $('#tablaInasistencia').show(1000);
-                    actualizarTablaObser(idGrupo, fecha);
-                    actualizarTablaIna(idGrupo, fecha);
+                    actualizarTablaObser(idGrupo, fecha, fechaFin);
+                    actualizarTablaIna(idGrupo, fecha, fechaFin);
     });
 
-    function actualizarTablaObser(grupo, fecha) {
+    function actualizarTablaObser(grupo, fecha, fin) {
           var idGrupo = grupo;
-          var fecha = fecha;   
+          var fecha = fecha;
+          var fin = fin;   
 
                 $('#tbl_observaciones').DataTable({
                     processing: true,
@@ -332,7 +353,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_observaciones_coor') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo,'fecha': fecha }
+                        "data": {'idGrupo': idGrupo,'fecha': fecha, 'fin': fin }
                     },
                     columns: [
                         {data: 'grupo', name: 'grupo'},
@@ -348,9 +369,10 @@
                 });
     }
 
-    function actualizarTablaIna(grupo, fecha) {
+    function actualizarTablaIna(grupo, fecha, fin) {
           var idGrupo = grupo;
-          var fecha = fecha;   
+          var fecha = fecha; 
+          var fin = fin;   
 
                 $('#tbl_inasistencias').DataTable({
                     processing: true,
@@ -384,7 +406,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_inasistencia_coor') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo,'fecha': fecha }
+                        "data": {'idGrupo': idGrupo,'fecha': fecha, 'fin':fin }
                     },
                     columns: [
                         {data: 'grupo', name: 'grupo'},

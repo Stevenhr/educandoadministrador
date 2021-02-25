@@ -83,6 +83,7 @@
                                             <th>No asistio</th>
                                             <th>Justificada</th>
                                             <th>Observacion</th>
+                                            <th>Eliminar</th>
                                             </tr>
                                         </thead>
                                         <tfoot>
@@ -91,6 +92,7 @@
                                             <th>No asistio</th>
                                             <th>Justificada</th>
                                             <th>Observacion</th>
+                                            <th>Eliminar</th>
                                             </tr>
                                         </tfoot>
 
@@ -329,6 +331,7 @@
                 var idAsignatura=asignatura;
                 var fecha=fecha; 
                 $('#tbl_estudiantes').DataTable({
+                    "lengthMenu": [[-1, 10, 15], ["All", 10, 15 ]],
                     processing: true,
                     serverSide: true,
                     responsive: true,
@@ -368,11 +371,7 @@
                         {data: 'check', name: 'check', orderable: false, searchable: false},
                         {data: 'justificacion', name: 'justificacion', orderable: false, searchable: false},
                         {data: 'observacion', name: 'observacion', orderable: false, searchable: false},
-
-
-
-                 
-                        
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},                 
                     ],
                 });
             }
@@ -468,11 +467,22 @@
 
         }
 
-       
+        $('#tbl_estudiantes').delegate('a[data-target="#eliminar_inasistencia"]', 'click', function (e) {
+                e.preventDefault();
+                let estudiante = $(this).data('gram');
+                var idGrupo=$("#grupo").val();
+                var idAsignatura = $("#asignatura").val();
+                var fecha = $("#fecha").val();   
+                
+                        $.get(
+                            "{{ url('asistencia/eliminarInasistencia') }}"+'/' + estudiante +'/' + idAsignatura +'/' + fecha
+                        ).done(function (data) {
+                            
+                            actualizarTablaListado(idGrupo, idAsignatura, fecha);
 
-   
-
-
+                        });
+                    
+        });
 
 });
 

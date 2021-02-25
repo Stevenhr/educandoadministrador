@@ -149,10 +149,18 @@
                                                                  <div class="row">
                                                                     <div class="col-md-4"><p><b>Fecha entrega :</b> {{$trabajo->dt_fecha_entrega}}</p></div>
                                                                     <div class="col-md-4"> <p><b>Tipo:</b> {{$trabajo->tipo->vc_parametro_detalle}}</p></div>
-                                                                    <div class="col-md-4">
+                                                                    <div class="col-md-2">
                                                                         @if(isset($trabajo->tx_documento))
                                                                         <a role="button" href="{{ route('ver_archivo', [ 'archivo' => isset($trabajo->tx_documento)?$trabajo->tx_documento:'', 'disk' => 'trabajos' ]) }}" class="btn btn-xs font-blue-sharp" target="_blank">
                                                                             <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
+                                                                        </a>
+                                                                        @endif
+                                                                    </div>
+
+                                                                    <div class="col-md-2">
+                                                                        @if(isset($trabajo->tx_documento))
+                                                                        <a role="button" href="https://www.youtube.com/watch?v=JgHWY_ffb9g" class="btn btn-xs font-red-pink" target="_blank">
+                                                                            <i class="fa fa-youtube-play"> </i> PDF (ayuda)
                                                                         </a>
                                                                         @endif
                                                                     </div>
@@ -218,7 +226,7 @@
                                                                                             <span class="fileinput-filename"> </span>
                                                                                         </div>
                                                                                                 <span class="input-group-addon btn default btn-file">
-                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF </span>
+                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF (2M Max)</span>
                                                                                                     <span class="fileinput-exists"> Cambiar </span>
                                                                                                     <input type="file" name="documento"  accept=".pdf"> 
                                                                                                     <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
