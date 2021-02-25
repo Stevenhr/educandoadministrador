@@ -90,9 +90,14 @@
                                                         </ul>
                                                         <div class="task-footer bg-grey">
                                                             <div class="row">
-                                                                <div class="col-xs-12">
+                                                                <div class="col-xs-6">
                                                                     <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id ]) }}"  target="_blank">
                                                                         <i class="glyphicon glyphicon-list-alt"> </i> Notas
+                                                                    </a>
+                                                                </div>
+                                                                <div class="col-xs-6">
+                                                                    <a class="task-trash" href="{{ route('miHorarioGrupo',[ 'id' =>  $id_grupo ]) }}"  target="_blank">
+                                                                        <i class="glyphicon glyphicon-calendar"> </i> Horario
                                                                     </a>
                                                                 </div>
                                                                 

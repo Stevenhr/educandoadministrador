@@ -17,6 +17,7 @@ use App\Modulos\Estado\Estado;
 use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Horario\Horario;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Asignatura\Asignatura;
 use Validator;
 
@@ -157,8 +158,26 @@ class HorarioController  extends Controller {
 
     }
 
+    //funcion para mostrar Horario a estudiantes
+    public function miHorarioGrupo($id){
+
+        $grupo = GrupoAcademico::with('usuarios')->find($id);
+        //dd($estudiante);
+        $data = [
+            'estudiante'=>null,
+            'grupo'=>$grupo,
+        ]; 
+
+        return view('material.sections.horario.form.misHorarios', $data);
+
+    }
+
     public function obtenerMiHorarioTabla(){
         return $this->horarioRepository->obtenerTablaMiHorario();
+    }
+
+    public function obtenerMiHorarioGrupo(Request $request){
+        return $this->horarioRepository->obtenerTablaMiHorarioGrupo($request);
     }
 
     public function editarHorario($id){

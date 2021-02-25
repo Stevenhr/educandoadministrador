@@ -31,4 +31,15 @@ Route::group(['prefix' => 'horario', 'middleware' => 'auth'], function(){
          'as' => 'editarHorario'
      ]);
 
+     Route::get('/mi-horario-grupo/{id}', [
+        'uses' => $controller.'HorarioController@miHorarioGrupo',
+         'as' => 'miHorarioGrupo'
+     ]);
+
+    
+    Route::post('/obtenerMiHorarioGrupo', [
+        'uses' => $controller.'HorarioController@obtenerMiHorarioGrupo',
+        'as' => 'obtener_tabla_mi_horario_grupo'
+    ]);
+
 }); 

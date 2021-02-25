@@ -38,7 +38,7 @@
 
    <div class="row">
       <div class="col-xs-12 col-md-12 ">
-        <h1 class="text-center"><b>{{$estudiante->grupo_estudiante[0]->vc_grupo}}<b></h1>
+        <h1 class="text-center"><b>{{($estudiante)?$estudiante->grupo_estudiante[0]->vc_grupo:$grupo->vc_grupo}}<b></h1>
           <br>
           <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
               <thead>
@@ -148,9 +148,9 @@
                         }
                     },
                     "ajax": {
-                        "url": '{{ route('obtener_tabla_mi_horario') }}',
+                        "url": '{{ ($estudiante) ? route('obtener_tabla_mi_horario') : route('obtener_tabla_mi_horario_grupo')}}',
                         "type": 'POST',
-                        //"data": {'idGrupo': idGrupo }
+                        "data": {'idGrupo': '{{ ($estudiante)?0:$grupo->i_pk_id}}'  }
                     },
                     columns: [
                         {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
