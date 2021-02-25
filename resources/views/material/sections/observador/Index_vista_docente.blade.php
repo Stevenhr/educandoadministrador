@@ -146,7 +146,7 @@
         @endcomponent
 
         <div id="tablaObservacion">
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados observaciones de estudiantes', 'color' => 'green'])    
 
            <div class="row">
                                   
@@ -191,7 +191,7 @@
         </div>
 
         <div id="tablaInasistencia">
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados inasistencias estudiantes', 'color' => 'green'])    
 
            <div class="row">
                                   
