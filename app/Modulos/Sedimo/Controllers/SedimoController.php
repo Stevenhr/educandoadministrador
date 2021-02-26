@@ -1,0 +1,347 @@
+<?php
+
+namespace App\Modulos\Sedimo\Controllers;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Modulos\Sedimo\Sedimo;
+use educando\usuario\User;
+use Illuminate\Support\Facades\DB;
+use Yajra\DataTables\DataTables;
+
+class SedimoController extends Controller
+{
+    public function inicio_sedimo_director()
+    {
+        $id_director=auth()->user()->id;
+
+        $gruposDirector=GrupoAcademico::where('i_fk_id_user_director', $id_director)->where('deleted_at' , null)->get();
+
+        $data = [
+            'grupos'=>$gruposDirector->unique()->pluck('vc_grupo' , 'i_pk_id')->toArray(),
+
+        ]; 
+        
+        return view("material.sections.sedimo.inicio_sedimo_director",$data);
+    }
+
+    public function obtener_tabla_sedimo_director(Request $request) {
+        	$director=auth()->user()->id;
+        	$listado =Sedimo::where('dt_fecha', $request['fecha'])->where('deleted_at',null)->get();
+			$estudiantes = DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request['idGrupo'])->where('deleted_at',null)->get();
+			foreach ($estudiantes as $key => $estudiante) {
+			 $estudiante->usuario=User::where('id' , $estudiante->i_fk_id_usuario)->first();
+			 $estudiante->fecha =$request->fecha;
+			 $estudiante->sedimo =Sedimo::where('dt_fecha',$request->fecha)->where('i_fk_id_estudiante' ,$estudiante->i_fk_id_usuario )->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->first();
+			}
+
+         return Datatables::of($estudiantes->sortBy('i_pk_id'))
+            ->addColumn('fecha', function ($row ) {
+                return isset($row->fecha)? $row->fecha
+                :'Sin fecha';
+            })
+            ->addColumn('estudiante', function ($row) {
+
+                return isset($row->usuario) ?$row->usuario->name.' '.$row->usuario->vc_primer_apellido :'sin nombre';
+            })
+            ->addColumn('calificacion', function ($row) {
+
+          $sedimo = isset($row->sedimo) ?$row->sedimo->tx_puntaje :'';
+
+          	$calificacion='
+
+				'.$this->retornar_scores($row->usuario->id , $sedimo).'
+
+
+				';
+				return $calificacion;
+		
+                
+            })
+            ->addColumn('observacionDocente', function ($row) {
+            	$tx_observacion=isset($row->sedimo) ? $row->sedimo->tx_observacion_docente : null;
+
+            	    if($tx_observacion === null){
+            		 $observacion ='
+   						<div class="col-xs-12">
+   						<textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="0"rows="3" cols="23"></textarea>
+   						</div>
+                	       
+                        ';
+                 return $observacion;
+            	}else{
+            		 $observacion ='
+   							<div class="col-xs-12">
+   							 <textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="'.$tx_observacion.'" rows="3" cols="23">'.$tx_observacion.'</textarea> 
+   						</div>
+                	     
+                        ';
+                 return $observacion;
+
+            	}
+                  
+            }) ->addColumn('nota', function ($row) {
+                return isset($row->sedimo) ? $row->sedimo->d_nota :'Sin nota asignada';
+            })
+             ->addColumn('padreFamilia', function ($row) {
+                return isset($row->sedimo) ? $row->sedimo->tx_observacion_acudiente :'';
+            })
+              ->addColumn('firmado', function ($row) {
+                return isset ($row->sedimo) ? $row->sedimo->i_confirmacion :'';
+            })->rawColumns(['observacionDocente', 'calificacion'])->make(true);
+        
+    }
+
+    public function retornar_scores($usuarioId ,$sedimo ){
+    	$scores ='';
+    	if($sedimo !== ''){
+    		$sedimo_dividido=explode(',' , $sedimo);
+
+    		for($i=1 ;$i<13;$i++){
+    			$bandera=0;
+    			foreach ($sedimo_dividido as $key => $sedimo_comparar) {
+
+	    			if(intval($sedimo_comparar) === $i){
+	    				$bandera=$bandera+1;
+	    				
+	    				
+	    			}
+    			}
+
+
+    			if($bandera >0){
+    				$checked ='<input type="checkbox"  checked="checked" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"   data-target="#check" data-rel="'.$usuarioId.'" >';
+    			}else{
+    				$checked ='<input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"   data-target="#check" data-rel="'.$usuarioId.'" >';
+    			}
+
+    		$scoreTemp ='	<div class="col-md-2">
+											 <div class="mt-element-card">
+				                                
+				                                  
+				                             
+				                                 
+				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
+  
+				                                            <div class="mt-card-avatar" >
+				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="../../images/img_sedimo/SEDIMO_'.$i.'.png" alt="Card image cap" />  
+				                                             <div class="mt-card-item" style="width: 4.7rem; height:2rem">
+				                                              <p>
+
+
+				                                               &nbsp<small>'.$this->valorScore($i).'</small>
+										                           		'.$checked.'
+										                                <span></span>
+										                          
+										                           
+										                         </p>
+										                         
+				                                              
+				                                             </div>
+
+
+
+				                                            </div>
+
+				                                </div>
+				                             </div>
+				                   
+								</div>';
+
+			$scores=$scores.''.$scoreTemp;
+
+
+
+    	}
+    		
+
+    	}else{
+
+    		for($i=1 ;$i<13;$i++){
+    		$scoreTemp ='	<div class="col-md-2">
+											 <div class="mt-element-card">
+				                                
+				                                  
+				                             
+				                                 
+				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
+  
+				                                            <div class="mt-card-avatar" >
+				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="../../images/img_sedimo/SEDIMO_'.$i.'.png" alt="Card image cap" />  
+				                                             <div class="mt-card-item" style="width: 4.7rem; height:2rem">
+				                                              <p>
+
+
+				                                               &nbsp<small>'.$this->valorScore($i).'</small>
+										                           		 <input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"   data-target="#check" data-rel="'.$usuarioId.'" >
+										                                <span></span>
+										                          
+										                           
+										                         </p>
+										                         
+				                                              
+				                                             </div>
+
+
+
+				                                            </div>
+
+				                                </div>
+				                             </div>
+				                   
+								</div>';
+
+			$scores=$scores.''.$scoreTemp;
+
+    	}
+
+    	}
+
+
+
+
+    	
+    	
+
+    	return $scores;
+
+
+    }
+
+
+    public function valorScore($numeroScore){
+
+    	$numero='';
+    	switch ($numeroScore) {
+    		case 1:
+    			$numero='5.0';
+    			break;
+    		case 2:
+    			$numero='4.5';
+    			break;
+    		case 3:
+    			$numero='4.0';
+    			break;
+    		case 4:
+    			$numero='3.5';
+    			break;
+
+    		case 5:
+    			$numero='3.0';
+    			break;
+    		case 6:
+    			$numero='2.5';
+    			break;
+    		case 7:
+    			$numero='-1.0';
+    			break;
+    		case 8:
+    			$numero='-0.5';
+    			break;
+
+    		case 9:
+    			$numero='-2.0';
+    			break;
+    		case 10:
+    			$numero='-1.0';
+    			break;
+    		case 11:
+    			$numero='-1.0';
+    			break;
+    		case 12:
+    			$numero='-2.0';
+    			break;
+    		
+    		default:
+    			$numero='';
+    			break;
+    	}
+
+
+    	return $numero;
+
+
+    }
+    public function guardar_calificaciones_estudiantes(Request $request){
+
+
+        if($request['estudiantes'] === null){
+            $mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'No asigno la calificacion a ningun estudiante',
+                'type'=>'error'
+                     ];
+            return $mensajes;
+        }else{
+        	$estudiantes_id = explode(",", $request['estudiantes']);
+        	$observaciones=explode("," ,$request['observaciones']);
+        	$calificaciones =explode("," ,$request['calificaciones']);
+       
+        	foreach ($estudiantes_id as $key => $id) {
+        		 	$calificacionParcial=0.0;
+        			$contador=0.0;
+        			$puntaje='';
+        			$calificacionEnd =0.0;
+        			$observacionEnviar='';
+        		foreach ($calificaciones as $key => $calificacion) {
+        			$calificacionTemp=explode("_",$calificacion);
+        			$calificacionTemp_2=explode("/",$calificacionTemp[1]);
+        			if($calificacionTemp_2[0] === $id){
+        				$calificacionParcial=$calificacionParcial+doubleval($calificacionTemp[0]);
+        				$contador=$contador+1;
+        				if($puntaje === ''){
+        					$puntaje = $calificacionTemp_2[1].',';
+        				}else{
+        					$puntaje = $puntaje.$calificacionTemp_2[1].',';
+        				
+        				
+        				}
+        			}
+
+        		}
+        		foreach ($observaciones as $key => $observacion) {
+        			$observacionTemp=explode(".",$observacion);
+        			if($observacionTemp[1] === $id){
+        				$observacionEnviar=$observacionTemp[0];
+        			}
+        		}
+        		 $calificacionEnd=$calificacionParcial/$contador;
+        		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])->where('i_fk_id_estudiante' , $id)->where('i_fk_id_grupo',$request['idGrupo'])->where('deleted_at', null)->first();
+
+        		if($sedimos === null){
+        			
+        		$sedimo= new Sedimo;
+        		$sedimo->i_fk_id_estudiante =$id;
+        		$sedimo->dt_fecha=$request['fecha_calificacion'];
+        		$sedimo->i_fk_id_grupo=$request['idGrupo'];
+        		$sedimo->tx_puntaje=$puntaje;
+        		$sedimo->d_nota=$calificacionEnd;
+        		$sedimo->tx_observacion_docente=$observacionEnviar;
+        		$sedimo->save();
+        		}else{
+
+        		$sedimos->i_fk_id_estudiante =$id;
+        		$sedimos->dt_fecha=$request['fecha_calificacion'];
+        		$sedimos->i_fk_id_grupo=$request['idGrupo'];
+        		$sedimos->tx_puntaje=$puntaje;
+        		$sedimos->d_nota=$calificacionEnd;
+        		$sedimos->tx_observacion_docente=$observacionEnviar;
+        		$sedimos->save();
+        		}
+        	   
+        		$mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Datos guardados correctamente',
+                'type'=>'success'
+                     ];
+        	
+        		
+        	
+
+
+        }
+        return $mensajes;
+    }
+}
+}
