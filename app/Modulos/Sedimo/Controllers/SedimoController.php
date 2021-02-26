@@ -9,6 +9,8 @@ use App\Modulos\Sedimo\Sedimo;
 use educando\usuario\User;
 use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
+use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Matricula\Matricula;
 
 class SedimoController extends Controller
 {
@@ -26,9 +28,14 @@ class SedimoController extends Controller
         return view("material.sections.sedimo.inicio_sedimo_director",$data);
     }
 
+    public function inicio_sedimo_acudiente()
+    {
+        
+        return view("material.sections.sedimo.inicio_sedimo_acudiente");
+    }
+
     public function obtener_tabla_sedimo_director(Request $request) {
         	$director=auth()->user()->id;
-        	$listado =Sedimo::where('dt_fecha', $request['fecha'])->where('deleted_at',null)->get();
 			$estudiantes = DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request['idGrupo'])->where('deleted_at',null)->get();
 			foreach ($estudiantes as $key => $estudiante) {
 			 $estudiante->usuario=User::where('id' , $estudiante->i_fk_id_usuario)->first();
@@ -50,9 +57,9 @@ class SedimoController extends Controller
           $sedimo = isset($row->sedimo) ?$row->sedimo->tx_puntaje :'';
 
           	$calificacion='
-
-				'.$this->retornar_scores($row->usuario->id , $sedimo).'
-
+          		
+				'.$this->retornar_scores($row->usuario->id , $sedimo , 'enabled').'
+				
 
 				';
 				return $calificacion;
@@ -84,16 +91,114 @@ class SedimoController extends Controller
             }) ->addColumn('nota', function ($row) {
                 return isset($row->sedimo) ? $row->sedimo->d_nota :'Sin nota asignada';
             })
-             ->addColumn('padreFamilia', function ($row) {
-                return isset($row->sedimo) ? $row->sedimo->tx_observacion_acudiente :'';
-            })
               ->addColumn('firmado', function ($row) {
-                return isset ($row->sedimo) ? $row->sedimo->i_confirmacion :'';
-            })->rawColumns(['observacionDocente', 'calificacion'])->make(true);
+                $confirmacion=isset ($row->sedimo) ? $row->sedimo->i_confirmacion :0;
+              	if($confirmacion === 1 ){
+              		$firmado ='<span class="label label-success">Visualizado</span>';
+              	}else{
+              		$firmado ='<span class="label label-default">Sin visualizar</span>';
+              	}
+
+              	return $firmado;
+            })->rawColumns(['observacionDocente', 'calificacion' , 'firmado'])->make(true);
         
     }
 
-    public function retornar_scores($usuarioId ,$sedimo ){
+    public function obtener_tabla_sedimo_acudiente(Request $request) {
+        	$acudiente=auth()->user()->id;
+        		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+				$matriculasAcudiente = Matricula::where('i_fk_id_user',$acudiente)
+				->where('i_estado', $aprobacionMatricula)
+				->with('matriculaDatos')->get();
+
+				$sedimosEstudiantes=collect([]);
+				foreach ($matriculasAcudiente as $key => $matricula) {
+					$matricula->usuario =User::where('id' , $matricula->i_fk_user_estudiante)->first();
+					 $matricula->fecha =$request->fecha;
+					 $matricula->sedimo =Sedimo::where('dt_fecha',$request->fecha)->where('i_fk_id_estudiante' ,$matricula->i_fk_user_estudiante )->where('deleted_at', null)->first();
+					 if($matricula->sedimo != null){
+					 	$sedimosEstudiantes->push($matricula);
+					 }
+
+
+				}
+
+			
+
+         return Datatables::of($sedimosEstudiantes->sortBy('i_pk_id'))
+            ->addColumn('fecha', function ($row ) {
+                return isset($row->fecha)? $row->fecha
+                :'Sin fecha';
+            })
+            ->addColumn('estudiante', function ($row) {
+
+                return isset($row->usuario) ?$row->usuario->name.' '.$row->usuario->vc_primer_apellido :'sin nombre';
+            })
+            ->addColumn('calificacion', function ($row) {
+
+          $sedimo = isset($row->sedimo) ?$row->sedimo->tx_puntaje :'';
+
+          	$calificacion='
+
+				'.$this->retornar_scores($row->usuario->id , $sedimo , 'disabled').'
+
+
+				';
+				return $calificacion;
+		
+                
+            })
+            ->addColumn('observacionDocente', function ($row) {
+            	$tx_observacion=isset($row->sedimo) ? $row->sedimo->tx_observacion_docente : null;
+
+            	    if($tx_observacion === null){
+            		 $observacion ='
+   						<div class="col-xs-12">
+   						<textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="0"rows="3" cols="20" disabled></textarea>
+   						</div>
+                	       
+                        ';
+                 return $observacion;
+            	}else{
+            		 $observacion ='
+   							<div class="col-xs-12">
+   							 <textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="'.$tx_observacion.'" rows="3" cols="20" disabled>'.$tx_observacion.'</textarea> 
+   						</div>
+                	     
+                        ';
+                 return $observacion;
+
+            	}
+                  
+            }) ->addColumn('nota', function ($row) {
+                return isset($row->sedimo) ? $row->sedimo->d_nota :'Sin nota asignada';
+            })
+             ->addColumn('padreFamilia', function ($row) {
+             	$confirmacion=isset ($row->sedimo) ? $row->sedimo->i_confirmacion :0;
+             	$fecha=isset($row->fecha)? $row->fecha : '';
+             	$id=isset($row->sedimo) ? $row->sedimo->i_pk_id :0;
+             	$data =[$fecha , $id];
+             	$data_String= implode(',', $data);
+
+             	$estado=' <a role="button" href="" data-boton="' .$data_String. '" id="confirmacion-visualizacion' . $data_String. '" class = "btn green btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" ><i class="fa fa-eye"></i>Confirmar</a>';
+
+                return $estado;
+            })
+              ->addColumn('firmado', function ($row) {
+              	$confirmacion=isset ($row->sedimo) ? $row->sedimo->i_confirmacion :0;
+              	if($confirmacion === 1 ){
+              		$firmado ='<span class="label label-success">Visualizado</span>';
+              	}else{
+              		$firmado ='<span class="label label-default">Sin visualizar</span>';
+              	}
+
+              	return $firmado;
+            })->rawColumns(['observacionDocente', 'calificacion' , 'padreFamilia' , 'firmado'])->make(true);
+        
+    }
+
+
+    public function retornar_scores($usuarioId ,$sedimo ,$estado_checkbox){
     	$scores ='';
     	if($sedimo !== ''){
     		$sedimo_dividido=explode(',' , $sedimo);
@@ -111,12 +216,12 @@ class SedimoController extends Controller
 
 
     			if($bandera >0){
-    				$checked ='<input type="checkbox"  checked="checked" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"   data-target="#check" data-rel="'.$usuarioId.'" >';
+    				$checked ='<input type="checkbox"  checked="checked" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'" '.$estado_checkbox.'  data-target="#check" data-rel="'.$usuarioId.'" >';
     			}else{
-    				$checked ='<input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"   data-target="#check" data-rel="'.$usuarioId.'" >';
+    				$checked ='<input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"  '.$estado_checkbox.' data-target="#check" data-rel="'.$usuarioId.'" >';
     			}
 
-    		$scoreTemp ='	<div class="col-md-2">
+    		$scoreTemp ='	<div class="col-md-3">
 											 <div class="mt-element-card">
 				                                
 				                                  
@@ -159,12 +264,8 @@ class SedimoController extends Controller
     	}else{
 
     		for($i=1 ;$i<13;$i++){
-    		$scoreTemp ='	<div class="col-md-2">
+    		$scoreTemp ='	<div class="col-md-3">
 											 <div class="mt-element-card">
-				                                
-				                                  
-				                             
-				                                 
 				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
   
 				                                            <div class="mt-card-avatar" >
@@ -174,17 +275,13 @@ class SedimoController extends Controller
 
 
 				                                               &nbsp<small>'.$this->valorScore($i).'</small>
-										                           		 <input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"   data-target="#check" data-rel="'.$usuarioId.'" >
+										                           		 <input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'" '.$estado_checkbox.'  data-target="#check" data-rel="'.$usuarioId.'" >
 										                                <span></span>
 										                          
 										                           
-										                         </p>
-										                         
+										                         </p>   
 				                                              
 				                                             </div>
-
-
-
 				                                            </div>
 
 				                                </div>
@@ -197,16 +294,7 @@ class SedimoController extends Controller
     	}
 
     	}
-
-
-
-
-    	
-    	
-
     	return $scores;
-
-
     }
 
 
@@ -335,13 +423,51 @@ class SedimoController extends Controller
                 'title'=>'Datos guardados correctamente',
                 'type'=>'success'
                      ];
-        	
-        		
-        	
+
+       		 }
+   	 	    return $mensajes;
+   	 	}
+	}
+
+	public function confirmarVisualizacionAcudiente($idSedimo){
+		$sedimoConfirmar =Sedimo::find($idSedimo);
+		if($sedimoConfirmar != null){
+			if($sedimoConfirmar->i_confirmacion === 1){
+				$mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'La visualizacion ya fue confirmada',
+                'type'=>'info'
+                     ];
+			}else{
+				$sedimoConfirmar->i_confirmacion = 1;
+			if($sedimoConfirmar->save()){
+				$mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Datos guardados correctamente',
+                'type'=>'success'
+                     ];
+			}else{
+				$mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'Lo sentimos ocurrio un error ',
+                'type'=>'error'
+                     ];
+			}
+
+			}
+			
 
 
-        }
-        return $mensajes;
-    }
-}
+		}else{
+			$mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'El sedimo que intenta verificar no existe',
+                'type'=>'error'
+                     ];
+
+		}
+
+		return $mensajes;
+	}
+
 }

@@ -19,7 +19,19 @@ Route::group(['prefix' => 'sedimo', 'middleware' => 'auth'], function(){
         'as' => 'guardar_calificacion_estudiante'
         
     ]);
+    Route::get('/inicio-sedimo-acudiente', [
+        'uses' => $controller.'SedimoController@inicio_sedimo_acudiente',
+        'as' => 'inicio_sedimo_acudiente'
+    ]);
+    Route::post('/sedimo-estudiantes-acudiente', [
+        'uses' => $controller.'SedimoController@obtener_tabla_sedimo_acudiente',
+        'as' => 'sedimo_estudiantes_acudiente'
+    ]);
 
+    Route::get('/confirmarVisualizacionSedimo/{id}', [
+        'uses' => $controller.'SedimoController@confirmarVisualizacionAcudiente',
+        'as' => 'confirmarvisualizacion'
+    ]);
 
 
 

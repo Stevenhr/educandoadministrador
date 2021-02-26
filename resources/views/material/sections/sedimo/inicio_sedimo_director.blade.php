@@ -87,8 +87,7 @@
                                             <th>Calificacion</th>
                                             <th>Observacion Docente</th>
                                             <th>Nota</th>
-                                            <th>Padre de Familia</th>
-                                            <th>Firmado</th>
+                                            <th>Estado visualizacion acudiente</th>
                                             </tr>
                                         </thead>
                                         <tfoot>
@@ -99,8 +98,7 @@
                                             <th>Calificacion</th>
                                             <th>Observacion Docente</th>
                                             <th>Nota</th>
-                                            <th>Padre de Familia</th>
-                                            <th>Firmado</th>
+                                            <th>Estado visualizacion acudiente</th>
                                             </tr>
                                         </tfoot>
 
@@ -266,7 +264,6 @@
                         {data: 'calificacion', name: 'calificacion'},
                         {data: 'observacionDocente', name: 'observacionDocente'},
                         {data: 'nota', name: 'nota'},
-                        {data: 'padreFamilia', name: 'padreFamilia'},
                         {data: 'firmado', name: 'firmado'},
 
 
