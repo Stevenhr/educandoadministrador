@@ -183,6 +183,7 @@
 <br>
 @php 
 use App\Modulos\Configuracion\Configuracion;
+use educando\usuario\ParametroDetalles;
 @endphp 
 
 
@@ -252,6 +253,8 @@ use App\Modulos\Configuracion\Configuracion;
             <tr class="bordered">
                 <th style="background:#bae9ff">N</th>
                 <th style="background:#bae9ff">Nombre</th>
+                <th style="background:#bae9ff">Tipo de Documento</th>
+                <th style="background:#bae9ff">Numero de Documento</th>
                 <th style="background:#bae9ff">Usuario Plataforma</th>
 
             </tr>                            
@@ -262,9 +265,14 @@ use App\Modulos\Configuracion\Configuracion;
               $cont = 1;
             @endphp
             @foreach($data as $key => $d)
+            @php
+            $tipo = ParametroDetalles::find($d->i_fk_tipo_documento)->vc_parametro_detalle;
+            @endphp
             <tr class="bordered">
                 <td>{{$cont}}</td>
                 <td>{{$d->vc_primer_apellido." ".$d->vc_segundo_apellido." ".$d->name." ".$d->vc_segundo_nombre}}</td>
+                <td>{{$tipo}}</td>
+                <td>{{$d->i_cedula}}</td>
                 <td>{{$d->email}}</td>
             </tr>
             @php
