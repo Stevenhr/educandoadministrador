@@ -564,6 +564,25 @@ $(document).ready(function() {
             });
 
 
+            $(document).on('blur','.observacion_nota_sin_evidencia',function(e){ 
+                var observacion = $(this).val();
+                var trabajo = $(this).data('trabajo');
+                var estudiante = $(this).data('estudiante');
+                    $.ajax({
+                        url: '{{ route('guardar_observacion_sin_evidencia') }}',
+                        type: 'POST',
+                        data: {'trabajo':trabajo, 'estudiante':estudiante, 'observacion':observacion},
+                        dataType: "json",
+                        success: function (data) {
+                            document.getElementById(data.i_pk_id+"_label_t").style.display="block";
+                            setTimeout(function() {
+                                document.getElementById(data.i_pk_id+"_label_t").style.display="none";
+                            },2000);
+                        }
+                    });
+            });
+
+
             $('#form-trabajo').on('submit', function (e) {
                 e.preventDefault();
                     var id_grupo = $("#form_id_grupo").val();

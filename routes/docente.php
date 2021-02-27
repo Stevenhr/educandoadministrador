@@ -33,4 +33,9 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'guardar_observacion'
     ]);
 
+    Route::post('/guardar-observacion-sin-evidencia', [
+        'uses' => 'DocenteController@guardar_observacion_sin_evidencia',
+        'as' => 'guardar_observacion_sin_evidencia'
+    ]);
+
 });

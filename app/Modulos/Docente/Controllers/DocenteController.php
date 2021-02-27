@@ -218,6 +218,7 @@ class DocenteController  extends Controller {
             return $nota;
     }
 
+   
 
     public function data_sin_evidencia(Request $request )
     {
@@ -249,9 +250,9 @@ class DocenteController  extends Controller {
                 $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
                 
                 if($evi)
-                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  > '.$evi->tx_observacion_docente.'</textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
+                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > '.$evi->tx_observacion_docente.'</textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
                 else
-                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id=""> </span> ';
+                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id=""> </span> ';
 
             })->addColumn('evidencia', function ($row)  {
                     return 'N/A';
@@ -281,6 +282,30 @@ class DocenteController  extends Controller {
             
             return $nota;
     }
+
+
+    public function guardar_observacion_sin_evidencia(Request $request )
+    {
+
+            $nota = Nota::where('i_fk_id_trabajo', $request->trabajo)->where( 'i_fk_id_usu_estudiante', $request->estudiante)->first();
+
+            if($nota)
+            {
+                $nota->tx_observacion_docente = $request->observacion;
+            }else{
+                
+                $nota =  new Nota();
+                $nota->i_fk_id_trabajo = $request->trabajo;
+                $nota->i_fk_id_usu_estudiante = $request->estudiante;
+                $nota->tx_observacion_docente = $request->observacion;
+           
+            }
+            
+            $nota->save();
+            return $nota;
+
+    }
+
 
 
 }
