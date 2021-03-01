@@ -216,7 +216,7 @@
                                                                     <div class="col-md-12"></div>
                                                                     {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
                                                                         
-                                                                        @if(empty($trabajo->notas->first()->i_calificacion))
+                                                                        @if(empty($trabajo->notas->first()->i_calificacion)  || $trabajo->notas->first()->i_calificacion==0)
                                                                         <div class="col-md-12">
                             
                                                                                 <div class="fileinput fileinput-new" data-provides="fileinput">
@@ -226,7 +226,7 @@
                                                                                             <span class="fileinput-filename"> </span>
                                                                                         </div>
                                                                                                 <span class="input-group-addon btn default btn-file">
-                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF (2M Max)</span>
+                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF (2Mb Max)</span>
                                                                                                     <span class="fileinput-exists"> Cambiar </span>
                                                                                                     <input type="file" name="documento"  accept=".pdf"> 
                                                                                                     <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
