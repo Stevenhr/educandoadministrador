@@ -59,7 +59,35 @@ class NotaRepository implements NotaInterface
             
 	        $file = $request['documento'];
             $nombre = $this->generateRandomString(20, $nota->i_pk_id )."_evidencia.".$file->clientExtension();
-                
+			$file_size = number_format($file->getSize() / 1048576,2);
+
+				if($file_size>2.0){
+					$mensajes = [
+						'message'=>'Debe ser un PDF menor a 2MB',
+						'title'=>'No puede cargar el archivo, debe ser en PDF menor a 2MB.',
+						'type'=>'error',
+						'id_trabajo'=>$nota->i_fk_id_trabajo,
+						'id_nota'=>$nota->i_pk_id,
+						'ruta' =>''
+					];
+										
+					return $mensajes;
+				}
+
+				$ext = strtolower($file->clientExtension());
+				if($ext!="pdf"){
+					$mensajes = [
+						'message'=>'Debe ser un PDF',
+						'title'=>'No puede cargar el archivo, debe ser en PDF.',
+						'type'=>'error',
+						'id_trabajo'=>$nota->i_fk_id_trabajo,
+						'id_nota'=>$nota->i_pk_id,
+						'ruta' =>''
+					];
+										
+					return $mensajes;
+				}
+
                 $oldfileexists = \Storage::disk('evidencia')->exists($nota->tx_evidencia);
             
                 if($oldfileexists){
