@@ -230,7 +230,7 @@ class SedimoController extends Controller
 				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
   
 				                                            <div class="mt-card-avatar" >
-				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="../../images/img_sedimo/SEDIMO_'.$i.'.png" alt="Card image cap" />  
+				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="'.  asset('images/img_sedimo/SEDIMO_'.$i.'.png') .'"  alt="Imagen " />  
 				                                             <div class="mt-card-item" style="width: 4.7rem; height:2rem">
 				                                              <p>
 
@@ -269,7 +269,7 @@ class SedimoController extends Controller
 				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
   
 				                                            <div class="mt-card-avatar" >
-				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="../../images/img_sedimo/SEDIMO_'.$i.'.png" alt="Card image cap" />  
+				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="'.  asset('images/img_sedimo/SEDIMO_'.$i.'.png') .'" alt="Imagen" />  
 				                                             <div class="mt-card-item" style="width: 4.7rem; height:2rem">
 				                                              <p>
 
