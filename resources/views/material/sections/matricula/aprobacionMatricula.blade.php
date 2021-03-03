@@ -87,6 +87,7 @@
                                             <th><input type="checkbox" name="select_all" value="1" id="example-select-all"></th>
                                             <th>ID</th>
                                             <th>Acudiente</th>
+                                            <th>No Celular</th>
                                             <th>Estudiante</th>
                                             <th>Codigo Matrícula</th>
                                             <th>Grado</th>
@@ -106,6 +107,7 @@
                                             <th>Check</th>
                                             <th>ID</th>
                                             <th>Acudiente</th>
+                                            <th>No Celular</th>
                                             <th>Estudiante</th>
                                             <th>Codigo Matrícula</th>
                                             <th>Grado</th>
@@ -125,11 +127,14 @@
                                             
                                             @if($registros)
                                                 @foreach($registros as $registro)
-                                                    
+                                                    @php
+                                                        //dd($registro);
+                                                    @endphp
                                                     <tr data-row="{{ $registro['i_pk_id'] }}" id="tr_{{ $registro['i_pk_id'] }}" >
                                                         <td></td>                                                   
                                                         <td><h2>{{$registro['i_pk_id']}}</h2> </td>
                                                         <td>{{$registro->usuario->fullname}}</td>
+                                                        <td>{{$registro->usuario->vc_celular}}</td>
                                                         <td>{{($registro->vc_nombre_estudiante)?$registro->vc_nombre_estudiante:'No Registra'}}</td>
                                                         <td>{{$registro->vc_codigo_matricula}}</td>                                                            
                                                         <td>{{$registro->grados->vc_parametro_detalle}}</td>                                                           
