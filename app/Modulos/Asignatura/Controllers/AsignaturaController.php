@@ -9,7 +9,7 @@ use App\Modulos\Parametro\Repository\ParametroInterface;
 use educando\usuario\Repository\UsuarioInterface;
 use educando\usuario;
 use educando\usuario\Repository\ParametroDetalleRepository;
-use educando\usuario\User;
+use App\Modulos\Usuario\User;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
@@ -408,15 +408,36 @@ class AsignaturaController extends Controller
                 $data = [
                     'grupo'=>$filtered_collection->first(),
                     'docente'=>$id,
+                    'estudiante'=>'',
                 ];
                 
                 return view("material.sections.asignatura.notas.index_notas", $data );
             }
 
+            public function asignatura_nota_estudiante(Request $request)
+            {
+                
+                $id =Auth::id();
+                $estudiante = User::with('grupo_estudiante.asignaturas')->find($id);
+                //dd($estudiante->grupo_estudiante->first()->asignaturas->pluck('i_pk_id')->toArray());
+
+                $data = [
+                    'grupo'=>$estudiante->grupo_estudiante->first(),
+                    'docente'=>'',
+                    'estudiante'=>$id,
+                    'datosestudiante'=>$estudiante,
+                    'grupo'=> $estudiante->grupo_estudiante->first()
+                ];
+                
+                return view("material.sections.asignatura.notas.index_notas_estudiante", $data );
+            }
+
 
             public function mostrar_notas_asignatura(Request $request){
                 
+                
                 $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
+
 
                 $titulos = [];
                 $titulos [] = [
@@ -447,8 +468,15 @@ class AsignaturaController extends Controller
 
                 $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
                 $estdiantes = [];
-                
-                foreach ($grupo->usuarios->sortBy('id') as $key => $estudiante) {
+
+
+                if($request->estudiante)
+                $datas =  $grupo->usuarios->where('id',$request->estudiante);
+                else
+                $datas = $grupo->usuarios->sortBy('id');
+
+
+                foreach ($datas  as $key => $estudiante) {
                     # code...
                     
                     
@@ -457,7 +485,7 @@ class AsignaturaController extends Controller
                         
                         if($key>0){
                             $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
-                            $estdian[''.$titulo['title']]= ($nota)?$nota->i_calificacion:'';
+                            $estdian[''.$titulo['title']]= ($nota)?$nota->i_calificacion:'N.P';
                         }
                         else{
                             $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;

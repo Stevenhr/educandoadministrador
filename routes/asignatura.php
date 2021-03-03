@@ -96,6 +96,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'asignatura_nota'
     ]);
 
+    Route::get('/asignatura-nota-estudiante', [
+        'uses' => $controller.'AsignaturaController@asignatura_nota_estudiante',
+        'as' => 'asignatura_nota_estudiante'
+    ]);
+
     Route::post('/mostrar-notas-asignatura', [
         'uses' => $controller.'AsignaturaController@mostrar_notas_asignatura',
         'as' => 'mostrar_notas_asignatura'
