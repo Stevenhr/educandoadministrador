@@ -48,13 +48,14 @@
                 <div class="col-xs-6 col-md-6 float-right">
                     <a role="button" href="window.close()"  class="volver btn red-sunglo glyphicon glyphicon-close "  onClick="self.close();" onKeyPress="self.close();" style = "float:right" title="volver"> Cerrar</a><br><br>
                 </div>
+                <div class="col-xs-12 col-md-12 "></div>
                 {{-- END PAGE TITLE & DESCRIPTION --}}
                 {{-- BEGIN BREADCRUMB --}}
               
                 {{-- END BREADCRUMB --}}
                 {{-- END PAGE HEADER --}}
                 {{-- BEGIN CUSTOM CONTENT --}}
-                <div class="row" id="sortable_portlets">
+                <div class="row">
                     @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente]) 
                 
                     @endcomponent 

@@ -1,5 +1,27 @@
-<div class="tabbable-custom nav-justified">
-    <ul class="nav nav-tabs nav-justified">
+
+@push('styles')
+<!-- Datatables Styles -->
+    <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
+<!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+
+<!-- Toaster Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+@endpush
+
+
+<div class="col-md-3 col-sm-3 col-xs-3">
+    <ul class="nav nav-tabs tabs-left">
         <li class="active">
             <a href="#tab_0" data-toggle="tab"> Mis asignaturas </a>
         </li>
@@ -11,6 +33,8 @@
             @endif
         @endforeach
     </ul>
+</div>
+<div class="col-md-9 col-sm-9 col-xs-9">
     <div class="tab-content">
             <div class="tab-pane active" id="tab_0">
                 <p> LISTADO DE NOTAS </p>
@@ -21,7 +45,9 @@
             <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
                 <div id="loading{{$asignatura->i_pk_id}}"></div>
-                <table class="cell-border stripe"  width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
+                
+                
+                <table class="cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
 
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
@@ -111,7 +137,7 @@ $(document).ready(function() {
                                 }
                                 else {
                                     let tablaDatos = $('#tablaNotas'+asignatura).DataTable({
-                                        "pageLength": "25",
+                                        "pageLength": "50",
                                         "columns": data.columnas,
                                         "columnDefs": data.titulos,
                                         "data": data.datos,
