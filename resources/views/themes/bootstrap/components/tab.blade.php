@@ -69,7 +69,7 @@
                 
                 <table class="cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
-
+                <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
                 
                 <ul>
