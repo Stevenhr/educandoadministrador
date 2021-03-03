@@ -261,5 +261,4 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
         return GrupoAcademico::with('asignaturas')->find($grupo);
 	}
 
-
 }
