@@ -94,4 +94,10 @@ class ComunicadoController extends Controller
         return  $this->gruposAcademicosRepository->obtenerEstudiantePorGrupo($request);
     }
 
+    public function mostrarComunicado(Request $request)
+    {
+        //dd($request->all());
+        return $this->comunicadoRepository->getTimeLine($request->all());
+    }
+
 }

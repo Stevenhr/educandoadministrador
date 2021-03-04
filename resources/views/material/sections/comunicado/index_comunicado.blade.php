@@ -281,12 +281,39 @@
                         },
                         dataType: "json",
                         success: function (data) {
-                            console.log(data)
                             $('#timeline').html(data.html);
                         }
                         
                     });
                      
+    });
+
+    $(document).on("change", "#estudiante", function(event) {
+        
+        var grupo = $("#grupo").val();
+        var estudiante = $("#estudiante").val();
+        var comunicado = $("#vc_comunicado").val();
+        var vigencia = $("#vigencia").val();
+        var docente = $("#docente").val();
+        var remitente = $("#remitente").val();
+
+        var datos = {
+            'vigencia':vigencia, 
+            'docente':docente, 
+            'grupo':grupo,
+            'estudiante':estudiante,
+            'comunicado':comunicado,
+            'remitente':remitente,
+        };
+        $.post(
+            '{{ route('mostrar_comunicado') }}',
+            datos,
+            function(data)
+            {  
+                $('#timeline').html(data.html);
+            }            
+        );        
+
     });
 
     $('.datepicker').datepicker();
