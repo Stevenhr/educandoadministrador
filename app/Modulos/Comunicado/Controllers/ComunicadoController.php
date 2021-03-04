@@ -17,21 +17,38 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
+use App\Modulos\Comunicado\Interfaces\ComunicadoInterface;
+use Validator;
+use App\Modulos\Comunicado\Comunicado;
 class ComunicadoController extends Controller
 {
     protected $gruposAcademicosRepository;
+    protected $comunicadoRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, GruposAcademicosInterface $gruposAcademicosRepository){
+    public function __construct(
+        
+        ParametroDetalleRepository $configuracion, 
+        ComunicadoInterface $comunicadoRepository,
+        GruposAcademicosInterface $gruposAcademicosRepository){
+
         $this->parametrosRepository = $configuracion;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
+        $this->comunicadoRepository = $comunicadoRepository;
+
     }
     
     public function index(){
 
-        $id_usuario=auth()->user()->id;
-
+        $id_usuario = auth()->user()->id;
+        $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
+        $vigencia = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->first();
+        $vigencia = $vigencia->vc_year;
+        
         $data =[
-            'grupos'=> GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray(),
+            'docente' => $id_usuario,
+            'grupos'=> $grupos,
+            'vigencia'=> $vigencia,
+            'remitente' => $id_usuario,
         ];
 
         return view("material.sections.comunicado.index_comunicado", $data);
@@ -39,7 +56,28 @@ class ComunicadoController extends Controller
 
     public function create(){}
 
-    public function store(Request $request){}
+    public function store(Request $request){
+
+        $messages = [
+		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
+		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		[
+                'grupo' => 'required',
+                'estudiante' => 'required',
+        ],$messages);
+        
+
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+        
+        $modelo = $this->comunicadoRepository->crear($request->all());
+
+        return $this->comunicadoRepository->getTimeLine($request->all());
+
+    }
 
     public function show(Request $request){}
 
