@@ -229,6 +229,7 @@ return [
         App\Modulos\Observador\Providers\ObservadorServiceProvider::class,
         App\Modulos\Sabana\Providers\SabanaServiceProvider::class,
         App\Modulos\Comunicado\Providers\ComunicadoServiceProvider::class,
+        App\Modulos\Circular\Providers\CircularServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
 

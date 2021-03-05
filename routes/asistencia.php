@@ -43,4 +43,10 @@ Route::group(['prefix' => 'asistencia', 'middleware' => 'auth'], function(){
         'as' => 'eliminar_inasistencia'
     ]);
 
+    Route::post('/consultar_horario', [
+        'uses' => $controller.'AsistenciaController@consultar_horario',
+        'as' => 'consultar_horario'
+      
+    ]);
+
 }); 
