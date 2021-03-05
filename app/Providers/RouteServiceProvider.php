@@ -62,6 +62,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapSedimoRoutes();
         $this->mapComunicadoRoutes();
         $this->mapCircularRoutes();
+        $this->mapInsigniaRoutes();
 
         //
     }
@@ -236,6 +237,12 @@ class RouteServiceProvider extends ServiceProvider
              ->group(base_path('routes/circular.php'));
     } 
 
+     protected function mapInsigniaRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/insignia.php'));
+    } 
     /**
      * Define the "api" routes for the application.
      *
