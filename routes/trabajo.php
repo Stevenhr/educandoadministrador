@@ -13,4 +13,9 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'as' => 'delete_trabajo'
     ]);
 
+    Route::post('/guardar-permiso-trabajo', [
+        'uses' => 'TrabajoController@guardar_permiso_trabajo',
+        'as' => 'guardar_permiso_trabajo'
+    ]);
+
 });

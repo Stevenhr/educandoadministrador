@@ -24,7 +24,8 @@ class Trabajo extends Model
         'tx_documento',
         'i_estado',
         'i_fk_id_modulo',
-        'i_evidencia'
+        'i_evidencia',
+        'tx_permiso'
 
     ];
     public $timestamps = true;

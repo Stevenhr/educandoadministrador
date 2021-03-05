@@ -160,17 +160,19 @@
                             <th>Nota</th>
                             <th>observación docente</th>
                             <th>Evidencia</th>               
+                            <th>Permiso</th>               
                         </tr>
                     </thead>
                         <tfoot>
                         <tr>
-                            <th>Codigo</th>                        
+                        <th>Codigo</th>            
+                            <th>Estudiante</th>
                             <th>observación estudiante</th>
-                            <th>observación</th>
                             <th>Fecha</th>
                             <th>Nota</th>
                             <th>observación docente</th>
-                            <th>Evidencia</th>    
+                            <th>Evidencia</th>               
+                            <th>Permiso</th>       
                         </tr>
                     </tfoot>
 
@@ -452,7 +454,8 @@ $(document).ready(function() {
                         {data: 'fecha', name: 'fecha'} ,
                         {data: 'nota', name: 'nota'} ,
                         {data: 'observacion_docente', name: 'observacion_docente'} ,
-                        {data: 'evidencia', name: 'evidencia'} 
+                        {data: 'evidencia', name: 'evidencia'} ,
+                        {data: 'permiso', name: 'permiso'} 
 
                     ],
                 });
@@ -705,6 +708,33 @@ $(document).ready(function() {
                 myIframe.setAttribute("src", url);
 
                 $('#modal-visualizador-evidencia').modal('show');
+            });
+
+
+            $(document).on('click','.permiso_trabajo',function(e){ 
+
+                var idEstu = $(this).data('idestu');
+                var idTrab = $(this).data('idtrab');
+                var permiso = '';
+                if(this.checked){
+                    permiso = '1';//registrar
+                }else{
+                    permiso = '0';//eliminar
+                }
+
+
+                    $.ajax({
+                        url: '{{ route('guardar_permiso_trabajo') }}',
+                        type: 'POST',
+                        data: {'idEstu':idEstu,'idTrab':idTrab,'permiso':permiso},
+                        dataType: "json",
+                        success: function (data) {
+                            document.getElementById(data+"_label_permiso").style.display="block";
+                            setTimeout(function() {
+                                document.getElementById(data+"_label_permiso").style.display="none";
+                            },2000);
+                        }
+                    });
             });
 
 });

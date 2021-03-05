@@ -106,4 +106,13 @@ class TrabajoController  extends Controller {
         return $this->trabajoRepository->eliminar($id);
     }
 
+    public function guardar_permiso_trabajo(Request $request)
+    {
+        if($request->permiso =='1')
+            return $this->trabajoRepository->guardar_permiso_trabajo($request);
+        if($request->permiso =='0')
+            return $this->trabajoRepository->eliminar_permiso_trabajo($request);
+
+    }
+
 }

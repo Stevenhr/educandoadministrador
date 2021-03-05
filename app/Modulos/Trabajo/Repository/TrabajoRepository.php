@@ -168,6 +168,47 @@ class TrabajoRepository implements TrabajoInterface
 		return $trabajo;
 	}
 
+
+    public function guardar_permiso_trabajo($request)
+	{
+
+        $modelo = Trabajo::find($request->idTrab);
+		
+        if($modelo->tx_permiso==""){
+            $data = [];
+            array_push($data, $request->idEstu);
+            $modelo->tx_permiso =  json_encode($data);
+        }else{
+            $data = json_decode($modelo->tx_permiso);
+            array_push($data, $request->idEstu);
+            $modelo->tx_permiso = json_encode($data);
+        }
+
+		$modelo->save();
+		            
+        return $request->idEstu;
+    }
+
+
+    public function eliminar_permiso_trabajo($request)
+	{
+
+        $modelo = Trabajo::find($request->idTrab);
+		
+
+            $data = json_decode($modelo->tx_permiso);
+            
+            if (($clave = array_search($request->idEstu, $data)) !== false) {
+                unset($data[$clave]);
+            }
+
+            $modelo->tx_permiso = json_encode($data);
+
+		$modelo->save();
+		            
+        return $request->idEstu;
+    }
+
    
 
 }
