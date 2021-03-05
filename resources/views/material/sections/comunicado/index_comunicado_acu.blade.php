@@ -1,0 +1,285 @@
+@extends('material.layouts.dashboard')
+
+
+@push('styles')
+<!-- Datatables Styles -->
+    <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
+<!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+
+<!-- Toaster Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
+
+<!-- Select picker -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+    <link href="/assets/global/plugins/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/global/plugins/simple-line-icons/simple-line-icons.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/global/plugins/bootstrap-switch/css/bootstrap-switch.min.css" rel="stylesheet" type="text/css" />
+    <!-- END GLOBAL MANDATORY STYLES -->
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <link href="/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/global/plugins/bootstrap-markdown/css/bootstrap-markdown.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/global/plugins/bootstrap-summernote/summernote.css" rel="stylesheet" type="text/css" />
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN THEME GLOBAL STYLES -->
+    <link href="/assets/global/css/components.min.css" rel="stylesheet" id="style_components" type="text/css" />
+    <link href="/assets/global/css/plugins.min.css" rel="stylesheet" type="text/css" />
+    <!-- END THEME GLOBAL STYLES -->
+    <!-- BEGIN THEME LAYOUT STYLES -->
+    <link href="/assets/layouts/layout/css/layout.min.css" rel="stylesheet" type="text/css" />
+    <link href="/assets/layouts/layout/css/themes/darkblue.min.css" rel="stylesheet" type="text/css" id="style_color" />
+    <link href="/assets/layouts/layout/css/custom.min.css" rel="stylesheet" type="text/css" />
+    <!-- END THEME LAYOUT STYLES -->
+
+@endpush
+
+@section('page-title', 'Comunicados')
+
+@section('content')
+    <div class="col-md-12">
+
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Filtro', 'color' => 'purple'])
+
+
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                            <div class="form-body">
+                                @php 
+                                    //dd($vigencia);   
+                                @endphp
+                                <div class="row">
+                                    <input type="hidden"  id="vigencia" name="vigencia" value="{{$vigencia}}">
+                                    <input type="hidden"  id="remitente" name="remitente" value="{{$remitente}}">
+                                    <input type="hidden"  id="acudiente" name="acudiente" value="{{$acudiente}}">
+
+                                        <div class="col-md-12">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Estudiante (*)</label>
+                                                {!!Form::select('estudiante',$estudiantes,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'estudiante', 
+                                                    'title'=>'Seleccione un estudiante.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                ])!!}
+                                            </div>
+                                        </div>
+
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <!-- BEGIN EXTRAS PORTLET-->
+                                                <div class="portlet light form-fit bordered">
+                                                    <div class="portlet-title">
+                                                        <div class="caption">
+                                                            <i class="icon-settings font-dark"></i>
+                                                            <span class="caption-subject font-dark sbold uppercase">Escribe tu comunicado</span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="portlet-body form">
+                                                        <!-- BEGIN FORM-->
+                                                        <form action="#" class="form-horizontal form-bordered">
+                                                            <div class="form-body">
+                                                                <div class="form-group">
+                                                                    <div class="col-md-10">
+                                                                        <textarea class="wysihtml5 form-control" id = "vc_comunicado" rows="6"></textarea>
+                                                                        <br>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-actions">
+                                                                <div class="row">
+                                                                    <div class="col-md-offset-2 col-md-10">
+                                                                        <button type="submit" class="btn dark">
+                                                                            <i class="fa fa-check"></i> Enviar</button>
+                                                                        <button type="button" class="btn grey-salsa btn-outline">Cancelar</button>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </form>
+                                                        <!-- END FORM-->
+                                                    </div>
+                                                </div>
+                                                <!-- END EXTRAS PORTLET-->
+                                            </div>
+                                        </div>
+
+                                        <div id="timeline">
+                                            
+                                        </div>
+
+                                    </div>
+                            </div>
+
+                            {{ Form::close() }}
+                    </form>
+                </div>
+            </div>
+
+        @endcomponent
+
+@endsection
+
+
+@push('functions')
+<!-- Toastr Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/ui-toastr.js') }}" type="text/javascript"></script>
+<!-- Datatables Scripts -->
+    <script src="{{ asset('assets/global/scripts/datatable.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/datatables.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/table-datatable.js') }}" type="text/javascript"></script>
+<!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+        <!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}"
+            type="text/javascript"></script>
+
+<!-- Validation Scripts -->
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/additional-methods.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/localization/messages_es.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/form-validation-md.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/general-request.js') }}" type="text/javascript"></script>
+<!-- Select2 Script -->
+    <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
+
+<!-- Select picker -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
+
+    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js') }}" type="text/javascript"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/i18n/defaults-*.min.js"></script>
+
+    <script src="/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js" type="text/javascript"></script>
+    <script src="/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js" type="text/javascript"></script>
+
+    <!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script src="/assets/global/plugins/bootstrap-wysihtml5/wysihtml5-0.3.0.js" type="text/javascript"></script>
+    <script src="/assets/global/plugins/bootstrap-wysihtml5/bootstrap-wysihtml5.js" type="text/javascript"></script>
+    <script src="/assets/global/plugins/bootstrap-markdown/lib/markdown.js" type="text/javascript"></script>
+    <script src="/assets/global/plugins/bootstrap-markdown/js/bootstrap-markdown.js" type="text/javascript"></script>
+    <script src="/assets/global/plugins/bootstrap-summernote/summernote.min.js" type="text/javascript"></script>
+    <!-- END PAGE LEVEL PLUGINS -->
+    <!-- BEGIN THEME GLOBAL SCRIPTS -->
+    <script src="/assets/global/scripts/app.min.js" type="text/javascript"></script>
+    <!-- END THEME GLOBAL SCRIPTS -->
+    <!-- BEGIN PAGE LEVEL SCRIPTS -->
+    <script src="/assets/pages/scripts/components-editors.min.js" type="text/javascript"></script>
+    <!-- END PAGE LEVEL SCRIPTS -->
+    <!-- BEGIN THEME LAYOUT SCRIPTS -->
+    <script src="/assets/layouts/layout/scripts/layout.min.js" type="text/javascript"></script>
+    <script src="/assets/layouts/layout/scripts/demo.min.js" type="text/javascript"></script>
+    <script src="/assets/layouts/global/scripts/quick-sidebar.min.js" type="text/javascript"></script>
+    <script src="/assets/layouts/global/scripts/quick-nav.min.js" type="text/javascript"></script>
+    <!-- END THEME LAYOUT SCRIPTS -->
+    
+
+@endpush
+
+
+@push('functions')
+<script>
+    $(document).ready(function() {
+
+        $('#clickmewow').click(function()
+        {
+            $('#radio1003').attr('checked', 'checked');
+        });
+
+        @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
+        });
+    @endif  
+
+   
+    $('#buscar').on('submit', function (e) {
+        e.preventDefault();
+
+        var acudiente = $("#acudiente").val();
+        var estudiante = $("#estudiante").val();
+        var comunicado = $("#vc_comunicado").val();
+        var vigencia = $("#vigencia").val();
+        var remitente = $("#remitente").val();
+        
+                    $.ajax({
+                        url: '{{ route('crear_comunicado_acu') }}',
+                        type: 'POST',
+                        data: {
+                            'acudiente':acudiente, 
+                            'vigencia':vigencia, 
+                            'estudiante':estudiante,
+                            'comunicado':comunicado,
+                            'remitente':remitente,
+                        },
+                        dataType: "json",
+                        success: function (data) {
+                            $('#timeline').html(data.html);
+                        }
+                        
+                    });
+                     
+    });
+
+    $(document).on("change", "#estudiante", function(event) {
+        
+        var grupo = $("#grupo").val();
+        var estudiante = $("#estudiante").val();
+        var comunicado = $("#vc_comunicado").val();
+        var vigencia = $("#vigencia").val();
+        var acudiente = $("#acudiente").val();
+        var remitente = $("#remitente").val();
+
+        var datos = {
+            'vigencia':vigencia, 
+            'acudiente':acudiente, 
+            'grupo':grupo,
+            'estudiante':estudiante,
+            'comunicado':comunicado,
+            'remitente':remitente,
+        };
+        $.post(
+            '{{ route('mostrar_comunicado') }}',
+            datos,
+            function(data)
+            {  
+                $('#timeline').html(data.html);
+            }            
+        );        
+
+    });
+
+    $('.datepicker').datepicker();
+       
+});
+</script>
+@endpush

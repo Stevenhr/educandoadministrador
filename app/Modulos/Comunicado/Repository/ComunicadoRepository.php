@@ -11,6 +11,7 @@ use educando\usuario\User;
 use Illuminate\Support\Facades\Auth;
 use App\Modulos\Comunicado\Comunicado;
 use App\Modulos\Matricula\Matricula;
+use App\Modulos\Estado\Estado;
 
 class ComunicadoRepository implements ComunicadoInterface{
 
@@ -31,14 +32,30 @@ class ComunicadoRepository implements ComunicadoInterface{
 
     public function procesar($comunicado, $data){
 		
-		$comunicado->i_fk_id_docente = $data['docente'];
+		$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
+						->where('i_fk_user_estudiante',$data['estudiante'])
+						->where('i_estado', Estado::APROBADO)
+						->where('deleted_at' , null)
+						->first();
+	
+		if(isset($data['docente'])){
+			$comunicado->i_fk_id_docente = $data['docente'];
+		}else{
+			$comunicado->i_fk_id_docente = $matricula->grados->grupo[0]->docentes[0]->id;
+		}
+		
+		if(isset($data['acudiente'])){
+			$comunicado->i_fk_id_acudiente = $data['acudiente'];
+		}else{
+			$comunicado->i_fk_id_acudiente = $matricula->usuario->id;
+		}	
+		if(isset($data['grupo'])){
+			$comunicado->i_fk_id_grupo = $data['grupo'];
+		}else{
+			$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
+		}
+
 		$comunicado->i_fk_id_estudiante = $data['estudiante'];
-		if($data['estudiante']){
-			$acudiente = Matricula::where('i_fk_user_estudiante',$data['estudiante'])->first();
-			$acudiente = $acudiente->i_fk_id_user;
-		}		
-		$comunicado->i_fk_id_acudiente = $acudiente;
-		$comunicado->i_fk_id_grupo = $data['grupo'];
 		$comunicado->vc_comunicado = $data['comunicado'];
 		$comunicado->i_vigencia = $data['vigencia'];
 		$comunicado->i_remitente = Auth::user()->id;
@@ -50,12 +67,25 @@ class ComunicadoRepository implements ComunicadoInterface{
 	}
 
 	public function getTimeLine($request){
+		//dd($request);
+		if(isset($request['docente'])){
 
-		$comunicados = Comunicado::where('i_fk_id_docente', $request['docente'])
+			$comunicados = Comunicado::where('i_fk_id_docente', $request['docente'])
 							->where('i_fk_id_estudiante', $request['estudiante'])
 							->where('i_fk_id_grupo', $request['grupo'])
 							->orderBy('created_at', 'ASC')
 							->get();
+
+		}else{
+
+			$comunicados = Comunicado::where('i_fk_id_acudiente', $request['acudiente'])
+							->where('i_fk_id_estudiante', $request['estudiante'])
+							//->where('i_fk_id_grupo', $request['grupo'])
+							->orderBy('created_at', 'ASC')
+							->get();
+
+		}
+		
 		$data = [];
 		foreach ($comunicados as $key => $comunicado) {
 
