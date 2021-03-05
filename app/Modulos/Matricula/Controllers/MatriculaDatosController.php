@@ -266,7 +266,10 @@ class MatriculaDatosController  extends Controller {
         //verificamos si el archivo existe y lo retornamos
         if ($exists)
         {
-            return \Storage::disk($disk)->download($archivo);
+            $urk=\Storage::disk($disk)->url($archivo);
+            dd($urk);
+            return \Storage::disk($disk)->url($archivo);
+            
         }
         abort(404);
 
