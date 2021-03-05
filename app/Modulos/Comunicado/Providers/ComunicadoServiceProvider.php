@@ -24,7 +24,7 @@ class ComunicadoServiceProvider extends ServiceProvider
      */
     public function register()
     {
-        $this->app->bind('App\Modulos\Comunicado\Repository\ComunicadoInterface', function($app)
+        $this->app->bind('App\Modulos\Comunicado\Interfaces\ComunicadoInterface', function($app)
         {
             return new ComunicadoRepository;
         });

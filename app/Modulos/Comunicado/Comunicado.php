@@ -12,7 +12,13 @@ class Comunicado extends Model
     protected $primaryKey= 'i_pk_id';
     protected $dates = ['deleted_at'];
     protected $fillable = [
-        'i_fk_id_docente', 'i_fk_id_estudiante', 'i_fk_id_acudiente','i_fk_id_grupo','vc_comunicado','i_vigencia',
+        'i_fk_id_docente', 
+        'i_fk_id_estudiante', 
+        'i_fk_id_acudiente',
+        'i_fk_id_grupo',
+        'vc_comunicado',
+        'i_vigencia',
+        'i_remitente'
     ];
     public $timestamps = true;
     

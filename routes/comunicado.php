@@ -14,4 +14,14 @@ Route::group(['prefix' => 'comunicado', 'middleware' => 'auth'], function(){
         'as' => 'api_estudiantes'
     ]);
 
+    Route::post('/crear-comunicado', [
+        'uses' => $controller.'ComunicadoController@store',
+        'as' => 'crear_comunicado'
+    ]);
+
+    Route::post('/mostrar-comunicado', [
+        'uses' => $controller.'ComunicadoController@mostrarComunicado',
+        'as' => 'mostrar_comunicado'
+    ]);
+
 }); 

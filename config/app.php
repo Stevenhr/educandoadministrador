@@ -228,6 +228,7 @@ return [
         App\Modulos\Nota\Providers\NotaServiceProvider::class,
         App\Modulos\Observador\Providers\ObservadorServiceProvider::class,
         App\Modulos\Sabana\Providers\SabanaServiceProvider::class,
+        App\Modulos\Comunicado\Providers\ComunicadoServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
 
