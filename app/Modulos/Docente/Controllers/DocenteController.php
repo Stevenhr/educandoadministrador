@@ -259,7 +259,7 @@ class DocenteController  extends Controller {
                 if($evi)
                     return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > '.$evi->tx_observacion_docente.'</textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
                 else
-                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
+                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" > </span> ';
 
             })->addColumn('evidencia', function ($row)  {
                     return 'N/A';
