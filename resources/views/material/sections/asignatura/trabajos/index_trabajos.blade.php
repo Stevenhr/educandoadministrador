@@ -274,10 +274,17 @@
                                                                                 <span class='label label-warning'> Calificando... </span> 
                                                                             @endif
                                                                         </h5>
+                                                                            @if(!empty($trabajo->notas->first()->tx_observacion_docente))
+                                                                            
+                                                                                <p> <b>Observación docente: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
+                                                                           
+                                                                            @endif
                                                                         <h6 class="bold ">
                                                                             NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
+                                                                           
                                                                         </h6>
                                                                     </div>
+                                                                    
                                                                     @endif
                                                                 </div>
                                                              </div>
