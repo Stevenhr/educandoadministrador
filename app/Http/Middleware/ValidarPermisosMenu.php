@@ -34,7 +34,7 @@ class ValidarPermisosMenu
         if(is_object($actividad)){
             //Busca la actividad actual en el arreglo de actividades del usuario
             if(array_search($actividad->i_pk_id, $actividades)===false){
-                return redirect('/welcome')->with([
+                return redirect('/inicio')->with([
                     'title'=>'Algo salió mal!',
                     'message'=>'No esta autorizado para acceder a la opción de menú ('.$rutaActual.'), Para más información contacte al administrador del sistema',
                     'type'=>'error',

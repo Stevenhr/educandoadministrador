@@ -21,9 +21,9 @@ error_reporting(E_ALL);
     Route::match(['post','any'], '/permiso', $controller.'HomeController@permiso');
     Route::post('logout', 'Auth\LoginController@logout')->name('logout');
     
-    Route::get('/welcome', [  
-        'uses' => $controller .'HomeController@welcome' ,
-        'as' => 'welcome' 
+    Route::get('/inicio', [  
+        'uses' => $controller .'HomeController@inicio' ,
+        'as' => 'inicio' 
     ]);       
 
 Route::group(['middleware' => 'auth'], function()

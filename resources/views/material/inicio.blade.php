@@ -74,7 +74,7 @@
         {{-- BEGIN HTML SAMPLE --}}
                         
                         @if($asignaturas)
-                            @foreach($asignaturas as $periodos)
+                            @foreach($periodosAgrupa as $periodos)
 
                            
 
