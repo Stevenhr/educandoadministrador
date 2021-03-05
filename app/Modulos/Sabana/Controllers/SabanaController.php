@@ -67,59 +67,11 @@ class SabanaController  extends Controller {
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
 
-        $asignaturas = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request->grupo);
-        
-        $titulos = [];
+        $grupo = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request->grupo);
 
-        $titulos [] = [
-            "title"=> 'Estudiante', 
-            "targets"=> 0
-        ];
-
-        if($asignaturas){      
-            foreach ($asignaturas->asignaturas as $key => $asignatura) {
-                $titulos [] = [
-                    "title"=> ''.$asignatura->vc_nombre,
-                    "targets"=> $key+1
-                ];
-            }
-        }
-                $columnas = [];
-                foreach ($titulos as $key => $titulo) {
-                    $columnas  [] = [
-                        "data" => "".$titulo['title'],
-                    ];
-                        
-                }
-                
-            $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
-            $estdiantes = [];
-            
-                foreach ($grupo->usuarios->sortBy('id') as $key => $estudiante) {
-            
-                    foreach ($titulos as $key => $titulo) {
-                        foreach ($asignaturas->asignaturas as $key => $asig) {
-                            if($key>0){
-                                $trabajo = $this->trabajoRepository->obtenerPorGrupoAsignatura($asig->i_pk_id, $request->grupo, $estudiante->id, $request->periodo, $request->vigencia, []);
-                                //$estdian[''.$id['title']]= ($nota)?$nota->i_calificacion:'';
-                            }
-                            else{
-                                $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
-                            } 
-                        }
-                    }
-                    $estdiantes [] =$estdian;
-                }
-               
-                $data = [
-                    'titulos'=> $titulos,
-                    'datos'=> $estdiantes,
-                    'columnas'=> $columnas,
-
-                ];
-    
+        $data = $this->sabanaRepository->data_asignatura_docente($grupo);
               
-        return response()->json($data) ;
+        return $data ;
     }
 
     public function data(Request $request){

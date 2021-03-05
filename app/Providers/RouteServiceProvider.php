@@ -62,6 +62,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapSedimoRoutes();
         $this->mapComunicadoRoutes();
         $this->mapCircularRoutes();
+        $this->mapReportesRoutes();
 
         //
     }
@@ -234,6 +235,14 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/circular.php'));
+    } 
+
+
+    protected function mapReportesRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/reportes.php'));
     } 
 
     /**
