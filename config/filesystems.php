@@ -175,7 +175,7 @@ return [
         'evidencia' => [
             'driver' => 'local',
             'root' => storage_path('app/public/assets/evidencia'),
-            'url' => env('APP_URL_DOMINIO').'/storage/assets/evidencia/',
+            'url' => env('APP_URL').'/storage/assets/evidencia/',
             'visibility' => 'public',
         ],
 

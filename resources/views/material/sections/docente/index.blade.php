@@ -185,7 +185,7 @@
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-evidencia',
-        'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
+        'title' => 'Visualización Documento Evidencia',
         'class'=>'modalParametro',
         'icon'=>'icon-settings font-green-haze'
     ])
