@@ -72,8 +72,52 @@
 @section('content')
     <div class="col-md-12">
         {{-- BEGIN HTML SAMPLE --}}
+                        
+                        @if($asignaturas)
+                            @foreach($asignaturas as $periodos)
 
+                           
 
+                                <div class="row">
+                                    <div class="col-lg-12 col-xs-12 col-sm-12">
+                                        <div class="portlet light bordered">
+                                            <div class="portlet-title">
+                                                <div class="caption">
+                                                    <i class="icon-cursor font-dark hide"></i>
+                                                    <span class="caption-subject font-dark bold uppercase">Mi Rendimiento {{$periodos[0]['periodo']}} 2021</span>
+                                                </div>
+                                                <div class="actions">
+                                                    
+                                                </div>
+                                            </div>
+                                            <div class="portlet-body">
+                                                <div class="row">
+                                                @foreach($periodos as $asignatur)
+
+                                             
+
+                                                @php 
+                                                $porcen = ($asignatur['promedio'] * 100) / 5;
+                                                @endphp 
+                                                    <div class="margin-bottom-10 visible-sm"> </div>
+                                                    <div class="col-md-3">
+                                                        <div class="easy-pie-chart">
+                                                            <div class="number transactions" data-percent="{{$porcen}}"  >
+                                                                <span>+{{round($porcen,1)}}</span>% </div>
+                                                            <a class="title" href="javascript:;">{{$asignatur['asignatura']}}
+                                                            
+                                                            </a>
+                                                        </div>
+                                                    </div>
+                                                    @endforeach
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                
+                                </div>
+                            @endforeach
+                        @endif
         {{-- END HTML SAMPLE --}}
     </div>
 @endsection
@@ -98,6 +142,8 @@
 
 @push('functions')
     <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+     <!-- easy pie chart -->
+     <script src="{{ asset('assets/global/plugins/jquery-easy-pie-chart.js') }}" type="text/javascript"></script>
 @endpush
 
 {{--
@@ -127,6 +173,25 @@
             'type': `{{ session('type') }}`
         })
     @endif
+
+                    $('.transactions').easyPieChart({
+                        //your configuration goes here
+                        barColor: function (percent) {
+                            
+                            var colorr='';
+                            if(percent<70)
+                            colorr='#FF3206';
+                            if(percent>=70 && percent<80)
+                            colorr='#FFB706';
+                            if(percent>=80 && percent<90)
+                            colorr='#FFE806';
+                            if(percent>=90 && percent<=100)
+                            colorr='#BFFF06';
+
+                            return colorr;
+                        }
+
+                    });
 </script>
 
 @endpush

@@ -4,18 +4,24 @@ namespace App\Modulos\Home\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Modulos\Usuario\User;
 use App\Modulos\Usuario\Tipo;
 use App\Modulos\Modulo\Modulo;
 use App\Modulos\Modulo\Actividad;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
-
+use App\Modulos\Usuario\User;
+use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Parametro\Repository\ParametroRepository;
+use educando\usuario\ParametroDetalles;
 
 class HomeController extends Controller {
 
-	public function __construct(){}
+	protected $parametrosRepository;
+	public function __construct(ParametroRepository $configuracion){
+		$this->parametrosRepository=$configuracion;
+
+	}
 
 	public function inicio()
 	{
@@ -80,9 +86,58 @@ class HomeController extends Controller {
 
 	public function welcome()
 	{
-		//$user = Auth::user();
-		//dd($_SESSION['menu']);
-	    return view('material.inicio');
+		$user = Auth::user();
+		$dataUser = User::with('grupo_estudiante.asignaturas.trabajos.notas')->find($user->id);
+		$asignaturas = null;
+		
+		if(count($dataUser->grupo_estudiante)>0){
+			$asignaturas = $dataUser->grupo_estudiante->first()->asignaturas;
+			$idgrupo = $dataUser->grupo_estudiante->first()->i_pk_id;
+		}
+
+
+		$periodos = $this->parametrosRepository->obtenerPorParametro(Configuracion::PERIODO);
+		
+		$dataInfo = [];
+		if($asignaturas){
+			foreach ($asignaturas as $key => $asignatura) {
+				# code...
+
+				foreach ($periodos as $key => $periodo) {
+					# code...
+					$modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo->i_pk_id)->get()->pluck('i_pk_id')->toArray();
+					$trabajos = $asignatura->trabajos->where('i_fk_id_grupo',$idgrupo)->whereIn('i_fk_id_modulo',$modperiodos);
+					
+					$sumnota=0;
+					$cont=0;
+					foreach ($trabajos as $key => $trabajo) {
+						# code...
+						if(count($trabajo->notas->where('i_fk_id_usu_estudiante',$user->id))>0){
+	
+							$sumnota += $trabajo->notas->where('i_fk_id_usu_estudiante',$user->id)->first()->i_calificacion;
+						}
+						$cont++;
+					}
+	
+					$dataInfo [] = [
+						'asignatura' => $asignatura->vc_nombre,
+						'promedio' => ($cont>0)?$sumnota/$cont:0,
+						'periodo' => $periodo->vc_parametro_detalle,
+					];
+
+				}
+
+			}
+		}
+
+		$dataColec =collect($dataInfo)->groupBy('periodo');
+
+		$data = [
+			'asignaturas' => $dataColec,
+		];
+
+		
+	    return view('material.inicio',$data);
 	}
 
 
