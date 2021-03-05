@@ -682,6 +682,7 @@ $(document).ready(function() {
             $(document).on('click','.visualizador-evidencia',function(e){ 
                 e.preventDefault();
                 var url = $(this).data('url');
+                console.log(url);
                 var myIframe = document.getElementById('myIframe');
                 myIframe.setAttribute("src", url);
 
