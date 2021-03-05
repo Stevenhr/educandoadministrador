@@ -197,7 +197,7 @@ class DocenteController  extends Controller {
                     $url = \Storage::disk('evidencia')->url(isset($evi->tx_evidencia)?$evi->tx_evidencia:'');
                     
                     return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($evi->tx_evidencia)?$evi->tx_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs " target="_blank">
-                    <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                    <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  <a role="button" href="" class="btn blue btn-xs visualizador-evidencia" data-url="'. $url .'" ><i class="fa fa-eye evidencia"></i> </a>
                     ';//</a>  <a role="button" href="" class="btn blue btn-xs visualizador-evidencia" data-url="'. $url .'" ><i class="fa fa-eye evidencia"></i> </a>
                 }
                 else{
