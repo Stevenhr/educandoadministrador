@@ -189,7 +189,7 @@ class DocenteController  extends Controller {
                     return '';
             })->addColumn('evidencia', function ($row) use ($evidencias)  {
 
-                $evi = \Storage::disk('evidencia')->url(isset($evi->tx_evidencia)?$evi->tx_evidencia:'');
+                $evi = $evidencias->Where('i_fk_id_usu_estudiante',$row->id)->first();
                 
                 if($evi){
 
