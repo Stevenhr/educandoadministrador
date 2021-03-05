@@ -182,6 +182,25 @@
 @endcomponent 
 
 
+@component('themes.bootstrap.components.modal-large', 
+    [
+        'id' => 'modal-visualizador-evidencia',
+        'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
+        'class'=>'modalParametro',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+       
+            
+            <iframe  width="100%" height="100%"  src=""  frameborder="0" id="myIframe"></iframe>
+         
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+@endcomponent 
+
+
 @push('functions')
 <!-- Toastr Scripts -->
     <script src="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.js') }}" type="text/javascript"></script>
@@ -658,6 +677,16 @@ $(document).ready(function() {
                     }
                 }
             }
+
+
+            $(document).on('click','.visualizador-evidencia',function(e){ 
+                e.preventDefault();
+                var url = $(this).data('url');
+                var myIframe = document.getElementById('myIframe');
+                myIframe.setAttribute("src", url);
+
+                $('#modal-visualizador-evidencia').modal('show');
+            });
 
 });
 

@@ -272,4 +272,19 @@ class MatriculaDatosController  extends Controller {
 
     }
 
+
+    public function ver_url_archivo($archivo,$disk){
+
+        $exists = \Storage::disk($disk)->exists($archivo);
+        
+
+        //verificamos si el archivo existe y lo retornamos
+        if ($exists)
+        {
+            return \Storage::disk($disk)->url($archivo);
+        }
+        abort(404);
+
+    }
+
 }
