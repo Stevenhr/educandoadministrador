@@ -23,25 +23,45 @@
 <div class="col-md-3 col-sm-3 col-xs-3">
     <ul class="nav nav-tabs tabs-left">
         <li class="active">
-            <a href="#tab_0" data-toggle="tab"> Mis asignaturas </a>
+            <a href="#tab_0" data-toggle="tab"> <b>Mis asignaturas </b></a>
         </li>
+        @php
+       // dd($grupo);
+        @endphp
+
         @foreach($grupo->asignaturas as $key => $asignatura)
-            @if($asignatura->pivot->i_fk_id_docente==$docente)
-            <li>
-                <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
-            </li>
+            @if($docente)
+                @if($asignatura->pivot->i_fk_id_docente==$docente)
+                <li>
+                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                </li>
+                @endif
             @endif
+
+            @if($estudiante)
+              
+                <li>
+                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                </li>
+               
+            @endif
+
         @endforeach
     </ul>
 </div>
 <div class="col-md-9 col-sm-9 col-xs-9">
     <div class="tab-content">
+             
             <div class="tab-pane active" id="tab_0">
                 <p> LISTADO DE NOTAS </p>
-                <p> El docente podrá ver en este espacio el listado de notas ingresadas durante el actual periodo. </p>
+                @if($estudiante) 
+                    <p> El estudiante podrá ver en este espacio el listado de notas ingresadas durante el actual periodo. </p>
+                @else
+                    <p> El docente podrá ver en este espacio el listado de notas ingresadas durante el actual periodo. </p>
+                @endif
             </div>
         @foreach($grupo->asignaturas as $asignatura)
-            @if($asignatura->pivot->i_fk_id_docente==$docente)
+            @if($asignatura->pivot->i_fk_id_docente==$docente || $estudiante>0)
             <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
                 <div id="loading{{$asignatura->i_pk_id}}"></div>
@@ -49,7 +69,7 @@
                 
                 <table class="cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
                 </table>
-
+                <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
                 
                 <ul>
@@ -102,13 +122,15 @@ $(document).ready(function() {
                 
                 var asignatura = $(this).data('asign');
                 var grupo = $(this).data('grupo');
+                var estudiante = $(this).data('estudiante');
+
                 $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
 
                 var nota = $(this).data('nota');
                     $.ajax({
                         url: '{{ route('mostrar_notas_asignatura') }}',
                         type: 'POST',
-                        data: {'asignatura':asignatura, 'grupo':grupo},
+                        data: {'asignatura':asignatura, 'grupo':grupo, 'estudiante':estudiante},
                         dataType: "json",
                         success: function (data) {
                             

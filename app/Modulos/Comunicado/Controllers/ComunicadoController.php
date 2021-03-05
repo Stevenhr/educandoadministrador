@@ -8,7 +8,7 @@ use App\Http\Requests\ParametroRequest;
 use App\Modulos\Parametro\Repository\ParametroInterface;
 use educando\usuario\Repository\UsuarioInterface;
 use educando\usuario;
-use educando\usuario\User;
+use App\Modulos\Usuario\User;
 use Yajra\DataTables\DataTables;
 use educando\usuario\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
@@ -17,21 +17,39 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
+use App\Modulos\Comunicado\Interfaces\ComunicadoInterface;
+use Validator;
+use App\Modulos\Comunicado\Comunicado;
+use App\Modulos\Matricula\Matricula;
 class ComunicadoController extends Controller
 {
     protected $gruposAcademicosRepository;
+    protected $comunicadoRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, GruposAcademicosInterface $gruposAcademicosRepository){
+    public function __construct(
+        
+        ParametroDetalleRepository $configuracion, 
+        ComunicadoInterface $comunicadoRepository,
+        GruposAcademicosInterface $gruposAcademicosRepository){
+
         $this->parametrosRepository = $configuracion;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
+        $this->comunicadoRepository = $comunicadoRepository;
+
     }
     
     public function index(){
 
-        $id_usuario=auth()->user()->id;
-
+        $id_usuario = auth()->user()->id;
+        $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
+        $vigencia = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->first();
+        $vigencia = $vigencia->vc_year;
+        
         $data =[
-            'grupos'=> GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray(),
+            'docente' => $id_usuario,
+            'grupos'=> $grupos,
+            'vigencia'=> $vigencia,
+            'remitente' => $id_usuario,
         ];
 
         return view("material.sections.comunicado.index_comunicado", $data);
@@ -39,7 +57,28 @@ class ComunicadoController extends Controller
 
     public function create(){}
 
-    public function store(Request $request){}
+    public function store(Request $request){
+        
+        $messages = [
+		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
+		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		[
+                'grupo' => 'required',
+                'estudiante' => 'required',
+        ],$messages);
+        
+
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+        
+        $modelo = $this->comunicadoRepository->crear($request->all());
+
+        return $this->comunicadoRepository->getTimeLine($request->all());
+
+    }
 
     public function show(Request $request){}
 
@@ -54,6 +93,62 @@ class ComunicadoController extends Controller
     public function api_estudiantes(Request $request)
     {
         return  $this->gruposAcademicosRepository->obtenerEstudiantePorGrupo($request);
+    }
+
+    public function mostrarComunicado(Request $request)
+    {
+        return $this->comunicadoRepository->getTimeLine($request->all());
+    }
+
+    public function indexAcudientes(){
+
+        $id_usuario = auth()->user()->id;
+        $matriiculas = Matricula::with('estudiante')
+                        ->where('i_fk_id_user', $id_usuario)
+                        ->where('i_estado', Estado::APROBADO)
+                        ->where('deleted_at' , null)
+                        ->get();
+        $estudiantes = [];
+        foreach ($matriiculas as $key => $matricula) {
+
+            $estudiantes [$key] = $matricula->estudiante->id;
+    
+        }
+
+        $grupos = User::with('grupo_estudiante')->whereIn('id',$estudiantes)->get();
+        $estudiantes = $grupos->pluck('FullApellidos', 'id')->toArray();
+        $vigencia = Matricula::where('i_fk_id_user', $id_usuario)->where('deleted_at' , null)->first();
+        $vigencia = $vigencia->vc_year;
+        
+        $data =[
+            'acudiente' => $id_usuario,
+            'estudiantes' => $estudiantes,
+            'vigencia'=> $vigencia,
+            'remitente' => $id_usuario,
+        ];
+
+        return view("material.sections.comunicado.index_comunicado_acu", $data);
+    }
+
+    public function storeComunicado(Request $request){
+        
+        $messages = [
+		    'estudiante.required'=> 'El campo :attribute se encuentra vacio.',
+        ];
+
+		$validator = Validator::make($request->all(),
+		[
+                'estudiante' => 'required',
+        ],$messages);
+        
+
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+        
+        $modelo = $this->comunicadoRepository->crear($request->all());
+
+        return $this->comunicadoRepository->getTimeLine($request->all());
+
     }
 
 }

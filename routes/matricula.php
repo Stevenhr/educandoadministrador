@@ -72,6 +72,11 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'ver_archivo'
     ]);
 
+    Route::get('/verurl/{archivo}/{disk}',[
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaDatosController@ver_url_archivo',
+        'as' => 'ver_url_archivo'
+    ]);
+
 
     Route::get('/index/servicio/revision-matricula/{id}', [
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@envioRevision',

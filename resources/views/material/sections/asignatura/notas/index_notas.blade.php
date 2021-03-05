@@ -56,7 +56,7 @@
                 {{-- END PAGE HEADER --}}
                 {{-- BEGIN CUSTOM CONTENT --}}
                 <div class="row">
-                    @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente]) 
+                    @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante]) 
                 
                     @endcomponent 
                 </div>

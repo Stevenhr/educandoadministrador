@@ -22,6 +22,7 @@ use Yajra\DataTables\DataTables;
 use  App\Modulos\Trabajo\Trabajo;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Nota\Nota;
+use Illuminate\Support\Facades\Storage;
 
 class DocenteController  extends Controller {
 
@@ -191,12 +192,18 @@ class DocenteController  extends Controller {
 
                 $evi = $evidencias->Where('i_fk_id_usu_estudiante',$row->id)->first();
                 
-                if($evi)
-                    return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($evi->tx_evidencia)?$evi->tx_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs" target="_blank">
-                        <i class="glyphicon glyphicon-circle-arrow-down"></i> 
-                    </a>  ';
-                else
+                if($evi){
+
+                    $url = "http://finlandesjp.educandoparaunfuturo.com/storage/assets/evidencia/".$evi->tx_evidencia;
+
+                    return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($evi->tx_evidencia)?$evi->tx_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs " target="_blank">
+                    <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  <a role="button" href="" class="btn blue btn-xs visualizador-evidencia" data-url="'. $url .'" ><i class="fa fa-eye evidencia"></i> </a>
+                    ';//</a>  <a role="button" href="" class="btn blue btn-xs visualizador-evidencia" data-url="'. $url .'" ><i class="fa fa-eye evidencia"></i> </a>
+                }
+                else{
+
                     return '';
+                }
 
             })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha'])->make(true);
 
@@ -252,7 +259,7 @@ class DocenteController  extends Controller {
                 if($evi)
                     return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > '.$evi->tx_observacion_docente.'</textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label_t"> </span> ';
                 else
-                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id=""> </span> ';
+                    return '<textarea  class="form-control observacion_nota_sin_evidencia"  name="form_id_asignatura" data-trabajo="'.$request->id_trabajo.'"  data-estudiante="'.$row->id.'" > </textarea> <span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" > </span> ';
 
             })->addColumn('evidencia', function ($row)  {
                     return 'N/A';

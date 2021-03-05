@@ -14,4 +14,24 @@ Route::group(['prefix' => 'comunicado', 'middleware' => 'auth'], function(){
         'as' => 'api_estudiantes'
     ]);
 
+    Route::post('/crear-comunicado', [
+        'uses' => $controller.'ComunicadoController@store',
+        'as' => 'crear_comunicado'
+    ]);
+
+    Route::post('/mostrar-comunicado', [
+        'uses' => $controller.'ComunicadoController@mostrarComunicado',
+        'as' => 'mostrar_comunicado'
+    ]);
+
+    Route::get('/inicio-comunicado_acud', [
+        'uses' => $controller.'ComunicadoController@indexAcudientes',
+        'as' => 'inicio_comunicado_acud'
+    ]);
+
+    Route::post('/crear-comunicado_acu', [
+        'uses' => $controller.'ComunicadoController@storeComunicado',
+        'as' => 'crear_comunicado_acu'
+    ]);
+
 }); 
