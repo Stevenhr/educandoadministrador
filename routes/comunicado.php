@@ -24,4 +24,14 @@ Route::group(['prefix' => 'comunicado', 'middleware' => 'auth'], function(){
         'as' => 'mostrar_comunicado'
     ]);
 
+    Route::get('/inicio-comunicado_acud', [
+        'uses' => $controller.'ComunicadoController@indexAcudientes',
+        'as' => 'inicio_comunicado_acud'
+    ]);
+
+    Route::post('/crear-comunicado_acu', [
+        'uses' => $controller.'ComunicadoController@storeComunicado',
+        'as' => 'crear_comunicado_acu'
+    ]);
+
 }); 
