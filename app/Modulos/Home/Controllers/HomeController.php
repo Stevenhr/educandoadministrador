@@ -88,8 +88,6 @@ class HomeController extends Controller {
 	{
 		$user = Auth::user();
 
-		if (empty($user))
-			return redirect()->away('http://finlandesjp.educandoparaunfuturo.com/');
 
 		$dataUser = User::with('grupo_estudiante.asignaturas.trabajos.notas')->find($user->id);
 		$asignaturas = null;
