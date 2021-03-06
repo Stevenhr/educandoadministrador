@@ -40,29 +40,18 @@ class SabanaRepository implements SabanaInterface
             ];
         }
 
-		dd($grupo_asig_docente);
-
-        $trabajo =Trabajo::with('notas')->find($request->id_trabajo);
-        $grupo = GrupoAcademico::find($trabajo->i_fk_id_grupo);
-        $evidencias = $trabajo->notas;
-        $num_est = count($grupo->usuarios);
-        
-         return Datatables::of( $grupo_asig_docente)
+	
+         return Datatables::of($grupo_asig_docente)
             ->addColumn('grupo', function ($row) {
-                return $row->id;
+                return $row['grupo'];
             })->addColumn('asignatura', function ($row) {
-                return $row->FullApellidos;
-            })->addColumn('docente', function ($row) use ($evidencias) {
+                return $row['asignatura'];
+            })->addColumn('docente', function ($row) {
       
-                    return '';
-            })->addColumn('periodo', function ($row) use ($evidencias)  {
-
-                
-
-                    return '';
-                
-
-            })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha'])->make(true);
+                return $row['docente'];
+            })->addColumn('periodo', function ($row) {
+                return '';                
+            })->rawColumns([])->make(true);
 
     }
 

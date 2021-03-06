@@ -45,7 +45,9 @@ class SabanaController  extends Controller {
             'periodos' =>  $this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
         ]; 
 
-        return view('material.sections.sabana.index_sabana', $data);
+        
+
+        return view('material.sections.sabana.index_sabanas', $data);
     }
 
     public function store(Request $request){
