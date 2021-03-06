@@ -212,8 +212,6 @@ class HomeController extends Controller {
 			$_SESSION['Usuario'] = $user_array;
 			$_SESSION['Usuario']['Permisos'] = $permisos;
 
-		
-			asort($permissions_array);
 
 			$actividades = array_filter($permissions_array, function ($var) use ($id_modulo) {
 				return ($var['i_estado']==1 && $var['i_fk_id_modulo']==$id_modulo);
@@ -242,7 +240,7 @@ class HomeController extends Controller {
 		}
  
 		if ($_SESSION['Usuario'] == '')
-			return redirect()->away('http://finlandesjp.educandoparaunfuturo.com/');
+			return redirect()->away('http://educandoparaunfuturo.com/');
 
 		return redirect('/welcome');
 	}
