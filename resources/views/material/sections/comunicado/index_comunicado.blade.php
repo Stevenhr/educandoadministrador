@@ -132,7 +132,7 @@
                                                             <div class="form-body">
                                                                 <div class="form-group">
                                                                     <div class="col-md-10">
-                                                                        <textarea class="wysihtml5 form-control" id = "vc_comunicado" rows="6"></textarea>
+                                                                        <textarea class="wysihtml5 form-control" id = "vc_comunicado" rows="4"></textarea>
                                                                         <br>
                                                                     </div>
                                                                 </div>
