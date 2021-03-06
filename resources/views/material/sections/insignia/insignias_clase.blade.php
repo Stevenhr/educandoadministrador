@@ -89,7 +89,7 @@
                                                 <div class="mt-card-item" style="width: 15rem; height:20rem">
   
                                                             <div class="mt-card-avatar" >
-                                                                <img class="card-img-top img-fluid" width="150px"  height="150px" src="/images/img_Insignias/INSIGNIA_{{$i}}.png" alt="Imagen" />  
+                                                                <img class="card-img-top img-fluid" width="150px"  height="150px" src=" {{ asset('images/img_Insignias/INSIGNIA_'.$i.'.png') }} " alt="Imagen" />  
                                                              
                                                               <p>
                                                                 Seleccionar 

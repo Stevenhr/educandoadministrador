@@ -43,18 +43,12 @@
                                                 <div class="mt-card-item" style="width: 15rem; height:20rem">
                                             
                                                             <div class="mt-card-avatar" >
-                                                                <img class="card-img-top img-fluid" width="150px"  height="150px" src="/images/img_Insignias/INSIGNIA_{{$key+1}}.png" alt="Imagen" />  
+                                                                <img class="card-img-top img-fluid" width="150px"  height="150px" src=" {{ asset('images/img_Insignias/INSIGNIA_'.($key+1).'.png') }} " alt="Imagen" />  
                                                              
                                                             <div align="center">
-                                                               <p>
-                                                                {{$insignia->count}}
-
-                                                                @if ($insignia->count != 0 )
-                                                                <a role="button" href=""  id="{{$key+1}}" data-datos="{{$key+1}}" class="btn btn-light fa fa-eye"  title="Visualizar " data-toggle="modal" data-target="#listar_estudiantes" ></a>
-                                                                @endif
-                                                                
-                                                                   
-                                                                 </p>    
+                                                                <b>
+                                                                <a role="button" href=""  style="font-size: large;"  id="{{$key+1}}" data-datos="{{$key+1}}" class="btn btn-circle blue-steel"  title="Visualizar " data-toggle="modal" data-target="#listar_estudiantes" > {{$insignia->count}}</a>
+                                                                 </b>    
                                                             </div>  
                                                               
                                                              

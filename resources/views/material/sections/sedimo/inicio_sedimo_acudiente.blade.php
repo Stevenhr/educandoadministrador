@@ -62,11 +62,7 @@
                                  'required'=>'true', 
                                 'placeholder'=>'Seleccione la fecha de inicio'])!!}
                                 <span class="help-block"></span> 
-                      </select>
-
-
                         </div>
-    
                      </div>
                 
                
