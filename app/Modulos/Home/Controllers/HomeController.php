@@ -87,6 +87,10 @@ class HomeController extends Controller {
 	public function welcome()
 	{
 		$user = Auth::user();
+
+		if (!isset($user))
+			return redirect()->away('http://www.educandoparaunfuturo.gov.co');
+
 		$dataUser = User::with('grupo_estudiante.asignaturas.trabajos.notas')->find($user->id);
 		$asignaturas = null;
 		
