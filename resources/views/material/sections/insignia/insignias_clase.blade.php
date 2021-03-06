@@ -162,6 +162,7 @@
                                          
 
                                             <th>Estudiante</th>
+                                            <th>Asignatura</th>
                                             <th>Seleccionar Insignias</th>
                                             </tr>
                                         </thead>
@@ -169,6 +170,7 @@
                                             <tr>
                                             
                                             <th>Estudiante</th>
+                                            <th>Asignatura</th>
                                             <th>Seleccionar Insignias</th>
                                             </tr>
                                         </tfoot>
@@ -338,6 +340,7 @@
                     columns: [
                         
                         {data: 'estudiantes', name: 'estudiantes'},
+                        {data: 'asignatura', name: 'asignatura'},
                         {data: 'asignar', name: 'asignar', orderable: false, searchable: false},                 
                     ],
                 });
