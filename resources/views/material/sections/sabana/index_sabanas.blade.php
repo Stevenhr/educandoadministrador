@@ -138,7 +138,9 @@
                                         <th>Grupo</th>            
                                         <th>Asignatura</th>
                                         <th>Docente</th>            
+                                        <th>Periodo</th>            
                                         <th>Notas</th>            
+                                        <th>Cantidad</th>            
                                     </tr>
                                 </thead>
                                 <tfoot>
@@ -146,7 +148,9 @@
                                         <th>Grupo</th>            
                                         <th>Asignatura</th>
                                         <th>Docente</th>   
+                                        <th>Periodo</th>       
                                         <th>Notas</th>  
+                                        <th>Cantidad</th>            
                                     </tr>
                                 </tfoot>
 
@@ -156,12 +160,85 @@
             </div>
         
         @endcomponent
+
+
+       
    
     </div>
         
+
+                
+       
+
     
 @endsection
 
+
+{{-- Modal visualizador busqueda--}}
+
+@component('themes.bootstrap.components.modal-large', 
+    [
+        'id' => 'modal_informacion_grupo_asignatura_notas',
+        'title' => 'TABLERO DE CONTROL TRABAJOS',
+        'class'=>'modalParametro',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+        <div class="row" id="contenido_informacion_grupo_asignatura"></div>
+        
+        <div class="col-xs-12 col-md-3 "></div>
+        <div class="col-xs-12 col-md-3 text-center">
+        <b class="font-red-flamingo" id="name_grupo_g"></b>
+        </div>
+        <div class="col-xs-12 col-md-3 text-center">
+        <b class="font-red-flamingo" id="name_asignatura_g"></b>
+        </div>
+        <div class="col-xs-12 col-md-12 "><hr></div>
+
+        <div class="row">
+                                    
+            <div class="col-xs-12 col-md-12" id="contenido_evidencia_grupo_asignatur_n">
+            
+                    <table class="table table-striped table-hover dt-responsive display nowrap" cellspacing="0" width="100%" id='tbl_trabajo'>
+                            <thead>
+                            <tr>
+                                <th>Tema</th>            
+                                <th>Tarea y Descripción</th>
+                                <th>Tipo</th>            
+                                <th>Con <br>Evidencia</th>            
+                                <th>Módulo</th>            
+                                <th>Fecha <br>Registro</th>            
+                                <th>Fecha <br>Entrega</th> 
+                                <th>Pdf</th>  
+                                <th>Soluciones <br>Registradas</th> 
+                                <th>Menu</th>               
+                            </tr>
+                        </thead>
+                            <tfoot>
+                            <tr>
+                                <th>Tema</th>            
+                                <th>Tarea y Descripción</th>
+                                <th>Tipo</th>   
+                                <th>Con Evidencia</th>  
+                                <th>Módulo</th>                     
+                                <th>Fecha Registro</th>            
+                                <th>Fecha Entrega</th>    
+                                <th>Pdf</th>    
+                                <th>Soluciones Registradas</th> 
+                                <th>Menu</th>    
+                            </tr>
+                        </tfoot>
+
+                                
+                        </table>
+                
+            </div>
+        </div>
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+@endcomponent 
 
 @push('functions')
 <!-- Toastr Scripts -->
@@ -283,11 +360,24 @@
                         {data: 'asignatura', name: 'asignatura'},
                         {data: 'docente', name: 'docente'} ,
                         {data: 'periodo', name: 'periodo'} ,
+                        {data: 'notas', name: 'notas'} ,
+                        {data: 'cantidad', name: 'cantidad'} ,
                     ],
                 });
                 $('#contenido_informacion_loading').html('');
 
             }
+
+
+            $(document).on('click','.ver_notas',function(e){ 
+                e.preventDefault();
+                $('#contenido_evidencia_grupo_asignatur_n').html('<h1>Espere por favor... </h1>');
+                var id_trabajo = $(this).data('id');
+
+               // actualizarTablaEvidencia(id_trabajo);
+                $('#modal_informacion_grupo_asignatura_notas').modal('show');      
+                
+            });
 
         });
     </script>

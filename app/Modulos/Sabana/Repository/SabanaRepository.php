@@ -9,6 +9,8 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\Usuario\User;
+use educando\usuario\ParametroDetalles;
+use  App\Modulos\Trabajo\Trabajo;
 
 class SabanaRepository implements SabanaInterface
 {
@@ -24,7 +26,7 @@ class SabanaRepository implements SabanaInterface
 
 
 	
-    public function data_asignatura_docente($grupo)
+    public function data_asignatura_docente($grupo,$periodo)
     {
 
 		$grupo_asig_docente = [];
@@ -47,11 +49,21 @@ class SabanaRepository implements SabanaInterface
             })->addColumn('asignatura', function ($row) {
                 return $row['asignatura'];
             })->addColumn('docente', function ($row) {
-      
                 return $row['docente'];
-            })->addColumn('periodo', function ($row) {
-                return '';                
-            })->rawColumns([])->make(true);
+            })->addColumn('periodo', function ($row) use ($periodo){
+                $parametro = ParametroDetalles::find($periodo);
+                return $parametro->vc_parametro_detalle;
+            })->addColumn('notas', function ($row) use ($periodo){
+                return '<a role="button" href="" class="ver_notas btn green fa fa-eye"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" ></a>';                
+            })->addColumn('cantidad', function ($row) use ($periodo){
+                $modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get()->pluck('i_pk_id')->toArray();;
+                $trabajos =Trabajo::with('notas')
+                    ->where('i_fk_id_grupo' , $row['idgrupo'])
+                    ->where('i_fk_id_asignatura' , $row['idasignatura'])
+                    ->whereIn('i_fk_id_modulo',$modperiodos)
+                    ->get();
+                return count($trabajos);                
+            })->rawColumns(['notas'])->make(true);
 
     }
 

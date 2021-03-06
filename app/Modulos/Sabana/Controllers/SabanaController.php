@@ -71,7 +71,7 @@ class SabanaController  extends Controller {
 
         $grupo = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request->grupo);
 
-        $data = $this->sabanaRepository->data_asignatura_docente($grupo);
+        $data = $this->sabanaRepository->data_asignatura_docente($grupo,$request->periodo);
               
         return $data ;
     }
