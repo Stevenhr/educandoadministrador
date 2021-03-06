@@ -2,26 +2,28 @@
 
 @push('styles')
 <!-- Datatables Styles -->
-    <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+<link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
-<!-- Modal Styles -->
-    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+<!-- Select picker -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.19/css/dataTables.bootstrap.min.css">
+
+    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
+ <!-- Modal Styles -->
+ <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" /> 
+ 
 
 <!-- Toaster Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
     <!-- SweetAlert Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
           type="text/css"/>
-
-<!-- Select picker -->
-    <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
-
-    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
-
-    <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
-
-    <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
 
 @endpush
 
@@ -91,7 +93,7 @@
 
                                          <div class="col-md-3">
                                             <div class="form-group form-md-line-input has-success"> 
-                                                <label for="form_control_2">Periodo... (*)</label> 
+                                                <label for="form_control_2">Periodo (*)</label> 
 
                                                 {!!Form::select('periodo',$periodos,null,[
                                                     'class'=>'selectpicker form-control',
@@ -140,7 +142,10 @@
                                         <th>Docente</th>            
                                         <th>Periodo</th>            
                                         <th>Notas</th>            
-                                        <th>Cantidad</th>            
+                                        <th>M1</th>            
+                                        <th>M2</th>            
+                                        <th>M3</th>
+                                        <th>T. Periodo</th>                   
                                     </tr>
                                 </thead>
                                 <tfoot>
@@ -150,7 +155,10 @@
                                         <th>Docente</th>   
                                         <th>Periodo</th>       
                                         <th>Notas</th>  
-                                        <th>Cantidad</th>            
+                                        <th>M1</th>       
+                                        <th>M2</th>       
+                                        <th>M3</th>       
+                                        <th>T. Periodo</th>       
                                     </tr>
                                 </tfoot>
 
@@ -161,26 +169,14 @@
         
         @endcomponent
 
-
-       
-   
-    </div>
         
-
-                
-       
-
-    
-@endsection
-
-
 {{-- Modal visualizador busqueda--}}
 
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal_informacion_grupo_asignatura_notas',
         'title' => 'TABLERO DE CONTROL TRABAJOS',
-        'class'=>'modalParametro',
+        'class'=>'',
         'icon'=>'icon-settings font-green-haze'
     ])
     @slot('body')  
@@ -239,6 +235,12 @@
 
     @endslot 
 @endcomponent 
+
+    </div>
+    
+@endsection
+
+
 
 @push('functions')
 <!-- Toastr Scripts -->
@@ -361,7 +363,10 @@
                         {data: 'docente', name: 'docente'} ,
                         {data: 'periodo', name: 'periodo'} ,
                         {data: 'notas', name: 'notas'} ,
-                        {data: 'cantidad', name: 'cantidad'} ,
+                        {data: 'M1', name: 'M1'} ,
+                        {data: 'M2', name: 'M2'} ,
+                        {data: 'M3', name: 'M3'} ,
+                        {data: 'Periodo', name: 'Periodo'} ,
                     ],
                 });
                 $('#contenido_informacion_loading').html('');

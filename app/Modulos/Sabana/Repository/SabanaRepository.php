@@ -42,6 +42,7 @@ class SabanaRepository implements SabanaInterface
             ];
         }
 
+        $modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get()->pluck('i_pk_id')->toArray();;
 	
          return Datatables::of($grupo_asig_docente)
             ->addColumn('grupo', function ($row) {
@@ -55,15 +56,35 @@ class SabanaRepository implements SabanaInterface
                 return $parametro->vc_parametro_detalle;
             })->addColumn('notas', function ($row) use ($periodo){
                 return '<a role="button" href="" class="ver_notas btn green fa fa-eye"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" ></a>';                
-            })->addColumn('cantidad', function ($row) use ($periodo){
-                $modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get()->pluck('i_pk_id')->toArray();;
+            })->addColumn('M1', function ($row) use ($modperiodos,$periodo){
+                $trabajos =Trabajo::with('notas')
+                    ->where('i_fk_id_grupo' , $row['idgrupo'])
+                    ->where('i_fk_id_asignatura' , $row['idasignatura'])
+                    ->where('i_fk_id_modulo',$modperiodos[0])
+                    ->get();
+                    return '<a role="button" href="" class="ver_notas btn c-btn-border-1x c-btn-green-sharp"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" >'.count($trabajos).'</a>';                          
+            })->addColumn('M2', function ($row) use ($modperiodos,$periodo){
+                $trabajos =Trabajo::with('notas')
+                    ->where('i_fk_id_grupo' , $row['idgrupo'])
+                    ->where('i_fk_id_asignatura' , $row['idasignatura'])
+                    ->where('i_fk_id_modulo',$modperiodos[1])
+                    ->get();
+                    return '<a role="button" href="" class="ver_notas btn c-btn-border-1x c-btn-green-sharp"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" >'.count($trabajos).'</a>';                              
+            })->addColumn('M3', function ($row) use ($modperiodos,$periodo){
+                $trabajos =Trabajo::with('notas')
+                    ->where('i_fk_id_grupo' , $row['idgrupo'])
+                    ->where('i_fk_id_asignatura' , $row['idasignatura'])
+                    ->where('i_fk_id_modulo',$modperiodos[2])
+                    ->get();
+                return '<a role="button" href="" class="ver_notas btn c-btn-border-1x c-btn-green-sharp"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" >'.count($trabajos).'</a>';                
+            })->addColumn('Periodo', function ($row) use ($modperiodos){
                 $trabajos =Trabajo::with('notas')
                     ->where('i_fk_id_grupo' , $row['idgrupo'])
                     ->where('i_fk_id_asignatura' , $row['idasignatura'])
                     ->whereIn('i_fk_id_modulo',$modperiodos)
                     ->get();
-                return count($trabajos);                
-            })->rawColumns(['notas'])->make(true);
+                return '<b>'.count($trabajos).'</b>';                
+            })->rawColumns(['notas','Periodo','M1','M2','M3'])->make(true);
 
     }
 
