@@ -12,6 +12,7 @@ use educando\usuario\User;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Asistencia\Asistencia;
 use Illuminate\Support\Carbon;
+
 class AsistenciaController extends Controller
 {
     public function inicio_asistencia_clase()
@@ -86,8 +87,8 @@ class AsistenciaController extends Controller
         		$elemento->docente = User::where('id',$elemento->i_fk_id_docente)->first();
         		$elemento->fecha =$request->fecha;
         	}
-
-         return Datatables::of($listado->sortBy('i_pk_id'))
+			
+			return Datatables::of($listado->sortBy('i_pk_id'))
             ->addColumn('grupo', function ($row) {
                 return isset($row->grupo)? $row->grupo->vc_grupo
                 :'Grupo sin nombre';
@@ -422,5 +423,34 @@ class AsistenciaController extends Controller
 
         return $mensajes;
             
+    }
+
+	public function consultar_horario(Request $request){
+	
+    	$docente=auth()->user()->id;
+        $date_act=date('l', strtotime($request->fecha));	
+		$listado = $this->busqueda_por_dia($date_act , $docente , $request->idGrupo , $request->idAsignatura);
+		
+		if($listado->count() != 0){
+
+			$mensajes = [
+				'message'=>'Exito en la operacion',
+				'title'=>'Datos eliminados correctamente',
+				'type'=>'success'
+			];
+	
+			return $mensajes;
+
+		}else{
+
+			$mensajes = [
+				'message'=>'Error',
+				'title'=>'La asignatura seleccionada para la fecha dada, no se encuentra en el Horario',
+				'type'=>'error'
+			];
+	
+			return $mensajes;
+		}
+
     }
 }

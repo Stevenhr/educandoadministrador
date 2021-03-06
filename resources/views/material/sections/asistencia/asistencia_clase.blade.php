@@ -232,9 +232,32 @@
                   var idGrupo=$("#grupo").val();
                   var idAsignatura=$("#asignatura").val();
                   var fecha=$("#fecha").val();   
-
-                   actualizarTabla(idGrupo , idAsignatura , fecha);
-                    $('#tabla').show(250);
+                  $.ajax({
+                    url: '{{ route('consultar_horario') }}',
+                    type: 'POST',
+                    data: {
+                        'idGrupo':idGrupo, 
+                        'idAsignatura':idAsignatura,
+                        'fecha':fecha, 
+                    },
+                    dataType: "json",
+                    success: function (data) {
+                          
+                          if (data.type == 'error') {
+                            console.log(data.type);
+                            swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+                          }
+                           
+                    }
+                 });
+                actualizarTabla(idGrupo , idAsignatura , fecha);
+                $('#tabla').show(250);
                 
         });
 
@@ -316,11 +339,11 @@
                         {data: 'fecha', name: 'fecha'},
                         {data: 'docente', name: 'docente'},
                         {data: 'listado', name: 'listado', orderable: false, searchable: false},
-
-                 
                         
                     ],
+                    
                 });
+            
             }
 
 
