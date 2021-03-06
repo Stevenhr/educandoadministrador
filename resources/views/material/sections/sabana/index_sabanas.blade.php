@@ -141,7 +141,6 @@
                                         <th>Asignatura</th>
                                         <th>Docente</th>            
                                         <th>Periodo</th>            
-                                        <th>Notas</th>            
                                         <th>M1</th>            
                                         <th>M2</th>            
                                         <th>M3</th>
@@ -154,7 +153,6 @@
                                         <th>Asignatura</th>
                                         <th>Docente</th>   
                                         <th>Periodo</th>       
-                                        <th>Notas</th>  
                                         <th>M1</th>       
                                         <th>M2</th>       
                                         <th>M3</th>       
@@ -362,7 +360,6 @@
                         {data: 'asignatura', name: 'asignatura'},
                         {data: 'docente', name: 'docente'} ,
                         {data: 'periodo', name: 'periodo'} ,
-                        {data: 'notas', name: 'notas'} ,
                         {data: 'M1', name: 'M1'} ,
                         {data: 'M2', name: 'M2'} ,
                         {data: 'M3', name: 'M3'} ,

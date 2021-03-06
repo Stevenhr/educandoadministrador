@@ -54,8 +54,6 @@ class SabanaRepository implements SabanaInterface
             })->addColumn('periodo', function ($row) use ($periodo){
                 $parametro = ParametroDetalles::find($periodo);
                 return $parametro->vc_parametro_detalle;
-            })->addColumn('notas', function ($row) use ($periodo){
-                return '<a role="button" href="" class="ver_notas btn green fa fa-eye"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" ></a>';                
             })->addColumn('M1', function ($row) use ($modperiodos,$periodo){
                 $trabajos =Trabajo::with('notas')
                     ->where('i_fk_id_grupo' , $row['idgrupo'])
@@ -77,14 +75,14 @@ class SabanaRepository implements SabanaInterface
                     ->where('i_fk_id_modulo',$modperiodos[2])
                     ->get();
                 return '<a role="button" href="" class="ver_notas btn c-btn-border-1x c-btn-green-sharp"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" >'.count($trabajos).'</a>';                
-            })->addColumn('Periodo', function ($row) use ($modperiodos){
+            })->addColumn('Periodo', function ($row) use ($modperiodos,$periodo){
                 $trabajos =Trabajo::with('notas')
                     ->where('i_fk_id_grupo' , $row['idgrupo'])
                     ->where('i_fk_id_asignatura' , $row['idasignatura'])
                     ->whereIn('i_fk_id_modulo',$modperiodos)
                     ->get();
-                return '<b>'.count($trabajos).'</b>';                
-            })->rawColumns(['notas','Periodo','M1','M2','M3'])->make(true);
+                return '<a role="button" href="" class="ver_notas btn green-sharp"  data-grupo="'.$row['grupo'].'" data-asignatura="'.$row['asignatura'].'" data-docente="'.$row['docente'].'"  data-periodo="'.$periodo.'"  title="ver evidencia"  data-target="#ver_notas" >'.count($trabajos).'</a>';                
+            })->rawColumns(['Periodo','M1','M2','M3'])->make(true);
 
     }
 
