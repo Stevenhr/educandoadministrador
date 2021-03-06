@@ -74,7 +74,7 @@ class HomeController extends Controller {
 		});
 
 		$actividades = $permissions_array;
-					
+		//dd($actividades);			
 		$menu = $this->obtenerMenu($actividades);	
 		//dd($menu);	
 		$_SESSION['Usuario'] = $user_array;
@@ -87,8 +87,6 @@ class HomeController extends Controller {
 	public function welcome()
 	{
 		$user = Auth::user();
-
-
 		$dataUser = User::with('grupo_estudiante.asignaturas.trabajos.notas')->find($user->id);
 		$asignaturas = null;
 		
@@ -216,15 +214,14 @@ class HomeController extends Controller {
 			$actividades = array_filter($permissions_array, function ($var) use ($id_modulo) {
 				return ($var['i_estado']==1 && $var['i_fk_id_modulo']==$id_modulo);
 			});			
-			
+			//dd($actividades);	 		
 			$menu = $this->obtenerMenu($actividades);				
-			
 			if(!isset($_SESSION['menu'])){
 				$_SESSION['menu'] = [];
 			}
 			$_SESSION['menu'][$id_modulo] = $menu;    
-			//dd($_SESSION['menu']);
 
+			
             //$persona = $this->repositorio_personas->obtener($_SESSION['Usuario'][0]);
             //$configuraciones = ConfiguracionPersona::where('i_fk_id_persona', $_SESSION['Usuario'][0])->get();
 
@@ -240,7 +237,7 @@ class HomeController extends Controller {
 		}
  
 		if ($_SESSION['Usuario'] == '')
-			return redirect()->away('http://educandoparaunfuturo.com/');
+			return redirect()->away('http://www.educandoparaunfuturo.gov.co');
 
 		return redirect('/welcome');
 	}
@@ -252,18 +249,15 @@ class HomeController extends Controller {
 		//inicia con los padres
 		foreach ($actividades as $actividad) {
 			if($actividad['i_fk_id_padre']==null){
-				
+ 
 				$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['submenu'] = $this->obtenerDescendencia($actividad,$actividades);
 				$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['title'] =  $actividad['vc_actividad'];
-				$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['i_pk_id'] =  $actividad['i_pk_id'];
 				$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['icon'] = $actividad['vc_imagen'];
 				$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['access'] = true;
 				//$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['secure']='true';
 				$menu[$actividad['i_pk_id'].'-'.$actividad['vc_actividad']]['url'] = $actividad['vc_redireccion']; 				
 			}
 		}
-	
-		
 		return $menu;
 	}
 	public function obtenerDescendencia($actividadActual,$actividades){
