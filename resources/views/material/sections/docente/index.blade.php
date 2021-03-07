@@ -607,7 +607,9 @@ $(document).ready(function() {
                     var id_grupo = $("#form_id_grupo").val();
                     var id_asignatura = $("#form_id_asignatura").val();
                     
-
+                    
+                    $("#crear-concepto").prop( "disabled", true);
+                    $("#crear-concepto").html( "Espere por favor..");
                     var formData = new FormData(document.getElementById('form-trabajo'));
                     $.ajax({
                         url: '{{ route('guardar_trabajo') }}',
@@ -629,8 +631,10 @@ $(document).ready(function() {
                             {
                                 
                                 validador(data.errors);
-                            
+                                $("#crear-concepto").prop( "disabled", false);
                                 $('#modal_add_grupo_asignatura').modal('hide');
+                                $("#crear-concepto").html( "Guardar");
+                                document.getElementById("form-trabajo").reset();
                                 swal({
                                     title:  data.title,
                                     text: data.message ,
