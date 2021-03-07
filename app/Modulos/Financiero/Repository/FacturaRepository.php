@@ -126,7 +126,7 @@ class FacturaRepository implements FacturaInterface
 
         //$path = asset('assets/documentos/CONSOLIDADO PAGOS.xlsx');
         $arrayNoIngresados = [];
-        Excel::load('public/assets/documentos/CONSOLIDADO PAGOS.xlsx', function ($reader) {
+        Excel::load('public/assets/documentos/CONSOLIDADO.xlsx', function ($reader) {
             $results = $reader->get();
             $mnj ="";
             foreach ($results as $key => $data) 
@@ -175,28 +175,7 @@ class FacturaRepository implements FacturaInterface
                                             $varTipoPago= 2601;
                                                 break;
                                         }
-/*array:19 [▼
-  259 => "Cod. matricula no encontrado"
-  486 => "Cod. matricula no encontrado"
-  677 => "Cod. matricula no encontrado"
-  889 => "Cod. matricula no encontrado"
-  1259 => "Cod. matricula no encontrado"
-  1486 => "Cod. matricula no encontrado"
-  1677 => "Cod. matricula no encontrado"
-  1889 => "Cod. matricula no encontrado"
-  2259 => "Cod. matricula no encontrado"
-  2486 => "Cod. matricula no encontrado"
-  2677 => "Cod. matricula no encontrado"
-  2889 => "Cod. matricula no encontrado"
-  3259 => "Cod. matricula no encontrado"
-  3486 => "Cod. matricula no encontrado"
-  3677 => "Cod. matricula no encontrado"
-  3889 => "Cod. matricula no encontrado"
-  4259 => "Cod. matricula no encontrado"
-  4486 => "Cod. matricula no encontrado"
-  4677 => "Cod. matricula no encontrado"
-] */
-                                    
+                               
                                         $factura = new Facturas;
                                         $factura->i_fk_id_matricula = $matricula->i_pk_id;
                                         $factura->tt_fecha =   $data['fecha_pago'];
@@ -210,7 +189,6 @@ class FacturaRepository implements FacturaInterface
                                         $factura->conceptofacturaPivot()->attach($value->i_pk_id,  ['i_valor_aplicado' => intval($valor_ingresar)]);
                                         $banderaNoConcidencias = false;
                                         
-                                
                             } 
                         }
 
