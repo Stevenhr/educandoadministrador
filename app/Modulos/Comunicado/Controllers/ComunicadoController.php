@@ -47,7 +47,13 @@ class ComunicadoController extends Controller
         $id_usuario = auth()->user()->id;
         $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
         $vigencia = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->first();
-        $vigencia = $vigencia->vc_year;
+        
+        if($vigencia != NULL){
+            $vigencia = $vigencia->vc_year;
+        }else{
+           $vigencia = NULL;
+        }
+        
         $docentes = $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
         
         $data =[
@@ -64,21 +70,6 @@ class ComunicadoController extends Controller
     public function create(){}
 
     public function store(Request $request){
-        
-        /*$messages = [
-		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
-		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
-        ];
-
-		$validator = Validator::make($request->all(),
-		[
-                'grupo' => 'required',
-                'estudiante' => 'required',
-        ],$messages);
-        
-
-        if ($validator->fails())
-            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));*/
         
         $modelo = $this->comunicadoRepository->crear($request->all());
 

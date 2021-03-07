@@ -61,10 +61,8 @@
                 <div class="col-md-8 col-md-offset-2">
                         {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
                             <div class="form-body">
-                                @php 
-                                    //dd($vigencia);   
-                                @endphp
-                                <div class="row">
+                                @if($vigencia != NULL)
+                                    <div class="row">
                                     <input type="hidden"  id="docente" name="docente" value="{{$docente}}">
                                     <input type="hidden"  id="vigencia" name="vigencia" value="{{$vigencia}}">
                                     <input type="hidden"  id="remitente" name="remitente" value="{{$remitente}}">
@@ -161,6 +159,11 @@
                                         </div>
 
                                     </div>
+                                @else
+                                <h4>Lo sentimos, no cuenta con el perfil Docente para poder gestionar comunicados</h4>
+                                @endif
+                               
+                                
                             </div>
 
                             {{ Form::close() }}
@@ -358,6 +361,36 @@
     });
 
     $('.datepicker').datepicker();
+
+    $(document).on("change", "#docenteRec", function(event) {
+        
+        var grupo = $("#grupo").val();
+        var estudiante = $("#estudiante").val();
+        var comunicado = $("#vc_comunicado").val();
+        var vigencia = $("#vigencia").val();
+        var docente = $("#docente").val();
+        var remitente = $("#remitente").val();
+        var docente_rece = $("#docenteRec").val();
+
+        var datos = {
+            'vigencia':vigencia, 
+            'docente':docente, 
+            'grupo':grupo,
+            'estudiante':estudiante,
+            'comunicado':comunicado,
+            'remitente':remitente,
+            'docente_rece':docente_rece,
+        };
+        $.post(
+            '{{ route('mostrar_comunicado') }}',
+            datos,
+            function(data)
+            {  
+                $('#timeline').html(data.html);
+            }            
+        );        
+
+    });
        
 });
 </script>
