@@ -243,8 +243,9 @@
                                                                         <div class="col-md-3">
                                                                         @php
                                                                         $fecha_actual = date("Y-m-d");
+                                                                        $bandera=true;
                                                                         @endphp
-                                                                            @if($trabajo->dt_fecha_entrega>=$fecha_actual)
+                                                                            @if($trabajo->dt_fecha_entrega>=$fecha_actual || $bandera)
                                                                             {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
                                                                             @else
                                                                             <span class='label label-danger'> Tiempo de entrega finalizado - {{$trabajo->dt_fecha_entrega}}<i class="fa fa-thumbs-down"></i></span>
