@@ -531,18 +531,23 @@ $(document).ready(function() {
             $(document).on('blur','.califica_nota',function(e){ 
                 var nota = $(this).data('nota');
                 var calificacion = $(this).val();
-                    $.ajax({
-                        url: '{{ route('guardar_nota') }}',
-                        type: 'POST',
-                        data: {'nota':nota,'calificacion':calificacion},
-                        dataType: "json",
-                        success: function (data) {
-                            document.getElementById(data.i_pk_id+"_label").style.display="block";
-                            setTimeout(function() {
-                                document.getElementById(data.i_pk_id+"_label").style.display="none";
-                            },2000);
-                        }
-                    });
+
+                    if(calificacion<=5){
+                        $.ajax({
+                            url: '{{ route('guardar_nota') }}',
+                            type: 'POST',
+                            data: {'nota':nota,'calificacion':calificacion},
+                            dataType: "json",
+                            success: function (data) {
+                                document.getElementById(data.i_pk_id+"_label").style.display="block";
+                                setTimeout(function() {
+                                    document.getElementById(data.i_pk_id+"_label").style.display="none";
+                                },2000);
+                            }
+                        });
+                    }else{
+                                $(this).val("");
+                    }
             });
 
             $(document).on('blur','.califica_nota_sin_evidencia',function(e){ 
@@ -550,18 +555,22 @@ $(document).ready(function() {
                 var trabajo = $(this).data('trabajo');
                 var estudiante = $(this).data('estudiante');
                 var calificacion = $(this).val();
-                    $.ajax({
-                        url: '{{ route('guardar_nota_sin_evidencia') }}',
-                        type: 'POST',
-                        data: {'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante},
-                        dataType: "json",
-                        success: function (data) {
-                            document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="block";
-                            setTimeout(function() {
-                                document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="none";
-                            },2000);
-                        }
-                    });
+                    if(calificacion<=5){
+                        $.ajax({
+                            url: '{{ route('guardar_nota_sin_evidencia') }}',
+                            type: 'POST',
+                            data: {'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante},
+                            dataType: "json",
+                            success: function (data) {
+                                document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="block";
+                                setTimeout(function() {
+                                    document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="none";
+                                },2000);
+                            }
+                        });
+                    }else{
+                                $(this).val("");
+                    }
             });
 
 
