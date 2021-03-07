@@ -31,7 +31,7 @@ class ComunicadoRepository implements ComunicadoInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($comunicado, $data){
-		
+		dd($data);
 		$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
 						->where('i_fk_user_estudiante',$data['estudiante'])
 						->where('i_estado', Estado::APROBADO)

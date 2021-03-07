@@ -34,4 +34,9 @@ Route::group(['prefix' => 'comunicado', 'middleware' => 'auth'], function(){
         'as' => 'crear_comunicado_acu'
     ]);
 
+    Route::post('/obtener-docentes', [
+        'uses' => $controller.'ComunicadoController@api_docentes',
+        'as' => 'api_docentes'
+    ]);
+
 }); 

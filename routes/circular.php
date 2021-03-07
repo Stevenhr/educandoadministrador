@@ -9,4 +9,9 @@ Route::group(['prefix' => 'circular', 'middleware' => 'auth'], function(){
         'as' => 'inicio_circular'
     ]);
 
+    Route::post('/crear-circular', [
+        'uses' => $controller.'CircularController@store',
+        'as' => 'crear_circular'
+    ]);
+
 }); 
