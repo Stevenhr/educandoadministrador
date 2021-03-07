@@ -625,7 +625,7 @@ $(document).ready(function() {
                             if(data.status == 'error')
                             {
                                 validador(data.errors);                                
-                            
+                                $("#crear-concepto").prop( "disabled", false);
                             } 
                             else 
                             {
