@@ -146,6 +146,7 @@
         <div class="row">
                                     
             <div class="col-xs-12 col-md-12 ">
+            <p class="font-grey-cascade font-s">* Docente recuerde que las calificaciones no deben ser mayores a 5,0 , si la nota requiere decimal, debe incluir la coma. Ejemplo 4,5  - 3,2  - 2,2</p>
             <div id="contenido_evidencia_grupo_asignatura"></div>
                 <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
                         <thead>
