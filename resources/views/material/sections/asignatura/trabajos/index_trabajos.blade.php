@@ -226,7 +226,7 @@
                                                                                             <span class="fileinput-filename"> </span>
                                                                                         </div>
                                                                                                 <span class="input-group-addon btn default btn-file">
-                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF (2Mb Max)</span>
+                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF (6Mb Max)</span>
                                                                                                     <span class="fileinput-exists"> Cambiar </span>
                                                                                                     <input type="file" name="documento"  accept=".pdf"> 
                                                                                                     <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
