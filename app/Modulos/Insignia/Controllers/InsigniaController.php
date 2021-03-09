@@ -91,6 +91,7 @@ class InsigniaController extends Controller
         	foreach ($estudiantes as $key => $estudiante) {
         		$estudiante->grupo=$request->idGrupo;
         		$estudiante->asignatura=$request->idAsignatura;
+                $estudiante->nombreAsignatura =Asignatura::where('i_pk_id',$request->idAsignatura )->first();
         		$estudiante->fecha=$request->fecha;
         		$insignia=Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('i_fk_id_grupo',$estudiante->grupo)->where('i_fk_id_asignatura',$estudiante->asignatura)->where('dt_fecha_asignacion_insignia',$estudiante->fecha)->where('deleted_at', null)->first();
         		$estudiante->insignias =isset($insignia) ? $insignia->vc_insignias : '';
@@ -101,6 +102,10 @@ class InsigniaController extends Controller
             ->addColumn('estudiantes', function ($row) {
 
                 return $row->vc_primer_apellido . ' '. $row->name;
+
+            })->addColumn('asignatura', function ($row) {
+
+                return isset($row->nombreAsignatura) ? $row->nombreAsignatura->vc_nombre : 'Asignatura sin nombre';
 
             })->addColumn('asignar', function ($row) {
 
