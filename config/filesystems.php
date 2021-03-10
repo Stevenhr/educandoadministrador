@@ -186,6 +186,13 @@ return [
             'visibility' => 'public', 
         ],
 
+        'circulares' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/circulares'),
+            'url' => env('APP_URL').'/storage/assets/circulares/',
+            'visibility' => 'public',
+        ],
+
     ],
 
 ];

@@ -69,8 +69,31 @@
                                     <input type="hidden"  id="vigencia" name="vigencia" value="{{$vigencia}}">
                                     <input type="hidden"  id="remitente" name="remitente" value="{{$remitente}}">
 
-                                        <div class="col-md-4">
-                                            <div class="form-group form-md-line-input has-success"> 
+                                    <div class="col-md-12">
+                                        <div class="form-group form-md-line-input has-success">
+                                            <label class="mdb-main-label">Dirigido A (*)</label>
+                                            <select name="i_direccion" id="i_direccion" class="selectpicker form-control" data-live-search="true" title="Seleccione un atributo" required>                          
+                                            <option value="1">Docentes</option>                        
+                                            <option value="2">Acudientes</option>                        
+                                        </select>  
+                                        </div>
+                                    </div>
+
+                                    <div class="col-md-12" id="div_docente">
+                                        <div class="form-group form-md-line-input has-info"> 
+                                            <label for="form_control_1">Docente (*)</label>
+                                            {!!Form::select('docenteRec',$docentes,null,[
+                                                'class'=>'selectpicker form-control',
+                                                'data-live-search'=>'true',
+                                                'id'=>'docenteRec', 
+                                                'title'=>'Seleccione un docente.',                               
+                                                'data-live-search'=>'true',
+                                            ])!!}
+                                        </div>
+                                    </div>
+
+                                        <div class="col-md-4" id="div_grupo">
+                                            <div class="form-group form-md-line-input has-info"> 
                                                 <label for="form_control_1">Grupo (*)</label>
                                                 {!!Form::select('grupo',$grupos,null,[
                                                     'class'=>'selectpicker form-control',
@@ -78,13 +101,12 @@
                                                     'id'=>'grupo', 
                                                     'title'=>'Seleccione un grupo.',                               
                                                     'data-live-search'=>'true',
-                                                    'required'=>'true',
                                                 ])!!}
                                             </div>
                                         </div>
 
-                                        <div class="col-md-8">
-                                            <div class="form-group form-md-line-input has-success"> 
+                                        <div class="col-md-8" id="div_estudiante">
+                                            <div class="form-group form-md-line-input has-info"> 
                                                 <label for="form_control_1">Estudiante (*)</label>
                                                 {!!Form::select('estudiante',[],null,[
                                                     'class'=>'selectpicker form-control',
@@ -92,7 +114,6 @@
                                                     'id'=>'estudiante', 
                                                     'title'=>'Seleccione un estudiante.',                               
                                                     'data-live-search'=>'true',
-                                                    'required'=>'true',
                                                 ])!!}
                                             </div>
                                         </div>
@@ -219,6 +240,9 @@
 @push('functions')
 <script>
     $(document).ready(function() {
+        $('#div_docente').hide(500);
+        $('#div_grupo').hide(500);
+        $('#div_estudiante').hide(500);
 
         $('#clickmewow').click(function()
         {
@@ -233,7 +257,22 @@
             confirmButtonClass: "btn btn-success",
             type: "{{ session('type') }}",
         });
-    @endif  
+    @endif
+
+    $(document).on("change", "#i_direccion", function(event) {
+        var val_remit = $("#i_direccion").val();
+        
+        if (val_remit == 1) {
+            $('#div_docente').show(1000);
+            $('#div_grupo').hide(1000);
+            $('#div_estudiante').hide(1000);
+        }else{
+            $('#div_grupo').show(1000);
+            $('#div_estudiante').show(1000);
+            $('#div_docente').hide(1000);
+        }      
+
+});
 
     $(document).on("change", "#grupo", function(event) {
 
@@ -265,7 +304,8 @@
         var estudiante = $("#estudiante").val();
         var comunicado = $("#vc_comunicado").val();
         var vigencia = $("#vigencia").val();
-        var docente = $("#docente").val();
+        var docente = $("#docente").val(); 
+        var docente_rece = $("#docenteRec").val();
         var remitente = $("#remitente").val();
         
                     $.ajax({
@@ -278,6 +318,7 @@
                             'estudiante':estudiante,
                             'comunicado':comunicado,
                             'remitente':remitente,
+                            'docente_rece':docente_rece,
                         },
                         dataType: "json",
                         success: function (data) {

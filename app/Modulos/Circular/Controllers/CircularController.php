@@ -14,36 +14,30 @@ use educando\usuario\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use Validator;
+use App\Modulos\Circular\Interfaces\CircularInterface;
 
 class CircularController extends Controller
 {
 
-    public function __construct(){}
+    protected $circularRepository;
     
-    public function index(){}
+    public function __construct(
+        CircularInterface $circularRepository
+    ){
+        $this->circularRepository = $circularRepository;
+    }
+    
+    public function index(){
+        return view("material.sections.circular.index_circular");
+    }
 
     public function create(){}
 
     public function store(Request $request){
+      
+        $respuesta = $this->circularRepository->uploadCircular($request);
         
-        $messages = [
-		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
-		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
-        ];
-
-		$validator = Validator::make($request->all(),
-		[
-                'grupo' => 'required',
-                'estudiante' => 'required',
-        ],$messages);
-        
-
-        if ($validator->fails())
-            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
-        
-        $modelo = $this->comunicadoRepository->crear($request->all());
-
-        return $this->comunicadoRepository->getTimeLine($request->all());
+        return response()->json(['success'=>$respuesta]);
 
     }
 

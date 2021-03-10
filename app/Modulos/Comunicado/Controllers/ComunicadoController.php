@@ -21,20 +21,24 @@ use App\Modulos\Comunicado\Interfaces\ComunicadoInterface;
 use Validator;
 use App\Modulos\Comunicado\Comunicado;
 use App\Modulos\Matricula\Matricula;
+use App\Modulos\Configuracion\Configuracion;
 class ComunicadoController extends Controller
 {
     protected $gruposAcademicosRepository;
     protected $comunicadoRepository;
+    protected $usuarioRepository;
 
     public function __construct(
         
         ParametroDetalleRepository $configuracion, 
         ComunicadoInterface $comunicadoRepository,
+        UsuarioInterface $usuarioRepository,
         GruposAcademicosInterface $gruposAcademicosRepository){
 
         $this->parametrosRepository = $configuracion;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
         $this->comunicadoRepository = $comunicadoRepository;
+        $this->usuarioRepository = $usuarioRepository;
 
     }
     
@@ -44,12 +48,14 @@ class ComunicadoController extends Controller
         $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
         $vigencia = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->first();
         $vigencia = $vigencia->vc_year;
+        $docentes = $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
         
         $data =[
             'docente' => $id_usuario,
             'grupos'=> $grupos,
             'vigencia'=> $vigencia,
             'remitente' => $id_usuario,
+            'docentes' => $docentes,
         ];
 
         return view("material.sections.comunicado.index_comunicado", $data);
@@ -59,7 +65,7 @@ class ComunicadoController extends Controller
 
     public function store(Request $request){
         
-        $messages = [
+        /*$messages = [
 		    'grupo.required'      => 'El campo :attribute se encuentra vacio.',
 		    'estudiante.required'      => 'El campo :attribute se encuentra vacio.',
         ];
@@ -72,7 +78,7 @@ class ComunicadoController extends Controller
         
 
         if ($validator->fails())
-            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));*/
         
         $modelo = $this->comunicadoRepository->crear($request->all());
 
@@ -149,6 +155,11 @@ class ComunicadoController extends Controller
 
         return $this->comunicadoRepository->getTimeLine($request->all());
 
+    }
+
+    public function api_docentes(Request $request)
+    {
+        return  $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
     }
 
 }
