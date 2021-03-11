@@ -31,7 +31,7 @@ class ComunicadoRepository implements ComunicadoInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($comunicado, $data){
-		dd($data);
+		//dd($data);
 		$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
 						->where('i_fk_user_estudiante',$data['estudiante'])
 						->where('i_estado', Estado::APROBADO)
@@ -47,15 +47,30 @@ class ComunicadoRepository implements ComunicadoInterface{
 		if(isset($data['acudiente'])){
 			$comunicado->i_fk_id_acudiente = $data['acudiente'];
 		}else{
-			$comunicado->i_fk_id_acudiente = $matricula->usuario->id;
-		}	
+			if(isset($matricula->usuario->id)){
+				$comunicado->i_fk_id_acudiente = $matricula->usuario->id;
+			}else{
+				$comunicado->i_fk_id_acudiente = NULL;
+			}	
+		}
+
 		if(isset($data['grupo'])){
 			$comunicado->i_fk_id_grupo = $data['grupo'];
 		}else{
-			$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
+			if(isset($matricula->grados->grupo[0]->i_pk_id)){
+				$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
+			}else{
+				$comunicado->i_fk_id_grupo = NULL;
+			}
+	
 		}
 
-		$comunicado->i_fk_id_estudiante = $data['estudiante'];
+		if($data['estudiante'] == NULL && $data['docente_rece'] != NULL){
+			$comunicado->i_fk_id_estudiante = $data['docente_rece'];
+		}else{
+			$comunicado->i_fk_id_estudiante = $data['estudiante'];
+		}
+
 		$comunicado->vc_comunicado = $data['comunicado'];
 		$comunicado->i_vigencia = $data['vigencia'];
 		$comunicado->i_remitente = Auth::user()->id;
@@ -76,7 +91,8 @@ class ComunicadoRepository implements ComunicadoInterface{
 							->orderBy('created_at', 'ASC')
 							->get();
 
-		}else{
+		}
+		if(!isset($request['docente'])){
 
 			$comunicados = Comunicado::where('i_fk_id_acudiente', $request['acudiente'])
 							->where('i_fk_id_estudiante', $request['estudiante'])
@@ -85,7 +101,16 @@ class ComunicadoRepository implements ComunicadoInterface{
 							->get();
 
 		}
-		
+
+		if(isset($request['docente_rece'])){
+
+			$comunicados = Comunicado::where('i_fk_id_docente', $request['docente'])
+							->where('i_fk_id_estudiante', $request['docente_rece'])
+							->orderBy('created_at', 'ASC')
+							->get();
+
+		}
+		//dd($comunicados);
 		$data = [];
 		foreach ($comunicados as $key => $comunicado) {
 
