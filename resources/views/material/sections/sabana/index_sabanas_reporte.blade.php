@@ -193,38 +193,19 @@
                                     
             <div class="col-xs-12 col-md-12" id="contenido_evidencia_grupo_asignatur_n">
             
-                    <table class="table table-striped table-hover dt-responsive display nowrap" cellspacing="0" width="100%" id='tbl_trabajo'>
-                            <thead>
-                            <tr>
-                                <th>Tema</th>            
-                                <th>Tarea y Descripción</th>
-                                <th>Tipo</th>            
-                                <th>Con <br>Evidencia</th>            
-                                <th>Módulo</th>            
-                                <th>Fecha <br>Registro</th>            
-                                <th>Fecha <br>Entrega</th> 
-                                <th>Pdf</th>  
-                                <th>Soluciones <br>Registradas</th> 
-                                <th>Menu</th>               
-                            </tr>
-                        </thead>
-                            <tfoot>
-                            <tr>
-                                <th>Tema</th>            
-                                <th>Tarea y Descripción</th>
-                                <th>Tipo</th>   
-                                <th>Con Evidencia</th>  
-                                <th>Módulo</th>                     
-                                <th>Fecha Registro</th>            
-                                <th>Fecha Entrega</th>    
-                                <th>Pdf</th>    
-                                <th>Soluciones Registradas</th> 
-                                <th>Menu</th>    
-                            </tr>
-                        </tfoot>
-
-                                
-                        </table>
+                 <table class="cell-border compact stripe" width="100%"  id='tablaNotasEspecificas'>
+                 <thead>
+                    <tr>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                    </tr>
+                </thead>
+                </table>
+                <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
+                <br><h3 class="uppercase" > <b>CONVENCIÓN </b>  </h3><br>
+                <div id="idconvenciones"></div>
                 
             </div>
         </div>
@@ -269,7 +250,7 @@
 
 <!-- Select picker -->
     <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
-    <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
+
 @endpush
 
 
@@ -370,15 +351,69 @@
 
             }
 
+            var table = $('#tablaNotasEspecificas').DataTable();
 
             $(document).on('click','.ver_notas',function(e){ 
                 e.preventDefault();
-                $('#contenido_evidencia_grupo_asignatur_n').html('<h1>Espere por favor... </h1>');
-                var id_trabajo = $(this).data('id');
 
-               // actualizarTablaEvidencia(id_trabajo);
-                $('#modal_informacion_grupo_asignatura_notas').modal('show');      
-                
+                var asignatura = $(this).data('asignatura');
+                var grupo = $(this).data('grupo');
+                var modulo = $(this).data('modulo');
+                var nomgrupo = $(this).data('nomgrupo');
+                var nomasignatura = $(this).data('nomasignatura');
+                $('#name_grupo_g').html('GRUPO:'+nomgrupo);
+                $('#name_asignatura_g').html('ASIGNATURA:'+nomasignatura);
+               
+               // $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
+
+                    $.ajax({
+                        url: '{{ route('mostrar_notas_asignatura') }}',
+                        type: 'POST',
+                        data: {'asignatura':asignatura, 'grupo':grupo , 'modulo':modulo},
+                        dataType: "json",
+                        success: function (data) {
+                            
+                                var datos = [
+                                    { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" },
+                                    { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" }
+                                ]
+
+                                var titulos = [
+                                    { "title": "uno", "targets": 0 },
+
+                                    { "title": "dos", "targets": 1 },
+                                    { "title": "tres", "targets": 2 }
+                                ];
+
+                                var columnas = [
+                                    { "data": "Codigo" },
+                                    { "data": "Codigo" },
+                                    { "data": "Tipo" },
+                                    { "data": "precio" },
+                                ];
+                               
+
+                                table.destroy();
+                                $('#tablaNotasEspecificas').empty(); // empty in case the columns change
+                        
+                                table = $('#tablaNotasEspecificas').DataTable({
+                                        "pageLength": "50",
+                                        "columns": data.columnas,
+                                        "columnDefs": data.titulos,
+                                        "data": data.datos,
+                                        "paging": false
+                                    });
+                                
+                                $('#idconvenciones').html(data.convenhtml);
+
+                                $('#modal_informacion_grupo_asignatura_notas').modal('show');  
+                                
+
+                                
+
+
+                        }
+                    });
             });
 
         });

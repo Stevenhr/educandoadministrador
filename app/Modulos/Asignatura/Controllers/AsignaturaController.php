@@ -438,6 +438,14 @@ class AsignaturaController extends Controller
                 
                 $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
 
+                $convenhtml = '';
+                if($request->modulo){
+                    $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
+                }
+                foreach ($trabajos as $key => $value) {
+                    $convenhtml =$convenhtml.'<li><b>'.$value->i_pk_id.'. '.$value->vc_tarea.'</b> : '.$value->tx_observacion.'</li>';
+                }
+
 
                 $titulos = [];
                 $titulos [] = [
@@ -446,12 +454,16 @@ class AsignaturaController extends Controller
                 ];
                 if($trabajos){
 
+                    $cont=1;
                     foreach ($trabajos as $key => $trabajo) {
                         # code...
                         $titulos [] = [
                             "title"=> ''.$trabajo->i_pk_id, 
-                            "targets"=> $key+1
+                            "targets"=> $cont
                         ];
+
+                        $cont++;
+                        
                     }
                     
                 }
@@ -475,6 +487,9 @@ class AsignaturaController extends Controller
                 else
                 $datas = $grupo->usuarios->sortBy('id');
 
+
+                
+      
 
                 foreach ($datas  as $key => $estudiante) {
                     # code...
@@ -500,10 +515,10 @@ class AsignaturaController extends Controller
                     'titulos'=> $titulos,
                     'datos'=> $estdiantes,
                     'columnas'=> $columnas,
-
+                    'convenhtml'=>$convenhtml,
                 ];
               
-
+//dd($data);
                 return response()->json($data) ;
             }
 

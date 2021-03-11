@@ -47,7 +47,7 @@ class SabanaController  extends Controller {
 
         
 
-        return view('material.sections.sabana.index_sabanas', $data);
+        return view('material.sections.sabana.index_sabanas_reporte', $data);
     }
 
     public function store(Request $request){
