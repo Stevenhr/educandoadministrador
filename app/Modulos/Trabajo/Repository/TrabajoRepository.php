@@ -142,6 +142,7 @@ class TrabajoRepository implements TrabajoInterface
     } 
 
     public function obtenerPorGrupoAsignatura2($asignatura, $grupo, $estudiante, $periodo, $vigencia, $relaciones = []){
+        
         $year = Configuracion::get_anio_vigencia($vigencia);
         $modulos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get();
         $modulos = $modulos->pluck('i_pk_id')->toArray();

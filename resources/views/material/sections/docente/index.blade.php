@@ -63,6 +63,7 @@
                     <table class="table table-striped table-hover dt-responsive display nowrap" cellspacing="0" width="100%" id='tbl_trabajo'>
                             <thead>
                             <tr>
+                                <th>Id</th>            
                                 <th>Tema</th>            
                                 <th>Tarea y Descripción</th>
                                 <th>Tipo</th>            
@@ -77,6 +78,7 @@
                         </thead>
                             <tfoot>
                             <tr>
+                                <th>Id</th>            
                                 <th>Tema</th>            
                                 <th>Tarea y Descripción</th>
                                 <th>Tipo</th>   
@@ -300,7 +302,8 @@ $(document).ready(function() {
                         "data": {'id_grupo':id_grupo,'id_asignatura':id_asignatura}
                     },
                     columns: [
-                        {data: 'tema', name: 'tema', orderable: false, searchable: false},
+                        {data: 'id', name: 'id'},
+                        {data: 'tema', name: 'tema'},
                         {data: 'tarea', name: 'tarea'},
                         {data: 'tipo', name: 'tipo'} ,
                         {data: 'evidencia', name: 'evidencia'} ,
