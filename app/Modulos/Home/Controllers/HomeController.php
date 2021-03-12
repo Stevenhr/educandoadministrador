@@ -113,7 +113,9 @@ class HomeController extends Controller {
 					foreach ($trabajos as $key => $trabajo) {
 						# code...
 						if(count($trabajo->notas->where('i_fk_id_usu_estudiante',$user->id))>0){
-	
+							if(empty($trabajo->notas->where('i_fk_id_usu_estudiante',$user->id)->first()->i_calificacion))
+							$cont--;
+							else
 							$sumnota += $trabajo->notas->where('i_fk_id_usu_estudiante',$user->id)->first()->i_calificacion;
 						}
 						$cont++;
