@@ -11,9 +11,18 @@ use educando\usuario\User;
 use Yajra\DataTables\DataTables;
 use educando\usuario\Parametro;
 use App\Modulos\Insignia\Insignia;
+use App\Modulos\Estado\Estado;
+use educando\usuario\Repository\ParametroDetalleRepository;
 
 class InsigniaController extends Controller
 {
+
+
+    public function __construct(ParametroDetalleRepository $configuracion){
+        $this->parametrosRepository=$configuracion;
+
+    }
+
     public function inicio_insignias_docente()
     {
         $id_docente=auth()->user()->id;
@@ -214,6 +223,224 @@ class InsigniaController extends Controller
         
 		return $mensajes;
         
+    }
+
+
+        public function inicio_informe_insignias()
+        {
+                $data =[
+                     'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                     'grupos'=>null
+                     ];
+            return view("material.sections.insignia.informe_insignias.informe_insignias" , $data);
+        }
+
+
+      public function obtener_tabla_informe(Request $request) {
+           $estudiantes =collect([]);
+
+
+            $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
+            foreach ($grupousuarios as $key => $value) {
+               $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
+                $estudiantes->push($estudiante);
+            
+            }
+
+            foreach ($estudiantes as $key => $estudiante) {
+                $estudiante->grupo=$request->idGrupo;
+                $insignias=Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('i_fk_id_grupo',$estudiante->grupo)->where('deleted_at', null)->get();
+
+                
+                $contador=0;
+                foreach ($insignias as $key => $insignia) {
+                   $insignia_asignadas =explode(",",$insignia->vc_insignias);
+                   $contador=$contador+count($insignia_asignadas);
+
+                }
+
+                $estudiante->insignias =$contador;
+            }
+
+         return Datatables::of($estudiantes->sortBy('id'))
+            ->addColumn('estudiantes', function ($row) {
+
+                return $row->vc_primer_apellido . ' '. $row->name;
+
+            })->addColumn('totalInsignias', function ($row) {
+                $datos=[ $row->id ,$row->grupo ];
+
+                $datos_string = implode(",", $datos);
+
+                $acciones='<a role="button" href=""   data-datos="' . $datos_string. '" class="btn btn-circle blue-steel"  title="Visualizar " data-toggle="modal" data-target="#insignias_estudiante" > '.$row->insignias.'</a>';
+                return $acciones;
+
+            })->rawColumns(['totalInsignias'])->make(true);
+        
+    }
+
+
+    public function obtener_tabla_insignias_informe(Request $request) {
+    
+            $estudiante =User::where('id', $request['idEstudiante'])->first();
+
+
+            $insignias_asignadas =collect([]);
+             $insignias=Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('i_fk_id_grupo',$request['idGrupo'])->where('deleted_at', null)->with('docente' , 'asignatura')->get();
+               
+   
+                foreach ($insignias as $key => $insignia) {
+                   $insignia_asignadas =explode(",",$insignia->vc_insignias);
+                   foreach ($insignia_asignadas as $key => $numero) {
+                        $insignia_temp =new Insignia;
+                        $insignia_temp->i_pk_id =$insignia->i_pk_id;
+                        $insignia_temp->numeroInsignia =$numero;
+                        $insignia_temp->docente =$insignia->docente;
+                        $insignia_temp->asignatura =$insignia->asignatura;
+                        $insignia_temp->dt_fecha_asignacion_insignia= $insignia->dt_fecha_asignacion_insignia;
+                        $insignias_asignadas->push($insignia_temp);
+                   }
+
+
+                }
+
+         return Datatables::of($insignias_asignadas->sortBy('i_pk_id'))
+            ->addColumn('docente', function ($row) {
+
+                return $row->docente->name . ' '.$row->docente->vc_primer_apellido ;
+
+            }) ->addColumn('asignatura', function ($row) {
+
+                return $row->asignatura->vc_nombre;
+
+            })->addColumn('insignia', function ($row) {
+                $insignia ='<span class="badge badge-primary">'.$this->retornar_nombre_insignia($row->numeroInsignia).'</span>';
+                return $insignia ;
+
+            })->addColumn('fecha', function ($row) {
+   
+                 return $row->dt_fecha_asignacion_insignia ;
+
+            })->rawColumns(['insignia'])->make(true);
+        
+    }
+
+
+    public function retornar_nombre_insignia($numeroInsignia) {
+
+        $insignia='';
+        switch ($numeroInsignia) {
+            case '1':
+                $insignia='#1 Respeto';
+                break;
+            case '2':
+                $insignia='#2 Conocimiento';
+                break;
+            case '3':
+                $insignia='#3 Honestidad';
+                break;
+            case '4':
+                $insignia='#4 Autocontrol';
+                break;
+            case '5':
+                $insignia='#5 Sinceridad';
+                break;
+
+            case '6':
+                $insignia='#6 Voluntad';
+                break;
+            case '7':
+                $insignia='#7 Sensatez';
+                break;
+            case '8':
+                $insignia='#8 Amor al projimo';
+                break;
+            case '9':
+                $insignia='#9 Responsabilidad';
+                break;
+            case '10':
+                $insignia='#10 Solidaridad';
+                break;
+            case '11':
+                $insignia='#11 Alegria';
+                break;
+            case '12':
+                $insignia='#12 Alegria';
+                break;
+            case '13':
+                $insignia='#13 Ciencias';
+                break;
+            case '14':
+                $insignia='#14 Ciencias Sociales';
+                break;
+            case '15':
+                $insignia='#15 Presentacion personal';
+                break;
+            case '16':
+                $insignia='#16 Rendimiento academico';
+                break;
+            case '17':
+                $insignia='#17 Tareas';
+                break;
+
+            case '18':
+                $insignia='#18 Rendimiento academico';
+                break;
+            case '19':
+                $insignia='#19 Respeto';
+                break;
+            case '20':
+                $insignia='#20 Puntualidad';
+                break;
+            case '21':
+                $insignia='#21 Investigacion';
+                break;
+            case '22':
+                $insignia='#22 Ingles';
+                break;
+            case '23':
+                $insignia='#23 Matematicas';
+                break;
+            case '24':
+                $insignia='#24 ';
+                break;
+            case '25':
+                $insignia='#25 EFIPRO';
+                break;
+            case '26':
+                $insignia='#26 Quiet Rest';
+                break;
+            case '27':
+                $insignia='#27 Colaboracion';
+                break;
+            case '28':
+                $insignia='#28 French';
+                break;
+            case '29':
+               $insignia='#29 Homework';
+                break;
+
+            case '30':
+                $insignia='#30 Quiz';
+                break;
+            case '31':
+                $insignia='#31 Exposition ';
+                break;
+            case '32':
+                $insignia='#32 Good Work ';
+                break;
+            case '33':
+                $insignia='#33 Tareas';
+                break;
+            
+            default:
+                $insignia='';
+                break;
+        }
+
+
+        return $insignia;
+
     }
 
 }

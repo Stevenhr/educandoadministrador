@@ -144,49 +144,49 @@
             
              @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
     
-    <div class="clearfix">
-            <div class="col-md-12">
-                <br><br>
-           
+                        <div class="clearfix">
+                            <div class="col-md-12">
+                                <br><br>
+                           
 
-                        <br><br>
-                
-                       
-                                <div class="row">
-                                    
-                                    <div class="col-xs-12 col-md-12 ">
-
-                                        <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_listado'>
-                                        <thead>
-                                            <tr>
-                                         
-
-                                            <th>Estudiante</th>
-                                            <th>Asignatura</th>
-                                            <th>Seleccionar Insignias</th>
-                                            </tr>
-                                        </thead>
-                                        <tfoot>
-                                            <tr>
-                                            
-                                            <th>Estudiante</th>
-                                            <th>Asignatura</th>
-                                            <th>Seleccionar Insignias</th>
-                                            </tr>
-                                        </tfoot>
-                                    
+                                        <br><br>
                                 
-                                        </table>
-                                    </div>
-                                </div>
-                        
+                                       
+                                                <div class="row">
+                                                    
+                                                    <div class="col-xs-12 col-md-12 ">
+
+                                                        <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_listado'>
+                                                        <thead>
+                                                            <tr>
+                                                         
+
+                                                            <th>Estudiante</th>
+                                                            <th>Asignatura</th>
+                                                            <th>Seleccionar Insignias</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tfoot>
+                                                            <tr>
+                                                            
+                                                            <th>Estudiante</th>
+                                                            <th>Asignatura</th>
+                                                            <th>Seleccionar Insignias</th>
+                                                            </tr>
+                                                        </tfoot>
+                                                    
+                                                
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                        
 
 
-               
+                               
 
-            </div>
-        </div> 
-    @endcomponent
+                            </div>
+                        </div> 
+            @endcomponent
 
 
         </div>

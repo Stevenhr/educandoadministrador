@@ -11,9 +11,18 @@ use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Matricula\Matricula;
+use App\Modulos\Estado\Estado;
+use educando\usuario\Repository\ParametroDetalleRepository;
 
 class SedimoController extends Controller
 {
+
+
+    public function __construct(ParametroDetalleRepository $configuracion){
+     $this->parametrosRepository=$configuracion;
+
+    }
+
     public function inicio_sedimo_director()
     {
         $id_director=auth()->user()->id;
@@ -469,5 +478,94 @@ class SedimoController extends Controller
 
 		return $mensajes;
 	}
+
+    public function inicio_informe_sedimo()
+    {
+        $data =[
+                 'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                 'grupos'=>null
+                 ];
+        
+        return view("material.sections.sedimo.informe_sedimo.informe_sedimo" , $data);
+    }
+
+
+    public function obtener_tabla_informe(Request $request) {
+           $estudiantes =collect([]);
+
+
+            $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
+            foreach ($grupousuarios as $key => $value) {
+               $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
+                $estudiantes->push($estudiante);
+            
+            }
+
+            foreach ($estudiantes as $key => $estudiante) {
+                $estudiante->grupo=$request->idGrupo;
+                $sedimos=Sedimo::where('i_fk_id_estudiante', $estudiante->id)->where('i_fk_id_grupo',$estudiante->grupo)->where('deleted_at', null)->get();
+
+                
+                $suma =0.0;
+                foreach ($sedimos as $key => $sedimo) {
+                    $suma =$suma+doubleval($sedimo->d_nota);
+
+                }
+                $estudiante->promedio =$suma>0 ? sprintf('%.2f', $suma/doubleval($sedimos->count())) : 0;
+                $estudiante->calificaciones =$sedimos->count();
+            }
+
+         return Datatables::of($estudiantes->sortBy('id'))
+            ->addColumn('estudiantes', function ($row) {
+
+                return $row->vc_primer_apellido . ' '. $row->name;
+
+            })->addColumn('totalCalificaciones', function ($row) {
+                $datos=[ $row->id ,$row->grupo ];
+
+                $datos_string = implode(",", $datos);
+
+                $acciones='<a role="button" href=""   data-datos="' . $datos_string. '" class="btn btn-circle blue-steel"  title="Visualizar " data-toggle="modal" data-target="#sedimos_estudiante" > '.$row->calificaciones.'</a>';
+                return $acciones;
+
+            })->addColumn('promedio', function ($row) {
+
+                return $row->promedio;
+
+            })->rawColumns(['totalCalificaciones'])->make(true);
+        
+    }
+
+    public function obtener_tabla_sedimos_informe(Request $request) {
+    
+            $estudiante =User::where('id', $request['idEstudiante'])->first();
+            $grupo=GrupoAcademico::where('i_pk_id',$request['idGrupo'])->where('deleted_at',null)->first();
+            $director=User::where('id', $grupo->i_fk_id_user_director)->first();
+
+
+            $sedimos=Sedimo::where('i_fk_id_estudiante', $request['idEstudiante'])->where('i_fk_id_grupo',$request['idGrupo'])->where('deleted_at', null)->get();
+            foreach ($sedimos as $key => $sedimo) {
+                $sedimo->director =$director;
+            }
+
+
+         return Datatables::of($sedimos->sortBy('i_pk_id'))
+            ->addColumn('director', function ($row) {
+
+                return $row->director->name . ' '.$row->director->vc_primer_apellido ;
+
+            }) ->addColumn('nota', function ($row) {
+
+                return $row->d_nota;
+
+            })->addColumn('fecha', function ($row) {
+   
+                 return $row->dt_fecha ;
+
+            })->make(true);
+        
+    }
+
+
 
 }
