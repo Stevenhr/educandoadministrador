@@ -26,19 +26,54 @@ class CircularRepository implements CircularInterface{
 
 	public function uploadCircular($request)
 	{
-
+		
 		$path = $request->file('circular');
 		$type = pathinfo($path, PATHINFO_EXTENSION);
 		$datImg = file_get_contents($path);
 		$base64 = 'data:image/' . $type . ';base64,' . base64_encode($datImg);
 	
 		$circular = new Circular;
-		$matricula['i_fk_id_user'] = Auth::id();
-		$matricula['vc_imagen_foto'] = $base64;
+	
+		$circular['vc_titulo'] = $request['vc_titulo'];
+		$circular['vc_descripcion'] = $request['vc_descripcion'];
+		$circular['i_fk_id_user_action'] = Auth::id();
+		$circular['i_vista'] = $request['rad_todos'];
+		$circular['vc_form_circular'] = $base64;
 		
-		$matricula->save();
+		$circular->save();
         
         return true;
     }
+
+	public function viewCirculares($request){
+		
+		$circulares = Circular::where('i_fk_id_user_action', $request['user'])
+							->where('deleted_at' , null)
+							->orderBy('created_at', 'ASC')
+							->get();
+
+		
+		$data = [];
+		foreach ($circulares as $key => $circular) {
+	
+			$data[] = [
+				'id' => $circular->i_pk_id,
+				'titulo' => $circular->vc_titulo,
+				'descripcion' => $circular->vc_descripcion,
+				'picture' => $circular->vc_form_circular,
+				'date' => $circular->created_at,
+			];
+
+		}
+
+		$dat = [
+			'info' =>$data
+		];
+
+		$returnHTML = "";
+		$returnHTML = view('material.sections.circular.form.cards',$dat)->render();
+		return response()->json(['success' => true, 'html'=>$returnHTML]);
+
+	}
     
 }

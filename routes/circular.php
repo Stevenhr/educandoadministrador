@@ -14,4 +14,9 @@ Route::group(['prefix' => 'circular', 'middleware' => 'auth'], function(){
         'as' => 'crear_circular'
     ]);
 
+    Route::post('/mostrar-circular', [
+        'uses' => $controller.'CircularController@viewCirculares',
+        'as' => 'mostrar_circular'
+    ]);
+
 }); 

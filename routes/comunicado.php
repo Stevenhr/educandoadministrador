@@ -39,4 +39,9 @@ Route::group(['prefix' => 'comunicado', 'middleware' => 'auth'], function(){
         'as' => 'api_docentes'
     ]);
 
+    Route::get('/mis-comunicados', [
+        'uses' => $controller.'ComunicadoController@mis_comunicados',
+        'as' => 'mis_comunicados'
+    ]);
+
 }); 

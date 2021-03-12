@@ -15,7 +15,8 @@ class Circular extends Model
         'vc_form_circular', 
         'vc_descripcion', 
         'i_fk_id_user_action',
-        'i_vista'
+        'i_vista',
+        'vc_titulo'
     ];
     public $timestamps = true;
     

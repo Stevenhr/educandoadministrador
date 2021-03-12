@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use Validator;
 use App\Modulos\Circular\Interfaces\CircularInterface;
+use Illuminate\Support\Facades\Auth;
 
 class CircularController extends Controller
 {
@@ -28,7 +29,12 @@ class CircularController extends Controller
     }
     
     public function index(){
-        return view("material.sections.circular.index_circular");
+
+        $data =[
+            'user' => Auth::id(),
+        ];
+
+        return view("material.sections.circular.index_circular", $data);
     }
 
     public function create(){}
@@ -50,5 +56,11 @@ class CircularController extends Controller
     public function destroy($id){}
 
     public function eliminar($id){}
+
+    public function viewCirculares(Request $request){
+		
+        return $this->circularRepository->viewCirculares($request->all());
+
+	}
 
 }

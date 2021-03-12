@@ -160,7 +160,7 @@
 
                                     </div>
                                 @else
-                                <h4>Lo sentimos, no cuenta con el perfil Docente para poder gestionar comunicados</h4>
+                                    <h4>Lo sentimos, no cuenta con el perfil Docente para poder gestionar comunicados</h4>
                                 @endif
                                
                                 

@@ -30,6 +30,9 @@
 
     <link href="{{ asset('assets/global/plugins/icheck/skins/all.css') }}" rel="stylesheet" type="text/css">
 
+    <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
+        
+
 @endpush
 
 @section('page-title', 'Circulares')
@@ -42,6 +45,8 @@
                     {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
                         <div class="form-body">   
                             <div class="row">
+                                <input type="hidden"  id="user" name="user" value="{{$user}}">
+
                                 <div class="col-md-12">
                                     <div class="form-group form-md-line-input has-success"> 
                                         <div class="input-icon">
@@ -95,17 +100,19 @@
                                     </div>
                                 </div>
 
-                                <div class="col-md-3"></div>
-                                <div class="col-md-6">
+                                <div class="col-md-2"></div>
+                                <div class="col-md-8">
                                     <div class="form-group">
                                         <div class="input-group">
-                                            <div class="icheck-inline">
+                                            <div class="icheck-inline" id="radios">
                                                 <label>
                                                     <input type="radio" name="rad_todos" class="icheck" value="1"> Todos </label>
                                                 <label>
                                                     <input type="radio" name="rad_todos" class="icheck" value="2"> Acudientes </label>
                                                 <label>
                                                     <input type="radio" name="rad_todos" class="icheck" value="3"> Estudiantes </label>
+                                                <label>
+                                                    <input type="radio" name="rad_todos" class="icheck" value="2"> Docentes </label>
                                             </div>
                                         </div>
                                     </div>
@@ -119,11 +126,16 @@
                                             'id' => 'crear-circular']) }}
                                     </div>
                                 </div>
+
+                                <div id="cards">
+                                            
+                                </div>
       
                             </div>
                         </div>
                         {{ Form::close() }}
             </div>
+
         </div>
     @endcomponent
 
@@ -172,7 +184,9 @@
 @push('functions')
 <script>
     $(document).ready(function() {
-
+    
+    cargarCards();
+    
     $('#clickmewow').click(function()
     {
         $('#radio1003').attr('checked', 'checked');
@@ -201,7 +215,26 @@
     });
 
     $('.datepicker').datepicker();
-       
+
+    function cargarCards() {
+
+        var user = $("#user").val();
+
+        $.ajax({
+
+            url: '{{ route('mostrar_circular') }}',
+            type: 'POST',
+            data: {
+                'user':user, 
+            },
+            dataType: "json",
+            success: function (data) {
+                $('#cards').html(data.html);
+            }
+                        
+        });
+    }
+
 });
 </script>
 @endpush

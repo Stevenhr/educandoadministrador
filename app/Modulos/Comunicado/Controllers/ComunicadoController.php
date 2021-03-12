@@ -153,4 +153,20 @@ class ComunicadoController extends Controller
         return  $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
     }
 
+    public function mis_comunicados(){
+
+        $idUser=auth()->user()->id;
+        
+        $comunicados = Comunicado::with('estudiante','docente')
+                                    ->where('i_fk_id_estudiante',$idUser)
+                                    ->where('deleted_at' , null)
+                                    ->get();
+                                    
+       $data=[
+            'comunicados' =>$comunicados,
+       ];
+
+        return view('material.sections.comunicado.form.mis_comunicados', $data);
+    }
+
 }
