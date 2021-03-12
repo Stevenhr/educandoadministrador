@@ -35,9 +35,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Comunicados', 'color' => 'purple'])
        @if($comunicados->count() != 0)
         @foreach($comunicados as $comunicado)
-       @php
-        //dd($comunicado->docente->full_name);   
-       @endphp
+       
 <div class="mt-element-card ">
     <div class="mt-card-item">
   <div class="mt-card-header" id="headingTwo">
