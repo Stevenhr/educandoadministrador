@@ -71,6 +71,8 @@ class ComunicadoController extends Controller
 
     public function store(Request $request){
         
+        dd($request->all());
+        
         $modelo = $this->comunicadoRepository->crear($request->all());
 
         return $this->comunicadoRepository->getTimeLine($request->all());
@@ -161,7 +163,7 @@ class ComunicadoController extends Controller
                                     ->where('i_fk_id_estudiante',$idUser)
                                     ->where('deleted_at' , null)
                                     ->get();
-                                    
+
        $data=[
             'comunicados' =>$comunicados,
        ];
