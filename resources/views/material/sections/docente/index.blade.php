@@ -141,13 +141,17 @@
     ])
     @slot('body')  
         <div class="row" ></div>
-        <div class="col-xs-12 col-md-12 ">
+        <div class="col-xs-6 col-md-6 ">
            <a role="button" href=""  class="volver btn red glyphicon glyphicon-arrow-left"  title="volver"> Volver a trabajos</a><br><br>
+        </div>
+        <div class="col-xs-6 col-md-6">
+        <label id="tit_tarea"></label>
         </div>
 
         <div class="row">
                                     
             <div class="col-xs-12 col-md-12 ">
+            
             <p class="font-grey-cascade font-s">* Docente recuerde que las calificaciones no deben ser mayores a 5,0 , si la nota requiere decimal, debe incluir la coma. Ejemplo 4,5  - 3,2  - 2,2<br>* Docente si requiere habilitar el trabajo a alguno de sus estudiantes que por fecha de caducidad no pudo subir, y este tiene escusa,  debe chequear en la columna de permiso. </p>
             <div id="contenido_evidencia_grupo_asignatura"></div>
                 <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
@@ -388,6 +392,7 @@ $(document).ready(function() {
                 e.preventDefault();
                 $('#contenido_evidencia_grupo_asignatura').html('<h1>Espere por favor... </h1>');
                 var id_trabajo = $(this).data('id');
+                var trabajo = $(this).data('tarea');
                 
                 if(table!=null)
                 table.clear();
@@ -395,7 +400,7 @@ $(document).ready(function() {
                 if(table2!=null)
                 table2.clear();
 
-                actualizarTablaEvidencia(id_trabajo);
+                actualizarTablaEvidencia(id_trabajo,trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
                 $('#modal_lista_evidencia').modal('show');         
                 
@@ -409,7 +414,7 @@ $(document).ready(function() {
             });
 
     
-            function actualizarTablaEvidencia(id_trabajo) {
+            function actualizarTablaEvidencia(id_trabajo,trabajo) {
                 
                 table = $('#tbl_evidencia_trabajo').DataTable({
                     processing: true,
@@ -459,6 +464,7 @@ $(document).ready(function() {
 
                     ],
                 });
+                $('#tit_tarea').html('<b>TAREA: </b>'+trabajo);
                 $('#contenido_evidencia_grupo_asignatura').html('');
                 
             }
@@ -468,6 +474,7 @@ $(document).ready(function() {
                 e.preventDefault();
                 $('#contenido_evidencia_grupo_asignatura').html('<div class="loader">Loading...</div>');
                 var id_trabajo = $(this).data('id');
+                var trabajo = $(this).data('tarea');
 
                 if(table2!=null)
                 table2.clear();
@@ -475,13 +482,13 @@ $(document).ready(function() {
                 if(table!=null)
                 table.clear();
 
-                actualizarTablaSinEvidencia(id_trabajo);
+                actualizarTablaSinEvidencia(id_trabajo,trabajo);
                 $('#modal_informacion_grupo_asignatura').modal('hide');      
                 $('#modal_lista_evidencia').modal('show');         
                 
             });
 
-            function actualizarTablaSinEvidencia(id_trabajo) {
+            function actualizarTablaSinEvidencia(id_trabajo,trabajo) {
                 
                 table2 = $('#tbl_evidencia_trabajo').DataTable({
                     processing: true,
@@ -531,6 +538,7 @@ $(document).ready(function() {
 
                     ],
                 });
+                $('#tit_tarea').html('<b>TAREA: </b>'+trabajo);
                 $('#contenido_evidencia_grupo_asignatura').html('');
                 
             }

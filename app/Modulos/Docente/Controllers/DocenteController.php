@@ -131,10 +131,10 @@ class DocenteController  extends Controller {
             })->addColumn('menu', function ($row)  {
 
                 if($row->i_evidencia==1)
-                $ihs='<a role="button" href="" class="ver_tarea btn green fa fa-eye"  data-id="'.$row->i_pk_id.'" title="ver evidencia"  data-target="#ver_registros" ></a>
+                $ihs='<a role="button" href="" class="ver_tarea btn green fa fa-eye"  data-id="'.$row->i_pk_id.'" data-tarea="'.$row->vc_tarea.'" title="ver evidencia"  data-target="#ver_registros" ></a>
                 <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
                 else
-                $ihs='<a role="button" href="" class="ver_tarea_sin_evidencia btn blue glyphicon glyphicon-check"  data-id="'.$row->i_pk_id.'" title="ver evidencia"  data-target="#ver_registros" ></a>
+                $ihs='<a role="button" href="" class="ver_tarea_sin_evidencia btn blue glyphicon glyphicon-check"  data-id="'.$row->i_pk_id.'"  data-tarea="'.$row->vc_tarea.'" title="ver evidencia"  data-target="#ver_registros" ></a>
                 <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
 
                 return $ihs;
