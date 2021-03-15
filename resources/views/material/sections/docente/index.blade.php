@@ -351,6 +351,8 @@ $(document).ready(function() {
                 var id_trabajo = $(this).data('id');
                 var id_grupo = $(this).data('grupo');
                 var id_asignatura = $(this).data('asignatura');
+                var contador = $('#contador_'+id_asignatura).html();
+
                 swal({
                     title: "Estas seguro?",
                     text: "Vas a eliminar el trabajo, estas seguro!",
@@ -368,8 +370,9 @@ $(document).ready(function() {
                             url,
                             function(data)
                             {
-                                console.log(data);
+                                
                                 if(data!="Error"){
+                                    $('#contador_'+id_asignatura).html(Number(contador)-1);
                                     actualizarTabla(id_grupo,id_asignatura)
                                     $('#modal_informacion_grupo_asignatura').modal('show');
                                 }else{
