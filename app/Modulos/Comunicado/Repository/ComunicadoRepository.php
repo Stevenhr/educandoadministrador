@@ -118,6 +118,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 		
 				$comunicado->vc_comunicado = $data['comunicado'];
 				$comunicado->i_vigencia = $data['vigencia'];
+				$comunicado->i_fk_id_estudiante = $data['estudiante'];
 				$comunicado->i_remitente = Auth::user()->id;
 		
 				$comunicado->save();
@@ -131,7 +132,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 	}
 
 	public function getTimeLine($request){
-		//dd($request);
+		
 		if(isset($request['docente'])){
 
 			$comunicados = Comunicado::where('i_fk_id_docente', $request['docente'])
@@ -142,12 +143,13 @@ class ComunicadoRepository implements ComunicadoInterface{
 
 		}
 		if(!isset($request['docente'])){
-
+			
 			$comunicados = Comunicado::where('i_fk_id_acudiente', $request['acudiente'])
 							->where('i_fk_id_estudiante', $request['estudiante'])
 							//->where('i_fk_id_grupo', $request['grupo'])
 							->orderBy('created_at', 'ASC')
 							->get();
+			//dd($comunicados);
 
 		}
 
@@ -180,6 +182,29 @@ class ComunicadoRepository implements ComunicadoInterface{
         $returnHTML = view('material.sections.comunicado.form.time_line',$dat)->render();
         return response()->json(['success' => true, 'html'=>$returnHTML]);
 
+	}
+
+	public function crearAcudiente($data){
+		
+		$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
+						->where('i_fk_user_estudiante', $data['estudiante'])
+						->where('i_estado', Estado::APROBADO)
+						->where('deleted_at' , null)
+						->first();
+						
+		$comunicado = new Comunicado;
+
+		$comunicado->i_fk_id_docente = $matricula->grados->grupo[0]->docentes[0]->id;
+		$comunicado->i_fk_id_acudiente = $data['acudiente'];
+		$comunicado->vc_comunicado = $data['comunicado'];
+		$comunicado->i_vigencia = $data['vigencia'];
+		$comunicado->i_remitente = Auth::user()->id;
+		$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
+		$comunicado->i_fk_id_estudiante = $data['estudiante'];
+		
+		$comunicado->save();
+
+		return ($comunicado);
 	}
     
 }

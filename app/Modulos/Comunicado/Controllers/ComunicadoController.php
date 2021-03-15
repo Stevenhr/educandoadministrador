@@ -139,6 +139,7 @@ class ComunicadoController extends Controller
     }
 
     public function storeComunicado(Request $request){
+    
         
         $messages = [
 		    'estudiante.required'=> 'El campo :attribute se encuentra vacio.',
@@ -153,7 +154,7 @@ class ComunicadoController extends Controller
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
         
-        $modelo = $this->comunicadoRepository->crear($request->all());
+        $modelo = $this->comunicadoRepository->crearAcudiente($request->all());
 
         return $this->comunicadoRepository->getTimeLine($request->all());
 

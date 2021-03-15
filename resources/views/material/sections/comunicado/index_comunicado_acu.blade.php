@@ -243,6 +243,7 @@
                         },
                         dataType: "json",
                         success: function (data) {
+                            swal("Buen trabajo!", "Mensaje enviado con éxito!", "success")
                             $('#timeline').html(data.html);
                         }
                         
