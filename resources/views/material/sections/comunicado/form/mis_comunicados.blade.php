@@ -45,7 +45,7 @@
         </button>
       </h5>
     </div>  
-
+   
     <div id="collapseTwo{{$comunicado->i_pk_id}}" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
       <div class="card-body">
         {{ Form::open(['class' => 'horizontal-form', 'id' => $comunicado->i_pk_id, 'method' => 'GET'  ]) }}
@@ -53,15 +53,8 @@
         
                 <div class="col-md-6">
                     <div class="form-group form-md-line-input has-success"> 
-                        <label for="form_control_1">Comunicado</label>
-                            {!!Form::textarea('observacion',$comunicado->vc_comunicado,
-                            [
-                                'class'=>'form-control',
-                                'id'=>$comunicado->i_pk_id.'observacion', 
-                                'disabled' => 'disabled',
-                                'row'=>'2',
-
-                            ])!!}
+                        <label for="form_control_1">Comunicado</label><br>
+                        <span> {!! $comunicado['vc_comunicado'] !!} </span>
                     </div>
                 </div>                     
             {{ Form::close() }}
