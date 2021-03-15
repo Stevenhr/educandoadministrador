@@ -635,6 +635,8 @@ $(document).ready(function() {
                     
                     $("#crear-concepto").prop( "disabled", true);
                     $("#crear-concepto").val( "Espere por favor..");
+                    var contador = $('#contador_'+id_asignatura).html();
+                
                     var formData = new FormData(document.getElementById('form-trabajo'));
                     $.ajax({
                         url: '{{ route('guardar_trabajo') }}',
@@ -645,7 +647,7 @@ $(document).ready(function() {
                         processData: false,
                         dataType: "json",
                         success: function (data) {
-                            console.log(data);
+                            
 
                             if(data.status == 'error')
                             {
@@ -661,6 +663,8 @@ $(document).ready(function() {
                                 $('#modal_add_grupo_asignatura').modal('hide');
                                 $("#crear-concepto").val( "Guardar");
                                 document.getElementById("form-trabajo").reset();
+                                $('#contador_'+id_asignatura).html(Number(contador)+1);
+
                                 swal({
                                     title:  data.title,
                                     text: data.message ,
