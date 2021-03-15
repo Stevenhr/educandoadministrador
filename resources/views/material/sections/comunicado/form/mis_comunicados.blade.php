@@ -36,12 +36,20 @@
        @if($comunicados->count() != 0)
         @foreach($comunicados as $comunicado)
        
+        @if($comunicado->docente->tiposPersona) 
+          @foreach ($comunicado->docente->tiposPersona as $tipo)   
+            @php
+               $arrayRoles = $tipo->vc_tipo; 
+            @endphp  
+          @endforeach  
+        @endif
+              
 <div class="mt-element-card ">
     <div class="mt-card-item">
   <div class="mt-card-header" id="headingTwo">
       <h5 >
         <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo{{$comunicado->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$comunicado->i_pk_id}}">
-          Comunicado del : {{$comunicado->updated_at}} por el Docente o Directivo {{$comunicado->docente->full_name}}
+          Comunicado del : {{$comunicado->updated_at}} Por: {{$comunicado->docente->full_name}}  Rol: {{ $arrayRoles }}
         </button>
       </h5>
     </div>  

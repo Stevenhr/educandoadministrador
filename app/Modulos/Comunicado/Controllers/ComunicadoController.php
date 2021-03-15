@@ -86,8 +86,6 @@ class ComunicadoController extends Controller
         
        return $modelo = $this->comunicadoRepository->crear($request->all());
 
-       // return $this->comunicadoRepository->getTimeLine($request->all());
-
     }
 
     public function show(Request $request){}
@@ -170,7 +168,7 @@ class ComunicadoController extends Controller
 
         $idUser=auth()->user()->id;
         
-        $comunicados = Comunicado::with('estudiante','docente')
+        $comunicados = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona')
                                     ->where('i_fk_id_estudiante',$idUser)
                                     ->where('deleted_at' , null)
                                     ->get();
