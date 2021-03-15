@@ -243,8 +243,9 @@
                     "lengthMenu": [[ 10, 15,-1], [ 10, 15 ,"All" ]],
                     processing: true,
                     serverSide: true,
-                    responsive: true,
+                    responsive: false,
                     "destroy": true,
+                    "paging": false,
                     language: {
                         "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                         "sLengthMenu": "Mostrar _MENU_ registros",
