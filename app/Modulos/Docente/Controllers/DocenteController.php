@@ -278,6 +278,8 @@ class DocenteController  extends Controller {
             })->addColumn('evidencia', function ($row)  {
                     return 'N/A';
 
+            })->addColumn('permiso', function ($row) use ($evidencias, $trabajo)  {
+                return 'N/A';
             })->rawColumns(['evidencia','observacion','nota','observacion_docente'])->make(true);
 
     }

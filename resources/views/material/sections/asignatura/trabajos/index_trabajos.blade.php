@@ -243,10 +243,20 @@
                                                                         <div class="col-md-3">
                                                                         @php
                                                                         $fecha_actual = date("Y-m-d");
-                                                                        $bandera=true;
+
+                                                                        $bandera=false;
+                                                                        $data = json_decode($trabajo->tx_permiso);
+                                                                        if($data)
+                                                                        if (in_array($id_usuario, $data)) {
+                                                                            $bandera=true;
+                                                                        }
+                                                                        
                                                                         @endphp
                                                                             @if($trabajo->dt_fecha_entrega>=$fecha_actual || $bandera)
                                                                             {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
+                                                                                @if($bandera)
+                                                                                    <span > <b>*</b> Con permiso del docente para cargue.</span>    
+                                                                                @endif
                                                                             @else
                                                                             <span class='label label-danger'> Tiempo de entrega finalizado - {{$trabajo->dt_fecha_entrega}}<i class="fa fa-thumbs-down"></i></span>
                                                                             @endif
