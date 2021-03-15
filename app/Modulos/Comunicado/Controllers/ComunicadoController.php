@@ -45,24 +45,37 @@ class ComunicadoController extends Controller
     public function index(){
 
         $id_usuario = auth()->user()->id;
-        $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
         $vigencia = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->first();
-        
-        if($vigencia != NULL){
-            $vigencia = $vigencia->vc_year;
-        }else{
-           $vigencia = NULL;
-        }
-        
         $docentes = $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
         
-        $data =[
+        if($vigencia != NULL){
+            
+            $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
+            $vigencia = $vigencia->vc_year;
+
+            $data =[
+                'docente' => $id_usuario,
+                'grupos'=> $grupos,
+                'vigencia'=> $vigencia,
+                'remitente' => $id_usuario,
+                'docentes' => $docentes,
+            ];
+
+        }else{
+
+           $grupos = GrupoAcademico::where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
+           $vigencia = GrupoAcademico::where('deleted_at' , null)->first();
+           $vigencia = $vigencia->vc_year;
+
+           $data =[
             'docente' => $id_usuario,
             'grupos'=> $grupos,
             'vigencia'=> $vigencia,
             'remitente' => $id_usuario,
             'docentes' => $docentes,
         ];
+
+        }
 
         return view("material.sections.comunicado.index_comunicado", $data);
     }
@@ -71,11 +84,9 @@ class ComunicadoController extends Controller
 
     public function store(Request $request){
         
-        dd($request->all());
-        
-        $modelo = $this->comunicadoRepository->crear($request->all());
+       return $modelo = $this->comunicadoRepository->crear($request->all());
 
-        return $this->comunicadoRepository->getTimeLine($request->all());
+       // return $this->comunicadoRepository->getTimeLine($request->all());
 
     }
 

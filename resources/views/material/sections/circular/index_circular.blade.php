@@ -38,107 +38,107 @@
 @section('page-title', 'Circulares')
 
 @section('content')
+    <div class="col-md-12">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de Circulares', 'color' => 'purple'])
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                            <div class="form-body">   
+                                <div class="row">
+                                    <input type="hidden"  id="user" name="user" value="{{$user}}">
 
-    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de Circulares', 'color' => 'purple'])
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2">
-                    {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
-                        <div class="form-body">   
-                            <div class="row">
-                                <input type="hidden"  id="user" name="user" value="{{$user}}">
-
-                                <div class="col-md-12">
-                                    <div class="form-group form-md-line-input has-success"> 
-                                        <div class="input-icon">
-                                           <label for="form_control_1">Titulo</label>
-                                           {!!Form::text('vc_titulo', null,[
-                                           'class'=>'form-control',
-                                           'id'=>'vc_titulo', 
-                                           'required'=>'true', 
-                                           'placeholder'=>'Escriba el titulo'])!!}
-                                           <span class="help-block"></span> 
-                                           <i class="fa fa-file-text-o"></i>
+                                    <div class="col-md-12">
+                                        <div class="form-group form-md-line-input has-success"> 
+                                            <div class="input-icon">
+                                            <label for="form_control_1">Titulo</label>
+                                            {!!Form::text('vc_titulo', null,[
+                                            'class'=>'form-control',
+                                            'id'=>'vc_titulo', 
+                                            'required'=>'true', 
+                                            'placeholder'=>'Escriba el titulo'])!!}
+                                            <span class="help-block"></span> 
+                                            <i class="fa fa-file-text-o"></i>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                
-                                <div class="col-md-12">
-                                    <div class="form-group form-md-line-input has-success"> 
-                                        <div class="input-icon">
-                                           <label for="form_control_1">Descripción</label>
-                                           {!!Form::textarea('vc_descripcion', null,[
-                                           'class'=>'form-control',
-                                           'id'=>'vc_descripcion', 
-                                           'required'=>'true', 
-                                           'placeholder'=>'Escriba la descripción'])!!}
-                                           <span class="help-block"></span> 
-                                           <i class="fa fa-file-text-o"></i>
+                                    
+                                    <div class="col-md-12">
+                                        <div class="form-group form-md-line-input has-success"> 
+                                            <div class="input-icon">
+                                            <label for="form_control_1">Descripción</label>
+                                            {!!Form::textarea('vc_descripcion', null,[
+                                            'class'=>'form-control',
+                                            'id'=>'vc_descripcion', 
+                                            'required'=>'true', 
+                                            'placeholder'=>'Escriba la descripción'])!!}
+                                            <span class="help-block"></span> 
+                                            <i class="fa fa-file-text-o"></i>
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div class="col-md-12">
-                                    <div class="form-group">
-                                        <label class="control-label col-md-3">Cargar circular</label>
-                                        <div class="col-md-3">
-                                            <div class="fileinput fileinput-new" data-provides="fileinput">
-                                                <div class="input-group input-large">
-                                                    <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
-                                                        <i class="fa fa-file fileinput-exists"></i>&nbsp;
-                                                        <span class="fileinput-filename"> </span>
+                                    <div class="col-md-12">
+                                        <div class="form-group">
+                                            <label class="control-label col-md-3">Cargar circular</label>
+                                            <div class="col-md-3">
+                                                <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                    <div class="input-group input-large">
+                                                        <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                                            <i class="fa fa-file fileinput-exists"></i>&nbsp;
+                                                            <span class="fileinput-filename"> </span>
+                                                        </div>
+                                                        <span class="input-group-addon btn default btn-file">
+                                                            <span class="fileinput-new"> Seleccione el archivo </span>
+                                                            <span class="fileinput-exists"> Cambiar </span>
+                                                            <input type="file" name="circular" accept=".gif,.jpg,.jpeg,.png"> </span>
+                                                        <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> <Em>Eliminar</Em> </a>
                                                     </div>
-                                                    <span class="input-group-addon btn default btn-file">
-                                                        <span class="fileinput-new"> Seleccione el archivo </span>
-                                                        <span class="fileinput-exists"> Cambiar </span>
-                                                        <input type="file" name="circular" accept=".gif,.jpg,.jpeg,.png"> </span>
-                                                    <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> <Em>Eliminar</Em> </a>
+                                                    <br>
+                                                    <br>
                                                 </div>
-                                                <br>
-                                                <br>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
 
-                                <div class="col-md-2"></div>
-                                <div class="col-md-8">
-                                    <div class="form-group">
-                                        <div class="input-group">
-                                            <div class="icheck-inline" id="radios">
-                                                <label>
-                                                    <input type="radio" name="rad_todos" class="icheck" value="1"> Todos </label>
-                                                <label>
-                                                    <input type="radio" name="rad_todos" class="icheck" value="2"> Acudientes </label>
-                                                <label>
-                                                    <input type="radio" name="rad_todos" class="icheck" value="3"> Estudiantes </label>
-                                                <label>
-                                                    <input type="radio" name="rad_todos" class="icheck" value="2"> Docentes </label>
+                                    <div class="col-md-2"></div>
+                                    <div class="col-md-8">
+                                        <div class="form-group">
+                                            <div class="input-group">
+                                                <div class="icheck-inline" id="radios">
+                                                    <label>
+                                                        <input type="radio" name="rad_todos" class="icheck" value="1"> Todos </label>
+                                                    <label>
+                                                        <input type="radio" name="rad_todos" class="icheck" value="2"> Acudientes </label>
+                                                    <label>
+                                                        <input type="radio" name="rad_todos" class="icheck" value="3"> Estudiantes </label>
+                                                    <label>
+                                                        <input type="radio" name="rad_todos" class="icheck" value="2"> Docentes </label>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="col-md-3"></div>
+                                    <div class="col-md-3"></div>
 
-                                <div class="col-md-12 form-group form-md-line-input has-success">
-                                    <div class="form-actions noborder">
-                                        {{ Form::submit('Guardar', [
-                                            'class' => 'btn btn-block green', 
-                                            'id' => 'crear-circular']) }}
+                                    <div class="col-md-12 form-group form-md-line-input has-success">
+                                        <div class="form-actions noborder">
+                                            {{ Form::submit('Guardar', [
+                                                'class' => 'btn btn-block green', 
+                                                'id' => 'crear-circular']) }}
+                                        </div>
                                     </div>
+                                
                                 </div>
-
-                                <div id="cards">
-                                            
-                                </div>
-      
                             </div>
-                        </div>
                         {{ Form::close() }}
+                </div>
+
+            
+                <div id="cards">
+                                                    
+                </div>
             </div>
-
-        </div>
-    @endcomponent
-
+        @endcomponent
+    </div>
 @endsection
 
 @push('functions')
@@ -234,6 +234,12 @@
                         
         });
     }
+
+        
+    $(document).on('click','.zoom_imagen',function(e){ 
+                
+        alert('hola');
+    });
 
 });
 </script>

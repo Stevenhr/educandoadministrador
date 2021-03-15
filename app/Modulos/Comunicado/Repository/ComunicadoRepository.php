@@ -31,54 +31,103 @@ class ComunicadoRepository implements ComunicadoInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($comunicado, $data){
-		//dd($data);
-		$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
-						->where('i_fk_user_estudiante',$data['estudiante'])
+		
+		if($data['docente_rece']!= NULL){
+			
+			foreach ($data['docente_rece'] as $key => $docenteRec) {
+				$comunicado = new Comunicado;
+
+				$comunicado->i_fk_id_docente = $data['docente'];
+			
+				if(isset($data['acudiente'])){
+					$comunicado->i_fk_id_acudiente = $data['acudiente'];
+				}else{
+					if(isset($matricula->usuario->id)){
+						$comunicado->i_fk_id_acudiente = $matricula->usuario->id;
+					}else{
+						$comunicado->i_fk_id_acudiente = NULL;
+					}	
+				}
+				
+				if(isset($data['grupo'])){
+					$comunicado->i_fk_id_grupo = $data['grupo'];
+				}else{
+					if(isset($matricula->grados->grupo[0]->i_pk_id)){
+						$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
+					}else{
+						$comunicado->i_fk_id_grupo = NULL;
+					}
+			
+				}
+				
+				$comunicado->i_fk_id_estudiante = $docenteRec;
+				$comunicado->vc_comunicado = $data['comunicado'];
+				$comunicado->i_vigencia = $data['vigencia'];
+				$comunicado->i_remitente = Auth::user()->id;
+				
+				$comunicado->save();
+		
+			}
+
+			return ($comunicado);	
+
+		}else{
+			
+			foreach ($data['estudiante'] as $key => $estudiante) {
+
+				$comunicado = new Comunicado;
+
+				$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
+						->where('i_fk_user_estudiante', $estudiante)
 						->where('i_estado', Estado::APROBADO)
 						->where('deleted_at' , null)
 						->first();
-	
-		if(isset($data['docente'])){
-			$comunicado->i_fk_id_docente = $data['docente'];
-		}else{
-			$comunicado->i_fk_id_docente = $matricula->grados->grupo[0]->docentes[0]->id;
-		}
+
+				if(isset($data['docente'])){
+					$comunicado->i_fk_id_docente = $data['docente'];
+				}else{
+					$comunicado->i_fk_id_docente = $matricula->grados->grupo[0]->docentes[0]->id;
+				}
+				
+				if(isset($data['acudiente'])){
+					$comunicado->i_fk_id_acudiente = $data['acudiente'];
+				}else{
+					if(isset($matricula->usuario->id)){
+						$comunicado->i_fk_id_acudiente = $matricula->usuario->id;
+					}else{
+						$comunicado->i_fk_id_acudiente = NULL;
+					}	
+				}
 		
-		if(isset($data['acudiente'])){
-			$comunicado->i_fk_id_acudiente = $data['acudiente'];
-		}else{
-			if(isset($matricula->usuario->id)){
-				$comunicado->i_fk_id_acudiente = $matricula->usuario->id;
-			}else{
-				$comunicado->i_fk_id_acudiente = NULL;
-			}	
-		}
-
-		if(isset($data['grupo'])){
-			$comunicado->i_fk_id_grupo = $data['grupo'];
-		}else{
-			if(isset($matricula->grados->grupo[0]->i_pk_id)){
-				$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
-			}else{
-				$comunicado->i_fk_id_grupo = NULL;
+				if(isset($data['grupo'])){
+					$comunicado->i_fk_id_grupo = $data['grupo'];
+				}else{
+					if(isset($matricula->grados->grupo[0]->i_pk_id)){
+						$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
+					}else{
+						$comunicado->i_fk_id_grupo = NULL;
+					}
+			
+				}
+		
+				if($data['estudiante'] == NULL && $data['docente_rece'] != NULL){
+					$comunicado->i_fk_id_estudiante = $data['docente_rece'];
+				}else{
+					$comunicado->i_fk_id_estudiante = $estudiante;
+				}
+		
+				$comunicado->vc_comunicado = $data['comunicado'];
+				$comunicado->i_vigencia = $data['vigencia'];
+				$comunicado->i_remitente = Auth::user()->id;
+		
+				$comunicado->save();
+				
 			}
+			
+			return ($comunicado);
+
+		}
 	
-		}
-
-		if($data['estudiante'] == NULL && $data['docente_rece'] != NULL){
-			$comunicado->i_fk_id_estudiante = $data['docente_rece'];
-		}else{
-			$comunicado->i_fk_id_estudiante = $data['estudiante'];
-		}
-
-		$comunicado->vc_comunicado = $data['comunicado'];
-		$comunicado->i_vigencia = $data['vigencia'];
-		$comunicado->i_remitente = Auth::user()->id;
-
-		$comunicado->save();
-
-		return ($comunicado);
-
 	}
 
 	public function getTimeLine($request){

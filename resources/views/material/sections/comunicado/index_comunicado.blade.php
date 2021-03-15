@@ -53,16 +53,13 @@
 
 @section('content')
     <div class="col-md-12">
-
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Filtro', 'color' => 'purple'])
-
-
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Comunicados', 'color' => 'purple'])
             <div class="row">
                 <div class="col-md-8 col-md-offset-2">
                         {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
                             <div class="form-body">
                                 @if($vigencia != NULL)
-                                    <div class="row">
+                                    
                                     <input type="hidden"  id="docente" name="docente" value="{{$docente}}">
                                     <input type="hidden"  id="vigencia" name="vigencia" value="{{$vigencia}}">
                                     <input type="hidden"  id="remitente" name="remitente" value="{{$remitente}}">
@@ -86,6 +83,8 @@
                                                 'id'=>'docenteRec', 
                                                 'title'=>'Seleccione un docente.',                               
                                                 'data-live-search'=>'true',
+                                                'multiple'=>'multiple',
+                                                'multiple data-actions-box'=>'true',
                                             ])!!}
                                         </div>
                                     </div>
@@ -112,6 +111,8 @@
                                                     'id'=>'estudiante', 
                                                     'title'=>'Seleccione un estudiante.',                               
                                                     'data-live-search'=>'true',
+                                                    'multiple'=>'multiple',
+                                                    'multiple data-actions-box'=>'true',
                                                 ])!!}
                                             </div>
                                         </div>
@@ -162,7 +163,7 @@
                                 @else
                                     <h4>Lo sentimos, no cuenta con el perfil Docente para poder gestionar comunicados</h4>
                                 @endif
-                               
+                            
                                 
                             </div>
 
@@ -170,9 +171,8 @@
                     </form>
                 </div>
             </div>
-
         @endcomponent
-
+    </div>
 @endsection
 
 
@@ -325,9 +325,9 @@
                         },
                         dataType: "json",
                         success: function (data) {
+                            swal("Buen trabajo!", "Mensaje enviado con éxito!", "success")
                             $('#timeline').html(data.html);
                         }
-                        
                     });
                      
     });
