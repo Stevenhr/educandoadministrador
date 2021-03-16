@@ -169,13 +169,20 @@ class ComunicadoController extends Controller
 
         $idUser=auth()->user()->id;
         
-        $comunicados = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona')
+        $comunicados = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona','acudiente.tiposPersona')
                                     ->where('i_fk_id_estudiante',$idUser)
                                     ->where('deleted_at' , null)
                                     ->get();
+       
+        $comunicadosUser = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona', 'acudiente.tiposPersona')
+                            ->where('i_fk_id_docente',$idUser)
+                            ->where('deleted_at' , null)
+                            ->get();
+        
+        $comunicados = $comunicados->merge($comunicadosUser);
 
-       $data=[
-            'comunicados' =>$comunicados,
+       $data =[
+            'comunicados' => $comunicados,
        ];
 
         return view('material.sections.comunicado.form.mis_comunicados', $data);

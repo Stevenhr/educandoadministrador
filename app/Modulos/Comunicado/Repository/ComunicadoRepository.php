@@ -35,6 +35,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 		if($data['docente_rece']!= NULL){
 			
 			foreach ($data['docente_rece'] as $key => $docenteRec) {
+				
 				$comunicado = new Comunicado;
 
 				$comunicado->i_fk_id_docente = $data['docente'];
