@@ -47,9 +47,11 @@
                 
                         <div class="tab-pane active" id="tab_tabla_registro">
                                 <div class="row">
-                                    
+                                    <div class="col-xs-12 col-md-12  bg-red-soft bg-font-red-soft">
+                                    <b>NOTA:</b> Recuerde señor acudiente, usted bebe aprobar el SEDIMO desde su usuario desde donde genero el proceso de la matrícula de su educando. Muchas gracias
+                                    </div>
                                     <div class="col-xs-12 col-md-12 ">
-
+                                        <br><br>
                                         <table class="stripe row-border order-column compact table-bordered responsive" width="100%" cellspacing="0" id='tablaSedimo'>
                                         <thead>
                                             <tr>
