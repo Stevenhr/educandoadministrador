@@ -150,7 +150,7 @@ class SedimoController extends Controller
                     $sedimo->usuario=User::where('id' , $request['estudiante'])->first();
                 }
 
-			return Datatables::of($sedimos->sortBy('i_pk_id'))
+			return Datatables::of($sedimos->sortBy('dt_fecha'))
             ->addColumn('fecha', function ($row ) {
                 return isset($row->dt_fecha)? $row->dt_fecha
                 :'Sin fecha';
@@ -608,8 +608,8 @@ class SedimoController extends Controller
             $sedimosEstudiante=Sedimo::where('i_fk_id_estudiante' ,auth()->user()->id )->where('deleted_at', null)->orderBy('dt_fecha', 'DESC')
             ->take(30)
             ->get();
-
-         return Datatables::of($sedimosEstudiante->sortByDesc('dt_fecha'))
+   
+         return Datatables::of($sedimosEstudiante->sortBy('dt_fecha'))
             ->addColumn('fecha', function ($row ) {
                 return isset($row->dt_fecha)? $row->dt_fecha
                 :'Sin fecha';
