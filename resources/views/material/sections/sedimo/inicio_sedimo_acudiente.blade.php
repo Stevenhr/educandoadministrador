@@ -32,54 +32,84 @@
 
 @section('content')
 <div class="col-md-12">
-  @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Filtros de busqueda', 'color' => 'green'])
+  @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Sedimos de estudiantes asignados a acudiente', 'color' => 'green'])
+            
+          
+            
              <div class="row">
-            <div class="col-md-12">
+                <div class="col-md-12">
                 <div class="tabbable-line">
                     <ul class="nav nav-tabs ">
-                        <li class="active">
-                            <a href="#tab_filtro" data-toggle="tab"> Filtros </a>
+                        @foreach($estudiantes as $key=> $estudiante)
+                        @if($key == 0)
+                         <li class="active">
+                            <a href="#{{$estudiante->id}}" data-toggle="tab"> {{$estudiante->name .' '.$estudiante->vc_primer_apellido}} </a>
                         </li>
+                        @else
+                        <li>
+                            <a href="#{{$estudiante->id}}" data-toggle="tab"> {{$estudiante->name .' '.$estudiante->vc_primer_apellido}} </a>
+
+                        </li>
+                        @endif
+                       
+                        @endforeach
                     </ul>
                     <div class="tab-content">
-                        <div class="tab-pane active" id="tab_filtro">
+                        <div class="tab-pane active" id="{{$estudiante->id}}">
 
-                          {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
-                         <div class="form-body">
+                         <div class="col-xs-12" id="tabla2">
 
-                <div class="row">
+  
+    
+   
+                                <div class="tabbable-custom">
 
-                     
+                                    <div class="tab-content">
+                                        <br><br>
+                                
+                                        <div class="tab-pane active" id="tab_tabla_registro">
+                                                <div class="row">
+                                                    
+                                                    <div class="col-xs-12 col-md-12 ">
 
+                                                        <table class="stripe row-border order-column compact table-bordered responsive" width="100%" cellspacing="0" id='tablaSedimo2'>
+                                                        <thead>
+                                                            <tr>
+                                                         
 
+                                                            <th>Fecha</th>
+                                                            <th>Estudiante</th>
+                                                            <th>Calificacion</th>
+                                                            <th>Observacion</th>
+                                                            <th>Nota</th>
+                                                            <th>Opciones</th>
+                                                            <th>Estado</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tfoot>
+                                                            <tr>
+                                                            
+                                                             <th>Fecha</th>
+                                                            <th>Estudiante</th> 
+                                                             <th><br><p>Calificacion</p></th>
+                                                            <th>Observacion </th>
+                                                            <th>Nota</th>
+                                                            <th>Opciones</th>
+                                                            <th>Estado</th>
+                                                            </tr>
+                                                        </tfoot>
 
-                      <div class="col-md-12">
-                        <div class="form-group form-md-line-input has-success"> 
-                             <label for="form_control_1">Fecha de SEDIMO (*)</label>
-                            {!!Form::date('fecha', null,[
-                                'class'=>'form-control',
-                                'id'=>'fecha', 
-                                 'required'=>'true', 
-                                'placeholder'=>'Seleccione la fecha de inicio'])!!}
-                                <span class="help-block"></span> 
-                        </div>
-                     </div>
-                
-               
-                                    <div class="row">
-                                        
-                                        <div class="col-md-12 form-group form-md-line-input has-success">
-                                            <div class="form-actions noborder">
-                                                {{ Form::submit('Buscar', [
-                                                    'class' => 'btn btn-block green', 
-                                                    'id' => 'busqueda_reporte']) }}
-                                            </div>
+                                                
+                                                        </table>
+                                                    </div>
+                                                </div>
                                         </div>
-                                    </div>   
 
-                                     </div>
-                             </div>
-                            {{ Form::close() }}
+                                    </div>
+
+                                </div>
+
+                            </div>
 
                                 
                         </div>
@@ -87,76 +117,14 @@
 
                 </div>
             </div>
-        </div>
+        
+             </div>
            
 
 </div>
    
 @endcomponent
-<div class="col-xs-12" id="tabla">
 
-    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
-    
-    <div class="clearfix">
-            <div class="col-md-12">
-                <br><br>
-                <div class="tabbable-custom">
-
-                    <div class="tab-content">
-                        <br><br>
-                
-                        <div class="tab-pane active" id="tab_tabla_registro">
-                                <div class="row">
-                                    
-                                    <div class="col-xs-12 col-md-12 ">
-
-                                        <table class="stripe row-border order-column compact table-bordered responsive" width="100%" cellspacing="0" id='tablaSedimo'>
-                                        <thead>
-                                            <tr>
-                                         
-
-                                            <th>Fecha</th>
-                                            <th>Estudiante</th>
-                                            <th>Calificacion</th>
-                                            <th>Observacion</th>
-                                            <th>Nota</th>
-                                            <th>Opciones</th>
-                                            <th>Estado</th>
-                                            </tr>
-                                        </thead>
-                                        <tfoot>
-                                            <tr>
-                                            
-                                             <th>Fecha</th>
-                                            <th>Estudiante</th> 
-                                             <th><br><p>Calificacion</p></th>
-                                            <th>Observacion </th>
-                                            <th>Nota</th>
-                                            <th>Opciones</th>
-                                            <th>Estado</th>
-                                            </tr>
-                                        </tfoot>
-
-                                
-                                        </table>
-                                    </div>
-                                </div>
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-        </div> 
-
-
-
-       
-    @endcomponent
-
-    
-</div>
 @endsection
 
 @push('functions')
@@ -204,26 +172,21 @@
             type: "{{ session('type') }}",
         });
     @endif  
-  
+    actualizarTabla({{$idprimerEstudiante}});
 
-    $('#tabla').hide(250);
-     $('#buscar').on('submit', function (e) {
-                e.preventDefault();
+    $('a[data-toggle="tab"]').on('shown.bs.tab', function (e) {
+          var target = $(e.target).attr("href") // activated tab
+          $array =target.split('#');
 
-                  var fecha=$("#fecha").val();   
-                  console.log(fecha);
-                 actualizarTablaSedimo(fecha);
-                  $('#tabla').show(250);
-                
-        });
+          actualizarTabla($array[1]);
+    });
 
 
 
-       function actualizarTablaSedimo( fecha) {
- 
-          var fecha=fecha;   
+    function actualizarTabla(idEstudiante) {
+          var estudiante=idEstudiante;   
 
-                $('#tablaSedimo').DataTable({
+                $('#tablaSedimo2').DataTable({
                     processing: true,
                     serverSide: true,
                     responsive: true,
@@ -254,8 +217,8 @@
                     },
                     "ajax": {
                         "url": '{{ route('sedimo_estudiantes_acudiente') }}',
-                        "type": 'POST',
-                        "data": {'fecha': fecha}
+                        "type": 'GET',
+                        "data": {'estudiante': estudiante}
                     },
                     columns: [
                         {data: 'fecha', name: 'fecha'},
@@ -274,11 +237,12 @@
             }
 
 
-            $('#tablaSedimo').delegate('a[data-target="#visualizacion_acudiente"]', 'click', function (e) {
+            $('#tablaSedimo2').delegate('a[data-target="#visualizacion_acudiente"]', 'click', function (e) {
                 e.preventDefault();
                 var arrayDeCadenas = $(this).data('boton').split(',');
                 var fecha = arrayDeCadenas[0];
                 var id=arrayDeCadenas[1];
+                var idEstudiante =arrayDeCadenas[2];
 
                 swal({
                     title: "¿Seguro de confirmar visualizacion de la nota ?",
@@ -301,7 +265,7 @@
                             confirmButtonClass: "btn btn-success",
                             type: data.type,
                             });
-                            actualizarTablaSedimo(fecha);
+                            actualizarTabla(idEstudiante);
                             
                         });
 

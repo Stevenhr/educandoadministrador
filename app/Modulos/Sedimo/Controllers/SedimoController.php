@@ -23,6 +23,7 @@ class SedimoController extends Controller
 
     }
 
+
     public function inicio_sedimo_director()
     {
         $id_director=auth()->user()->id;
@@ -37,11 +38,36 @@ class SedimoController extends Controller
         return view("material.sections.sedimo.inicio_sedimo_director",$data);
     }
 
+
     public function inicio_sedimo_acudiente()
     {
-        
-        return view("material.sections.sedimo.inicio_sedimo_acudiente");
+        $acudiente=auth()->user()->id;
+                $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+                $matriculasAcudiente = Matricula::where('i_fk_id_user',$acudiente)
+                ->where('i_estado', $aprobacionMatricula)
+                ->with('matriculaDatos')->get();
+
+                $Estudiantes=collect([]);
+                foreach ($matriculasAcudiente as $key => $matricula) {
+                    $matricula->usuario =User::where('id' , $matricula->i_fk_user_estudiante)->first();
+                    if($matricula->usuario != null){
+                        $Estudiantes->push($matricula->usuario);
+                    }
+                }
+                $idprimerEstudiante=0;
+                foreach ($Estudiantes as $key => $estudiante) {
+                    if($key === 0){
+                        $idprimerEstudiante =$estudiante->id ;
+                    }
+                }
+                $data=[
+                    'estudiantes' =>$Estudiantes,
+                    'idprimerEstudiante'=>$idprimerEstudiante
+                ];
+
+        return view("material.sections.sedimo.inicio_sedimo_acudiente",$data);
     }
+
 
     public function obtener_tabla_sedimo_director(Request $request) {
         	$director=auth()->user()->id;
@@ -113,30 +139,20 @@ class SedimoController extends Controller
         
     }
 
+
     public function obtener_tabla_sedimo_acudiente(Request $request) {
-        	$acudiente=auth()->user()->id;
-        		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
-				$matriculasAcudiente = Matricula::where('i_fk_id_user',$acudiente)
-				->where('i_estado', $aprobacionMatricula)
-				->with('matriculaDatos')->get();
+        	    $acudiente=auth()->user()->id;
+               // $sedimos=Sedimo::where('i_fk_id_estudiante' ,$request['estudiante'] )->where('deleted_at', null)->get();
+                $sedimos=Sedimo::where('i_fk_id_estudiante' ,$request['estudiante'] )->where('deleted_at', null)->orderBy('dt_fecha', 'DESC')
+            ->take(30)
+            ->get();
+                foreach ($sedimos as $key => $sedimo) {
+                    $sedimo->usuario=User::where('id' , $request['estudiante'])->first();
+                }
 
-				$sedimosEstudiantes=collect([]);
-				foreach ($matriculasAcudiente as $key => $matricula) {
-					$matricula->usuario =User::where('id' , $matricula->i_fk_user_estudiante)->first();
-					 $matricula->fecha =$request->fecha;
-					 $matricula->sedimo =Sedimo::where('dt_fecha',$request->fecha)->where('i_fk_id_estudiante' ,$matricula->i_fk_user_estudiante )->where('deleted_at', null)->first();
-					 if($matricula->sedimo != null){
-					 	$sedimosEstudiantes->push($matricula);
-					 }
-
-
-				}
-
-			
-
-         return Datatables::of($sedimosEstudiantes->sortBy('i_pk_id'))
+			return Datatables::of($sedimos->sortBy('i_pk_id'))
             ->addColumn('fecha', function ($row ) {
-                return isset($row->fecha)? $row->fecha
+                return isset($row->dt_fecha)? $row->dt_fecha
                 :'Sin fecha';
             })
             ->addColumn('estudiante', function ($row) {
@@ -145,66 +161,69 @@ class SedimoController extends Controller
             })
             ->addColumn('calificacion', function ($row) {
 
-          $sedimo = isset($row->sedimo) ?$row->sedimo->tx_puntaje :'';
+          $sedimo = $row->tx_puntaje;
 
-          	$calificacion='
+            $calificacion='
 
-				'.$this->retornar_scores($row->usuario->id , $sedimo , 'disabled').'
+                '.$this->retornar_scores($row->usuario->id , $sedimo , 'disabled').'
 
 
-				';
-				return $calificacion;
-		
+                ';
+                return $calificacion;
+        
                 
             })
             ->addColumn('observacionDocente', function ($row) {
-            	$tx_observacion=isset($row->sedimo) ? $row->sedimo->tx_observacion_docente : null;
+                $tx_observacion= $row->tx_observacion_docente;
 
-            	    if($tx_observacion === null){
-            		 $observacion ='
-   						<div class="col-xs-12">
-   						<textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="0"rows="3" cols="20" disabled></textarea>
-   						</div>
-                	       
+                    if($tx_observacion === null){
+                     $observacion ='
+                        <div class="col-xs-12">
+                        <textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="0"rows="3" cols="20" disabled></textarea>
+                        </div>
+                           
                         ';
                  return $observacion;
-            	}else{
-            		 $observacion ='
-   							<div class="col-xs-12">
-   							 <textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="'.$tx_observacion.'" rows="3" cols="20" disabled>'.$tx_observacion.'</textarea> 
-   						</div>
-                	     
+                }else{
+                     $observacion ='
+                            <div class="col-xs-12">
+                             <textarea id="o'.$row->usuario->id.'" name="o'.$row->usuario->id.'" value="'.$tx_observacion.'" rows="3" cols="20" disabled>'.$tx_observacion.'</textarea> 
+                        </div>
+                         
                         ';
                  return $observacion;
 
-            	}
+                }
                   
             }) ->addColumn('nota', function ($row) {
-                return isset($row->sedimo) ? $row->sedimo->d_nota :'Sin nota asignada';
+                return $row->d_nota ;
             })
              ->addColumn('padreFamilia', function ($row) {
-             	$confirmacion=isset ($row->sedimo) ? $row->sedimo->i_confirmacion :0;
-             	$fecha=isset($row->fecha)? $row->fecha : '';
-             	$id=isset($row->sedimo) ? $row->sedimo->i_pk_id :0;
-             	$data =[$fecha , $id];
-             	$data_String= implode(',', $data);
+                $confirmacion=$row->i_confirmacion ;
+                $fecha= $row->dt_fecha;
+                $id=$row->i_pk_id ;
+                $id_estudiante=$row->usuario->id;
+                $data =[$fecha , $id ,$id_estudiante];
+                $data_String= implode(',', $data);
 
-             	$estado=' <a role="button" href="" data-boton="' .$data_String. '" id="confirmacion-visualizacion' . $data_String. '" class = "btn green btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" ><i class="fa fa-eye"></i>Confirmar</a>';
+                $estado=' <a role="button" href="" data-boton="' .$data_String. '" id="confirmacion-visualizacion' . $data_String. '" class = "btn green btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" ><i class="fa fa-eye"></i>Confirmar</a>';
 
                 return $estado;
             })
               ->addColumn('firmado', function ($row) {
-              	$confirmacion=isset ($row->sedimo) ? $row->sedimo->i_confirmacion :0;
-              	if($confirmacion === 1 ){
-              		$firmado ='<span class="label label-success">Visualizado</span>';
-              	}else{
-              		$firmado ='<span class="label label-default">Sin visualizar</span>';
-              	}
+                $confirmacion= $row->i_confirmacion;
+                if($confirmacion === 1 ){
+                    $firmado ='<span class="label label-success">Visualizado</span>';
+                }else{
+                    $firmado ='<span class="label label-default">Sin visualizar</span>';
+                }
 
-              	return $firmado;
+                return $firmado;
             })->rawColumns(['observacionDocente', 'calificacion' , 'padreFamilia' , 'firmado'])->make(true);
+
         
     }
+
 
 
     public function retornar_scores($usuarioId ,$sedimo ,$estado_checkbox){
@@ -360,10 +379,10 @@ class SedimoController extends Controller
 
 
     }
+
+
     public function guardar_calificaciones_estudiantes(Request $request){
-
-
-        if($request['estudiantes'] === null){
+         if($request['estudiantes'] === null){
             $mensajes = [
                 'message'=>'No se puede realizar la operacion',
                 'title'=>'No asigno la calificacion a ningun estudiante',
@@ -438,6 +457,8 @@ class SedimoController extends Controller
    	 	}
 	}
 
+
+
 	public function confirmarVisualizacionAcudiente($idSedimo){
 		$sedimoConfirmar =Sedimo::find($idSedimo);
 		if($sedimoConfirmar != null){
@@ -479,6 +500,8 @@ class SedimoController extends Controller
 		return $mensajes;
 	}
 
+
+
     public function inicio_informe_sedimo()
     {
         $data =[
@@ -488,6 +511,8 @@ class SedimoController extends Controller
         
         return view("material.sections.sedimo.informe_sedimo.informe_sedimo" , $data);
     }
+
+
 
 
     public function obtener_tabla_informe(Request $request) {
@@ -536,6 +561,8 @@ class SedimoController extends Controller
         
     }
 
+
+
     public function obtener_tabla_sedimos_informe(Request $request) {
     
             $estudiante =User::where('id', $request['idEstudiante'])->first();
@@ -563,6 +590,83 @@ class SedimoController extends Controller
                  return $row->dt_fecha ;
 
             })->make(true);
+        
+    }
+
+
+
+    public function inicio_sedimo_estudiante()
+    {
+        return view("material.sections.sedimo.inicio_sedimo_estudiante" );
+    }
+
+
+
+    public function obtener_tabla_sedimo_estudiante(Request $request) {
+           
+
+            $sedimosEstudiante=Sedimo::where('i_fk_id_estudiante' ,auth()->user()->id )->where('deleted_at', null)->orderBy('dt_fecha', 'DESC')
+            ->take(30)
+            ->get();
+
+         return Datatables::of($sedimosEstudiante->sortByDesc('dt_fecha'))
+            ->addColumn('fecha', function ($row ) {
+                return isset($row->dt_fecha)? $row->dt_fecha
+                :'Sin fecha';
+            })
+            ->addColumn('estudiante', function ($row) {
+                $estudiante =User::where('id' , auth()->user()->id)->first();
+
+                return isset($estudiante) ?$estudiante->name.' '.$estudiante->vc_primer_apellido :'sin nombre';
+            })
+            ->addColumn('calificacion', function ($row) {
+
+            $sedimo = $row->tx_puntaje;
+
+            $calificacion='
+
+                '.$this->retornar_scores(auth()->user()->id , $sedimo , 'disabled').'
+
+
+                ';
+                return $calificacion;
+        
+                
+            })
+            ->addColumn('observacionDocente', function ($row) {
+                $tx_observacion=isset($row->tx_observacion_docente) ? $row->tx_observacion_docente : null;
+
+                if($tx_observacion === null){
+                     $observacion ='
+                        <div class="col-xs-12">
+                        <textarea id="o'.auth()->user()->id.'" name="o'.auth()->user()->id.'" value="0"rows="3" cols="20" disabled></textarea>
+                        </div>
+                           
+                        ';
+                 return $observacion;
+                }else{
+                     $observacion ='
+                            <div class="col-xs-12">
+                             <textarea id="o'.auth()->user()->id.'" name="o'.auth()->user()->id.'" value="'.$tx_observacion.'" rows="3" cols="20" disabled>'.$tx_observacion.'</textarea> 
+                        </div>
+                         
+                        ';
+                 return $observacion;
+
+                }
+                  
+            }) ->addColumn('nota', function ($row) {
+                return $row->d_nota ;
+            }) ->addColumn('firmado', function ($row) {
+                $confirmacion= $row->i_confirmacion ;
+                if($confirmacion === 1 ){
+                    $firmado ='<span class="label label-success">Visualizado</span>';
+                }else{
+                    $firmado ='<span class="label label-default">Sin visualizar</span>';
+                }
+
+                return $firmado;
+            })->rawColumns(['observacionDocente', 'calificacion'  , 'firmado'])->make(true);
         
     }
 
