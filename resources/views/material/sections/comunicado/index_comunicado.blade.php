@@ -289,7 +289,7 @@
             {  
                 $options = '';
                 $.each(data.usuarios, function(index, dato) {
-                    $options += '<option value="' + dato.id + '">' + dato.full_name + '</option>';
+                    $options += '<option value="' + dato.id + '">' + dato.FullApellidos + '</option>';
                 });
 
                 $("#estudiante").html($options);
