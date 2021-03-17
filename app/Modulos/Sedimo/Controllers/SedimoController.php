@@ -428,6 +428,7 @@ class SedimoController extends Controller
         		if($sedimos === null){
         			
         		$sedimo= new Sedimo;
+                $sedimo->i_fk_id_user_accion = auth()->user()->id;
         		$sedimo->i_fk_id_estudiante =$id;
         		$sedimo->dt_fecha=$request['fecha_calificacion'];
         		$sedimo->i_fk_id_grupo=$request['idGrupo'];
@@ -436,7 +437,7 @@ class SedimoController extends Controller
         		$sedimo->tx_observacion_docente=$observacionEnviar;
         		$sedimo->save();
         		}else{
-
+                $sedimos->i_fk_id_user_accion = auth()->user()->id;
         		$sedimos->i_fk_id_estudiante =$id;
         		$sedimos->dt_fecha=$request['fecha_calificacion'];
         		$sedimos->i_fk_id_grupo=$request['idGrupo'];
