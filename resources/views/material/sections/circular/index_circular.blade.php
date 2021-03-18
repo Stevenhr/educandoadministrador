@@ -98,7 +98,7 @@
                                                     <label>
                                                         <input type="radio" name="rad_todos" class="icheck" value="3"> Estudiantes </label>
                                                     <label>
-                                                        <input type="radio" name="rad_todos" class="icheck" value="2"> Docentes </label>
+                                                        <input type="radio" name="rad_todos" class="icheck" value="4"> Docentes </label>
                                                 </div>
                                             </div>
                                         </div>
@@ -207,10 +207,14 @@
             processData: false,
             contentType: false
         }).done(function (data) {
-            if (data.success)
-            swal("Buen trabajo!", "Circular creada con éxito!", "success")
-            else
-            swal("Error!", "La circular no se creo correctamente!", "error")
+            if (data.success){
+                swal("Buen trabajo!", "Circular creada con éxito!", "success");
+                cargarCards();
+                document.getElementById('buscar').reset();
+            }
+            else{
+                swal("Error!", "La circular no se creo correctamente!", "error")
+            }
         }).fail(function () {
             swal("Error!", "Error en la carga, intente con otra imagen", "error")
         });
