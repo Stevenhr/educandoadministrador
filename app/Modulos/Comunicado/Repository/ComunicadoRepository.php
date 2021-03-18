@@ -196,7 +196,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 						
 		$comunicado = new Comunicado;
 
-		$comunicado->i_fk_id_docente = $data['estudiante']; //usuario que envia mengaje
+		$comunicado->i_fk_id_docente = $data['estudiante']; //usuario que envia mensaje
 		$comunicado->i_fk_id_acudiente = $data['acudiente'];
 		$comunicado->vc_comunicado = $data['comunicado'];
 		$comunicado->i_vigencia = $data['vigencia'];
