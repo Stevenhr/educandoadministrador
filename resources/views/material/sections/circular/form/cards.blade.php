@@ -17,7 +17,7 @@
                     <div class="mt-card-item">
                         <div class="mt-card-avatar mt-overlay-1">
                             
-                            <img class="card-img-top img-fluid" width="100px"  height="100px" src="{{$circular['picture']}}" alt="Card image cap" />  
+                            <img class="card-img-top img-fluid imagen" width="100px"  height="100px" src="{{$circular['picture']}}" alt="Card image cap" />  
                             <div class="mt-overlay">
                                 <ul class="mt-info">
                                     <li>
@@ -28,6 +28,7 @@
                                 </ul>
                             </div>
                         </div>
+                    
                         <div class="mt-card-content">
                             <h3 class="mt-card-name">{{ $circular['titulo'] }}</h3>
                             <p class="mt-card-desc font-grey-mint">{{ str_limit($circular['descripcion'], 50, '...') }}</p>
