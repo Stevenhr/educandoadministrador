@@ -25,7 +25,7 @@
 
 @section('content')
     <div class="col-md-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestión de Circulares', 'color' => 'purple'])
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Mis Circulares', 'color' => 'purple'])
             <div class="row">
                 <div class="col-md-12">
                     <div class="portlet-title">
