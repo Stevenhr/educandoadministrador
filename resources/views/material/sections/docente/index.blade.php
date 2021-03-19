@@ -113,6 +113,10 @@
     ])
     @slot('body')  
         <div class="row" id="contenido_add_grupo_asignatura"></div>
+        <div class="col-xs-12 col-md-12" id="titulo_edit_cont">
+            <div class="bg-yellow-crusta bg-font-yellow-crusta" id="titulo_edit"></div>
+            <a role="button" href=""  class="volverEditar btn red glyphicon glyphicon-arrow-left"  title="volver"> Volver a trabajos</a><br><br>
+        </div>
         <div class="col-xs-12 col-md-3 "></div>
         <div class="col-xs-12 col-md-3 text-center">
         <b class="font-red-flamingo" id="name_grupo"></b>
@@ -329,6 +333,20 @@ $(document).ready(function() {
 
 
             $(document).on('click','.add_grupo_asignatura',function(e){ 
+
+                $("#crear-concepto").val( "GUARDAR" );
+                var button = document.getElementById("crear-concepto");
+                button.style.background = "#32c5d2";
+                document.getElementById("form-trabajo").reset();
+
+                $('#form-trabajo select[name=i_modulo]').val();
+                $('#form-trabajo select[name=i_fk_id_tipo]').val();
+                $('.selectpicker').selectpicker('refresh');
+                $('#form-trabajo textarea[name=tx_descripcion]').text("");
+                $('#titulo_edit').html("");
+                var titulo_edit = document.getElementById("titulo_edit_cont");
+                titulo_edit.style.display = "none";
+
                 var id_grupo = $(this).data('grupo');
                 $('#form_id_grupo').val(id_grupo);
                 var grupoName = $(this).data('gruponame');
@@ -412,6 +430,13 @@ $(document).ready(function() {
             $(document).on('click','.volver',function(e){ 
                 e.preventDefault();
                 $('#modal_lista_evidencia').modal('hide');         
+                $('#modal_informacion_grupo_asignatura').modal('show');      
+                
+            });
+
+            $(document).on('click','.volverEditar',function(e){ 
+                e.preventDefault();
+                $('#modal_add_grupo_asignatura').modal('hide');         
                 $('#modal_informacion_grupo_asignatura').modal('show');      
                 
             });
@@ -760,8 +785,19 @@ $(document).ready(function() {
                 var id_trabajo = $(this).data('id');
                 var id_grupo = $(this).data('grupo');
                 var id_asignatura = $(this).data('asignatura');
-                
 
+                $("#crear-concepto").val( "Modificar Trabajo Id "+id_trabajo );
+                var button = document.getElementById("crear-concepto");
+                button.style.background = "#F3C200";
+                
+                var grupoName = $(this).data('gruponame');
+                $('#name_grupo').html(grupoName);
+                var asignaturaName = $(this).data('asignaturaname');
+                $('#name_asignatura').html(asignaturaName);
+
+                $('#titulo_edit').html("Esta editando el trabajo con id: " + id_trabajo);
+                var titulo_edit = document.getElementById("titulo_edit_cont");
+                titulo_edit.style.display = "block";
                 
                         var url = '{{ route("info_trabajo", ":id") }}';
                         url = url.replace(':id', id_trabajo);
@@ -769,9 +805,6 @@ $(document).ready(function() {
                             url,
                             function(data)
                             {
-                                
-                                console.log(data);
-
 
                                 if (data.i_evidencia=='1')
                                 $('#form-trabajo input[name=evidencia]').prop("checked", true);
@@ -790,9 +823,6 @@ $(document).ready(function() {
                                 $('#form-trabajo input[name=dt_fecha_entrega]').val(data.dt_fecha_entrega);
 
                                 $('.selectpicker').selectpicker('refresh');
-
-
-                                
 
                                 $('#modal_add_grupo_asignatura').modal('show');
                                 
