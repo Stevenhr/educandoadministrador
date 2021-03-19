@@ -26,7 +26,15 @@ class HomeController extends Controller {
 
 	public function inicio()
 	{
-		$user = Auth::user();
+
+		$user = null;
+		if (Auth::check())
+		{
+			$user = Auth::user();
+		}else{
+			return redirect()->away('http://finlandesjp.educandoparaunfuturo.com/');
+		}
+
 		$dataUser = User::with('grupo_estudiante.asignaturas.trabajos.notas')->find($user->id);
 		$asignaturas = null;
 		
@@ -178,7 +186,7 @@ class HomeController extends Controller {
 		}
  
 		if ($_SESSION['Usuario'] == '')
-			return redirect()->away('http://www.educandoparaunfuturo.gov.co');
+			return redirect()->away('http://finlandesjp.educandoparaunfuturo.com/');
 
 		return redirect('/inicio');
 	}
