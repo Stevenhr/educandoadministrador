@@ -84,7 +84,7 @@ class TrabajoController  extends Controller {
             }
         }else{
             //dd($request->all());
-            if ($this->trabajoRepository->actualizar($request->all()))
+            if ($this->trabajoRepository->actualizar($request->all(), $request->i_id_trabajo))
             {
                 return response()->json([
                     'title'     => '¡Bien hecho!',
@@ -113,6 +113,12 @@ class TrabajoController  extends Controller {
         if($request->permiso =='0')
             return $this->trabajoRepository->eliminar_permiso_trabajo($request);
 
+    }
+
+    public function info_trabajo(Request $request, $id)
+    {
+
+        return $this->trabajoRepository->obtener($id);
     }
 
 }

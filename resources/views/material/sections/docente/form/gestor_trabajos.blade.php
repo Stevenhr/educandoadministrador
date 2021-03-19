@@ -60,7 +60,7 @@
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Descripción Trabajo</label>
 
-                            {!!Form::textarea('tx_descripcion', null, ['class'=>'form-control','rows' => 4, 'title'=>'Registre la descripción '])!!}  
+                            {!!Form::textarea('tx_descripcion', null, ['class'=>'form-control','name'=>'tx_descripcion','rows' => 4, 'title'=>'Registre la descripción '])!!}  
                         </div>
                     </div>
 

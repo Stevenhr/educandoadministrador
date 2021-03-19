@@ -18,4 +18,9 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'as' => 'guardar_permiso_trabajo'
     ]);
 
+    Route::get('/info_trabajo/{id}', [
+        'uses' => 'TrabajoController@info_trabajo',
+        'as' => 'info_trabajo'
+    ]);
+
 });

@@ -753,6 +753,55 @@ $(document).ready(function() {
                     });
             });
 
+
+            $(document).on('click','.editar_tarea',function(e){ 
+                e.preventDefault();
+                $('#modal_informacion_grupo_asignatura').modal('hide');
+                var id_trabajo = $(this).data('id');
+                var id_grupo = $(this).data('grupo');
+                var id_asignatura = $(this).data('asignatura');
+                
+
+                
+                        var url = '{{ route("info_trabajo", ":id") }}';
+                        url = url.replace(':id', id_trabajo);
+                        $.get(
+                            url,
+                            function(data)
+                            {
+                                
+                                console.log(data);
+
+
+                                if (data.i_evidencia=='1')
+                                $('#form-trabajo input[name=evidencia]').prop("checked", true);
+                                else
+                                $('#form-trabajo input[name=evidencia]').prop("checked", false);
+                                
+                                $('#form-trabajo input[name=i_id_trabajo]').val(data.i_pk_id);
+                                $('#form-trabajo input[name=form_id_grupo]').val(data.i_fk_id_grupo);
+                                $('#form-trabajo input[name=form_id_asignatura]').val(data.i_fk_id_asignatura);
+
+                                $('#form-trabajo input[name=vc_tema]').val(data.i_fk_id_tema);
+                                $('#form-trabajo select[name=i_modulo]').val(data.i_fk_id_modulo);
+                                $('#form-trabajo input[name=vc_titulo]').val(data.vc_tarea);
+                                $('#form-trabajo textarea[name=tx_descripcion]').text(data.tx_observacion);
+                                $('#form-trabajo select[name=i_fk_id_tipo]').val(data.i_fk_id_tipo);
+                                $('#form-trabajo input[name=dt_fecha_entrega]').val(data.dt_fecha_entrega);
+
+                                $('.selectpicker').selectpicker('refresh');
+
+
+                                
+
+                                $('#modal_add_grupo_asignatura').modal('show');
+                                
+                            }
+                        );
+                   
+                
+            });
+
 });
 
 </script>
