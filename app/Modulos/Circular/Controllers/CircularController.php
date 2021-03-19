@@ -50,14 +50,29 @@ class CircularController extends Controller
 
     public function show(Request $request){}
 
-    public function edit($id){}
+    public function edit($id){
+        $respuesta =$this->circularRepository->obtener($id);
+        return $respuesta;
+    }
 
-    public function update(Request $request, $id){}
+    public function update(Request $request, $id){
+    }
 
     public function destroy($id){}
 
-    public function eliminar($id){}
+    public function eliminar($id){
+        $respuesta = $this->circularRepository->eliminar($id);   
+        return $respuesta;
 
+    }
+
+    public function actualizar(Request $request){
+
+        $respuesta = $this->circularRepository->updateCircular($request);
+        
+        return response()->json(['success'=>$respuesta]);
+        
+    }
     public function viewCirculares(Request $request){
 		
         return $this->circularRepository->viewCirculares($request->all());

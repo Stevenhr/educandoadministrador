@@ -32,6 +32,7 @@
                             <div class="form-body">   
                                 <div class="row">
                                     <input type="hidden"  id="user" name="user" value="{{$user}}">
+                                    <input type="hidden"  id="id" name="id" value="0">
 
                                     <div class="col-md-12">
                                         <div class="form-group form-md-line-input has-success"> 
@@ -110,8 +111,12 @@
                                             {{ Form::submit('Guardar', [
                                                 'class' => 'btn btn-block green', 
                                                 'id' => 'crear-circular']) }}
+                                         <div id="cancelarEdit" class="col-md-12 form-group form-md-line-input has-success">
+                                        <button type="button" class="btn btn-block red">Cancelar Edicion</button>
+                                    </div>
                                         </div>
                                     </div>
+                                  
                                 
                                 </div>
                             </div>
@@ -143,7 +148,9 @@
             @slot('footer')
 
             @endslot 
-@endcomponent 
+        @endcomponent 
+
+       
     </div>
 @endsection
 
@@ -187,7 +194,7 @@
 @push('functions')
 <script>
     $(document).ready(function() {
-    
+     $('#cancelarEdit').hide(250);
     cargarCards();
     
     $('#clickmewow').click(function()
@@ -195,12 +202,21 @@
         $('#radio1003').attr('checked', 'checked');
     });
 
+
+    $('#cancelarEdit').click(function()
+    {
+        limpiar();
+
+    });
+
+
     $('#buscar').on('submit', function (e) {
         e.preventDefault();
 
         var formData = new FormData(this);
+        if($('#id').val() === "0"){
 
-        $.ajax({
+           $.ajax({
             url: '{{ route('crear_circular') }}',
             method: 'post',
             data: formData,
@@ -209,15 +225,19 @@
         }).done(function (data) {
             if (data.success){
                 swal("Buen trabajo!", "Circular creada con éxito!", "success");
-                cargarCards();
-                document.getElementById('buscar').reset();
+                
             }
             else{
                 swal("Error!", "La circular no se creo correctamente!", "error")
             }
+            limpiar()
         }).fail(function () {
             swal("Error!", "Error en la carga, intente con otra imagen", "error")
-        });
+        }); 
+        }else{
+            editar(formData);
+        }
+        
                      
     });
 
@@ -242,6 +262,35 @@
         });
     }
 
+      function limpiar(){
+             cargarCards();
+             document.getElementById('buscar').reset();
+             $('#id').val("0").trigger('change');
+             $('#cancelarEdit').hide(250);
+             
+
+      }
+     function editar(formData) {
+
+       $.ajax({
+            url: '{{ route('actualizar_circular') }}',
+            method: 'POST',
+            data: formData,
+            processData: false,
+            contentType: false
+        }).done(function (data) {
+            if (data.success){
+                swal("Buen trabajo!", "Circular Editada con éxito!", "success");
+                
+            }
+            else{
+                swal("Error!", "La circular no se edito correctamente!", "error")
+            }
+            limpiar();
+            
+        });
+    }
+
         
     $(document).on('click','.zoom_imagen',function(e){ 
         e.preventDefault();
@@ -252,6 +301,68 @@
         $('#modal-visualizador-circular').modal('show');
 
     });
+
+    $(document).on('click','#eliminar',function(e){ 
+        e.preventDefault();
+        var idEliminar = $(this).data('boton');
+        swal({
+                    title: "¿Seguro de eliminar esta circular?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/circular/eliminarCircular') }}"+'/' + idEliminar
+                        ).done(function (data) {
+
+                                       swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
+                                        limpiar();
+
+                        });
+                    }
+                });
+    
+      
+
+    });
+   
+    $(document).on('click','#editar',function(e){ 
+        e.preventDefault();
+        var idEditar = $(this).data('boton');
+        
+
+                $.get(
+                    "{{ url('circular/obtenerCircularModificar') }}" + '/' + idEditar
+                ).done(function (data) {
+                    $('#id').val(data.i_pk_id).trigger('change');
+                    $('#vc_titulo').val(data.vc_titulo).trigger('change');
+                    $('#vc_descripcion').val(data.vc_descripcion).trigger('change');
+                    $('#rad_todos').val(data.i_vista).trigger('change');
+                    $("input[name=rad_todos]"+"[value="+data.i_vista+"]").prop("checked",true);
+                    swal("Datos cargados", "Los datos fueron cargados para su edicion ", "info");
+                    $('#cancelarEdit').show(250);
+
+                });
+
+    });
+
+ 
+    
+
+
+    
+
 
 });
 </script>
