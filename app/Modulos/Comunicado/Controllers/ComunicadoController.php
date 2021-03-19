@@ -168,18 +168,18 @@ class ComunicadoController extends Controller
     public function mis_comunicados(){
 
         $idUser=auth()->user()->id;
-        
+        //dd($idUser);
         $comunicados = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona','acudiente.tiposPersona')
                                     ->where('i_fk_id_estudiante',$idUser)
                                     ->where('deleted_at' , null)
                                     ->get();
-       
-        $comunicadosUser = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona', 'acudiente.tiposPersona')
+       //dd($comunicados);
+        /*$comunicadosUser = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona', 'acudiente.tiposPersona')
                             ->where('i_fk_id_docente',$idUser)
                             ->where('deleted_at' , null)
-                            ->get();
+                            ->get();*/
         
-        $comunicados = $comunicados->merge($comunicadosUser);
+        //$comunicados = $comunicados->merge($comunicadosUser);
 
        $data =[
             'comunicados' => $comunicados,

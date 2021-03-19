@@ -33,81 +33,46 @@
     <div class="col-md-12">
 
 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Comunicados', 'color' => 'purple'])
-       @if($comunicados->count() != 0)
-
+    @if($comunicados->count() != 0)
         @foreach($comunicados as $comunicado)
-            @if ($comunicado->i_fk_id_acudiente === NULL)
-                @if($comunicado->docente->tiposPersona) 
-                    @foreach ($comunicado->docente->tiposPersona as $tipo)   
-                        @php
-                            $arrayRoles = $tipo->vc_tipo; 
-                        @endphp  
-                    @endforeach  
-                @endif
-                <div class="mt-element-card ">
-                    <div class="mt-card-item">
-                        <div class="mt-card-header" id="headingTwo">
-                            <h5 >
-                                <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo{{$comunicado->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$comunicado->i_pk_id}}">
-                                Comunicado del : {{$comunicado->updated_at}} Por: {{$comunicado->docente->full_name}}  Rol: {{ $arrayRoles }}
-                                </button>
-                            </h5>
-                        </div>  
-                   
-                        <div id="collapseTwo{{$comunicado->i_pk_id}}" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
-                        <div class="card-body">
-                            {{ Form::open(['class' => 'horizontal-form', 'id' => $comunicado->i_pk_id, 'method' => 'GET'  ]) }}
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group form-md-line-input has-success"> 
-                                            <label for="form_control_1">Comunicado</label><br>
-                                            <span> {!! $comunicado['vc_comunicado'] !!} </span>
-                                        </div>
-                                    </div>                     
-                            {{ Form::close() }}
-                                </div>
-                        </div>
-                        </div>
-                    </div>
-                </div>         
-            @else
-                @if($comunicado->acudiente->tiposPersona) 
-                    @foreach ($comunicado->acudiente->tiposPersona as $tipo)   
-                        @php
-                            $arrayRoles = $tipo->vc_tipo; 
-                        @endphp  
-                    @endforeach  
-                @endif
-                <div class="mt-element-card ">
-                    <div class="mt-card-item">
-                        <div class="mt-card-header" id="headingTwo">
-                            <h5 >
-                                <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo{{$comunicado->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$comunicado->i_pk_id}}">
-                                Comunicado del : {{$comunicado->updated_at}} Por: {{$comunicado->acudiente->full_name}}  Rol: {{ $arrayRoles }}
-                                </button>
-                            </h5>
-                        </div>  
-                
-                        <div id="collapseTwo{{$comunicado->i_pk_id}}" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
-                        <div class="card-body">
-                            {{ Form::open(['class' => 'horizontal-form', 'id' => $comunicado->i_pk_id, 'method' => 'GET'  ]) }}
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group form-md-line-input has-success"> 
-                                            <label for="form_control_1">Comunicado</label><br>
-                                            <span> {!! $comunicado['vc_comunicado'] !!} </span>
-                                        </div>
-                                    </div>                     
-                            {{ Form::close() }}
-                                </div>
-                        </div>
-                        </div>
-                    </div>
-                </div>     
+            @php
+                //dd($comunicado);   
+            @endphp
+            @if($comunicado->docente->tiposPersona) 
+                @foreach ($comunicado->docente->tiposPersona as $tipo)   
+                    @php
+                        $arrayRoles = $tipo->vc_tipo; 
+                    @endphp  
+                @endforeach  
             @endif
+            <div class="mt-element-card ">
+                <div class="mt-card-item">
+                    <div class="mt-card-header" id="headingTwo">
+                        <h5 >
+                            <button class="btn btn-link collapsed" data-toggle="collapse" data-target="#collapseTwo{{$comunicado->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$comunicado->i_pk_id}}">
+                            Comunicado del : {{$comunicado->updated_at}} Por: {{$comunicado->docente->full_name}}  Rol: {{ $arrayRoles }}
+                            </button>
+                        </h5>
+                    </div>  
+            
+                    <div id="collapseTwo{{$comunicado->i_pk_id}}" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                    <div class="card-body">
+                        {{ Form::open(['class' => 'horizontal-form', 'id' => $comunicado->i_pk_id, 'method' => 'GET'  ]) }}
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group form-md-line-input has-success"> 
+                                        <label for="form_control_1">Comunicado</label><br>
+                                        <span> {!! $comunicado['vc_comunicado'] !!} </span>
+                                    </div>
+                                </div>                     
+                        {{ Form::close() }}
+                            </div>
+                    </div>
+                    </div>
+                </div>
+            </div>     
         @endforeach
-
-        @endif
+    @endif
 @endcomponent
 @endsection
 

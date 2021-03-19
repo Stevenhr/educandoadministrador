@@ -75,7 +75,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 		}else{
 			
 			foreach ($data['estudiante'] as $key => $estudiante) {
-
+				
 				$comunicado = new Comunicado;
 
 				$matricula = Matricula::with('usuario', 'grados.grupo.docentes')
@@ -116,13 +116,14 @@ class ComunicadoRepository implements ComunicadoInterface{
 				}else{
 					$comunicado->i_fk_id_estudiante = $estudiante;
 				}
-		
+				
 				$comunicado->vc_comunicado = $data['comunicado'];
 				$comunicado->i_vigencia = $data['vigencia'];
-				$comunicado->i_fk_id_estudiante = $data['estudiante'];
+				$comunicado->i_fk_id_estudiante = $estudiante;
 				$comunicado->i_remitente = Auth::user()->id;
-		
+				
 				$comunicado->save();
+				
 				
 			}
 			
@@ -195,13 +196,13 @@ class ComunicadoRepository implements ComunicadoInterface{
 						
 		$comunicado = new Comunicado;
 
-		$comunicado->i_fk_id_docente = $matricula->grados->grupo[0]->docentes[0]->id;
+		$comunicado->i_fk_id_docente = $data['estudiante']; //usuario que envia mensaje
 		$comunicado->i_fk_id_acudiente = $data['acudiente'];
 		$comunicado->vc_comunicado = $data['comunicado'];
 		$comunicado->i_vigencia = $data['vigencia'];
 		$comunicado->i_remitente = Auth::user()->id;
 		$comunicado->i_fk_id_grupo = $matricula->grados->grupo[0]->i_pk_id;
-		$comunicado->i_fk_id_estudiante = $data['estudiante'];
+		$comunicado->i_fk_id_estudiante = $matricula->grados->grupo[0]->docentes[0]->id;//quien recibe mensaje
 		
 		$comunicado->save();
 

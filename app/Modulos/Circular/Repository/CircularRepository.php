@@ -8,6 +8,7 @@ use Yajra\DataTables\DataTables;
 use educando\usuario\User;
 use Illuminate\Support\Facades\Auth;
 use App\Modulos\Circular\Circular;
+use App\Modulos\Configuracion\Configuracion;
 class CircularRepository implements CircularInterface{
 
  	public function crear($data){}
@@ -73,6 +74,38 @@ class CircularRepository implements CircularInterface{
 		$returnHTML = "";
 		$returnHTML = view('material.sections.circular.form.cards',$dat)->render();
 		return response()->json(['success' => true, 'html'=>$returnHTML]);
+
+	}
+
+	public function getCirculares($idTipo){
+		
+		if($idTipo == Configuracion::TIPO_DOCENTE){
+
+			$circulares = Circular::whereIn('i_vista', [1, 4])
+							->where('deleted_at' , null)
+							->orderBy('created_at', 'ASC')
+							->get();
+		}
+
+		if($idTipo == Configuracion::TIPO_ACUDIENTE){
+
+			$circulares = Circular::whereIn('i_vista', [1, 2])
+							->where('deleted_at' , null)
+							->orderBy('created_at', 'ASC')
+							->get();
+							
+		}
+
+		if($idTipo == Configuracion::TIPO_ESTUDIANTE){
+
+			$circulares = Circular::whereIn('i_vista', [1, 3])
+							->where('deleted_at' , null)
+							->orderBy('created_at', 'ASC')
+							->get();
+							
+		}
+		
+		return $circulares;
 
 	}
     

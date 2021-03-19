@@ -19,4 +19,9 @@ Route::group(['prefix' => 'circular', 'middleware' => 'auth'], function(){
         'as' => 'mostrar_circular'
     ]);
 
+    Route::get('/inicio-circular-user', [
+        'uses' => $controller.'CircularController@indexUsers',
+        'as' => 'inicio_circular_users'
+    ]);
+
 }); 

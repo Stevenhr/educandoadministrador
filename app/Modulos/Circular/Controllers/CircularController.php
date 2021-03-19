@@ -16,6 +16,7 @@ use Illuminate\Support\Carbon;
 use Validator;
 use App\Modulos\Circular\Interfaces\CircularInterface;
 use Illuminate\Support\Facades\Auth;
+use App\Modulos\Configuracion\Configuracion;
 
 class CircularController extends Controller
 {
@@ -62,5 +63,22 @@ class CircularController extends Controller
         return $this->circularRepository->viewCirculares($request->all());
 
 	}
+
+    public function indexUsers(){
+
+        $idUser = Auth::id();
+
+        $tipoPersona = User::with('tiposPersona')->where('id', $idUser)->first();
+        $tipoPersona = $tipoPersona->tiposPersona->first();   
+        $tipoPersona = $tipoPersona->i_pk_id;   
+        
+        $circulares = $this->circularRepository->getCirculares($tipoPersona);
+        
+        $data =[
+            'circulares' => $circulares,
+        ];
+
+        return view("material.sections.circular.form.cards_users", $data);
+    }
 
 }
