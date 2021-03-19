@@ -180,6 +180,7 @@ class TrabajoRepository implements TrabajoInterface
             $modelo->tx_permiso =  json_encode($data);
         }else{
             $data = json_decode($modelo->tx_permiso);
+            
             array_push($data, $request->idEstu);
             $modelo->tx_permiso = json_encode($data);
         }
@@ -197,12 +198,14 @@ class TrabajoRepository implements TrabajoInterface
 		
 
             $data = json_decode($modelo->tx_permiso);
-            
-            if (($clave = array_search($request->idEstu, $data)) !== false) {
-                unset($data[$clave]);
+            $data2 = [];
+            foreach ($data as $key => $valor) {
+                # code...
+                if($request->idEstu!=$valor)
+                array_push($data2, $valor);
             }
 
-            $modelo->tx_permiso = json_encode($data);
+            $modelo->tx_permiso = json_encode($data2);
 
 		$modelo->save();
 		            

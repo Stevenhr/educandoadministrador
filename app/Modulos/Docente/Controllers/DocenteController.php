@@ -212,7 +212,7 @@ class DocenteController  extends Controller {
                     $estado_checkbox ='';
                     //$estado_checkbox ='checked';
                     $data = json_decode($trabajo->tx_permiso);
-                    if($data)
+                    if(is_array($data) && count($data)>0)
                     if (in_array($row->id, $data)) {
                         $estado_checkbox ='checked';
                     }

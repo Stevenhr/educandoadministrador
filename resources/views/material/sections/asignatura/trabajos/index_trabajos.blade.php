@@ -246,7 +246,7 @@
 
                                                                         $bandera=false;
                                                                         $data = json_decode($trabajo->tx_permiso);
-                                                                        if($data)
+                                                                        if(is_array($data) && count($data)>0)
                                                                         if (in_array($id_usuario, $data)) {
                                                                             $bandera=true;
                                                                         }
