@@ -663,6 +663,9 @@ $(document).ready(function() {
                     
                     $("#crear-concepto").prop( "disabled", true);
                     $("#crear-concepto").val( "Espere por favor..");
+
+                    var i_id_trabajo = $("#i_id_trabajo").val();
+                    
                     var contador = $('#contador_'+id_asignatura).html();
                 
                     var formData = new FormData(document.getElementById('form-trabajo'));
@@ -691,7 +694,11 @@ $(document).ready(function() {
                                 $('#modal_add_grupo_asignatura').modal('hide');
                                 $("#crear-concepto").val( "Guardar");
                                 document.getElementById("form-trabajo").reset();
+
+                                if(i_id_trabajo==0)
                                 $('#contador_'+id_asignatura).html(Number(contador)+1);
+                                else
+                                $('#contador_'+id_asignatura).html(Number(contador));
 
                                 swal({
                                     title:  data.title,
