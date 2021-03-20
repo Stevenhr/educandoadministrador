@@ -124,7 +124,7 @@ jQuery(document).ready(function () {
         
         
         let tabla_p =   $('#tbl_busqueda').DataTable({
-            responsive: true,
+            responsive: false,
             "destroy": true,
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
@@ -178,7 +178,7 @@ jQuery(document).ready(function () {
                                             '<td>' +registro.grado + '</td>' +
                                             '<td>' +registro.doc_estudiante + '</td>' +
                                             '<td>' +registro.estudiante + '</td>' +
-                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
+                                            '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-estudiante="' + registro.estudiante  + '"  data-identificacionest="' + registro.doc_estudiante + '"  data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
                                         '</tr>';
 
                             var tr = $(tabla_arm);
@@ -199,20 +199,25 @@ jQuery(document).ready(function () {
         //Eliminar PAA
         $('#tbl_busqueda').delegate('a[data-funcion="Seleccionar"]', 'click', function(e) {
             var id_estudiante = $(this).data('rel');
-            var nombre_estudiante = $(this).data('nombre');
+            var nombre_acudiente = $(this).data('nombre');
             var identificacion = $(this).data('identificacion');
+
+            var nombre_estudiante = $(this).data('estudiante');
+            var identificacionest = $(this).data('identificacionest');
             var grado = $(this).data('grado');
             var i_grado = $(this).data('i_grado');
             var codigo = $(this).data('codigo');
             var id_matricula = $(this).data('id_matricula');
             var vigencia = $(this).data('vigencia');
+
             //var id_plan_accion = $(this).data('accion');
-            $('#ttl_nombre').text(nombre_estudiante);
+            $('#ttl_nombre').text(nombre_acudiente);
             $('#ttl_identificacion').text(identificacion);
             $('#ttl_grado').text(grado);
             $('#ttl_codigo').text(codigo);
             $('#id_matricula').val(id_matricula);
-
+            $('#ttl_nombre_estudiante').text(nombre_estudiante);
+            $('#ttl_identificacion_estudiante').text(identificacionest);
             
             $.post(
                 vURL+'/datosFinancieroMatricula',
@@ -270,8 +275,9 @@ jQuery(document).ready(function () {
 
 
         let tbl_conceptos_estudiante =   $('#tbl_conceptos_estudiante').DataTable({
-            responsive: true,
+            responsive: false,
             "destroy": true,
+            "paging": false,
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
