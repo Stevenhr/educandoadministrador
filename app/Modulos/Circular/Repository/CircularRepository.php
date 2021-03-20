@@ -15,9 +15,31 @@ class CircularRepository implements CircularInterface{
 
 	public function actualizar($request, $id){}
 
-    public function obtener($id, $relaciones = []){}
+    public function obtener($id, $relaciones = []){
+    	return response()->json(Circular::find($id));
+    }
     
-	public function eliminar($id){}
+	public function eliminar($id){
+			$circular = Circular::find($id);
+            if ($circular->delete()) {
+              $mensajes = [
+                     'message'=>'Exito en la operacion',
+                        'title'=>'Datos eliminados correctamente',
+                        'type'=>'success'
+                             ];
+
+                    return $mensajes;
+            
+             } else {
+                    $mensajes = [
+                    'message'=>'Ocurrio un problema al eliminar los datos ',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error'
+                     ];
+                   return $mensajes;
+           
+             }
+	}
 
 	public function obtenerTodo($relaciones = []){}
 
@@ -106,6 +128,29 @@ class CircularRepository implements CircularInterface{
 		}
 		
 		return $circulares;
+
+	}
+
+	public function updateCircular($request){
+		$circular =  Circular::find($request['id']);
+       if($request->file('circular')){
+       	$path = $request->file('circular');
+		$type = pathinfo($path, PATHINFO_EXTENSION);
+		$datImg = file_get_contents($path);
+		$base64 = 'data:image/' . $type . ';base64,' . base64_encode($datImg);
+		$circular['vc_form_circular'] = $base64;
+
+       }
+		
+		$circular['vc_titulo'] = $request['vc_titulo'];
+		$circular['vc_descripcion'] = $request['vc_descripcion'];
+		$circular['i_fk_id_user_action'] = Auth::id();
+		$circular['i_vista'] = $request['rad_todos'];
+
+		
+		$circular->save();
+        
+        return true;
 
 	}
     

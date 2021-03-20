@@ -43,14 +43,14 @@
                                 <div class="mt-card-social">
                                     <ul>
                                         <li>
-                                            <a href="javascript:;">
-                                                <i class="fa fa-edit"></i>
-                                            </a>
+             
+                                            <a href="" id="editar" data-boton='{{$circular['id']}}' title="Editar" ><i class="fa fa-edit"></i></a>
+
+
                                         </li>
                                         <li>
-                                            <a href="javascript:;">
-                                                <i class="fa fa-trash-o"></i>
-                                            </a>
+  
+                                            <a href="" id="eliminar" data-boton='{{$circular['id']}}' title="Eliminar" ><i class="fa fa-trash-o"></i></a>
                                         </li>
                                     </ul>
                                 </div>
@@ -67,4 +67,3 @@
     </div>
 </div>
    
-
