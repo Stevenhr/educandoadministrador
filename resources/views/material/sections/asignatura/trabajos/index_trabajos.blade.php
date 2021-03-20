@@ -244,7 +244,7 @@
                                                                         @php
                                                                         $fecha_actual = date("Y-m-d");
 
-                                                                        $bandera=false;
+                                                                        $bandera=true;
                                                                         $data = json_decode($trabajo->tx_permiso);
                                                                         if(is_array($data) && count($data)>0)
                                                                         if (in_array($id_usuario, $data)) {
