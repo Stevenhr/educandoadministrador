@@ -135,7 +135,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 
 	public function getTimeLine($request){
 		
-		//dd($request);
+		//tdd($request);
 
 		if(isset($request['docente'])){
 			foreach ($request['estudiante'] as $estudiante) {
@@ -151,7 +151,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 				->orderBy('created_at', 'ASC')
 				->get();
 			}
-			$comunicados = $comunicados->merge($comunica);
+			$comunicados = $comunicados->merge($comunica)->sortByDesc('created_at');
 			
 		}
 		if(!isset($request['docente'])){
@@ -165,7 +165,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 							->where('i_fk_id_estudiante', $request['estudiante'])
 							->orderBy('created_at', 'ASC')
 							->get();
-			$comunicados = $comunicados->merge($comunica);
+			$comunicados = $comunicados->merge($comunica)->sortByDesc('created_at');
 
 		}
 
