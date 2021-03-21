@@ -175,7 +175,7 @@ class FacturaController extends Controller {
     public function datosFinancieroMatricula(Request $request)
     {
         
-        $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($request,[]);
+        $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($request->i_grado, $request->vigencia,[]);
         $matricula = $this->matriculaRepository->obtener($request->id_matricula,['facturas.conceptofactura']);
         $facturas =  $matricula->facturas;
 
@@ -263,6 +263,56 @@ class FacturaController extends Controller {
             "dataConceptosContantes" => $dataConceptosContantes,
             "dataConceptosOtros" => $dataConceptosOtros,
             "dataFacturas" => $dataFacturas,
+        ];
+        
+        
+        return $data;
+    }
+
+
+    public function datosFacturas(Request $request)
+    {
+        $idmatricula = $request->id_matricula;
+        $matricula  = $this->matriculaRepository->obtener($idmatricula,['grados']);
+        $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($matricula->vc_grado,$matricula->vc_year,[]);
+
+
+        $dataConceptosContantes =[];
+        foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_TARIFA) as $key => $concepto) {
+            # code...
+            $dataConceptosContantes [] = [
+                "i_pk_id" => $concepto->i_pk_id,
+                "vc_concepto" => $concepto->vc_concepto,
+                "tipo" => $concepto->tipo->vc_parametro_detalle,
+                "i_valor" => $concepto->i_valor,
+                "i_descuento" => $concepto->i_descuento,
+                "i_valor_descuento" => $concepto->i_valor_descuento,
+                "i_dias_descuento" => $concepto->i_dias_descuento,
+                "vigencia" => $concepto->vigencia->vc_parametro_detalle,
+                "grado" => $concepto->grado->vc_parametro_detalle,                
+            ];
+        }
+
+        $dataConceptosOtros =[];
+        foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_OTRO) as $key => $concepto) {
+            # code...
+            $dataConceptosOtros [] = [
+                "i_pk_id" => $concepto->i_pk_id,
+                "vc_concepto" => $concepto->vc_concepto,
+                "tipo" => $concepto->tipo->vc_parametro_detalle,
+                "i_valor" => $concepto->i_valor,
+                "i_descuento" => $concepto->i_descuento,
+                "i_valor_descuento" => $concepto->i_valor_descuento,
+                "i_dias_descuento" => $concepto->i_dias_descuento,
+                "vigencia" => $concepto->vigencia->vc_parametro_detalle,
+                "grado" => $concepto->grado->vc_parametro_detalle,
+                
+            ];
+        }
+
+        $data = [
+            "dataConceptosContantes" => $dataConceptosContantes,
+            "dataConceptosOtros" => $dataConceptosOtros,
         ];
         
         

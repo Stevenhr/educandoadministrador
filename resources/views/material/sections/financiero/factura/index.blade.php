@@ -409,6 +409,55 @@ jQuery(document).ready(function () {
                 
             });
 
+            $('.ver_facturacion').click(function(e){
+
+                e.preventDefault();
+
+                var id_matricula = $("#id_matricula").val();
+                var html;
+                
+                $.post(
+                vURL+'/datosFacturas',
+                {id_matricula},
+                function(data){
+                    
+                        if (data){
+
+                            console.log(data);
+                                html += '<optgroup label="CONCEPTOS CONSTANTES">';
+                                
+                                $.each(data.dataConceptosContantes, function(index, dato) {
+                                    html += '<option value="' + dato.id + '">' + dato.vc_concepto + '</option>';
+                                });
+
+                                html += '</optgroup> ';
+
+                                html += '<optgroup label="OTROS CONCEPTOS">';
+                                
+                                $.each(data.dataConceptosOtros, function(index, dato) {
+                                    html += '<option value="' + dato.id + '">' + dato.vc_concepto + '</option>';
+                                });
+
+                                html += '</optgroup> ';
+                            
+
+                            $("#i_conceptos").html(html);
+                            $(".selectpicker").selectpicker('refresh');
+
+                            $('#modal-facturacion').modal('show');
+
+                        }
+                        else{
+                            swal("Error!", "Datos no encontrados!", "error")
+                        }
+                    
+                    }
+                );
+                
+                    
+
+            });
+
             function number_format(amount, decimals) {
 
                 amount += ''; // por si pasan un numero en vez de un string

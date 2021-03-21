@@ -56,6 +56,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'datosFinancieroMatricula'
         ]);
 
+        Route::post('servicio/datosFacturas', [
+            'uses' => 'FacturaController@datosFacturas',
+            'as' => 'datosFacturas'
+        ]);
+
     });
 
     //Pdf Factura

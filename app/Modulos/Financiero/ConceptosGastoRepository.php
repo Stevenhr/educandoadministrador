@@ -57,10 +57,10 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 		return $conceptosGasto;
     }
     
-    public function obtenerVigenciaGrado($request, array $relaciones = [])
+    public function obtenerVigenciaGrado($grado,$vigencia, array $relaciones = [])
 	{
-        $conceptosGasto = ConceptosGasto::where('i_grado',$request->i_grado)
-                          ->where('i_vigencia',$request->vigencia)
+        $conceptosGasto = ConceptosGasto::where('i_grado',$grado)
+                          ->where('i_vigencia',$vigencia)
                           ->where('i_estado',1)
                           ->get();
 
