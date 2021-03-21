@@ -27,6 +27,16 @@ class TutorialController extends Controller
         return view('material.sections.tutorial.index_estudiantil');
     }
 
+    public function indexAdmin()
+    {   
+        return view('material.sections.tutorial.index_admin');
+    }
+
+    public function indexAcudiente()
+    {   
+        return view('material.sections.tutorial.index_acudiente');
+    }
+
     public function create()
     {
         //

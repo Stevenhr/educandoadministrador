@@ -135,23 +135,37 @@ class ComunicadoRepository implements ComunicadoInterface{
 
 	public function getTimeLine($request){
 		
-		if(isset($request['docente'])){
+		//tdd($request);
 
-			$comunicados = Comunicado::where('i_fk_id_docente', $request['docente'])
-							->where('i_fk_id_estudiante', $request['estudiante'])
+		if(isset($request['docente'])){
+			foreach ($request['estudiante'] as $estudiante) {
+				$comunicados = Comunicado::where('i_fk_id_docente', $request['docente'])
+							->where('i_fk_id_estudiante', $estudiante)
 							->where('i_fk_id_grupo', $request['grupo'])
 							->orderBy('created_at', 'ASC')
 							->get();
-
+				
+				$comunica = Comunicado::where('i_fk_id_docente', $estudiante)
+				->where('i_fk_id_estudiante', $request['docente'])
+				->where('i_fk_id_grupo', $request['grupo'])
+				->orderBy('created_at', 'ASC')
+				->get();
+			}
+			$comunicados = $comunicados->merge($comunica)->sortByDesc('created_at');
+			
 		}
 		if(!isset($request['docente'])){
 			
 			$comunicados = Comunicado::where('i_fk_id_acudiente', $request['acudiente'])
-							->where('i_fk_id_estudiante', $request['estudiante'])
-							//->where('i_fk_id_grupo', $request['grupo'])
+							->where('i_fk_id_docente', $request['estudiante'])
 							->orderBy('created_at', 'ASC')
 							->get();
-			//dd($comunicados);
+
+			$comunica = Comunicado::where('i_fk_id_acudiente', $request['acudiente'])
+							->where('i_fk_id_estudiante', $request['estudiante'])
+							->orderBy('created_at', 'ASC')
+							->get();
+			$comunicados = $comunicados->merge($comunica)->sortByDesc('created_at');
 
 		}
 
