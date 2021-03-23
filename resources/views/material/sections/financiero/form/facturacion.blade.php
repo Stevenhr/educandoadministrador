@@ -27,7 +27,7 @@
                     'title'=>'Seleccione los conceptos.',
                     'required'=>'required',
                     'multiple'=>'multiple',
-                    'multiple data-actions-box'=>'true',
+                    'multiple data-actions-box'=>'false',
                 ])!!}   
 
                 <label for="i_conceptos">2. Conceptos a pagar</label>
@@ -43,7 +43,7 @@
         <div class="input-icon">
             <label for="i_fk_years">Valor</label>
             <span class="help-block"></span> 
-            <h4><b>$<label id="valor">2.700.000</label></h4></b>
+            <h4><b>$<label id="valorGlobal">0</label></h4></b>
         </div>
     </div>
 </div>

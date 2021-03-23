@@ -288,6 +288,7 @@ class FacturaController extends Controller {
                 "i_descuento" => $concepto->i_descuento,
                 "i_valor_descuento" => $concepto->i_valor_descuento,
                 "i_dias_descuento" => $concepto->i_dias_descuento,
+                "d_fecha_cobro" => $concepto->d_fecha_cobro,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,                
             ];
@@ -304,6 +305,7 @@ class FacturaController extends Controller {
                 "i_descuento" => $concepto->i_descuento,
                 "i_valor_descuento" => $concepto->i_valor_descuento,
                 "i_dias_descuento" => $concepto->i_dias_descuento,
+                "d_fecha_cobro" => $concepto->d_fecha_cobro,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,
                 

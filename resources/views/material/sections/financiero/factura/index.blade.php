@@ -415,6 +415,7 @@ jQuery(document).ready(function () {
 
                 var id_matricula = $("#id_matricula").val();
                 var html;
+                valorGlobal=0;
                 
                 $.post(
                 vURL+'/datosFacturas',
@@ -424,21 +425,17 @@ jQuery(document).ready(function () {
                         if (data){
 
                             console.log(data);
-                                html += '<optgroup label="CONCEPTOS CONSTANTES">';
+                             
                                 
                                 $.each(data.dataConceptosContantes, function(index, dato) {
-                                    html += '<option value="' + dato.id + '">' + dato.vc_concepto + '</option>';
+                                    html += '<option value="' + dato.i_pk_id + '"  fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
                                 });
 
-                                html += '</optgroup> ';
-
-                                html += '<optgroup label="OTROS CONCEPTOS">';
                                 
                                 $.each(data.dataConceptosOtros, function(index, dato) {
-                                    html += '<option value="' + dato.id + '">' + dato.vc_concepto + '</option>';
+                                    html += '<option value="' + dato.i_pk_id + '"   fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
                                 });
 
-                                html += '</optgroup> ';
                             
 
                             $("#i_conceptos").html(html);
@@ -457,6 +454,31 @@ jQuery(document).ready(function () {
                     
 
             });
+    
+
+            let valorGlobal= 0;
+
+            $("#i_conceptos").on("changed.bs.select", function(e, clickedIndex, isSelected, oldValue) {
+                    
+                    let fecha, valor, valorDescu, dias;
+                    if(e.target.options[clickedIndex].selected){
+                        fecha = e.target.options[clickedIndex].getAttribute("fechaCobro");
+                        valor = e.target.options[clickedIndex].getAttribute("valor");
+                        valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
+                        dias = e.target.options[clickedIndex].getAttribute("diasdes");
+                        
+                        valorGlobal+=parseFloat(valor);
+                        $('#valorGlobal').text(number_format(valorGlobal));
+			        }
+
+                    
+
+
+
+                
+            });
+
+            
 
             function number_format(amount, decimals) {
 
