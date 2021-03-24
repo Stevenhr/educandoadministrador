@@ -20,12 +20,6 @@ class LogroController extends Controller
 
     }
     public function index(){
-
-        $data =[
-            'user' => Auth::id(),
-        ];
-
-        return view("material.sections.circular.index_circular", $data);
     }
 
     public function create(){}

@@ -1,0 +1,169 @@
+<?php
+
+namespace App\Modulos\Permiso\Controllers;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Estado\Estado;
+use educando\usuario\User;
+use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Matricula\Matricula;
+use App\Modulos\Asignatura\Asignatura;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
+use DB;
+use App\Modulos\Permiso\Permiso;
+
+class PermisoController extends Controller
+{
+
+
+	public function __construct(ParametroDetalleRepository $configuracion){
+        $this->parametrosRepository=$configuracion;
+
+    }
+
+
+    public function inicio_gestion_permisos()
+    {
+
+    			$estudiantes=collect([]);
+    			$acudiente=auth()->user()->id;
+                $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+                $matriculasAcudiente = Matricula::where('i_fk_id_user',$acudiente)
+                ->where('i_estado', $aprobacionMatricula)
+                ->with('matriculaDatos')->get();
+
+                foreach ($matriculasAcudiente as $key => $matricula) {
+                    $matricula->usuario =User::where('id' , $matricula->i_fk_user_estudiante)->first();
+                    if($matricula->usuario != null){
+                        $estudiantes->push($matricula->usuario);
+                    }
+                }
+
+                $estudiantes->each(function($estudiante){
+                	$estudiante->nombre= $estudiante->name.' '.$estudiante->vc_primer_apellido;
+
+                });
+                
+
+       		 $data =[
+        		 'estudiantes'=>$estudiantes->pluck('nombre' , 'id')->toArray(),
+        		 'tiposPermiso'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PERMISO),
+                 'modulos'=>$this->parametrosRepository->obtenerParametro(Estado::MODULOS),
+                 'asignaturas'=>[]
+                     ];
+
+
+
+        return view("material.sections.permisos-inasistencias.gestion-permisos", $data);
+    }
+
+     public function obtenerAsignaturasEstudiante(Request $request)
+    {
+
+    	$grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $request['estudiante'] )->where('deleted_at' , null)->first();
+    	$grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
+
+    	$asignaturasGrado=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado',$grupo->grado->i_pk_id)->where('deleted_at' , null)->get();
+
+
+    	$asignaturas = collect([]);
+    	foreach ($asignaturasGrado as $key => $asignaturaGrado) {
+    		$asignaturas->push(Asignatura::where('i_pk_id' ,$asignaturaGrado->i_fk_id_asignatura )->first());
+    	}
+        return response()->json([
+            'asignaturas' => $asignaturas
+        ]);
+    }
+
+
+
+    public function crear(Request $request){
+
+    	$asignaturas =$request['asignaturas'];
+
+    	foreach ($asignaturas as $key => $asignatura) {
+    		
+            $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->
+            where('i_fk_id_asignatura',$asignatura)->where('deleted_at' , null)->first();
+            
+            if($asignaturadocentegrupo != null){
+
+		            $permiso = new Permiso;
+
+		    		if(isset($request['archivo']) ){
+				        if($request['archivo'] != null && $request['archivo'] != ''){
+
+				        	if($key == 0){
+					        $file = $request['archivo'];
+					        $nombre = $this->generateRandomString(20,$request['estudiante'] ).".".$file->clientExtension();
+
+
+					        \Storage::disk('evidenciasPermisos')->put($nombre,  \File::get($file));
+
+
+					        }
+			           		 $permiso->vc_evidencia =$nombre;
+				        }
+				        
+		            
+		        	}
+		            $docente =$asignaturadocentegrupo->i_fk_id_docente;
+		            $permiso->i_fk_id_estudiante =intval($request['estudiante']);
+				    $permiso->i_fk_id_acudiente =auth()->user()->id;
+				    $permiso->i_fk_id_docente =$docente;
+				    $permiso->i_fk_id_asignatura =intval($asignatura);
+				    $permiso->i_fk_id_modulo =intval($request['modulo']);
+				    $permiso->i_fk_id_tipo_permiso =intval($request['tipoPermiso']);
+				    $permiso->dt_fecha_permiso =$request['fecha'];
+				    $permiso->vc_descripcion =$request['descripcion'];
+		    
+				    if ($permiso->save()) {
+		              $mensajes = [
+		                     'message'=>'Exito en la operacion',
+		                        'title'=>'Datos creados correctamente',
+		                        'type'=>'success'
+		                             ];
+
+		                    
+		            
+		             } else {
+		                    $mensajes = [
+		                    'message'=>'Ocurrio un problema al crear los datos ',
+		                    'title'=>'Lo sentimos',
+		                    'type'=>'error'
+		                     ];
+		                 
+		           
+		             }
+
+            }else{
+            	 $mensajes = [
+                    'message'=>'No se han regitrado todas las solicitudes, no hay docente asignado para una de las asignaturas',
+                    'title'=>'Lo sentimos',
+                    'type'=>'info'
+                     ];
+            }
+            
+
+        
+    
+		    
+    	}
+    	
+
+    	
+		
+
+
+		 
+        
+        return $mensajes;
+    }
+
+    public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
+
+}

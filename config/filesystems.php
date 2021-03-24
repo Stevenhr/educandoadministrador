@@ -193,6 +193,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'evidenciasPermisos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/evidenciasPermisos'),
+            'url' => env('APP_URL').'/storage/assets/evidenciasPermisos/',
+            'visibility' => 'public',
+        ],
+
     ],
 
 ];

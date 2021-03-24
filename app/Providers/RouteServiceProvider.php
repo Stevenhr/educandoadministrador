@@ -65,6 +65,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapReportesRoutes();
         $this->mapInsigniaRoutes();
         $this->mapLogroRoutes();
+        $this->mapPermisoRoutes();
 
 
         //
@@ -259,6 +260,13 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/logro.php'));
+    } 
+
+    protected function mapPermisoRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/permiso.php'));
     } 
 
     /**
