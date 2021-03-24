@@ -207,7 +207,7 @@
             $('#tipoPermiso').change(function(e) {
 
               var opcionSeleccionada =$("#tipoPermiso option:selected").text();
-              if(opcionSeleccionada == "CITA MEDICA" || opcionSeleccionada == "VIAJE" ){
+              if(opcionSeleccionada == "CITA MÉDICA" || opcionSeleccionada == "VIAJE" ){
                 $("#archivo").prop('required',true);
               }else{
                 $("#archivo").prop('required',false);
