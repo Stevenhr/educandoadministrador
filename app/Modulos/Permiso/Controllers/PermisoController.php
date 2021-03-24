@@ -13,6 +13,7 @@ use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use DB;
 use App\Modulos\Permiso\Permiso;
+use Yajra\DataTables\DataTables;
 
 class PermisoController extends Controller
 {
@@ -97,7 +98,7 @@ class PermisoController extends Controller
 
 				        	if($key == 0){
 					        $file = $request['archivo'];
-					        $nombre = $this->generateRandomString(20,$request['estudiante'] ).".".$file->clientExtension();
+					        $nombre = $this->generateRandomString(20,$request['fecha'],$request['estudiante']  ).".".$file->clientExtension();
 
 
 					        \Storage::disk('evidenciasPermisos')->put($nombre,  \File::get($file));
@@ -152,18 +153,95 @@ class PermisoController extends Controller
 		    
     	}
     	
-
-    	
-		
-
-
-		 
-        
         return $mensajes;
     }
 
-    public function generateRandomString($length = 10, $id) { 
-	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    public function generateRandomString($length = 10, $fecha , $id) { 
+	    return $fecha.'_'.$id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
     } 
+
+
+    public function inicio_visualizacion_docente()
+    {
+        return view("material.sections.permisos-inasistencias.solicitud-permisos-docente");
+    }
+
+
+
+    public function obtener_tabla_permisos_solicitados(Request $request) {
+
+           
+
+         $solicitudesPermiso=Permiso::where('i_fk_id_docente' ,auth()->user()->id )->where('deleted_at', null)->orderBy('dt_fecha_permiso', 'DESC')->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')->get();
+
+        // dd($solicitudesPermiso);
+   
+         return Datatables::of($solicitudesPermiso->sortBy('i_pk_id'))
+            
+           ->addColumn('estudiante', function ($row) {
+         	 return isset($row->estudiante) ? $row->estudiante->vc_primer_apellido.' '.$row->estudiante->name :'sin nombre';
+
+            })->addColumn('grupo', function ($row) {
+
+            	$grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $row->i_fk_id_estudiante )->where('deleted_at' , null)->first();
+    			$grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
+
+         	 return isset($grupo) ? $grupo->vc_grupo : 'Sin grupo';
+        
+                
+            })->addColumn('asignatura', function ($row) {
+
+        
+                return isset($row->asignatura) ? $row->asignatura->vc_nombre : 'Sin asignatura';
+        
+                
+            })->addColumn('descripcion', function ($row) {
+
+          		return $row->vc_descripcion;
+        
+                
+            })
+            ->addColumn('modulo', function ($row) {
+
+           return isset($row->modulo) ? $row->modulo->vc_parametro_detalle : 'Sin modulo';
+        
+                
+            })->addColumn('tipoPermiso', function ($row) {
+                 return isset($row->tipoPermiso) ? $row->tipoPermiso->vc_parametro_detalle : 'Sin tipo permiso';
+                  
+           
+            })->addColumn('fecha', function ($row ) {
+                return isset($row->dt_fecha_permiso)? $row->dt_fecha_permiso
+                :'Sin fecha';
+            })->addColumn('evidencia', function ($row) {
+               $evidencia =$row->vc_evidencia;
+
+      
+
+               $acciones ='<a role="button" id="div_formulario_inscripcion" style="" href="'. route('descargar_evidencia', [ 'archivo' => isset($evidencia)? $evidencia:'', 'disk' => 'evidenciasPermisos' ]).'" class="btn green btn-xs" target="_blank">
+                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                            </a>';
+
+               return $evidencia == null ? 'Sin evidencia' : $acciones;
+
+
+            })->rawColumns(['evidencia'])->make(true);
+        
+    }
+
+
+    public function descargar_archivo($archivo,$disk){
+
+        $exists = \Storage::disk($disk)->exists($archivo);
+        
+
+        //verificamos si el archivo existe y lo retornamos
+        if ($exists)
+        {
+            return \Storage::disk($disk)->download($archivo);
+        }
+        abort(404);
+
+    }
 
 }
