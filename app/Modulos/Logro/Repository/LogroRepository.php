@@ -126,13 +126,14 @@ class LogroRepository implements LogroInterface{
 
 	public function obtenerTodo($relaciones = []){}
 
-    public function dataTable($relaciones = []){
+    public function dataTable($relaciones = []){}
 
-    		
-    		$logros =Logro::where('deleted_at' , null)->with('grado','asignatura' , 'modulo' , 'vigencia')->get();
-    		
-    		//dd($logros);
-			return Datatables::of($logros->sortBy('i_pk_id'))
+    public function obtenerdataTable($request){
+
+            
+            $logros =Logro::where('deleted_at' , null)->where('i_fk_id_grado' , $request['idGrado'])->with('grado','asignatura' , 'modulo' , 'vigencia')->get();
+            
+            return Datatables::of($logros->sortBy('i_pk_id'))
             ->addColumn('grado', function ($row ) {
                 return isset($row->grado) ? $row->grado->vc_parametro_detalle :'Grado sin nombre ';
             })
