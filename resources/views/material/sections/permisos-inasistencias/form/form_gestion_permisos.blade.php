@@ -19,23 +19,19 @@
                         </div>
                        
                      </div>
+                      
                       <div class="col-md-4">
-                          <div class="form-group form-md-line-input has-success"> 
-                              <label for="form_control_1">Tipo de permiso(*)</label>
-                             
-
-                              {!!Form::select('tipoPermiso',$tiposPermiso,null,[
-                                  'class'=>'selectpicker form-control',
-                                  'data-live-search'=>'true',
-                                  'id'=>'tipoPermiso', 
-                                  'title'=>'Seleccione un tipo de permiso',                               
-                                  'data-live-search'=>'true',
-                                  'required'=>'true',
-                               
-                                  ])!!}
-                          </div>
-      
+                        <div class="form-group form-md-line-input has-success"> 
+                             <label for="form_control_1">Fecha del permiso (*)</label>
+                            {!!Form::date('fecha', null,[
+                                'class'=>'form-control',
+                                'id'=>'fecha', 
+                                 'required'=>'true', 
+                                'placeholder'=>'Seleccione la fecha de permiso'])!!}
+                                <span class="help-block"></span> 
+                         </div>
                        </div>
+                      
                       <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                               <label for="form_control_1">Asignaturas(*)</label>
@@ -73,18 +69,24 @@
                      </div>
 
 
-                     <div class="col-md-4">
-                        <div class="form-group form-md-line-input has-success"> 
-                             <label for="form_control_1">Fecha del permiso (*)</label>
-                            {!!Form::date('fecha', null,[
-                                'class'=>'form-control',
-                                'id'=>'fecha', 
-                                 'required'=>'true', 
-                                'placeholder'=>'Seleccione la fecha de permiso'])!!}
-                                <span class="help-block"></span> 
-                         </div>
-                       </div>
+                  
+                        <div class="col-md-4">
+                          <div class="form-group form-md-line-input has-success"> 
+                              <label for="form_control_1">Tipo de permiso(*)</label>
+                             
 
+                              {!!Form::select('tipoPermiso',$tiposPermiso,null,[
+                                  'class'=>'selectpicker form-control',
+                                  'data-live-search'=>'true',
+                                  'id'=>'tipoPermiso', 
+                                  'title'=>'Seleccione un tipo de permiso',                               
+                                  'data-live-search'=>'true',
+                                  'required'=>'true',
+                               
+                                  ])!!}
+                          </div>
+      
+                       </div>
                        
     
                      

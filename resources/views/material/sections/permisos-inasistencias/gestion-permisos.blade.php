@@ -182,8 +182,31 @@
             $('#estudiante').change(function(e) {
               
                 var datos = {
-                 'estudiante' : $(this).val()
+                 'estudiante' : $(this).val() ,
+                 'fecha':$('#fecha').val()
                  };
+
+                 if(datos.estudiante !='' && datos.estudiante!= null && datos.fecha !='' && datos.fecha!= null ){
+                    llenarAsignaturas(datos);
+                 }
+            });
+
+
+            $('#fecha').change(function(e) {
+              
+                var datos = {
+                 'estudiante':$('#estudiante').val(),
+                 'fecha' : $(this).val()
+                 };
+
+                 if(datos.estudiante !='' && datos.estudiante!= null && datos.fecha !='' && datos.fecha!= null ){
+                    llenarAsignaturas(datos);
+                 }
+    
+            });
+
+
+           function llenarAsignaturas(datos){
                 $.post(
                     vURL+'/permiso-inasistencia/obtener-asignaturas-estudiante',
                     datos,
@@ -200,8 +223,7 @@
 
                     }            
                 );  
-    
-            });
+            }
 
 
             $('#tipoPermiso').change(function(e) {

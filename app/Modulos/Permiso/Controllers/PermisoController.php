@@ -14,6 +14,7 @@ use App\Modulos\GruposAcademicos\GrupoAcademico;
 use DB;
 use App\Modulos\Permiso\Permiso;
 use Yajra\DataTables\DataTables;
+use App\Modulos\Horario\Horario;
 
 class PermisoController extends Controller
 {
@@ -68,13 +69,19 @@ class PermisoController extends Controller
 
     	$asignaturasGrado=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado',$grupo->grado->i_pk_id)->where('deleted_at' , null)->get();
 
+        
 
     	$asignaturas = collect([]);
     	foreach ($asignaturasGrado as $key => $asignaturaGrado) {
     		$asignaturas->push(Asignatura::where('i_pk_id' ,$asignaturaGrado->i_fk_id_asignatura )->first());
     	}
+
+    	$date_act=date('l', strtotime($request->fecha));
+		$listado = $this->busqueda_por_dia($date_act ,  $grupo->i_pk_id , $asignaturas);
+
+
         return response()->json([
-            'asignaturas' => $asignaturas
+            'asignaturas' => $listado
         ]);
     }
 
@@ -85,9 +92,11 @@ class PermisoController extends Controller
     	$asignaturas =$request['asignaturas'];
 
     	foreach ($asignaturas as $key => $asignatura) {
-    		
+
+    		$grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $request['estudiante'] )->where('deleted_at' , null)->first();
+    		$grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
             $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->
-            where('i_fk_id_asignatura',$asignatura)->where('deleted_at' , null)->first();
+            where('i_fk_id_asignatura',$asignatura)->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('deleted_at' , null)->first();
             
             if($asignaturadocentegrupo != null){
 
@@ -242,6 +251,95 @@ class PermisoController extends Controller
         }
         abort(404);
 
+    }
+
+
+    public function busqueda_por_dia($date , $grupo ,$asignaturas ){
+    	 $asignaturasDelDia= collect([]);
+
+    	switch($date){
+
+    		case "Monday" :
+    		
+    		 foreach ($asignaturas as $key => $asignatura) {
+    		    $Horario = Horario::where('i_fk_id_grupo' , $grupo)->where('i_fk_id_asignatura_lun' ,$asignatura->i_pk_id)->first();
+    		    if($Horario != null){
+
+    		 	 $asignaturasDelDia->push($asignatura);
+    			 }
+
+
+    		 }
+    		 return $asignaturasDelDia;
+    		 break;
+
+    		case "Tuesday":
+
+
+    		 foreach ($asignaturas as $key => $asignatura) {
+    		    $Horario = Horario::where('i_fk_id_grupo' , $grupo)->where('i_fk_id_asignatura_mar' ,$asignatura->i_pk_id)->first();
+    		    if($Horario != null){
+
+    		 	 $asignaturasDelDia->push($asignatura);
+    			 }
+
+
+    		 }
+    		 return $asignaturasDelDia;
+    		 break;
+
+    		case "Wednesday":
+
+    		 foreach ($asignaturas as $key => $asignatura) {
+    		    $Horario = Horario::where('i_fk_id_grupo' , $grupo)->where('i_fk_id_asignatura_mier' ,$asignatura->i_pk_id)->first();
+    		    if($Horario != null){
+
+    		 	 $asignaturasDelDia->push($asignatura);
+    			 }
+
+
+    		 }
+    		 return $asignaturasDelDia;
+    		 break;
+
+
+    		case "Thursday":
+
+    		foreach ($asignaturas as $key => $asignatura) {
+    		    $Horario = Horario::where('i_fk_id_grupo' , $grupo)->where('i_fk_id_asignatura_jue' ,$asignatura->i_pk_id)->first();
+    		    if($Horario != null){
+
+    		 	 $asignaturasDelDia->push($asignatura);
+    			 }
+
+
+    		 }
+    		 return $asignaturasDelDia;
+    		 break;
+
+
+    		case "Friday":
+
+    		foreach ($asignaturas as $key => $asignatura) {
+    		    $Horario = Horario::where('i_fk_id_grupo' , $grupo)->where('i_fk_id_asignatura_vie' ,$asignatura->i_pk_id)->first();
+    		    if($Horario != null){
+
+    		 	 $asignaturasDelDia->push($asignatura);
+    			 }
+
+
+    		 }
+    		 return $asignaturasDelDia;
+    		 break;
+
+    		case "Saturday":
+    		 return $asignaturasDelDia; 
+    		 break;
+
+    		case "Sunday":
+    		 return $asignaturasDelDia; 
+    		 break;
+    	}
     }
 
 }
