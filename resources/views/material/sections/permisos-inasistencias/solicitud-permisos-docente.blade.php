@@ -95,7 +95,25 @@
 
             
         @endcomponent
+         {{-- Modal Mostrar Evidencia permiso --}}
+        @component('themes.bootstrap.components.modal-large', 
+            [
+                'id' => 'modal-visualizador-evidencia',
+                'title' => 'Visualización de evidencia permiso',
+                'class'=>'modalParametro',
+                'icon'=>'icon-settings font-green-haze'
+            ])
+            @slot('body') 
 
+                <div align ="center">
+                        <iframe id="pdfdoc" src="" style="width:1000px; height:600px;" frameborder="0"></iframe>
+                </div>
+                        
+            @endslot 
+            @slot('footer')
+
+            @endslot 
+        @endcomponent 
 
    
  
@@ -159,7 +177,6 @@
                 });
                  @endif  
     
-//$('#tablaPermiso').DataTable();
 
       actualizarTablaPermiso();
 
@@ -219,6 +236,20 @@
                     ],
                 });
             }
+
+
+
+            $('#tablaPermiso').delegate('a[data-target="#visualizacion_acudiente"]', 'click', function (e) {
+                e.preventDefault();
+
+                var datos = $(this).data('boton');
+                var idIframe = document.getElementById('pdfdoc');
+                idIframe.src =datos ;
+                $('#modal-visualizador-evidencia').modal('show');
+
+               
+
+            });
         
 
 });

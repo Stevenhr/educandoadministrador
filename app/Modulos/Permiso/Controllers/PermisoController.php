@@ -224,12 +224,9 @@ class PermisoController extends Controller
                 :'Sin fecha';
             })->addColumn('evidencia', function ($row) {
                $evidencia =$row->vc_evidencia;
+               $path = url('storage/assets/evidenciasPermisos/'.$evidencia);
 
-      
-
-               $acciones ='<a role="button" id="div_formulario_inscripcion" style="" href="'. route('descargar_evidencia', [ 'archivo' => isset($evidencia)? $evidencia:'', 'disk' => 'evidenciasPermisos' ]).'" class="btn green btn-xs" target="_blank">
-                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
-                            </a>';
+               $acciones=' <a role="button" href="" data-boton="' .$path . '" id="visualizacion" class = "btn green btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" ><i class="fa fa-eye"></i>Ver</a>';
 
                return $evidencia == null ? 'Sin evidencia' : $acciones;
 
@@ -253,6 +250,20 @@ class PermisoController extends Controller
 
     }
 
+
+     public function ver_url_archivo($archivo,$disk){
+
+        $exists = \Storage::disk($disk)->exists($archivo);
+        
+
+        //verificamos si el archivo existe y lo retornamos
+        if ($exists)
+        {
+            return \Storage::disk($disk)->url($archivo);
+        }
+        abort(404);
+
+    }
 
     public function busqueda_por_dia($date , $grupo ,$asignaturas ){
     	 $asignaturasDelDia= collect([]);
