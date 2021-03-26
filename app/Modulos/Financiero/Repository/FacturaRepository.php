@@ -3,10 +3,12 @@
 namespace App\Modulos\Financiero\Repository;
 
 use App\Modulos\Presupuesto\Fuente\Fuente;
-use App\Modulos\Presupuesto\Fuente\Repository\FacturaInterface;
+use App\Modulos\Financiero\Interfaces\FacturaInterface;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
+use App\Modulos\Financiero\Facturas;
+use Illuminate\Support\Facades\Auth;
 
 class FacturaRepository implements FacturaInterface
 {
@@ -14,8 +16,8 @@ class FacturaRepository implements FacturaInterface
 
 	public function crear($data)
 	{
-		/*$fuente = new Fuente;
-		return $this->procesar($fuente, $data);*/
+		$factura = new Facturas;
+		return $this->procesar($factura, $data);
 	}
 
     public function dataTable( $relaciones=[])
@@ -74,9 +76,18 @@ class FacturaRepository implements FacturaInterface
        
 	}
 
-	private function procesar($fuente, $request)
+	private function procesar($factura, $request)
 	{
-    
+            $factura->i_fk_id_matricula = $request['id_matricula'];
+            $factura->tt_fecha =   $request['dt_fecha'];
+            $factura->tt_fecha_registro= now();
+            $factura->i_valor=  $request['i_valor'];
+            $factura->i_usuario=  Auth::id();
+            $factura->i_fk_id_tipo=  $request['i_tipo_pago'];
+            $factura->i_estado=  $request['i_estado'];
+            $factura->save();
+
+        return $factura;
     }
     
     

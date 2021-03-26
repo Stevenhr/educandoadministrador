@@ -29,7 +29,8 @@ class Estado
     const TIPO_TRABAJO=29;
     const MODULOS=30;
     const CODIGO_HORAS = 28;
-    const TIPO_PERMISO = 31;
+    const TIPO_PERMISO = 27;
+    const TIPO_PAGO = 31;
 
     
 

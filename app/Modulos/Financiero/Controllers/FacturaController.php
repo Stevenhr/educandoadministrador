@@ -13,6 +13,7 @@ use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use App\Modulos\Financiero\ConceptosGastoInterface;
 
+
 class FacturaController extends Controller {
 
     protected $parametrosRepository;
@@ -20,13 +21,15 @@ class FacturaController extends Controller {
     protected $matriculaRepository;
     protected $matriculaDatosRepository;
     protected $conceptoRepository;
+    protected $facturaRepository;
 
-    public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository,ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository, ConceptosGastoInterface $conceptoRepository ){
+    public function __construct(MatriculaInterface $matriculaRepository,MatriculaDatosInterface $matriculaDatosRepository,ParametroDetalleRepository $configuracion,  UsuarioInterface $usuarioRepository, ConceptosGastoInterface $conceptoRepository, FacturaInterface $facturaRepository ){
         $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
         $this->matriculaRepository=$matriculaRepository;
         $this->matriculaDatosRepository=$matriculaDatosRepository;
         $this->conceptoRepository = $conceptoRepository;
+        $this->facturaRepository = $facturaRepository;
     }  
 
 
@@ -34,7 +37,7 @@ class FacturaController extends Controller {
 	public function index()
 	{
         $data = [
-            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
         ];
 	    return view('material.sections.financiero.factura.index',$data);
 	}
@@ -273,16 +276,24 @@ class FacturaController extends Controller {
     public function datosFacturas(Request $request)
     {
         $idmatricula = $request->id_matricula;
-        $matricula  = $this->matriculaRepository->obtener($idmatricula,['grados']);
+        $matricula  = $this->matriculaRepository->obtener($idmatricula,['grados','facturas.conceptofactura']);
         $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($matricula->vc_grado,$matricula->vc_year,[]);
-
+        $array_resultante=[];
+        foreach ($matricula->facturas as $key => $factura) {
+            # code...
+            $array_resultante= array_merge($array_resultante,$factura->conceptofactura->pluck('i_fk_id_concepto')->toArray());
+        }
 
         $dataConceptosContantes =[];
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_TARIFA) as $key => $concepto) {
             # code...
+            $estado="";
+            if (in_array($concepto->i_pk_id, $array_resultante)) {
+                $estado="(Pagado)";
+            }
             $dataConceptosContantes [] = [
                 "i_pk_id" => $concepto->i_pk_id,
-                "vc_concepto" => $concepto->vc_concepto,
+                "vc_concepto" => $concepto->vc_concepto." ".$estado,
                 "tipo" => $concepto->tipo->vc_parametro_detalle,
                 "i_valor" => $concepto->i_valor,
                 "i_descuento" => $concepto->i_descuento,
@@ -291,15 +302,23 @@ class FacturaController extends Controller {
                 "d_fecha_cobro" => $concepto->d_fecha_cobro,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,                
+                "estado" => $estado,                
             ];
         }
+
+        // dd($dataConceptosContantes);
 
         $dataConceptosOtros =[];
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_OTRO) as $key => $concepto) {
             # code...
+            $estado="";
+            if (in_array($concepto->i_pk_id, $array_resultante)) {
+                $estado="(Pagado)";
+            }
+
             $dataConceptosOtros [] = [
                 "i_pk_id" => $concepto->i_pk_id,
-                "vc_concepto" => $concepto->vc_concepto,
+                "vc_concepto" => $concepto->vc_concepto." ".$estado,
                 "tipo" => $concepto->tipo->vc_parametro_detalle,
                 "i_valor" => $concepto->i_valor,
                 "i_descuento" => $concepto->i_descuento,
@@ -308,7 +327,7 @@ class FacturaController extends Controller {
                 "d_fecha_cobro" => $concepto->d_fecha_cobro,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,
-                
+                "estado" => $estado,        
             ];
         }
 
@@ -317,9 +336,12 @@ class FacturaController extends Controller {
             "dataConceptosOtros" => $dataConceptosOtros,
         ];
         
-        
         return $data;
     }
 
 
+    public function crearFactura(Request $request)
+    {
+            return $this->facturaRepository->crear($request->all());
+    }
 }

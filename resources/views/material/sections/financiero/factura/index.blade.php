@@ -427,13 +427,24 @@ jQuery(document).ready(function () {
                             console.log(data);
                              
                                 
+
                                 $.each(data.dataConceptosContantes, function(index, dato) {
-                                    html += '<option value="' + dato.i_pk_id + '"  fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
+                                    var disabl ='';
+                                    if(dato.estado!=''){
+                                        disabl ='disabled';
+                                    }
+
+                                    html += '<option '+disabl+'  value="' + dato.i_pk_id + '"  fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
                                 });
 
                                 
                                 $.each(data.dataConceptosOtros, function(index, dato) {
-                                    html += '<option value="' + dato.i_pk_id + '"   fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
+                                    var disabl ='';
+                                    if(dato.estado!=''){
+                                        disabl ='disabled';
+                                    }
+
+                                    html += '<option '+disabl+'  value="' + dato.i_pk_id + '"   fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
                                 });
 
                             
@@ -466,16 +477,64 @@ jQuery(document).ready(function () {
                         valor = e.target.options[clickedIndex].getAttribute("valor");
                         valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
                         dias = e.target.options[clickedIndex].getAttribute("diasdes");
-                        
+                        console.log(fecha);
                         valorGlobal+=parseFloat(valor);
+                        $('#i_valor').val(valorGlobal);
                         $('#valorGlobal').text(number_format(valorGlobal));
-			        }
-
-                    
-
-
+			        }else{
+                        valor = e.target.options[clickedIndex].getAttribute("valor");
+                        valorGlobal-=parseFloat(valor);
+                        $('#i_valor').val(valorGlobal);
+                        $('#valorGlobal').text(number_format(valorGlobal));
+                    }
 
                 
+            });
+
+
+            $('#form-crear-facturacion').submit(function(e) {
+
+                e.preventDefault();
+                var formData = new FormData(this);
+
+                $.ajax({
+                    url: vURL+'/crearFactura',
+                    method: 'post',
+                    data: formData,
+                    processData: false,
+                    contentType: false
+                }).done(function (data) {
+
+                    if (data){
+                        tabla_p.clear().draw();
+                        $.each(data, function(i, registro) {
+                                
+                                tabla_arm = '<tr id="' + registro.id + '">' +
+                                                '<td><b>' + registro.id + '</b></td>' +
+                                                '<td>' + registro.full_name + '</td>' +
+                                                '<td>' + registro.i_cedula + '</td>' +
+                                                '<td><b>' + registro.codigo + '<b></td>' +
+                                                '<td>' +registro.grado + '</td>' +
+                                                '<td>' +registro.doc_estudiante + '</td>' +
+                                                '<td>' +registro.estudiante + '</td>' +
+                                                '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-estudiante="' + registro.estudiante  + '"  data-identificacionest="' + registro.doc_estudiante + '"  data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
+                                            '</tr>';
+
+                                var tr = $(tabla_arm);
+                                tabla_p.row.add(tr).draw(false);
+                            });
+
+                        $('#modal-busqueda').modal('show');
+                    }
+                    else{
+                        swal("Error!", "Imagen no se cargo con éxito!", "error")
+                    }
+                }).fail(function () {
+                    swal("Error!", "Error en la carga, intente con otra imagen", "error")
+                });
+
+                
+
             });
 
             

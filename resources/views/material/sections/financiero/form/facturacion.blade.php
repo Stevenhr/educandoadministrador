@@ -1,5 +1,6 @@
 <div class="col-xs-12">
     <input type="text" class="form-control" name="id_matricula" id="id_matricula" >
+    <input type="text" class="form-control" name="i_valor" id="i_valor" >
 </div> 
 
 <div class="col-md-3">
@@ -52,14 +53,14 @@
 <div class="col-md-12"></div>
 
 <div class="col-md-3">
-    <div class="form-group form-md-line-input @if ($errors->has('i_conceptos')) has-error @else has-info @endif">
+   
         <div class="form-group form-md-line-input has-info">
             <div class="input-icon">
-                {!!Form::select('i_conceptos', 
+                {!!Form::select('i_tipo_pago', 
                 $grados, 
                 [ 'required'],
                 [
-                    'id' => 'i_conceptos',
+                    'id' => 'i_tipo_pago',
                     'class'=>'form-control selectpicker',
                     'data-live-search'=>'true',
                     'title'=>'Seleccione los conceptos.',
@@ -68,26 +69,38 @@
                     'multiple data-actions-box'=>'true',
                 ])!!}   
 
-                <label for="i_conceptos">3. Tipo de pago</label>
+                <label for="i_tipo_pago">3. Tipo de pago</label>
                     <span class="help-block"></span>
                     <i class="fa fa-cog" aria-hidden="true"></i>
             </div>        
         </div>
-    </div>              
+             
 </div>
+<div class="col-md-6">
+    <div class="form-group form-md-line-input has-info">
+        <div class="input-icon">
+            {!!Form::text('dt_referencia', null, ['class'=>'form-control', 'title'=>'N°. Referencia'])!!}         
+            <label for="dt_fecha">4. N°. Referencia</label>
+            <span class="help-block"></span>
+                    
+        </div>
+    </div>
+</div>
+
+
 
 <div class="col-md-3">
     <div class="form-group form-md-line-input has-info">
         <div class="input-icon">
-            <label for="i_fk_years">4. Estado</label>
-            <span class="help-block"></span>  
 
+            <label for="i_fk_years">5. Estado</label>
+            <span class="help-block"></span>  
             <div class="input-group">
                 <div class="icheck-inline">
                     <label>
-                        <input type="radio" name="i_vigencia" checked class="icheck" data-radio="iradio_square-blue" value="APROBADO"> APROBADO </label>
+                        <input type="radio" name="i_estado" checked class="icheck" data-radio="iradio_square-blue" value="1"> APROBADO </label>
                     <label>
-                        <input type="radio" name="i_vigencia"  class="icheck" data-radio="iradio_square-blue" value="PENDIENTE"> PENDIENTE </label>
+                        <input type="radio" name="i_estado"  class="icheck" data-radio="iradio_square-blue" value="0"> PENDIENTE </label>
                 </div>
             </div>
 
@@ -110,7 +123,7 @@
 
 <div class="col-md-12">
     <div class="form-actions text-center" style="background-color: #74a8ea;">                                            
-        {{ Form::submit('Buscar Estudiante', ['class' => 'btn  blue  btn-block', 'id' => 'btn_create']) }}
+        {{ Form::submit('Crear Factura', ['class' => 'btn  green-meadow  btn-block', 'id' => 'btn_create_factura']) }}
     </div>
 </div>
 
