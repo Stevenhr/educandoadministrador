@@ -170,8 +170,8 @@
         });
     @endif  
     $('#cancelarEdit').hide(250);
-     actualizarTabla();
-
+     //actualizarTabla();
+     $('#tbl_logros').DataTable();
      $('#cancelarEdit').click(function()
     {
         limpiar();
@@ -198,8 +198,6 @@
                     }else{
                         editar(formData);
                     }
-                 // actualizarTabla(idGrupo ,asignatura ,fecha);
-                 // $('#tabla').show(250);
                 
         });
 
@@ -216,7 +214,8 @@
 
            function limpiar(){
 
-             actualizarTabla();
+             //actualizarTabla();
+             actualizarTabla(0);
              document.getElementById('guardar').reset();
             $("#grado").val('default');
             $("#grado").selectpicker("refresh");
@@ -248,11 +247,12 @@
         });
     }
 
-         function actualizarTabla() {
+         function actualizarTabla(idGrado) {
+
 
 
                 $('#tbl_logros').DataTable({
-                    "lengthMenu": [[-1, 10, 15], ["All", 10, 15 ]],
+                    "lengthMenu": [[ 10, 15 ,-1], [10, 15 ,"All"]],
                     processing: true,
                     serverSide: true,
                     responsive: true,
@@ -284,7 +284,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_logros') }}',
                         "type": 'POST',
-                        "data": {}
+                        "data": {'idGrado' :idGrado}
                     },
                     columns: [
                         
@@ -307,6 +307,7 @@
 
             $('#grado').change(function(e) {
                 var idGrado=$("#grado").val();
+                actualizarTabla(idGrado);
                 var idVigencia=$("#vigencia").val();
      
 
@@ -372,16 +373,7 @@
 
             }
 
-
-            $('#asignatura').change(function(e) {
-              
-              console.log($('#asignatura').val())
-                
-            });
             
-
-
-
 
 
 

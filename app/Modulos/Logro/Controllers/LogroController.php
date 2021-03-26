@@ -76,7 +76,7 @@ class LogroController extends Controller
     }
 
     public function obtener_tabla_logros(Request $request){
-    	$tabla_logros = $this->logroRepository->dataTable();
+    	$tabla_logros = $this->logroRepository->obtenerdataTable($request);
     	return $tabla_logros;
     }
 
