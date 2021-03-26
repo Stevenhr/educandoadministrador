@@ -49,14 +49,12 @@ class PermisoController extends Controller
                 });
                 
 
-       		 $data =[
+       		$data =[
         		 'estudiantes'=>$estudiantes->pluck('nombre' , 'id')->toArray(),
         		 'tiposPermiso'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PERMISO),
                  'modulos'=>$this->parametrosRepository->obtenerParametro(Estado::MODULOS),
                  'asignaturas'=>[]
-                     ];
-
-
+            ];
 
         return view("material.sections.permisos-inasistencias.gestion-permisos", $data);
     }
