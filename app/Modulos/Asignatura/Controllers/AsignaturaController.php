@@ -500,7 +500,7 @@ class AsignaturaController extends Controller
                         
                         if($key>0){
                             $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
-                            $estdian[''.$titulo['title']]= ($nota)? ($nota->i_calificacion!='')?$nota->i_calificacion:'s.c' :'n.p';
+                            $estdian[''.$titulo['title']]= ($nota)? ($nota->i_calificacion!='')?$nota->i_calificacion:'<label class="bg-yellow-soft bg-font-yellow-soft">s.c</b>' :'<label class="bg-red-intense bg-font-red-intense">n.p</b>';
                         }
                         else{
                             $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
