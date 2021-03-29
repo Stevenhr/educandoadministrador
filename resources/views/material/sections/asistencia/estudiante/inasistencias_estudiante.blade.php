@@ -36,6 +36,9 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Listado de inasistencias de el estudiante', 'color' => 'purple'])
        @if($inasistencias->count() != 0)
         @foreach($inasistencias as $inasistencia)
+            @php
+             //dd($inasistencia);   
+            @endphp
             <div class="mt-element-card ">
     <div class="mt-card-item">
   <div class="mt-card-header" id="headingTwo">

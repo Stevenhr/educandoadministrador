@@ -43,18 +43,25 @@ class AsistenciaController extends Controller
         if($inasistencias->count()>0){
 
             foreach ($inasistencias as $key => $inasistencia) {
-            setlocale(LC_TIME,'es_Es');
-            $fecha = Carbon::parse($inasistencia->dt_fecha_inasistencia);
-             $inasistencia->fecha =$fecha->formatLocalized('%A %d de %B del año %Y');
+            setlocale(LC_TIME,'es_ES');
+
+			$meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");
+			$dias = array("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo");
+			$fecha = Carbon::parse($inasistencia->dt_fecha_inasistencia);
+			$mes = $meses[($fecha->format('n')) - 1];
+			$dia = $dias[($fecha->format('N')) - 1];
+	
+			$inasistencia->fecha = $dia.' '.$fecha->format('d') . ' de ' . $mes . ' de ' . $fecha->format('Y');
+		
+           // $fecha = Carbon::parse($inasistencia->dt_fecha_inasistencia);
+             //$inasistencia->fecha =$fecha->formatLocalized('%A %d de %B del año %Y');
+	
              if($inasistencia->tx_observacion === null){
               $inasistencia->tx_observacion = '';  
              }
              $inasistencia->asignatura=Asignatura::where('i_pk_id', $inasistencia->i_fk_id_asignatura)->first();
             }
         }
-
-
-
 
         $estudiante=User::where('id',$id_estudiante)->first();
         $data=[
