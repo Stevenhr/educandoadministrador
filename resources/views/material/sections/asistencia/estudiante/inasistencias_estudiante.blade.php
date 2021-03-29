@@ -44,7 +44,8 @@
   <div class="mt-card-header" id="headingTwo">
       <h5 >
         <button class="btn btn-info  collapsed" data-toggle="collapse" data-target="#collapseTwo{{$inasistencia->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$inasistencia->i_pk_id}}">
-          Inasistencia del : {{$inasistencia->fecha}} en la asignatura {{$inasistencia->asignatura->vc_nombre}}
+          Inasistencia del : {{$inasistencia->fecha}} en la asignatura {{$inasistencia->asignatura->vc_nombre}} es {{ $inasistencia->tx_observacion != NULL ? 'JUSTIFICADA' : 'INJUSTIFICADA' }}
+
         </button>
       </h5>
     </div>  
