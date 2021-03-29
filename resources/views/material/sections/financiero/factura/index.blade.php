@@ -233,7 +233,7 @@ jQuery(document).ready(function () {
                                                 '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                '<td class="text-center"></td>' +
                                                 '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
                                                 '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
                                                 '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
@@ -241,6 +241,25 @@ jQuery(document).ready(function () {
 
                                 var tr = $(tabla_arm);
                                 tbl_conceptos_estudiante.row.add(tr).draw(false);
+                        });
+
+
+                        tbl_conceptos_estudiante_otros.clear().draw();
+                        $.each(data.dataConceptosOtros, function(i, dataConcepto) {
+                                
+                                tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
+                                                '<td class="text-center">' + (i+1) + '</td>' +
+                                                '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
+                                                '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
+                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                                '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
+                                                '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                            '</tr>';
+
+                                var tr = $(tabla_arm);
+                                tbl_conceptos_estudiante_otros.row.add(tr).draw(false);
                         });
                         
 
@@ -275,6 +294,74 @@ jQuery(document).ready(function () {
 
 
         let tbl_conceptos_estudiante =   $('#tbl_conceptos_estudiante').DataTable({
+            responsive: false,
+            "destroy": true,
+            "paging": false,
+            language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                
+                "footerCallback": function(row, data, start, end, display) {
+                    var api = this.api(),
+                        data;
+
+                    // Remove the formatting to get integer data for summation
+                    var intVal = function(i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+
+                    total2 = api
+                        .column(4)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(4, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(4).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+                }
+                
+            });
+
+
+            let tbl_conceptos_estudiante_otros =   $('#tbl_conceptos_estudiante_otros').DataTable({
             responsive: false,
             "destroy": true,
             "paging": false,
@@ -478,6 +565,15 @@ jQuery(document).ready(function () {
                         valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
                         dias = e.target.options[clickedIndex].getAttribute("diasdes");
                         console.log(fecha);
+
+                        var datearray = fecha.split("-");
+                        var fecha1 = new Date(datearray[0], datearray[1], datearray[2]);
+
+                        console.log(fecha1.getDate());
+                        fecha1.setDate(fecha1.getDate() + dias);
+                        fecha1 = convert(fecha1);
+                        console.log(dias+' '+fecha1);
+
                         valorGlobal+=parseFloat(valor);
                         $('#i_valor').val(valorGlobal);
                         $('#valorGlobal').text(number_format(valorGlobal));
@@ -490,6 +586,11 @@ jQuery(document).ready(function () {
 
                 
             });
+
+            function convert(current_datetime){                
+                let formatted_date = current_datetime.getFullYear() + "-" + (current_datetime.getMonth() + 1) + "-" + current_datetime.getDate();
+                return formatted_date;
+            }
 
 
             $('#form-crear-facturacion').submit(function(e) {

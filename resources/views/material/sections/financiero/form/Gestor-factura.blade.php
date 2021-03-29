@@ -72,6 +72,38 @@
         </tr>
         </tfoot>
     </table>
+
+
+    <table id="tbl_conceptos_estudiante_otros" class="table table-striped table-bordered" style="width:100%">
+        <thead>
+        <tr>
+            <th class="text-center">id</th>
+            <th >Concepto</th>
+            <th class="text-center">Valor</th>
+            <th class="text-center">Valor <BR>con descuento</th>
+            <th class="text-center">Valor <BR>aplicado</th>
+            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Factura</th>
+            <th class="text-center">Estado</th>
+        
+        </tr>
+        </thead>
+        <tbody >
+
+        </tbody>
+        <tfoot>
+        <tr>
+        <th class="text-center">id</th>
+            <th >Concepto</th>
+            <th class="text-center">Valor</th>
+            <th class="text-center">Valor <BR>con descuento</th>
+            <th class="text-center">Valor <BR>aplicado</th>
+            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Factura</th>
+            <th class="text-center">Estado</th>
+        </tr>
+        </tfoot>
+    </table>
 </div>
 
 <div class="col-xs-6">

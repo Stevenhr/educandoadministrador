@@ -255,7 +255,7 @@ class FacturaController extends Controller {
                 "i_valor_descuento" => $concepto->i_valor_descuento,
                 "i_dias_descuento" => $concepto->i_dias_descuento,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
-                "grado" => $concepto->grado->vc_parametro_detalle,
+                "grado" => (isset( $concepto->grado )) ? $concepto->grado->vc_parametro_detalle : "GENERAL",
                 
             ];
         }
@@ -311,6 +311,7 @@ class FacturaController extends Controller {
         $dataConceptosOtros =[];
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_OTRO) as $key => $concepto) {
             # code...
+            
             $estado="";
             if (in_array($concepto->i_pk_id, $array_resultante)) {
                 $estado="(Pagado)";
@@ -326,7 +327,7 @@ class FacturaController extends Controller {
                 "i_dias_descuento" => $concepto->i_dias_descuento,
                 "d_fecha_cobro" => $concepto->d_fecha_cobro,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
-                "grado" => $concepto->grado->vc_parametro_detalle,
+                "grado" => (isset( $concepto->grado )) ? $concepto->grado->vc_parametro_detalle : "GENERAL",
                 "estado" => $estado,        
             ];
         }
