@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
+use App\Modulos\Nota\Interfaces\NotaInterface;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use App\Modulos\Modulo\Requests\UpdateModuloRequest;
 use App\Modulos\Modulo\Requests\SaveModuloRequest;
@@ -21,6 +22,7 @@ use Illuminate\Support\Facades\DB;
 use Yajra\DataTables\DataTables;
 use  App\Modulos\Trabajo\Trabajo;
 use Validator;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 
 class TrabajoController  extends Controller {
 
@@ -28,12 +30,14 @@ class TrabajoController  extends Controller {
     protected $matriculaDatosRepository;
     protected $usuarioRepository;
     protected $parametrosRepositoryparametrosRepository;
+    protected $notaRepository;
 
-    public function __construct(TrabajoInterface $trabajoRepository,MatriculaDatosInterface $matriculaDatosRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository ){
+    public function __construct(TrabajoInterface $trabajoRepository,MatriculaDatosInterface $matriculaDatosRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository  , NotaInterface $notaRepository){
         $this->trabajoRepository=$trabajoRepository;
         $this->matriculaDatosRepository=$matriculaDatosRepository;
         $this->parametrosRepository=$configuracion;
         $this->usuarioRepository=$usuarioRepository;
+        $this->notaRepository=$notaRepository;
     }  
 
 
@@ -120,5 +124,34 @@ class TrabajoController  extends Controller {
 
         return $this->trabajoRepository->obtener($id);
     }
+
+    public function inicio_gestor_archivos()
+    {
+        $data =[
+                 'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                 'vigencias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+                 'tiposTarea'=>['Eliminada' , 'No Eliminada']
+                     ];
+
+        return view("material.sections.gestor-archivos.gestor_archivos", $data);
+        
+    }
+
+    public function obtener_grupos(Request $request)
+    {
+        return $this->trabajoRepository->obtenerGrupos($request);
+    }
+
+    public function obtener_tabla_gestor_archivos(Request $request)
+    {
+        return $this->trabajoRepository->obtenerTablaGestorArchivos($request);
+    }
+
+    public function eliminar_archivos_notas(Request $request)
+    {
+        return $this->notaRepository->eliminarEvidenciasNotas($request);
+    }
+
+
 
 }

@@ -10,6 +10,9 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\Parametrizable\ParametroDetalles;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
+use  App\Modulos\Nota\Nota;
+use educando\usuario\User;
 
 class TrabajoRepository implements TrabajoInterface
 {
@@ -211,6 +214,79 @@ class TrabajoRepository implements TrabajoInterface
 		            
         return $request->idEstu;
     }
+
+    public function obtenerGrupos($request){
+        return response()->json([
+            'grupos' => GrupoAcademico::where('i_fk_grado',$request['grado'])->where('vc_year', $request['vigencia'])->get()
+        ]);
+    }
+
+
+    public function obtenerTablaGestorArchivos($request){
+          if($request['tipoTarea'] == 0){
+            $trabajos = DB::table('tbl_trabajos')->where('i_fk_id_grupo' , $request['idGrupo'])->where('deleted_at','!=',null)->get();
+
+          }else{
+            $trabajos=Trabajo::where('i_fk_id_grupo' , $request['idGrupo'])->where('deleted_at',null)->get();
+          }
+
+         return Datatables::of($this->obtenerRegistrosNotasTrabajos($trabajos)->sortBy('i_pk_id'))
+            ->addColumn('id', function ($row ) {
+                return $row->i_pk_id;
+            })
+            ->addColumn('estudiante', function ($row) {
+                $estudiante =User::where('id' , $row->i_fk_id_usu_estudiante)->first();
+
+                return isset($estudiante)?$estudiante->vc_primer_apellido . ' '. $estudiante->name :'Estudiante sin nombre';
+            })
+            ->addColumn('trabajo', function ($row) {
+                $trabajo =  DB::table('tbl_trabajos')->where('i_pk_id' , $row->i_fk_id_trabajo)->first();
+
+                return isset($trabajo) ?  $trabajo->vc_tarea :'Trabajo no existente';
+
+            })
+            ->addColumn('archivo', function ($row) {
+               return $row->tx_evidencia;
+                  
+            }) ->addColumn('accion', function ($row) {
+                
+                $check ='
+                          <label class="mt-checkbox"> 
+                           <input type="checkbox" id="'.$row->i_pk_id.'" value="'.$row->i_pk_id.'" name="'.$row->i_pk_id.'"    data-target="#check" data-rel="'.$row->i_pk_id.'">
+                                <span></span>
+                           </label>    
+                             
+                        ';
+
+              return $check;
+
+            })->rawColumns(['accion'])->make(true);
+    }
+
+
+    public function obtenerRegistrosNotasTrabajos($trabajos){
+        $Notas = collect([]);
+
+        foreach ($trabajos as $key => $trabajo) {
+            $NotaTemp = Nota::where('i_fk_id_trabajo' , $trabajo->i_pk_id)->where('tx_evidencia' ,'!=' , null)->get();
+           
+            if($NotaTemp->count() >0){
+                 foreach ($NotaTemp as $key => $nota) {
+                    $Notas->push($nota);
+                
+                 }
+            }
+           
+            
+        }
+
+
+        return $Notas;
+
+    }
+
+
+
 
    
 

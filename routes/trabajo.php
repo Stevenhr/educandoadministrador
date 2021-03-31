@@ -23,4 +23,28 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'as' => 'info_trabajo'
     ]);
 
+//Gestor de archivos
+
+    Route::get('/gestor-archivos', [
+        'uses' => 'TrabajoController@inicio_gestor_archivos',
+        'as' => 'gestor_archivos'
+    ]);
+
+    Route::post('/obtener-grupos', [  
+        'uses' =>'TrabajoController@obtener_grupos' ,
+        'as' => 'obtener_grupos' 
+    ]); 
+
+    Route::post('/obtener-tabla-gestor-archivos', [
+        'uses' => 'TrabajoController@obtener_tabla_gestor_archivos',
+        'as' => 'obtener_tabla_gestor_archivos'
+    ]);
+
+
+    Route::get('/eliminar-archivos-notas', [  
+        'uses' =>'TrabajoController@eliminar_archivos_notas' ,
+        'as' => 'eliminar_archivos_notas' 
+    ]); 
+
+
 });

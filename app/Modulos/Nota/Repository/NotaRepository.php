@@ -9,6 +9,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use  App\Modulos\Trabajo\Trabajo;
 
 class NotaRepository implements NotaInterface
 {
@@ -122,6 +123,57 @@ class NotaRepository implements NotaInterface
 	public function get_nota($idtrabajo, $idEstudiante){
 		$nota = Nota::where('i_fk_id_trabajo',$idtrabajo)->where('i_fk_id_usu_estudiante',$idEstudiante)->first();
 		return $nota;
+	}
+
+	public function eliminarEvidenciasNotas($request){
+        	 $notas_id = explode(",", $request['notas']);
+
+		    $tipoTarea =0;
+		    $grupo = 0;
+
+		    foreach ($notas_id as $key => $nota) {
+		 	
+		    	$notaTemp = Nota::find($nota);
+		    	$oldfileexists = \Storage::disk('evidencia')->exists($notaTemp->tx_evidencia);
+            	$trabajo=Trabajo::find($notaTemp->i_fk_id_trabajo);
+            	if ($trabajo != null) {
+            		$tipoTarea =1;
+            		$grupo =$trabajo->i_fk_id_grupo;
+            	}else{
+            		$trabajo = DB::table('tbl_trabajos')->where('i_pk_id' , $notaTemp->i_fk_id_trabajo)->first();
+            		$grupo =$trabajo->i_fk_id_grupo;
+
+            	}
+                if($oldfileexists){
+                    if(\Storage::disk('evidencia')->delete($notaTemp->tx_evidencia)){
+
+                    	$mensajes = [
+                     	'message'=>'Exito en la operacion',
+                        'title'=>'Datos eliminados correctamente',
+                        'type'=>'success',
+                        'grupo'=>$grupo,
+                        'tipoTarea'=>$tipoTarea
+                             ];
+
+                    }
+                	 
+               	}else{
+
+               	$mensajes = [
+                    'message'=>'Algunos de los archivos no fueron eliminados ya que no existen',
+                    'title'=>'Lo sentimos',
+                    'type'=>'info',
+                    'grupo'=>$grupo,
+                    'tipoTarea'=>$tipoTarea
+                     ];
+
+               	}
+               	$notaTemp->tx_evidencia=null;
+               	$notaTemp->save(); 
+
+		    }
+        
+         return $mensajes;
 	}
 	
 }
