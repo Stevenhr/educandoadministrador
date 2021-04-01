@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Financiero\ConceptosFacturas;
+use App\Modulos\Financiero\ConceptosGasto;
 class Facturas extends Model
 {
     use SoftDeletes;
@@ -30,6 +31,11 @@ class Facturas extends Model
     public function conceptofactura()
     {
         return $this->hasMany(ConceptosFacturas::class, 'i_fk_id_factura', 'i_pk_id');
+    }
+
+    public function conceptofacturaPivot()
+    {
+        return $this->belongsToMany(ConceptosGasto::class, 'tbl_finan_conceptos_facturas', 'i_fk_id_factura', 'i_fk_id_concepto');
     }
 
 

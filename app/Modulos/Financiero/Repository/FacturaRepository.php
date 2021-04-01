@@ -78,6 +78,7 @@ class FacturaRepository implements FacturaInterface
 
 	private function procesar($factura, $request)
 	{
+        
             $factura->i_fk_id_matricula = $request['id_matricula'];
             $factura->tt_fecha =   $request['dt_fecha'];
             $factura->tt_fecha_registro= now();
@@ -86,6 +87,12 @@ class FacturaRepository implements FacturaInterface
             $factura->i_fk_id_tipo=  $request['i_tipo_pago'];
             $factura->i_estado=  $request['i_estado'];
             $factura->save();
+
+            foreach ($request['i_conceptos'] as $key => $concepto) {
+                # code...
+                $factura->conceptofacturaPivot()->attach($concepto);
+            }
+
 
         return $factura;
     }

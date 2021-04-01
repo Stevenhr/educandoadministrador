@@ -216,6 +216,8 @@ jQuery(document).ready(function () {
             $('#ttl_grado').text(grado);
             $('#ttl_codigo').text(codigo);
             $('#id_matricula').val(id_matricula);
+            $('#id_grado_fact').val(i_grado);
+            $('#i_vigencia_fact').val(vigencia);
             $('#ttl_nombre_estudiante').text(nombre_estudiante);
             $('#ttl_identificacion_estudiante').text(identificacionest);
             
@@ -597,6 +599,11 @@ jQuery(document).ready(function () {
 
                 e.preventDefault();
                 var formData = new FormData(this);
+                var id_matricula = formData.get('id_matricula'); 
+                var id_grado_fact = formData.get('id_grado_fact'); 
+                var i_vigencia_fact = formData.get('i_vigencia_fact'); 
+
+                console.log(id_grado_fact);
 
                 $.ajax({
                     url: vURL+'/crearFactura',
@@ -624,8 +631,10 @@ jQuery(document).ready(function () {
                                 var tr = $(tabla_arm);
                                 tabla_p.row.add(tr).draw(false);
                             });
+                            actualizarTablas(id_matricula,id_grado_fact,i_vigencia_fact);
 
-                        $('#modal-busqueda').modal('show');
+                            swal("Buen trabajo!", "Factura generada con exito!", "success")
+                            $('#modal-facturacion').modal('hide');
                     }
                     else{
                         swal("Error!", "Imagen no se cargo con éxito!", "error")
@@ -661,6 +670,79 @@ jQuery(document).ready(function () {
                     amount_parts[0] = amount_parts[0].replace(regexp, '$1' + ',' + '$2');
 
                 return amount_parts.join('.');
+            }
+
+
+            function actualizarTablas(id_matricula,i_grado,vigencia){
+
+
+                $.post(
+                    vURL+'/datosFinancieroMatricula',
+                    {id_matricula,i_grado,vigencia},
+                    function(data){
+                        
+                        if (data){
+                            tbl_conceptos_estudiante.clear().draw();
+                            $.each(data.dataConceptosContantes, function(i, dataConcepto) {
+                                    
+                                    tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
+                                                    '<td class="text-center">' + (i+1) + '</td>' +
+                                                    '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                    '<td class="text-center"></td>' +
+                                                    '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
+                                                    '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                '</tr>';
+
+                                    var tr = $(tabla_arm);
+                                    tbl_conceptos_estudiante.row.add(tr).draw(false);
+                            });
+
+
+                            tbl_conceptos_estudiante_otros.clear().draw();
+                            $.each(data.dataConceptosOtros, function(i, dataConcepto) {
+                                    
+                                    tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
+                                                    '<td class="text-center">' + (i+1) + '</td>' +
+                                                    '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                    '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
+                                                    '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                '</tr>';
+
+                                    var tr = $(tabla_arm);
+                                    tbl_conceptos_estudiante_otros.row.add(tr).draw(false);
+                            });
+                            
+
+                            tbl_facturas_estudiante.clear().draw();
+                            $.each(data.dataFacturas, function(i, dataFactura) {
+                                    
+                                    tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
+                                                    '<td class="text-center">' + (i+1) + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><b>' + dataFactura.i_pk_id + '</b></td>' +
+                                                    '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.tipo + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.i_pk_id + '</td>' +
+                                                '</tr>';
+
+                                    var tr = $(tabla_arm);
+                                    tbl_facturas_estudiante.row.add(tr).draw(false);
+                            });
+
+                        }
+                        else{
+                            swal("Error!", "Imagen no se cargo con éxito!", "error")
+                        }
+                    
+                    }
+                );
             }
 
 

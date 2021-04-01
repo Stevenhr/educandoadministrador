@@ -1,13 +1,15 @@
 <div class="col-xs-12">
-    <input type="text" class="form-control" name="id_matricula" id="id_matricula" >
-    <input type="text" class="form-control" name="i_valor" id="i_valor" >
+    <input type="hidden" class="form-control" name="id_matricula" id="id_matricula" >
+    <input type="hidden" class="form-control" name="id_grado_fact" id="id_grado_fact" >
+    <input type="hidden" class="form-control" name="i_vigencia_fact" id="i_vigencia_fact" >
+    <input type="hidden" class="form-control" name="i_valor" id="i_valor" >
 </div> 
 
 <div class="col-md-3">
     <div class="form-group form-md-line-input has-info">
         <div class="input-icon">
             <br>
-            {!!Form::date('dt_fecha', null, ['class'=>'form-control', 'title'=>'Fecha de factura'])!!}         
+            {!!Form::date('dt_fecha', null, ['class'=>'form-control', 'required'=>'required','title'=>'Fecha de factura'])!!}         
             <label for="dt_fecha">1. Fecha de factura</label>
             <span class="help-block"></span> 
         </div>
@@ -18,7 +20,7 @@
     <div class="form-group form-md-line-input @if ($errors->has('i_conceptos')) has-error @else has-info @endif">
         <div class="form-group form-md-line-input has-info">
             <div class="input-icon">
-                {!!Form::select('i_conceptos', 
+                {!!Form::select('i_conceptos[]', 
                 [], 
                 [ 'required'],
                 [
