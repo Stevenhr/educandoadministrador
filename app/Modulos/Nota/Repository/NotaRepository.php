@@ -169,7 +169,7 @@ class NotaRepository implements NotaInterface
 
                	}
 				   
-				$notaTemp->delete()
+				$notaTemp->delete();
 
 		    }
         
