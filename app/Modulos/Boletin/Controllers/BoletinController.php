@@ -17,13 +17,34 @@ use Validator;
 use App\Modulos\Boletin\Interfaces\BoletinInterface;
 use Illuminate\Support\Facades\Auth;
 use App\Modulos\Configuracion\Configuracion;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Estado\Estado;
+use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 
 class BoletinController extends Controller
 {
 
-    public function __construct(){}
+    protected $parametroRepository;
+    protected $gruposAcademicosRepository;
+
+    public function __construct(
+        ParametroDetalleRepository $configuracion,
+        GruposAcademicosInterface $gruposAcademicosRepository
+    ){
+        $this->parametrosRepository=$configuracion;
+        $this->gruposAcademicosRepository = $gruposAcademicosRepository;
+    }
     
-    public function index(){}
+    public function index(){
+
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+        ];
+
+        return view('material.sections.boletin.index_boletin', $data);
+
+    }
 
     public function create(){}
 
@@ -40,5 +61,53 @@ class BoletinController extends Controller
     public function eliminar($id){}
 
     public function actualizar(Request $request){}
+
+    public function api_grupos(Request $request)
+    {
+        return  $this->gruposAcademicosRepository->obtenerGrupo($request);
+    }
+
+    public function obtener_tabla_boletin(Request $request) {
+        
+        $estudiantes =collect([]);
+
+
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
+
+        foreach ($grupousuarios as $key => $value) {
+            $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
+            $estudiantes->push($estudiante);
+        
+        }
+        
+     return Datatables::of($estudiantes->sortBy('id'))
+        ->addColumn('estudiantes', function ($row) {
+    
+            return $row->FullApellidos;
+
+        })->addColumn('primer', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="primer" data-toggle="modal" data-target="#primer_periodo" ></a>';
+            return $acciones;
+        })->addColumn('segundo', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="segundo" data-toggle="modal" data-target="#segundo_periodo" ></a>';
+            return $acciones;
+        })->addColumn('tercero', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="tercero" data-toggle="modal" data-target="#tercero_periodo" ></a>';
+            return $acciones;
+        })->addColumn('cuarto', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="cuarto" data-toggle="modal" data-target="#cuarto_periodo" ></a>';
+            return $acciones;
+        })->addColumn('final', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="final" data-toggle="modal" data-target="#final_periodo" ></a>';
+            return $acciones;
+        })
+        ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
+    
+}
 
 }

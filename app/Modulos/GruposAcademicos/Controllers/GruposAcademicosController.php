@@ -182,11 +182,11 @@ class GruposAcademicosController extends Controller
     }
 
         public function listado_inicio(){
-              $data =[
+            $data =[
                  'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
                  'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
                  'grupos'=>null
-                 ];
+            ];
 
              return view('material.sections.grupos-academicos.listadoestudiantesgrupo.listadoestudiantesgrupo', $data);
         }
