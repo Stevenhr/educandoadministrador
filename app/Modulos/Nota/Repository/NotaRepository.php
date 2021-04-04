@@ -168,8 +168,8 @@ class NotaRepository implements NotaInterface
                      ];
 
                	}
-               	$notaTemp->tx_evidencia=null;
-               	$notaTemp->save(); 
+				   
+				$notaTemp->delete()
 
 		    }
         
