@@ -34,7 +34,12 @@ class User extends UserM
     {
         return $this->belongsToMany(config('modelos.gruposAcademicos'), 'tbl_grupo_usuario', 'i_fk_id_usuario','i_fk_id_grupo')->whereNull('tbl_grupo_usuario.deleted_at');
         
-    } 
+    }
+
+    public function tipoDocumento()
+    {
+        return $this->belongsTo(config('usuarios.modelo_darametrodetalles'), 'i_fk_tipo_documento','i_pk_id');
+    }
 
 
 }
