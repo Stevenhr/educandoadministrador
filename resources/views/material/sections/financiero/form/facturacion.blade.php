@@ -3,6 +3,7 @@
     <input type="hidden" class="form-control" name="id_grado_fact" id="id_grado_fact" >
     <input type="hidden" class="form-control" name="i_vigencia_fact" id="i_vigencia_fact" >
     <input type="hidden" class="form-control" name="i_valor" id="i_valor" >
+    <input type="text" class="form-control" name="i_valor_agregado" id="i_valor_agregado" >
 </div> 
 
 <div class="col-md-3">

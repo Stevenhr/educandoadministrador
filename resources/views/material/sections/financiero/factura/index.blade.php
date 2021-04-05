@@ -557,31 +557,46 @@ jQuery(document).ready(function () {
     
 
             let valorGlobal= 0;
+            let valor_agregado = [];
 
             $("#i_conceptos").on("changed.bs.select", function(e, clickedIndex, isSelected, oldValue) {
                     
-                    let fecha, valor, valorDescu, dias;
-                    if(e.target.options[clickedIndex].selected){
+                        let id, fecha, valor, valorDescu, dias;
+                        id = e.target.options[clickedIndex].getAttribute("value");
                         fecha = e.target.options[clickedIndex].getAttribute("fechaCobro");
                         valor = e.target.options[clickedIndex].getAttribute("valor");
                         valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
-                        dias = e.target.options[clickedIndex].getAttribute("diasdes");
-                        console.log(fecha);
-
+                        dias = parseInt(e.target.options[clickedIndex].getAttribute("diasdes"));
+                        
                         var datearray = fecha.split("-");
-                        var fecha1 = new Date(datearray[0], datearray[1], datearray[2]);
-
-                        console.log(fecha1.getDate());
+                        var fecha1 = new Date(parseInt(datearray[0]), parseInt(datearray[1]-1), parseInt(datearray[2]));
                         fecha1.setDate(fecha1.getDate() + dias);
-                        fecha1 = convert(fecha1);
-                        console.log(dias+' '+fecha1);
+                        var hoy = new Date();
 
-                        valorGlobal+=parseFloat(valor);
+
+                    if(e.target.options[clickedIndex].selected){
+
+                        if(hoy>fecha1){
+                            valorGlobal+=parseFloat(valor);
+                            valor_agregado.push({id:id, valor: valorDescu});
+                        }else{
+                            valorGlobal+=parseFloat(valorDescu);
+                            valor_agregado.push({id:id, valor: valorDescu});
+                        }
                         $('#i_valor').val(valorGlobal);
                         $('#valorGlobal').text(number_format(valorGlobal));
+                        console.log(valor_agregado);
+                        $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); //store array
+
 			        }else{
-                        valor = e.target.options[clickedIndex].getAttribute("valor");
-                        valorGlobal-=parseFloat(valor);
+                        
+
+                        if(hoy>fecha1){
+                            valorGlobal-=parseFloat(valor);
+                        }else{
+                            valorGlobal-=parseFloat(valorDescu);
+                        }
+
                         $('#i_valor').val(valorGlobal);
                         $('#valorGlobal').text(number_format(valorGlobal));
                     }
@@ -590,7 +605,7 @@ jQuery(document).ready(function () {
             });
 
             function convert(current_datetime){                
-                let formatted_date = current_datetime.getFullYear() + "-" + (current_datetime.getMonth() + 1) + "-" + current_datetime.getDate();
+                let formatted_date = current_datetime.getFullYear() + "-" + current_datetime.getMonth() + "-" + current_datetime.getDate();
                 return formatted_date;
             }
 
