@@ -90,7 +90,14 @@ class FacturaRepository implements FacturaInterface
 
             foreach ($request['i_conceptos'] as $key => $concepto) {
                 # code...
-                $factura->conceptofacturaPivot()->attach($concepto);
+                $json =json_decode($request['i_valor_agregado']);
+                $valor= 0;
+                foreach ($json as $item) {
+                    if ($item->id == $concepto) {
+                        $valor = $item->valor;
+                    }
+                }
+                $factura->conceptofacturaPivot()->attach($concepto,  ['i_valor_aplicado' => intval($valor)]);
             }
 
 

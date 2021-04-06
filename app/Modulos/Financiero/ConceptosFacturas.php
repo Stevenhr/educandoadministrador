@@ -11,7 +11,7 @@ class ConceptosFacturas extends Model
     protected $table = 'tbl_finan_conceptos_facturas';
     protected $primaryKey= 'i_pk_id';
     protected $fillable = [
-        'i_fk_id_factura', 'i_fk_id_concepto'
+        'i_fk_id_factura', 'i_fk_id_concepto', 'i_valor_aplicado'
     ];
     public $timestamps = true;
 

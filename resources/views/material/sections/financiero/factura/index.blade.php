@@ -235,7 +235,7 @@ jQuery(document).ready(function () {
                                                 '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                 '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                '<td class="text-center"></td>' +
+                                                '<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
                                                 '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
                                                 '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
                                                 '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
@@ -585,7 +585,7 @@ jQuery(document).ready(function () {
                         }
                         $('#i_valor').val(valorGlobal);
                         $('#valorGlobal').text(number_format(valorGlobal));
-                        console.log(valor_agregado);
+                        
                         $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); //store array
 
 			        }else{
@@ -596,6 +596,18 @@ jQuery(document).ready(function () {
                         }else{
                             valorGlobal-=parseFloat(valorDescu);
                         }
+
+                        let valor_agregado_copia = valor_agregado;
+                        valor_agregado=[];
+                        valor_agregado_copia.forEach(element => {
+                            
+                            if(element.id != id)
+                            valor_agregado.push(element);
+
+                        });
+
+                        $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); 
+
 
                         $('#i_valor').val(valorGlobal);
                         $('#valorGlobal').text(number_format(valorGlobal));
@@ -652,10 +664,10 @@ jQuery(document).ready(function () {
                             $('#modal-facturacion').modal('hide');
                     }
                     else{
-                        swal("Error!", "Imagen no se cargo con éxito!", "error")
+                        swal("Error!", "Error en la carga, intente de nuevo, o comuníquese con soporte!", "error")
                     }
                 }).fail(function () {
-                    swal("Error!", "Error en la carga, intente con otra imagen", "error")
+                    swal("Error!", "Error en la carga, intente de nuevo, o comuníquese con soporte", "error")
                 });
 
                 
@@ -705,7 +717,7 @@ jQuery(document).ready(function () {
                                                     '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
                                                     '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                     '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                    '<td class="text-center"></td>' +
+                                                    '<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
                                                     '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
                                                     '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
                                                     '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +

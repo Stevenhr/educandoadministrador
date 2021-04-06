@@ -188,6 +188,7 @@ class FacturaController extends Controller {
         $dataFacturas =[];
         $listaidConceptosPagos =[];
         $listaidFacturasPagos =[];
+        $listaValoPagoConcepto =[];
 
         foreach ($facturas as $key => $factura) {
             $dataConceptosPagos =[];
@@ -196,6 +197,8 @@ class FacturaController extends Controller {
                 
                 array_push($listaidConceptosPagos,$value->conceptoGasto->i_pk_id);
                 array_push($listaidFacturasPagos,$factura->i_pk_id);
+                array_push($listaValoPagoConcepto,$value->i_valor_aplicado);
+
                 $dataConceptosPagos [] = [
                     "i_pk_id" => $value->conceptoGasto->i_pk_id,
                     "vc_concepto" => $value->conceptoGasto->vc_concepto,
@@ -239,6 +242,7 @@ class FacturaController extends Controller {
                 "grado" => $concepto->grado->vc_parametro_detalle,
                 "estado_pago" => (in_array($concepto->i_pk_id, $listaidConceptosPagos))?'<span class="label label-success"> Pagado </span>':'<span class="label label-danger"> Pendiente </span>',
                 "id_factura" => (is_numeric($posicion))? $listaidFacturasPagos[$posicion] : '' ,
+                "valor_aplicado" => (is_numeric($posicion))? $listaValoPagoConcepto[$posicion] : '' ,
                 
             ];
         }
