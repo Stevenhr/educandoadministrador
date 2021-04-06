@@ -404,8 +404,12 @@ class SedimoController extends Controller
         			$calificacionTemp=explode("_",$calificacion);
         			$calificacionTemp_2=explode("/",$calificacionTemp[1]);
         			if($calificacionTemp_2[0] === $id){
+
         				$calificacionParcial=$calificacionParcial+doubleval($calificacionTemp[0]);
+        				if(doubleval($calificacionTemp[0])>0){
         				$contador=$contador+1;
+        				}
+        				
         				if($puntaje === ''){
         					$puntaje = $calificacionTemp_2[1].',';
         				}else{
