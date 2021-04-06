@@ -426,7 +426,7 @@ class SedimoController extends Controller
         				$observacionEnviar=$observacionTemp[0];
         			}
         		}
-        		 $calificacionEnd=$calificacionParcial/$contador;
+        		 $calificacionEnd= $contador > 0 ? $calificacionParcial/$contador : $calificacionParcial;
         		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])->where('i_fk_id_estudiante' , $id)->where('i_fk_id_grupo',$request['idGrupo'])->where('deleted_at', null)->first();
 
         		if($sedimos === null){
