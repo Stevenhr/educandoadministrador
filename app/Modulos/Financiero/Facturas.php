@@ -38,5 +38,10 @@ class Facturas extends Model
         return $this->belongsToMany(ConceptosGasto::class, 'tbl_finan_conceptos_facturas', 'i_fk_id_factura', 'i_fk_id_concepto');
     }
 
+    public function usuarioAccion()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_usuario', 'id');
+    }
+
 
 }

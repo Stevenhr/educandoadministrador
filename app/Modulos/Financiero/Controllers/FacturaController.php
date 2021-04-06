@@ -12,6 +12,10 @@ use educando\usuario\Repository\UsuarioInterface;
 use App\Modulos\Matricula\Repository\MatriculaDatosInterface;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use App\Modulos\Financiero\ConceptosGastoInterface;
+use App\Modulos\Financiero\Facturas;
+use Illuminate\Support\Carbon;
+use Yajra\DataTables\DataTables;
+use App\Modulos\Usuario\User;
 
 
 class FacturaController extends Controller {
@@ -349,4 +353,86 @@ class FacturaController extends Controller {
     {
             return $this->facturaRepository->crear($request->all());
     }
+
+    public function reporteFactura(Request $request)
+    {
+        return view('material.sections.financiero.factura.facturas_registradas');
+    }
+
+    public function tableFactura(Request $request)
+    {
+
+        $date = Carbon::parse($request['inicio'])->format('Y-m-d');
+		$dateFin = Carbon::parse($request['fin'])->format('Y-m-d');
+
+        $facturas = Facturas::with('matricula.usuario.tipoDocumento','matricula.estudiante.tipoDocumento','matricula.grados','tipo','conceptofactura','conceptofacturaPivot.tipo','usuarioAccion')
+                            ->whereBetween('tt_fecha_registro', array($date, $dateFin))
+                            ->get();
+   
+         return Datatables::of($facturas->sortBy('i_pk_id'))
+            
+            ->addColumn('i_pk_id', function ($row) {
+
+         	    return $row->i_pk_id;
+
+            })->addColumn('acudiente', function ($row) {
+
+         	    return $row->matricula->usuario->full_name;
+
+            })->addColumn('tdocumentoa', function ($row) {
+        
+                return $row->matricula->usuario->tipoDocumento->vc_parametro_detalle;
+          
+            })->addColumn('ndocumentoa', function ($row) {
+                
+          		return $row->matricula->usuario->i_cedula;
+        
+            })
+            ->addColumn('estudiante', function ($row) {
+                
+                return $row->matricula->estudiante->full_name;
+                
+            })->addColumn('tdocumentoe', function ($row) {
+                
+                return $row->matricula->estudiante->tipoDocumento->vc_parametro_detalle;
+                  
+            })->addColumn('ndocumentoe', function ($row) {
+                
+                return $row->matricula->estudiante->i_cedula;
+
+            })->addColumn('matricula', function ($row) {
+                
+                return $row->matricula->vc_codigo_matricula;
+
+            })->addColumn('grado', function ($row) {
+                
+                return $row->matricula->grados->vc_parametro_detalle;
+
+            })->addColumn('tipo', function ($row) {
+                
+                return $row->tipo->vc_parametro_detalle;
+
+            })->addColumn('concepto', function ($row) {
+                
+                return $row->conceptofacturaPivot[0]->vc_concepto;
+
+            })->addColumn('valor', function ($row) {
+                
+                return '$'.number_format($row->i_valor, 2, ",",".");
+
+            })->addColumn('datefactura', function ($row) {
+                
+                return $row->tt_fecha;
+
+            })->addColumn('dateregistro', function ($row) {
+
+                return $row->tt_fecha_registro;
+
+            })->addColumn('useraction', function ($row) {
+
+                return $row->usuarioAccion->full_name;
+
+            })->rawColumns([])->make(true);
+    }
+
 }
