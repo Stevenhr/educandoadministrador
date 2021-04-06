@@ -74,6 +74,24 @@
     
                      </div>
 
+                <div class="col-md-6">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Tipo (*)</label>
+                           
+
+                            {!!Form::select('tipo',$tipos,null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'tipo', 
+                                'title'=>'Seleccione un tipo',                               
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                             
+                                ])!!}
+                        </div>
+    
+                     </div>
+
                      
                 
                

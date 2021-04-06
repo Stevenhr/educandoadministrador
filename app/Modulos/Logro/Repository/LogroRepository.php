@@ -27,6 +27,7 @@ class LogroRepository implements LogroInterface{
 		$logro->i_fk_id_vigencia =$request['vigencia'];
 		$logro->i_fk_id_user_accion =auth()->user()->id;
 		$logro->tx_logro =$request['logro'];
+        $logro->i_tipo = $request['tipo'];
 
 		 if ($logro->save()) {
               $mensajes = [
@@ -157,6 +158,25 @@ class LogroRepository implements LogroInterface{
                  return isset($row->vigencia) ? $row->vigencia->vc_parametro_detalle :'Sin vigencia ';
 
                   
+            })->addColumn('tipo', function ($row) {
+
+
+               
+                if($row->i_tipo === null){
+                 $tipo ='Sin tipo asignado';   
+                }
+
+                if($row->i_tipo === 0){
+                    $tipo = 'Inclusión';
+                }
+
+                if($row->i_tipo === 1){
+                    $tipo = 'No inclusión';
+                }
+                
+                return  $tipo ;
+
+                  
             })->addColumn('acciones', function ($row) {
       
                 $estado=' <a role="button" href="" data-accion="' . $row->i_pk_id . '" class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_logro" ></a>
@@ -179,6 +199,8 @@ class LogroRepository implements LogroInterface{
 		$logro->i_fk_id_vigencia =$request['vigencia'];
 		$logro->i_fk_id_user_accion =auth()->user()->id;
 		$logro->tx_logro =$request['logro'];
+        $logro->i_tipo = $request['tipo'];
+
 
 		 if ($logro->save()) {
               $mensajes = [

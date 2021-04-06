@@ -18,7 +18,8 @@ class Logro extends Model
         'i_fk_id_modulo',
         'i_fk_id_vigencia',
         'i_fk_id_user_accion',
-        'tx_logro'
+        'tx_logro',
+        'i_tipo'
 
     ];
     public $timestamps = true;

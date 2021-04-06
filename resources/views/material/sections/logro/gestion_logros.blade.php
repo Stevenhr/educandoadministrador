@@ -87,6 +87,7 @@
                                                             <th>Modulo</th>
                                                             <th>Logro</th>
                                                             <th>Vigencia</th>
+                                                            <th>Tipo</th>
                                                             <th>Acciones</th>
                                                             </tr>
                                                         </thead>
@@ -99,6 +100,7 @@
                                                             <th>Modulo</th>
                                                             <th>Logro</th>
                                                             <th>Vigencia</th>
+                                                            <th>Tipo</th>
                                                             <th>Acciones</th>
                                                             </tr>
                                                         </tfoot>
@@ -223,6 +225,8 @@
             $("#vigencia").selectpicker("refresh");
             $("#modulo").val('default');
             $("#modulo").selectpicker("refresh");
+            $("#tipo").val('default');
+            $("#tipo").selectpicker("refresh");
             $('#id').val("0").trigger('change');
             
             $('#cancelarEdit').hide(250);
@@ -293,6 +297,7 @@
                         {data: 'modulo', name: 'modulo'},
                         {data: 'logro', name: 'logro'},
                         {data: 'vigencia', name: 'vigencia'},
+                        {data: 'tipo', name: 'tipo'},
                         {data: 'acciones', name: 'acciones', orderable: false, searchable: false},                 
                     ],
                 });
@@ -423,6 +428,7 @@
                    
                     $('#modulo').val(data.i_fk_id_modulo).trigger('change');
                     $('#logro').val(data.tx_logro).trigger('change');
+                    $('#tipo').val(data.i_tipo).trigger('change');
 
                     obtenerAsignaturas(data.i_fk_id_grado , data.i_fk_id_vigencia , data.i_fk_id_asignatura);
                     swal("Datos cargados", "Los datos fueron cargados para su edicion ", "info");
