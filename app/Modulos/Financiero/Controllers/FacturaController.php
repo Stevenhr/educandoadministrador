@@ -225,7 +225,8 @@ class FacturaController extends Controller {
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
                 "conceptospagos"=> $dataConceptosPagos,
-                "estado"=> Estado::toStringEstadoFactura($factura->i_estado)
+                "estado"=> Estado::toStringEstadoFactura($factura->i_estado),
+                "btonDescarga"=> '<button type="button" data-dismiss="modal" class="btn btn-xs btn-outline bg-green-steel bg-font-green-steel descargar_facturacion">Factura</button>',
             ];
         }
 

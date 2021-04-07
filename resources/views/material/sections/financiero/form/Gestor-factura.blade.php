@@ -69,6 +69,7 @@
             <th class="text-center">Dias Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
             <th class="text-center">Estado</th>
+            
         </tr>
         </tfoot>
     </table>
@@ -85,6 +86,7 @@
             <th class="text-center">Dias Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
             <th class="text-center">Estado</th>
+           
         
         </tr>
         </thead>
@@ -101,6 +103,7 @@
             <th class="text-center">Dias Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
             <th class="text-center">Estado</th>
+            
         </tr>
         </tfoot>
     </table>
@@ -116,6 +119,8 @@
             <th class="text-center">valor</th>
             <th class="text-center">Tipo Pago</th>
             <th class="text-center">Estado</th>
+            <th class="text-center">Descarga</th>
+            
         
         </tr>
         </thead>
@@ -130,6 +135,7 @@
             <th class="text-center">valor</th>
             <th class="text-center">Tipo Pago</th>
             <th class="text-center">Estado</th>
+            <th class="text-center">Descarga</th>
         </tr>
         </tfoot>
     </table>

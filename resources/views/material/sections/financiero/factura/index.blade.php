@@ -366,7 +366,7 @@ jQuery(document).ready(function () {
 
 
         let tbl_facturas_estudiante =   $('#tbl_facturas_estudiante').DataTable({
-            responsive: true,
+            responsive: false,
             "destroy": true,
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
@@ -674,6 +674,7 @@ jQuery(document).ready(function () {
                                                     '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
                                                     '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
                                                     '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                    
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);
@@ -691,6 +692,7 @@ jQuery(document).ready(function () {
                                                     '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
                                                     '<td class="text-center">' + dataFactura.tipo + '</td>' +
                                                     '<td class="text-center">' + dataFactura.estado + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.btonDescarga + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);
