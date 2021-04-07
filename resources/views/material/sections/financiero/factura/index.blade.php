@@ -512,7 +512,7 @@ jQuery(document).ready(function () {
 
                         if(hoy>fecha1){
                             valorGlobal+=parseFloat(valor);
-                            valor_agregado.push({id:id, valor: valorDescu});
+                            valor_agregado.push({id:id, valor: valor});
                         }else{
                             valorGlobal+=parseFloat(valorDescu);
                             valor_agregado.push({id:id, valor: valorDescu});
