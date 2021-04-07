@@ -178,10 +178,13 @@ class LogroRepository implements LogroInterface{
 
                   
             })->addColumn('acciones', function ($row) {
+              
+                 $data =[$row->i_pk_id ,$row->grado->i_pk_id ];
+                $data_String= implode(',', $data);
       
                 $estado=' <a role="button" href="" data-accion="' . $row->i_pk_id . '" class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_logro" ></a>
 
-                <a role="button" href="" data-accion="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_logro" ></a>';
+                <a role="button" href="" data-accion="' . $data_String . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_logro" ></a>';
 
                 return $estado;
             })->rawColumns(['acciones'])->make(true);
@@ -206,7 +209,8 @@ class LogroRepository implements LogroInterface{
               $mensajes = [
                      'message'=>'Exito en la operacion',
                         'title'=>'Datos actualizados correctamente',
-                        'type'=>'success'
+                        'type'=>'success',
+                        'grado'=>$logro->i_fk_id_grado
                              ];
 
                     return $mensajes;
@@ -215,7 +219,8 @@ class LogroRepository implements LogroInterface{
                     $mensajes = [
                     'message'=>'Ocurrio un problema al actualizar los datos ',
                     'title'=>'Lo sentimos',
-                    'type'=>'error'
+                    'type'=>'error',
+                    'grado'=>$logro->i_fk_id_grado
                      ];
                    return $mensajes;
            

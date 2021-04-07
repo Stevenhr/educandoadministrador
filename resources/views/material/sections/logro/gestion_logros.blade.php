@@ -217,8 +217,8 @@
            function limpiar(){
 
              //actualizarTabla();
-             actualizarTabla(0);
-             document.getElementById('guardar').reset();
+            //actualizarTabla(0);
+            document.getElementById('guardar').reset();
             $("#grado").val('default');
             $("#grado").selectpicker("refresh");
             $("#vigencia").val('default');
@@ -247,6 +247,7 @@
         }).done(function (data) {
             mostrarMensaje(data);
             limpiar();
+            actualizarTabla(data.grado);
             
         });
     }
@@ -384,8 +385,10 @@
 
      $('#tbl_logros').delegate('a[data-target="#eliminar_logro"]', 'click', function (e) {
                 e.preventDefault();
-                var idLogro = $(this).data('accion');
-
+               // var idLogro = $(this).data('accion');
+                var datosRecibidos = $(this).data('accion').split(',');
+                var idLogro=datosRecibidos[0];
+                var idGrado =datosRecibidos[1];
 
                 swal({
                     title: "¿Seguro de eliminar el logro ?",
@@ -402,7 +405,7 @@
                         ).done(function (data) {
                             mostrarMensaje(data);
                             limpiar();
-                            
+                            actualizarTabla(idGrado);
                             
                         });
 
