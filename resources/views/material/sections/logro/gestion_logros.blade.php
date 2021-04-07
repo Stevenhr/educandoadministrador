@@ -194,7 +194,8 @@
                         contentType: false
                     }).done(function (data) {
                        mostrarMensaje(data);
-                        limpiar()
+                        limpiar();
+                         actualizarTabla(0);
                    
                     }); 
                     }else{
