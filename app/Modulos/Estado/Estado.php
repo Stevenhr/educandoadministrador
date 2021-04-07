@@ -105,6 +105,25 @@ class Estado
     }
 
 
+    static function toStringEstadoFactura($codigo)
+    {
+        $estado = '';
+        switch ($codigo) {
+            case 0:
+                $estado = '<span class="label label-sm label-danger "> <i class="fa fa-minus"></i> Pendiente </span>';
+            break;
+            case 1:
+                $estado = '<span class="label label-sm label-success "> <i class="fa fa-check"></i> Aprobado </span>';
+            break;
+            default:
+                $estado = 'otra';
+            break;
+        }
+
+        return $estado;
+    }
+
+
     static function getMeses(){
         $meses = [
             '1'=>'01. ENERO',

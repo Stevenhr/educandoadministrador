@@ -192,6 +192,7 @@ class FacturaController extends Controller {
         $dataFacturas =[];
         $listaidConceptosPagos =[];
         $listaidFacturasPagos =[];
+        $listaidFacturasEstado =[];
         $listaValoPagoConcepto =[];
 
         foreach ($facturas as $key => $factura) {
@@ -201,6 +202,7 @@ class FacturaController extends Controller {
                 
                 array_push($listaidConceptosPagos,$value->conceptoGasto->i_pk_id);
                 array_push($listaidFacturasPagos,$factura->i_pk_id);
+                array_push($listaidFacturasEstado,$factura->i_estado);
                 array_push($listaValoPagoConcepto,$value->i_valor_aplicado);
 
                 $dataConceptosPagos [] = [
@@ -222,7 +224,8 @@ class FacturaController extends Controller {
                 "tt_fecha_registro" => $factura->tt_fecha_registro,
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
-                "conceptospagos"=> $dataConceptosPagos
+                "conceptospagos"=> $dataConceptosPagos,
+                "estado"=> Estado::toStringEstadoFactura($factura->i_estado)
             ];
         }
 
@@ -232,8 +235,20 @@ class FacturaController extends Controller {
 
         $dataConceptosContantes =[];
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_TARIFA) as $key => $concepto) {
+
+            
             # code...
             $posicion = array_search($concepto->i_pk_id, $listaidConceptosPagos);
+            $estado = "";
+            if(in_array($concepto->i_pk_id, $listaidConceptosPagos)){
+                if($listaidFacturasEstado[$posicion]==1)
+                    $estado = '<span class="label label-success"> Pagado </span>';
+                if($listaidFacturasEstado[$posicion]==0)
+                    $estado = '<span class="label label-danger"> Pendiente </span>';
+
+            }else{
+                $estado = '<span class="label label-default"> No Registra </span>';
+            }
             $dataConceptosContantes [] = [
                 "i_pk_id" => $concepto->i_pk_id,
                 "vc_concepto" => $concepto->vc_concepto,
@@ -244,7 +259,7 @@ class FacturaController extends Controller {
                 "i_dias_descuento" => $concepto->i_dias_descuento,
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,
-                "estado_pago" => (in_array($concepto->i_pk_id, $listaidConceptosPagos))?'<span class="label label-success"> Pagado </span>':'<span class="label label-danger"> Pendiente </span>',
+                "estado_pago" => $estado,
                 "id_factura" => (is_numeric($posicion))? $listaidFacturasPagos[$posicion] : '' ,
                 "valor_aplicado" => (is_numeric($posicion))? $listaValoPagoConcepto[$posicion] : '' ,
                 

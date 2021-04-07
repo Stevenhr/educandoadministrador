@@ -221,73 +221,7 @@ jQuery(document).ready(function () {
             $('#ttl_nombre_estudiante').text(nombre_estudiante);
             $('#ttl_identificacion_estudiante').text(identificacionest);
             
-            $.post(
-                vURL+'/datosFinancieroMatricula',
-                {id_matricula,i_grado,vigencia},
-                function(data){
-                    
-                    if (data){
-                        tbl_conceptos_estudiante.clear().draw();
-                        $.each(data.dataConceptosContantes, function(i, dataConcepto) {
-                                
-                                tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
-                                                '<td class="text-center">' + (i+1) + '</td>' +
-                                                '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
-                                                '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
-                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                '<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
-                                                '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
-                                                '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
-                                                '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
-                                            '</tr>';
-
-                                var tr = $(tabla_arm);
-                                tbl_conceptos_estudiante.row.add(tr).draw(false);
-                        });
-
-
-                        tbl_conceptos_estudiante_otros.clear().draw();
-                        $.each(data.dataConceptosOtros, function(i, dataConcepto) {
-                                
-                                tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
-                                                '<td class="text-center">' + (i+1) + '</td>' +
-                                                '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
-                                                '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
-                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
-                                                '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
-                                                '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
-                                            '</tr>';
-
-                                var tr = $(tabla_arm);
-                                tbl_conceptos_estudiante_otros.row.add(tr).draw(false);
-                        });
-                        
-
-                        tbl_facturas_estudiante.clear().draw();
-                        $.each(data.dataFacturas, function(i, dataFactura) {
-                                
-                                tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
-                                                '<td class="text-center">' + (i+1) + '</td>' +
-                                                '<td class="text-center font-purple-studio"><b>' + dataFactura.i_pk_id + '</b></td>' +
-                                                '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
-                                                '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
-                                                '<td class="text-center">' + dataFactura.tipo + '</td>' +
-                                                '<td class="text-center">' + dataFactura.i_pk_id + '</td>' +
-                                            '</tr>';
-
-                                var tr = $(tabla_arm);
-                                tbl_facturas_estudiante.row.add(tr).draw(false);
-                        });
-
-                    }
-                    else{
-                        swal("Error!", "Imagen no se cargo con éxito!", "error")
-                    }
-                
-                }
-            );
+            actualizarTablas(id_matricula,i_grado,vigencia);
             
             $('#modal-busqueda').modal('hide');
             $('#div-gestor-factura').show();
@@ -756,7 +690,7 @@ jQuery(document).ready(function () {
                                                     '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
                                                     '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
                                                     '<td class="text-center">' + dataFactura.tipo + '</td>' +
-                                                    '<td class="text-center">' + dataFactura.i_pk_id + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.estado + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);
