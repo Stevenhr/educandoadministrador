@@ -433,8 +433,12 @@ class FacturaController extends Controller {
                 return $row->tipo->vc_parametro_detalle;
 
             })->addColumn('concepto', function ($row) {
+                $concepto='';
+                foreach($row->conceptofacturaPivot as $value){
+                    $concepto = $concepto.'<li>'.$value->vc_concepto.'</li>';
+                }
                 
-                return $row->conceptofacturaPivot[0]->vc_concepto;
+                return $concepto;
 
             })->addColumn('valor', function ($row) {
                 
@@ -452,7 +456,7 @@ class FacturaController extends Controller {
 
                 return $row->usuarioAccion->full_name;
 
-            })->rawColumns([])->make(true);
+            })->rawColumns(['concepto'])->make(true);
     }
 
     public function pdfFactura(Request $request, $id)
