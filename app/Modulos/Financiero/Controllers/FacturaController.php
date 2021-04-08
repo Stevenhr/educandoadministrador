@@ -393,7 +393,7 @@ class FacturaController extends Controller {
             
             ->addColumn('i_pk_id', function ($row) {
 
-         	    return $row->i_pk_id;
+         	    return '<h3>'.'<b>'.$row->i_pk_id.'</b>'.'</h3>';
 
             })->addColumn('acudiente', function ($row) {
 
@@ -442,7 +442,7 @@ class FacturaController extends Controller {
 
             })->addColumn('valor', function ($row) {
                 
-                return '$'.number_format($row->i_valor, 2, ",",".");
+                return '<strong>'.'$'.number_format($row->i_valor, 2, ",",".").'</strong>';
 
             })->addColumn('datefactura', function ($row) {
                 
@@ -456,7 +456,7 @@ class FacturaController extends Controller {
 
                 return $row->usuarioAccion->full_name;
 
-            })->rawColumns(['concepto'])->make(true);
+            })->rawColumns(['concepto','i_pk_id','valor'])->make(true);
     }
 
     public function pdfFactura(Request $request, $id)
