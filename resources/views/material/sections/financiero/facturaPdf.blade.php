@@ -226,42 +226,46 @@ use App\Modulos\Configuracion\Configuracion;
 
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">CONVENIO-CUENTA</td>
-        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">622004984</
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">622004984</td>
     </tr>
 
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">IDENTIFICACIÓN</td>
-        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">Numero identificacion Llenar Ojo</
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">{{  $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
     </tr>
 
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">ACUDIENTE DEL ESTUDIANTE</td>
-        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">Nombre acudiente Llenar Ojo</
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
     </tr>
-
+   
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">GRADO</td>
-        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">GRADO Llenar Ojo</
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">{{ $factura->matricula->grados->vc_parametro_detalle }}</td>
     </tr>
 
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">FECHA DE ELABORACIÓN</td>
-        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">{{ date("Y-m-d H:i:s") }}</
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">{{ $factura->tt_fecha_registro }}</td>
     </tr>
 
     <tr>
         <td  Colspan="4" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">CONTABILIDAD</td>
     </tr>
-
+    
+    
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">CONCEPTO</td>
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">VALOR</td>
     </tr>
-
-    <tr>
-        <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;"></td>
-        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;"></td>
-    </tr>
+    @if($factura)
+      @foreach($factura->conceptofacturaPivot as $concepto)
+        <tr>
+            <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">{{ $concepto->vc_concepto }}</td>
+            <td  Colspan="3" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;">{{ $concepto->pivot->i_valor_aplicado }}</td>
+        </tr>
+      @endforeach
+    @endif
 
     <tr>
         <td  Colspan="1" style="width: 20%; height: 20pt; text-align: center; font-weight: bold;"></td>

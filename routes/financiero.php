@@ -71,6 +71,12 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'reporteFactura'
         ]);
 
+
+        Route::get('pdf-factura/{id}', [
+            'uses' => 'FacturaController@pdfFactura',
+            'as' => 'pdfFactura'
+        ]);
+
         Route::post('/obtenerTablaGenFacturas', [
             'uses' => 'FacturaController@tableFactura',
             'as' => 'obtener_tabla_gen_facturas'

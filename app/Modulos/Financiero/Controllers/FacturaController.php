@@ -16,7 +16,7 @@ use App\Modulos\Financiero\Facturas;
 use Illuminate\Support\Carbon;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Usuario\User;
-
+use PDF;
 
 class FacturaController extends Controller {
 
@@ -217,6 +217,7 @@ class FacturaController extends Controller {
             }
             
             # code...
+            $ruta = route('pdfFactura', ['id' =>  $factura->i_pk_id]);
             $dataFacturas [] = [
                 "i_pk_id" => $factura->i_pk_id,
                 "i_fk_id_matricula" => $factura->i_fk_id_matricula,
@@ -226,7 +227,9 @@ class FacturaController extends Controller {
                 "tipo" => $factura->tipo->vc_parametro_detalle,
                 "conceptospagos"=> $dataConceptosPagos,
                 "estado"=> Estado::toStringEstadoFactura($factura->i_estado),
-                "btonDescarga"=> '<button type="button" data-dismiss="modal" class="btn btn-xs btn-outline bg-green-steel bg-font-green-steel descargar_facturacion">Factura</button>',
+                "btonDescarga"=> '<a href="'.$ruta.'" class="btn btn-sm btn-primary">
+                                        Descargar productos en PDF
+                                    </a>',
             ];
         }
 
@@ -372,6 +375,7 @@ class FacturaController extends Controller {
 
     public function reporteFactura(Request $request)
     {
+       
         return view('material.sections.financiero.factura.facturas_registradas');
     }
 
@@ -449,6 +453,16 @@ class FacturaController extends Controller {
                 return $row->usuarioAccion->full_name;
 
             })->rawColumns([])->make(true);
+    }
+
+    public function pdfFactura(Request $request, $id)
+    {
+        $data = [
+            'factura'=>  $this->facturaRepository->obtener($id,['conceptofacturaPivot','matricula.grados','matricula.matriculaDatosAdicionales'])
+        ];
+        $view =  view('material.sections.financiero.facturaPdf',$data);
+        $pdf = PDF::loadHTML($view);
+        return $pdf->download("Factura_".$id.".pdf"); 
     }
 
 }
