@@ -31,6 +31,31 @@ Route::group(['prefix' => 'permiso-inasistencia', 'middleware' => 'auth'], funct
         'uses' => $controller.'PermisoController@descargar_archivo',
         'as' => 'descargar_evidencia'
     ]);
+    
+    Route::get('/visualizacion-permisos-aprobacion', [
+        'uses' => $controller.'PermisoController@inicio_visualizacion_aprobacion',
+        'as' => 'visualizacion_permisos_aprobacion'
+    ]);
+    
+    Route::get('/aprobarInasistencia/{id}', [
+        'uses' => $controller.'PermisoController@aprobarInasistencia',
+        'as' => 'aprobar_inasistencia'
+    ]);
+
+    Route::get('/permisos-aprobacion', [
+        'uses' => $controller.'PermisoController@obtener_tabla_permisos_aprobados',
+        'as' => 'permisos_aprobacion'
+    ]);
+
+    Route::post('/save-observacion', [
+        'uses' => $controller.'PermisoController@save_observacion',
+        'as' => 'save_observacion'
+    ]);
+
+    Route::get('/rechazarInasistencia/{id}', [
+        'uses' => $controller.'PermisoController@rechazarInasistencia',
+        'as' => 'aprobar_inasistencia'
+    ]);
 
 
 }); 

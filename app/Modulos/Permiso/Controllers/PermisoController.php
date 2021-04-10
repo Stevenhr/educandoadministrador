@@ -173,13 +173,81 @@ class PermisoController extends Controller
         return view("material.sections.permisos-inasistencias.solicitud-permisos-docente");
     }
 
+	public function obtener_tabla_permisos_aprobados(Request $request) {
 
+		$solicitudesPermiso = Permiso::where('deleted_at', null)
+								->where('i_aprobado', null)
+								->orderBy('dt_fecha_permiso', 'DESC')
+								->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')
+								->get();
+
+	   //dd($solicitudesPermiso);
+  
+		return Datatables::of($solicitudesPermiso->sortBy('i_pk_id'))
+		   
+		  ->addColumn('estudiante', function ($row) {
+			 return isset($row->estudiante) ? $row->estudiante->vc_primer_apellido.' '.$row->estudiante->name :'sin nombre';
+
+		   })->addColumn('grupo', function ($row) {
+
+			   $grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $row->i_fk_id_estudiante )->where('deleted_at' , null)->first();
+			   $grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
+
+			 return isset($grupo) ? $grupo->vc_grupo : 'Sin grupo';
+	   
+			   
+		   })->addColumn('asignatura', function ($row) {
+
+	   
+			   return isset($row->asignatura) ? $row->asignatura->vc_nombre : 'Sin asignatura';
+	   
+			   
+		   })->addColumn('descripcion', function ($row) {
+
+				 return $row->vc_descripcion;
+	   
+			   
+		   })
+		   ->addColumn('modulo', function ($row) {
+
+		  return isset($row->modulo) ? $row->modulo->vc_parametro_detalle : 'Sin modulo';
+	   
+			   
+		   })->addColumn('tipoPermiso', function ($row) {
+				return isset($row->tipoPermiso) ? $row->tipoPermiso->vc_parametro_detalle : 'Sin tipo permiso';
+				 
+		  
+		   })->addColumn('fecha', function ($row ) {
+			   return isset($row->dt_fecha_permiso)? $row->dt_fecha_permiso
+			   :'Sin fecha';
+		   })->addColumn('evidencia', function ($row) {
+			  $evidencia =$row->vc_evidencia;
+			  $path = url('storage/assets/evidenciasPermisos/'.$evidencia);
+
+			  $acciones=' <a role="button" href="" data-boton="' .$path . '" id="visualizacion" class = "btn green btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" ><i class="fa fa-eye"></i>Ver</a>';
+
+			  return $evidencia == null ? 'Sin evidencia' : $acciones;
+
+
+		   })->addColumn('observacion', function ($row) {
+			$observacion ='
+				<textarea class="form-control observacion" id="o'.$row->i_pk_id.'" data-name="'.$row->i_pk_id.'" value="0"rows="2" cols="25"></textarea>';
+			return $observacion;
+		   })->addColumn('aprobar', function ($row) {
+			   $acciones = '
+			   <a role="button" href="" data-gram="' . $row->i_pk_id .'" class="btn btn-icon-only green"  title="Aprobar" data-toggle="modal" data-target="#aprobar_inasistencia" ><i class="fa fa-check-circle"></i></a>
+			   <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Rechazar" data-toggle="modal" data-target="#rechazar_inasistencia" ></a>
+			   ';
+			   return $acciones;
+		   })->rawColumns(['evidencia', 'aprobar', 'observacion'])->make(true);
+	   
+    }
 
     public function obtener_tabla_permisos_solicitados(Request $request) {
 
            
 
-         $solicitudesPermiso=Permiso::where('i_fk_id_docente' ,auth()->user()->id )->where('deleted_at', null)->orderBy('dt_fecha_permiso', 'DESC')->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')->get();
+         $solicitudesPermiso=Permiso::where('i_fk_id_docente' ,auth()->user()->id )->where('deleted_at', null)->where('i_aprobado', 1)->orderBy('dt_fecha_permiso', 'DESC')->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')->get();
 
         // dd($solicitudesPermiso);
    
@@ -229,10 +297,8 @@ class PermisoController extends Controller
                return $evidencia == null ? 'Sin evidencia' : $acciones;
 
 
-            })->rawColumns(['evidencia'])->make(true);
-        
+            })->rawColumns(['evidencia'])->make(true);  
     }
-
 
     public function descargar_archivo($archivo,$disk){
 
@@ -349,6 +415,58 @@ class PermisoController extends Controller
     		 return $asignaturasDelDia; 
     		 break;
     	}
+    }
+
+	public function aprobarInasistencia($id)
+    {
+        $permiso = Permiso::find($id);
+		$permiso['i_aprobado'] = 1;
+
+		$permiso->save();
+
+		$mensajes = [
+			'message'=>'Aprobación Correcta',
+			'title'=>'Se realizo la aprobación de la solicitud del permiso',
+			'type'=>'success'
+		];
+
+		return $mensajes;
+    }
+
+	public function rechazarInasistencia($id)
+    {
+        $permiso = Permiso::find($id);
+		$permiso['i_aprobado'] = 2;
+
+		$permiso->save();
+
+		$mensajes = [
+			'message'=>'Rechazada Correctamente',
+			'title'=>'Se rechazo la solicitud del permiso',
+			'type'=>'error'
+		];
+
+		return $mensajes;
+    }
+
+	public function inicio_visualizacion_aprobacion()
+    {
+
+        $data =[
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+        ];
+
+		return view("material.sections.permisos-inasistencias.aprobacion-permisos-coordinador", $data);
+    }
+
+	public function save_observacion(Request $request)
+    {
+
+		$permiso = Permiso::find($request->idPer);
+		$permiso['tx_observacion'] = $request->observacion;
+        $permiso->save();
+        return $permiso;
     }
 
 }
