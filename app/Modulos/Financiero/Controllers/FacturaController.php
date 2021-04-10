@@ -490,4 +490,9 @@ class FacturaController extends Controller {
             return $this->facturaRepository->eliminar($id, Estado::ACTIVO);
     }
 
+    public function leerFacturacion()
+    {
+            return $this->facturaRepository->insertarDatosMasivo();
+    }
+
 }

@@ -93,6 +93,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'eliminar_facturacion'
         ]);
 
+        Route::get('servicio/leerFacturacion', [
+            'uses' => 'FacturaController@leerFacturacion',
+            'as' => 'leer_facturacion'
+        ]);
+
     });
 
     //Pdf Factura
