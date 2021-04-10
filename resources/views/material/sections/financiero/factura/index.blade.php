@@ -693,6 +693,7 @@ jQuery(document).ready(function () {
                                                     '<td class="text-center">' + dataFactura.tipo + '</td>' +
                                                     '<td class="text-center">' + dataFactura.estado + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonDescarga + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.btonEliminar + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);
@@ -707,6 +708,48 @@ jQuery(document).ready(function () {
                     }
                 );
             }
+
+
+            $('#tbl_facturas_estudiante').delegate('a[data-funcion="estado"]', 'click', function(e) {
+
+                var id_factura = $(this).data('id');
+                var grado =$(this).data('grado');
+                var matricula =$(this).data('matricula');
+                var vigencia =  $(this).data('vigencia');
+                
+                    swal({
+                        title: "Estas seguro?",
+                        text: "Vas a cambiar de estado a aprobado esta factura con ID "+ id_factura +"!",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-warning",
+                        confirmButtonText: "Si, Cambiar!",
+                        closeOnConfirm: false
+                    },
+                    function(){
+
+                        $.ajax({
+                            url: vURL+'/cambiar-estado-facturacion/'+id_factura,
+                            method: 'get',
+                            processData: false,
+                            contentType: false
+                        }).done(function (data) {
+
+                            if (data){
+                                    
+                                    actualizarTablas(matricula,grado,vigencia);
+                                    swal("Cambiado!", "El estado fue cambiado con éxito.", "success");
+                            }
+                          
+                        }).fail(function () {
+                            swal("Error!", "Error en el cambio.", "error")
+                        });
+
+                        
+                    });
+                return false;
+            });
+
 
 
 

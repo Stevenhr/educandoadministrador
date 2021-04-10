@@ -119,7 +119,8 @@
             <th class="text-center">valor</th>
             <th class="text-center">Tipo Pago</th>
             <th class="text-center">Estado</th>
-            <th class="text-center">Descarga</th>
+            <th class="text-center">Recibo</th>
+            <th class="text-center">Eliminar</th>
             
         
         </tr>
@@ -135,7 +136,8 @@
             <th class="text-center">valor</th>
             <th class="text-center">Tipo Pago</th>
             <th class="text-center">Estado</th>
-            <th class="text-center">Descarga</th>
+            <th class="text-center">Recibo</th>
+            <th class="text-center">Eliminar</th>
         </tr>
         </tfoot>
     </table>

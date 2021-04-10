@@ -14,7 +14,7 @@ class Facturas extends Model
     protected $primaryKey= 'i_pk_id';
     protected $dates = ['deleted_at'];
     protected $fillable = [
-        'i_fk_id_matricula', 'tt_fecha','tt_fecha_registro','i_valor','i_usuario', 'i_fk_id_tipo'
+        'i_fk_id_matricula', 'tt_fecha','tt_fecha_registro','i_valor','i_usuario', 'i_fk_id_tipo', 'i_estado'
     ];
     public $timestamps = true;
 
