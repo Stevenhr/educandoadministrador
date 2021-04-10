@@ -21,7 +21,9 @@ class Permiso extends Model
         'i_fk_id_tipo_permiso',
         'dt_fecha_permiso',
         'vc_descripcion',
-        'vc_evidencia'
+        'vc_evidencia',
+        'i_aprobado',
+        'tx_observacion'
 
     ];
     public $timestamps = true;
