@@ -82,6 +82,12 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'obtener_tabla_gen_facturas'
         ]);
 
+        
+        Route::get('servicio/cambiar-estado-facturacion/{id}', [
+            'uses' => 'FacturaController@cambiarEstadoFacturacion',
+            'as' => 'cambiar_estado_facturacion'
+        ]);
+
     });
 
     //Pdf Factura

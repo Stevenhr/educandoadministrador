@@ -104,6 +104,16 @@ class FacturaRepository implements FacturaInterface
 
         return $factura;
     }
+
+
+    public function cambiarEstado($id, $estado)
+	{
+		$factura = Facturas::find($id);
+        $factura->i_estado =$estado;
+        $factura->tt_fecha_registro= now();
+        $factura->save();
+		return $factura;
+	}
     
     
 }

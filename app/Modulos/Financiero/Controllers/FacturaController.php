@@ -226,9 +226,11 @@ class FacturaController extends Controller {
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
                 "conceptospagos"=> $dataConceptosPagos,
-                "estado"=> Estado::toStringEstadoFactura($factura->i_estado),
-                "btonDescarga"=> '<a href="'.$ruta.'" class="btn btn-sm btn-primary">
-                                        Descargar productos en PDF
+                "estado"=> ($factura->i_estado == 1) ? Estado::toStringEstadoFactura($factura->i_estado)  : ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
+                Pendiente</a>',
+                "btonDescarga"=> ' <a href="'.$ruta.'" class="btn btn-xs uppercase green-turquoise"><i class="fa fa-file-pdf-o"></i>
+                                    </a>',
+                "btonEliminar"=> ' <a href="'.$ruta.'" class="btn btn-xs uppercase red-flamingo"><i class="fa fa-remove"></i>
                                     </a>',
             ];
         }
@@ -470,6 +472,11 @@ class FacturaController extends Controller {
 
         $pdf = PDF::loadHTML($view);
         return $pdf->download("Factura_".$id.".pdf"); 
+    }
+
+    public function cambiarEstadoFacturacion(Request $request, $id)
+    {
+            return $this->facturaRepository->cambiarEstado($id, Estado::ACTIVO);
     }
 
 }
