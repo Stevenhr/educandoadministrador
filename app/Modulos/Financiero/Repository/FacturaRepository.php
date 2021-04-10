@@ -69,7 +69,9 @@ class FacturaRepository implements FacturaInterface
 
 	public function eliminar($id)
 	{
-        
+        $factura = Facturas::find($id);
+        $factura->delete();
+		return $factura;
 	}
 
 	public function obtenerTodo($relaciones = [])

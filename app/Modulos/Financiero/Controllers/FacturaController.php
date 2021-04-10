@@ -186,7 +186,13 @@ class FacturaController extends Controller {
         $matricula = $this->matriculaRepository->obtener($request->id_matricula,['facturas.conceptofactura']);
         $facturas =  $matricula->facturas;
 
-
+        $user = Auth::user()->tiposPersona;
+        $permisos=false;
+        foreach ($user as $key => $tipo) {
+            # code...
+            if($tipo->i_pk_id==Estado::ROL_ADMIN)
+            $permisos=true;
+        }
         $data =[];
 
         $dataFacturas =[];
@@ -230,8 +236,8 @@ class FacturaController extends Controller {
                 Pendiente</a>',
                 "btonDescarga"=> ' <a href="'.$ruta.'" class="btn btn-xs uppercase green-turquoise"><i class="fa fa-file-pdf-o"></i>
                                     </a>',
-                "btonEliminar"=> ' <a href="'.$ruta.'" class="btn btn-xs uppercase red-flamingo"><i class="fa fa-remove"></i>
-                                    </a>',
+                "btonEliminar"=> ($permisos) ? ' <a href="'.$ruta.'" class="btn btn-xs uppercase red-flamingo"  data-funcion="eliminar" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" ><i class="fa fa-remove"></i>
+                                    </a>' : "N.R",
             ];
         }
 
@@ -477,6 +483,11 @@ class FacturaController extends Controller {
     public function cambiarEstadoFacturacion(Request $request, $id)
     {
             return $this->facturaRepository->cambiarEstado($id, Estado::ACTIVO);
+    }
+
+    public function eliminarFacturacion(Request $request, $id)
+    {
+            return $this->facturaRepository->eliminar($id, Estado::ACTIVO);
     }
 
 }

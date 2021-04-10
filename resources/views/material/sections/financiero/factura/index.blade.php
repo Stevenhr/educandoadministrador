@@ -751,6 +751,47 @@ jQuery(document).ready(function () {
             });
 
 
+            $('#tbl_facturas_estudiante').delegate('a[data-funcion="eliminar"]', 'click', function(e) {
+
+                    var id_factura = $(this).data('id');
+                    var grado =$(this).data('grado');
+                    var matricula =$(this).data('matricula');
+                    var vigencia =  $(this).data('vigencia');
+
+                        swal({
+                            title: "Estas seguro?",
+                            text: "Vas a eliminar la factura con ID "+ id_factura +"!",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonClass: "btn-danger",
+                            confirmButtonText: "Si, Eliminar!",
+                            closeOnConfirm: false
+                        },
+                        function(){
+
+                            $.ajax({
+                                url: vURL+'/eliminar-facturacion/'+id_factura,
+                                method: 'get',
+                                processData: false,
+                                contentType: false
+                            }).done(function (data) {
+
+                                if (data){
+                                        
+                                        actualizarTablas(matricula,grado,vigencia);
+                                        swal("Eliminado!", "Factura eliminada con éxito.", "success");
+                                }
+                            
+                            }).fail(function () {
+                                swal("Error!", "Error en el cambio.", "error")
+                            });
+
+                            
+                        });
+                    return false;
+            });
+
+
 
 
 });

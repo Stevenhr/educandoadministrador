@@ -32,6 +32,10 @@ class Estado
     const TIPO_PERMISO = 27;
     const TIPO_PAGO = 31;
 
+
+    //Rolles
+    const ROL_ADMIN = 1;
+
     
 
     const TIPO_ASISTENCIAS = [
