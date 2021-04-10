@@ -469,4 +469,29 @@ class PermisoController extends Controller
         return $permiso;
     }
 
+	public function indexSolicitudes()
+    {
+
+		$idUser=auth()->user()->id;
+    
+        $permisosaprobe = Permiso::with('estudiante','docente','acudiente','asignatura','modulo','tipoPermiso')
+                                    ->where('i_fk_id_acudiente',$idUser)
+									->where('i_aprobado', 1)
+                                    ->where('deleted_at' , null)
+                                    ->get();
+		
+		$permisosrecha = Permiso::with('estudiante','docente','acudiente','asignatura','modulo','tipoPermiso')
+            						->where('i_fk_id_acudiente',$idUser)
+									->where('i_aprobado', 2)
+                                    ->where('deleted_at' , null)
+                                    ->get();
+		
+       $data =[
+            'permisosaprobe' => $permisosaprobe,
+            'permisosrecha' => $permisosrecha,
+       ];
+
+		return view("material.sections.permisos-inasistencias.index-solicitudes", $data);
+    }
+
 }

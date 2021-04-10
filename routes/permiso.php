@@ -57,5 +57,11 @@ Route::group(['prefix' => 'permiso-inasistencia', 'middleware' => 'auth'], funct
         'as' => 'aprobar_inasistencia'
     ]);
 
+    //Vista de acudientes para ver solicitudes de permisos rechazadas o aprobadas
+    
+    Route::get('/index-solicitudes', [
+        'uses' => $controller.'PermisoController@indexSolicitudes',
+        'as' => 'index_solicitudes'
+    ]);
 
 }); 
