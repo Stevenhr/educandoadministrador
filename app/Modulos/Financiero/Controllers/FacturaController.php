@@ -461,6 +461,9 @@ class FacturaController extends Controller {
             'factura'=>  $this->facturaRepository->obtener($id,['conceptofacturaPivot','matricula.grados','matricula.matriculaDatosAdicionales'])
         ];
         $view =  view('material.sections.financiero.facturaPdf',$data);
+
+        
+
         $pdf = PDF::loadHTML($view);
         return $pdf->download("Factura_".$id.".pdf"); 
     }
