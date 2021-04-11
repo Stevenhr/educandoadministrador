@@ -451,10 +451,6 @@
 
 
             function actualizarTablaNotasEspecificas(asignatura , grupo , modulo){
-
-                  console.log('asignaturaID :'+ asignatura);
-                  console.log('grupoID :'+ grupo);
-                  console.log('moduloID :'+ modulo);
                   $.ajax({
                         url: '{{ route('mostrar_notas_asignatura') }}',
                         type: 'POST',
