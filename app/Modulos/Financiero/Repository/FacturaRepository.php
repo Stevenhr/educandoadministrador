@@ -9,6 +9,7 @@ use App\Modulos\Configuracion\Configuracion;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Financiero\Facturas;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class FacturaRepository implements FacturaInterface
 {
@@ -69,7 +70,9 @@ class FacturaRepository implements FacturaInterface
 
 	public function eliminar($id)
 	{
-        
+        $factura = Facturas::find($id);
+        $factura->delete();
+		return $factura;
 	}
 
 	public function obtenerTodo($relaciones = [])
@@ -113,6 +116,47 @@ class FacturaRepository implements FacturaInterface
         $factura->tt_fecha_registro= now();
         $factura->save();
 		return $factura;
+	}
+
+    public function insertarDatosMasivo()
+	{
+
+        //$path = asset('assets/documentos/CONSOLIDADO PAGOS.xlsx');
+        
+        Excel::load('public/assets/documentos/CONSOLIDADO PAGOS.xlsx', function ($reader) {
+            $results = $reader->get();
+            foreach ($results as $key => $data) 
+            {
+                dd($data);
+                if(
+                    $data['fecha'] &&
+                    $data['contrato'] &&
+                    $data['clasificacion'] &&
+                    $data['tipo'] &&
+                    $data['modalidad'] &&
+                    $data['suministrori_rps_riju'] &&
+                    $data['dane']
+                ) {
+                    $sede = Headquarter::where('vc_codigo_dane', $data['dane'])->first();
+                    if($sede)
+                    {
+                        $hallazgo = new Hallazgo;
+
+                        $hallazgo->dt_fecha = $data['fecha']->toDateString();
+                        $hallazgo->i_fk_id_contrato = $data['contrato'];
+                        $hallazgo->i_fk_id_jornada = $data['modalidad'];
+                        $hallazgo->i_fk_tipo_hallazgo = $data['tipo'];
+                        $hallazgo->i_fk_clasificacion_hallazgo = $data['clasificacion'];
+                        $hallazgo->vc_acta = $data['acta'];
+                        $hallazgo->suministro = $data['suministrori_rps_riju'];
+                        $hallazgo->vc_irc = $data['irc'];
+                        $hallazgo->vc_detalles = $data['detalles'];
+                        $hallazgo->i_fk_id_sede = $sede['i_pk_id'];
+                        $hallazgo->save();
+                    }
+                }
+            }
+        });
 	}
     
     

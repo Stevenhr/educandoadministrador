@@ -88,6 +88,16 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'cambiar_estado_facturacion'
         ]);
 
+        Route::get('servicio/eliminar-facturacion/{id}', [
+            'uses' => 'FacturaController@eliminarFacturacion',
+            'as' => 'eliminar_facturacion'
+        ]);
+
+        Route::get('servicio/leerFacturacion', [
+            'uses' => 'FacturaController@leerFacturacion',
+            'as' => 'leer_facturacion'
+        ]);
+
     });
 
     //Pdf Factura
