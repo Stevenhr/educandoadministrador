@@ -215,6 +215,84 @@
     @endslot 
 @endcomponent 
 
+
+
+{{-- Modal edicion nota--}}
+
+@component('themes.bootstrap.components.modal', 
+    [
+        'id' => 'modal_edicion_nota',
+        'title' => 'EDITAR NOTA',
+        'class'=>'',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+       <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                        {{ Form::open(['role' => 'form','id' => 'guardar_edicion', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                            <div class="form-body">
+
+                                    <div class="row">
+                                        <input type="hidden" name="idEdit" id="idEdit">
+                                        <input type="hidden" name="idGrupo" id="idGrupo">
+                                        <input type="hidden" name="idAsignatura" id="idAsignatura">
+                                        <input type="hidden" name="idModulo" id="idModulo">
+                                        <input type="hidden" name="idTrabajo" id="idTrabajo">
+                                        <input type="hidden" name="idEstudiante" id="idEstudiante">
+
+
+                                          <div class="col-md-6">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_2">Nota</label> 
+                                                <input type="number" step="any" class="form-control" name="notaEdit" id="notaEdit" required>
+                                    
+                                            </div>                        
+                                         </div>
+
+                                         <div class="col-md-6">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_2">Estado de Aplicacion</label> 
+
+                                                {!!Form::select('aplicacionEdit',$aplicacion,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'aplicacionEdit', 
+                                                    'title'=>'Seleccione un Estado',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                 
+                                                    ])!!}
+                                            </div>                        
+                                         </div>
+
+                                          
+                         
+                                    
+                                   
+                                    <div class="row">
+                                        
+                                        <div class="col-md-12 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder">
+                                                {{ Form::submit('Actualizar', [
+                                                    'class' => 'btn btn-block green', 
+                                                    ]) }}
+                                            </div>
+                                        </div>
+                                    </div>   
+
+                                     </div>
+                                </div>
+
+                        {{ Form::close() }}
+                        
+                  
+                </div>
+            </div>
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+@endcomponent 
     </div>
     
 @endsection
@@ -365,8 +443,19 @@
                 $('#name_asignatura_g').html('ASIGNATURA:'+nomasignatura);
                
                // $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
+                    actualizarTablaNotasEspecificas(asignatura , grupo , modulo);
 
-                    $.ajax({
+
+            });
+
+
+
+            function actualizarTablaNotasEspecificas(asignatura , grupo , modulo){
+
+                  console.log('asignaturaID :'+ asignatura);
+                  console.log('grupoID :'+ grupo);
+                  console.log('moduloID :'+ modulo);
+                  $.ajax({
                         url: '{{ route('mostrar_notas_asignatura') }}',
                         type: 'POST',
                         data: {'asignatura':asignatura, 'grupo':grupo , 'modulo':modulo},
@@ -407,14 +496,108 @@
                                 $('#idconvenciones').html(data.convenhtml);
 
                                 $('#modal_informacion_grupo_asignatura_notas').modal('show');  
-                                
-
-                                
-
 
                         }
                     });
+            }
+
+
+             $('#tablaNotasEspecificas').delegate('a[data-target="#editar_nota"]', 'click', function (e) {
+                e.preventDefault();
+                var datos = $(this).data('datos').split(',');
+                var id = datos[0];
+
+                if( id != 0){
+                var nota=datos[1];
+                var aplicacion =datos[2];
+                var grupo = datos[3];
+                var asignatura =datos[4];
+                var modulo =datos[5];
+
+                $('#idEdit').val(id);
+                $('#notaEdit').val(nota);
+                $('#idGrupo').val(grupo);
+                $('#idAsignatura').val(asignatura);
+            
+                modulo == ''  ? $('#idModulo').val(undefined) : $('#idModulo').val(modulo) ;
+                
+                     if (aplicacion == null || aplicacion == ''){
+                        $('#aplicacionEdit').val(0).trigger('change');
+                    }else{
+
+                       $('#aplicacionEdit').val(aplicacion).trigger('change'); 
+                    }
+
+
+                }else{
+                        var trabajo=datos[1];
+                        var estudiante =datos[2];
+                        var grupo = datos[3];
+                        var asignatura =datos[4];
+                        var modulo =datos[5]; 
+
+                        $('#idEdit').val(0);
+                        $('#idTrabajo').val(trabajo);
+                        $('#idEstudiante').val(estudiante);
+
+                        $('#notaEdit').val(0);
+                        $('#idGrupo').val(grupo);
+                        $('#idAsignatura').val(asignatura);
+            
+                         modulo == ''  ? $('#idModulo').val(undefined) : $('#idModulo').val(modulo) ;
+                        $('#aplicacionEdit').val(0).trigger('change');
+
+                }
+                
+
+                
+
+                 $('#modal_edicion_nota').modal('show');  
+
+
             });
+
+
+             function mostrarMensaje(data){
+
+                swal({
+                    title:  data.title,
+                   text: data.message ,
+                   buttonsStyling: false,
+                   confirmButtonClass: "btn btn-success",
+                   type: data.type,
+                }, function (isConfirm) {
+                    if (isConfirm) {
+
+                    actualizarTablaNotasEspecificas(data.asignatura , data.grupo , data.modulo);
+
+                    }
+                });
+
+          }
+
+             $('#guardar_edicion').on('submit', function (e) {
+                e.preventDefault();
+                var formData = new FormData(this);
+
+                $.ajax({
+                    url: '{{ route('actualizar_nota') }}',
+                    method: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false
+                }).done(function (data) {
+                    $('#modal_informacion_grupo_asignatura_notas').modal('toggle');
+                    $('#modal_edicion_nota').modal('toggle');
+                    mostrarMensaje(data);
+
+                    
+                });
+                      
+
+
+            });
+
 
         });
     </script>

@@ -175,5 +175,42 @@ class NotaRepository implements NotaInterface
         
          return $mensajes;
 	}
+
+	public function actualizarNotaSabana($request){
+
+		if($request['idEdit'] == 0){
+			$nota = new Nota;
+			$nota->i_fk_id_trabajo=$request['idTrabajo'];
+			$nota->i_fk_id_usu_estudiante=$request['idEstudiante'];
+		
+		}else{
+		  $nota = Nota::find($request['idEdit']);
+		}
+		
+		$nota->i_calificacion =$request['notaEdit'];
+		$nota->i_estado_aplicacion =$request['aplicacionEdit'];
+
+		if ($nota->save()){
+			 $mensajes = [
+                     'message'=>'Exito en la operacion',
+                        'title'=>'Datos actualizados correctamente',
+                        'type'=>'success',
+                        'asignatura'=>$request['idAsignatura'],
+                        'grupo'=>$request['idGrupo'],
+                        'modulo'=>$request['idModulo']
+                             ];
+		}else{
+			$mensajes = [
+                    'message'=>'Ocurrio un problema al actualizar los datos ',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error',
+                    'asignatura'=>$request['idAsignatura'],
+                    'grupo'=>$request['idGrupo'],
+                    'modulo'=>$request['idModulo']
+                     ];
+		}
+
+		return $mensajes;
+	}
 	
 }

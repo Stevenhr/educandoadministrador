@@ -43,6 +43,7 @@ class SabanaController  extends Controller {
             'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'periodos' =>  $this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
+            'aplicacion'=> ['Aplica','No Aplica']
         ]; 
 
         
@@ -88,5 +89,11 @@ class SabanaController  extends Controller {
     {
        
     }
+
+     public function actualizar_nota(Request $request){
+
+
+        return $this->notaRepository->actualizarNotaSabana($request);
+     }
    
 }

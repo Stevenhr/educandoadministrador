@@ -14,4 +14,9 @@ Route::group(['prefix' => 'sabana_notas', 'middleware' => 'auth'], function(){
         'as'=>'descarga_planilla'
     ]);
 
+    Route::post('/actualizar-nota',[
+        'uses' => $controller.'SabanaController@actualizar_nota',
+        'as'=>'actualizar_nota'
+    ]);
+
 });         

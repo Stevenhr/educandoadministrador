@@ -10,7 +10,7 @@ class Nota extends Model
     protected $table = 'tbl_notas';
     protected $primaryKey= 'i_pk_id';
     protected $fillable = [
-        'i_fk_id_trabajo', 'i_fk_id_usu_estudiante','tx_evidencia','tx_observacion','i_calificacion','dt_fecha_entrega','tx_observacion_docente',
+        'i_fk_id_trabajo', 'i_fk_id_usu_estudiante','tx_evidencia','tx_observacion','i_calificacion','dt_fecha_entrega','tx_observacion_docente','i_estado_aplicacion'
     ];
     public $timestamps = true;
 

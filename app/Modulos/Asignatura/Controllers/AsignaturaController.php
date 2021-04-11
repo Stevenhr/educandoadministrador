@@ -500,7 +500,23 @@ class AsignaturaController extends Controller
                         
                         if($key>0){
                             $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
-                            $estdian[''.$titulo['title']]= ($nota)? ($nota->i_calificacion!='')?$nota->i_calificacion:'<label class="bg-yellow-soft bg-font-yellow-soft">s.c</b>' :'<label class="bg-red-intense bg-font-red-intense">n.p</b>';
+    
+                            if($nota != null){
+                              $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ];
+                             $datos_string = implode(",", $datosAEnviar);
+                            }else{
+                                $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : ''   ];
+                             $datos_string = implode(",", $datosAEnviar);
+                            }
+
+                            $estdian[''.$titulo['title']]= ($nota)
+                            ? ($nota->i_calificacion!='')
+                            ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
+
+                            :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >s.c</a>'
+
+
+                            :'<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
                         }
                         else{
                             $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
