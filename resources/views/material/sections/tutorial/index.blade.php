@@ -184,10 +184,30 @@
                             <i class="fa fa-youtube"></i>
                         </div>
                        
+                        <p class="ribbon-content">Aprobación solicitudes de permisos. (Coordinador) </p>
+
+                            <div class="video-responsive">
+                                <iframe  src="https://www.youtube.com/embed/hH6wZlgryQ4" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+                            </div>
+                        
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="mt-element-ribbon bg-grey-cararra" style="height:390px">
+                        <div class="ribbon ribbon-vertical-left ribbon-border-dash-vert ribbon-color-default uppercase">
+                            <div class="ribbon-sub ribbon-bookmark"></div>
+                            <i class="fa fa-user"></i>
+                        </div>
+                        <div class="ribbon ribbon-vertical-left ribbon-border-dash-vert ribbon-color-danger uppercase">
+                            <div class="ribbon-sub ribbon-bookmark"></div>
+                            <i class="fa fa-youtube"></i>
+                        </div>
+                       
                         <p class="ribbon-content">Reporte de permisos. </p>
 
                             <div class="video-responsive">
-                                <iframe  src="https://www.youtube.com/embed/E-5pCveZJs4" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+                                <iframe  src="https://www.youtube.com/embed/bCTi-FKwAKc" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
                             </div>
                         
                     </div>

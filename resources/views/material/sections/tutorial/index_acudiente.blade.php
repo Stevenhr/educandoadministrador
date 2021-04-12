@@ -85,7 +85,7 @@
                     <p class="ribbon-content">Gestión de permisos. </p>
 
                         <div class="video-responsive">
-                            <iframe  src="https://www.youtube.com/embed/3SIk8gmdMHU" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
+                            <iframe  src="https://www.youtube.com/embed/gmHPpHPKjRo" frameborder="0" allowfullscreen="allowfullscreen"></iframe>
                         </div>
                     
                 </div>
