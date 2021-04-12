@@ -130,6 +130,7 @@ class FacturaRepository implements FacturaInterface
             $mnj ="";
             foreach ($results as $key => $data) 
             {
+                //dd($data);
                 $bandera = false;
                 if(is_numeric($data['valor'])  && intval ($data['valor'])>0){
                     $matricula = Matricula::where('vc_codigo_matricula',$data['codigo_matricula'])->first();
