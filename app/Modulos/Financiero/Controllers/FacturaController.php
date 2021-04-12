@@ -477,7 +477,8 @@ class FacturaController extends Controller {
         
 
         $pdf = PDF::loadHTML($view);
-        return $pdf->download("Factura_".$id.".pdf"); 
+
+        return $pdf->setPaper('folio', 'landscape')->download("Factura_".$id.".pdf"); 
     }
 
     public function cambiarEstadoFacturacion(Request $request, $id)
