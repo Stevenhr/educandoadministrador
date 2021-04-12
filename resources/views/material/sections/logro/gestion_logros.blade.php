@@ -216,9 +216,6 @@
           }
 
            function limpiar(){
-
-             //actualizarTabla();
-            //actualizarTabla(0);
             document.getElementById('guardar').reset();
             $("#grado").val('default');
             $("#grado").selectpicker("refresh");
@@ -248,14 +245,12 @@
         }).done(function (data) {
             mostrarMensaje(data);
             limpiar();
-            actualizarTabla(data.grado);
+            actualizarTabla(data.grado, data.asignatura);
             
         });
     }
 
-         function actualizarTabla(idGrado) {
-
-
+         function actualizarTabla(idGrado , idAsignatura) {
 
                 $('#tbl_logros').DataTable({
                     "lengthMenu": [[ 10, 15 ,-1], [10, 15 ,"All"]],
@@ -290,7 +285,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_logros') }}',
                         "type": 'POST',
-                        "data": {'idGrado' :idGrado}
+                        "data": {'idGrado' :idGrado , 'idAsignatura' :idAsignatura}
                     },
                     columns: [
                         
@@ -314,7 +309,6 @@
 
             $('#grado').change(function(e) {
                 var idGrado=$("#grado").val();
-                actualizarTabla(idGrado);
                 var idVigencia=$("#vigencia").val();
      
 
@@ -355,6 +349,20 @@
                 
             });
 
+            $('#asignatura').change(function(e) {
+                var idGrado=$("#grado").val();
+                var idAsignatura=$("#asignatura").val();
+     
+
+                e.preventDefault();
+
+               
+                if(idGrado!= "" && idAsignatura != "" && idGrado!= null && idAsignatura != null){
+                    actualizarTabla(idGrado , idAsignatura);    
+                      
+                }
+            });
+
             function obtenerAsignaturas(idGrado , idVigencia,  valorAsignar){
               
                 $.get(
@@ -386,10 +394,10 @@
 
      $('#tbl_logros').delegate('a[data-target="#eliminar_logro"]', 'click', function (e) {
                 e.preventDefault();
-               // var idLogro = $(this).data('accion');
                 var datosRecibidos = $(this).data('accion').split(',');
                 var idLogro=datosRecibidos[0];
                 var idGrado =datosRecibidos[1];
+                var idAsignatura = datosRecibidos[2];
 
                 swal({
                     title: "¿Seguro de eliminar el logro ?",
@@ -406,7 +414,7 @@
                         ).done(function (data) {
                             mostrarMensaje(data);
                             limpiar();
-                            actualizarTabla(idGrado);
+                            actualizarTabla(idGrado , idAsignatura);
                             
                         });
 
