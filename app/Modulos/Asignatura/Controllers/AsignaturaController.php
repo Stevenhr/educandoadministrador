@@ -509,14 +509,26 @@ class AsignaturaController extends Controller
                              $datos_string = implode(",", $datosAEnviar);
                             }
 
-                            $estdian[''.$titulo['title']]= ($nota)
-                            ? ($nota->i_calificacion!='')
-                            ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
+                                
+                            if($nota){
+                                if($nota->i_estado_aplicacion == 1){
+                                $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
 
-                            :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >s.c</a>'
+                                }else{
 
+                            $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
+                                ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
 
-                            :'<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
+                                :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
+
+                                }
+
+                            }else{
+                                $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
+
+                            }
+                            
+                          
                         }
                         else{
                             $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;

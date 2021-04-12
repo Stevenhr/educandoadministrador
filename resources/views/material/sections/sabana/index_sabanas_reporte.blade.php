@@ -204,6 +204,7 @@
                 </thead>
                 </table>
                 <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
+                <br><b>n.a</b> =  No aplica
                 <br><h3 class="uppercase" > <b>CONVENCIÓN </b>  </h3><br>
                 <div id="idconvenciones"></div>
                 

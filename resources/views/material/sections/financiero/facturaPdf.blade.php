@@ -12,7 +12,7 @@
 <style type="text/css">
     @media print {
         @page {
-            size: A5;
+            size: folio;
             margin: 5px;
         }
     }
@@ -91,15 +91,16 @@
         margin: 3px;
       } 
       .titulo-tabla{
-        font-size: 9pt;
-        font-weight: bold;        
+        font-size: 8pt;
+        font-weight: bold;
+        text-align: center;       
       }
       .texto-tabla-8{
         font-size: 8pt;
       }
 
       .texto-tabla-12{
-        font-size: 12pt;
+        font-size: 10pt;
         font-weight: bold;
       } 
       .texto-tabla-7{
@@ -195,11 +196,27 @@
 
       <tr class="bordered">
 
-        <td colspan="2" rowspan="1" class="col-1 text-center bordered" width="100px" height="150px"> 
-          <img width="80px" height="80px" src="" alt="" width="200px"  height="200px"/>
+        <td colspan="2" rowspan="1" class="col-1 text-center bordered"> 
+          <img src="" alt=""/>
         </td>
 
-        <td colspan="2"  rowspan="1"  class="col-1 bordered" width="200px" height="150px"> 
+        <td colspan="2"  rowspan="1"  class="col-1 bordered"> 
+            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
+        </td>
+
+        <td colspan="2" rowspan="1" class="col-1 text-center bordered"> 
+          <img src="" alt=""/>
+        </td>
+
+        <td colspan="2"  rowspan="1"  class="col-1 bordered"> 
+            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
+        </td>
+
+        <td colspan="2" rowspan="1" class="col-1 text-center bordered"> 
+          <img  src="" alt=""/>
+        </td>
+
+        <td colspan="2"  rowspan="1"  class="col-1 bordered"> 
             <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
         </td>
         
@@ -207,118 +224,243 @@
 
       <tbody class="bordered" style=" font-size:14">
         <tr class="bordered">
-          <td colspan="2" rowspan="1" class="col-1 text-center bordered" width="100px" height="80px">
+
+          <td colspan="2" rowspan="1" class="col-1 text-center bordered" height="50px">
   
           </td>
   
-          <td colspan="2" rowspan="1" class="col-1 text-center bordered" width="100px" height="80px">
+          <td colspan="2" rowspan="1" class="col-1 text-center bordered" height="50px">
               
           </td>
+
+          <td colspan="2" rowspan="1" class="col-1 text-center bordered" height="50px">
+  
+          </td>
+  
+          <td colspan="2" rowspan="1" class="col-1 text-center bordered" height="50px">
+              
+          </td>
+
+          <td colspan="2" rowspan="1" class="col-1 text-center bordered" height="50px">
+  
+          </td>
+  
+          <td colspan="2" rowspan="1" class="col-1 text-center bordered" height="50px">
+              
+          </td>
+
         </tr>
 
         <tr>
-          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla" width="100px" height="30px">CONVENIO-CUENTA</td>
-          <td  Colspan="2" style="background:rgb(211, 133, 109);" class="col-1 text-center bordered titulo-tabla" width="100px" height="30px">622004984</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">CONVENIO-CUENTA</td>
+          <td  Colspan="2" style="background:rgb(211, 133, 109);" class="col-1 text-center bordered titulo-tabla">622004984</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">CONVENIO-CUENTA</td>
+          <td  Colspan="2" style="background:rgb(211, 133, 109);" class="col-1 text-center bordered titulo-tabla">622004984</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">CONVENIO-CUENTA</td>
+          <td  Colspan="2" style="background:rgb(211, 133, 109);" class="col-1 text-center bordered titulo-tabla">622004984</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12" width="100px" height="30px">IDENTIFICACIÓN</td>
-          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12" width="100px" height="30px" style="background:rgb(211, 133, 109);">{{  $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">IDENTIFICACIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12" style="background:rgb(211, 133, 109);">{{  $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">IDENTIFICACIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12" style="background:rgb(211, 133, 109);">{{  $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">IDENTIFICACIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12" style="background:rgb(211, 133, 109);">{{  $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered titulo-tabla">ACUDIENTE DEL ESTUDIANTE:</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">ACUDIENTE DEL ESTUDIANTE:</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">ACUDIENTE DEL ESTUDIANTE:</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">ACUDIENTE DEL ESTUDIANTE:</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered titulo-tabla">GRADO</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->grados->vc_parametro_detalle }}</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">GRADO</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->grados->vc_parametro_detalle }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">GRADO</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->grados->vc_parametro_detalle }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">GRADO</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->matricula->grados->vc_parametro_detalle }}</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered titulo-tabla">FECHA DE ELABORACIÓN</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered titulo-tabla">{{ $factura->tt_fecha_registro }}</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">FECHA DE ELABORACIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->tt_fecha_registro }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">FECHA DE ELABORACIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->tt_fecha_registro }}</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">FECHA DE ELABORACIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered titulo-tabla">{{ $factura->tt_fecha_registro }}</td>
         </tr>
 
         <tr>
-          <td  Colspan="4" width="200px" height="30px" class="col-1 text-center bordered texto-tabla-12">CONTABILIDAD</td>
+          <td  Colspan="4" class="col-1 text-center bordered texto-tabla-12">CONTABILIDAD</td>
+
+          <td  Colspan="4" class="col-1 text-center bordered texto-tabla-12">CONTABILIDAD</td>
+
+          <td  Colspan="4" class="col-1 text-center bordered texto-tabla-12">CONTABILIDAD</td>
         </tr>
 
         <tr>
-          <td Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">CONCEPTO</td>
-          <td Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">VALOR</td>
+          <td Colspan="2" class="col-1 text-center bordered texto-tabla-12">CONCEPTO</td>
+          <td Colspan="2" class="col-1 text-center bordered texto-tabla-12">VALOR</td>
+
+          <td Colspan="2" class="col-1 text-center bordered texto-tabla-12">CONCEPTO</td>
+          <td Colspan="2" class="col-1 text-center bordered texto-tabla-12">VALOR</td>
+
+          <td Colspan="2" class="col-1 text-center bordered texto-tabla-12">CONCEPTO</td>
+          <td Colspan="2" class="col-1 text-center bordered texto-tabla-12">VALOR</td>
         </tr>
 
         @if($factura)
           @foreach($factura->conceptofacturaPivot as $concepto)
             <tr>
-                <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->vc_concepto }}</td>
-                <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->pivot->i_valor_aplicado }}</td>
+                <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->vc_concepto }}</td>
+                <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->pivot->i_valor_aplicado }}</td>
+
+                <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->vc_concepto }}</td>
+                <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->pivot->i_valor_aplicado }}</td>
+
+                <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->vc_concepto }}</td>
+                <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">{{ $concepto->pivot->i_valor_aplicado }}</td>
             </tr>
           @endforeach
         @endif
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8"></td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8"></td>
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-12">PAGUE HASTA</td>
+          <td style="background:rgb(238, 255, 0);" Colspan="1" class="col-1 text-center bordered texto-tabla-12">LLENAR FECHA PAGO OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">LLENAR valor total de pago OJO</td>
+
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-12">PAGUE HASTA</td>
+          <td style="background:rgb(238, 255, 0);" Colspan="1" class="col-1 text-center bordered texto-tabla-12">LLENAR FECHA PAGO OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">LLENAR valor total de pago OJO</td>
+
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-12">PAGUE HASTA</td>
+          <td style="background:rgb(238, 255, 0);" Colspan="1" class="col-1 text-center bordered texto-tabla-12">LLENAR FECHA PAGO OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">LLENAR valor total de pago OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="1" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">PAGUE HASTA</td>
-          <td style="background:rgb(255, 155, 0);" Colspan="1" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">LLENAR FECHA PAGO OJO</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">LLENAR valor total de pago OJO</td>
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered texto-tabla-12">VERIFIQUE ESTOS DATOS</td>
+
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered texto-tabla-12">VERIFIQUE ESTOS DATOS</td>
+
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered texto-tabla-12">VERIFIQUE ESTOS DATOS</td>
         </tr>
 
         <tr>
-          <td style="background:rgb(211, 133, 109);" Colspan="4" width="200px" height="30px" class="col-1 text-center bordered texto-tabla-12">VERIFIQUE ESTOS DATOS</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">ACUDIENTE</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR NOMBRE ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">ACUDIENTE</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR NOMBRE ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">ACUDIENTE</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR NOMBRE ACUDIENTE OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">ACUDIENTE</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">LLENAR NOMBRE ACUDIENTE OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">CC ACUDIENTE</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">LLENAR CC ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">CC ACUDIENTE</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">LLENAR CC ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">CC ACUDIENTE</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">LLENAR CC ACUDIENTE OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">CC ACUDIENTE</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">LLENAR CC ACUDIENTE OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">CORREO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR CORREO ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">CORREO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR CORREO ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">CORREO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR CORREO ACUDIENTE OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">CORREO</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">LLENAR CORREO ACUDIENTE OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">TELEFONO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR TELEFONO ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">TELEFONO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR TELEFONO ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">TELEFONO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR TELEFONO ACUDIENTE OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">TELEFONO</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">LLENAR TELEFONO ACUDIENTE OJO</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">DIRECCIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR DIRECCIÓN ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">DIRECCIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR DIRECCIÓN ACUDIENTE OJO</td>
+
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">DIRECCIÓN</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-8">LLENAR DIRECCIÓN ACUDIENTE OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">DIRECCIÓN</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">LLENAR DIRECCIÓN ACUDIENTE OJO</td>
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered texto-tabla-12" height="50px"></td>
+
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered texto-tabla-12" height="50px"></td>
+
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered texto-tabla-12" height="50px"></td>
         </tr>
 
         <tr>
-          <td style="background:rgb(211, 133, 109);" Colspan="4" width="200px" height="80px" class="col-1 text-center bordered texto-tabla-12"></td>
+          <td Colspan="4" class="col-1 text-center bordered texto-tabla-12">PUNTOS DE PAGO</td>
+
+          <td Colspan="4" class="col-1 text-center bordered texto-tabla-12">PUNTOS DE PAGO</td>
+
+          <td Colspan="4" class="col-1 text-center bordered texto-tabla-12">PUNTOS DE PAGO</td>
         </tr>
 
         <tr>
-          <td Colspan="4" width="200px" height="30px" class="col-1 text-center bordered texto-tabla-12">PUNTOS DE PAGO</td>
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-8">Secretaria del Colegio</td>
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-8">BANCO AV VILLAS</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">PONER IMAGEN PSE OJO</td>
+
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-8">Secretaria del Colegio</td>
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-8">BANCO AV VILLAS</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">PONER IMAGEN PSE OJO</td>
+
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-8">Secretaria del Colegio</td>
+          <td  Colspan="1" class="col-1 text-center bordered texto-tabla-8">BANCO AV VILLAS</td>
+          <td  Colspan="2" class="col-1 text-center bordered texto-tabla-12">PONER IMAGEN PSE OJO</td>
         </tr>
 
         <tr>
-          <td  Colspan="1" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">Secretaria del Colegio</td>
-          <td  Colspan="1" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-8">BANCO AV VILLAS</td>
-          <td  Colspan="2" width="100px" height="30px" class="col-1 text-center bordered texto-tabla-12">PONER IMAGEN PSE OJO</td>
+          <td Colspan="4" class="col-1 text-center bordered texto-tabla-8" height="100px">SELLO DEL BANCO O COLEGIO</td>
+
+          <td Colspan="4" class="col-1 text-center bordered texto-tabla-8" height="100px">SELLO DEL BANCO O COLEGIO</td>
+
+          <td Colspan="4" class="col-1 text-center bordered texto-tabla-8" height="100px">SELLO DEL BANCO O COLEGIO</td>
         </tr>
 
         <tr>
-          <td Colspan="4" width="200px" height="100px" class="col-1 text-center bordered texto-tabla-8">SELLO DEL BANCO O COLEGIO</td>
-        </tr>
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered titulo-tabla">FAVOR ENVIAR COMPROBANTE DE PAGO AL WHATSAPP 3103895542</td>
 
-        <tr>
-          <td style="background:rgb(211, 133, 109);" Colspan="4" width="200px" height="30px" class="col-1 text-center bordered titulo-tabla">FAVOR ENVIAR COMPROBANTE DE PAGO AL WHATSAPP 3103895542</td>
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered titulo-tabla">FAVOR ENVIAR COMPROBANTE DE PAGO AL WHATSAPP 3103895542</td>
+
+          <td style="background:rgb(211, 133, 109);" Colspan="4" class="col-1 text-center bordered titulo-tabla">FAVOR ENVIAR COMPROBANTE DE PAGO AL WHATSAPP 3103895542</td>
         </tr>
   
       </tbody>
