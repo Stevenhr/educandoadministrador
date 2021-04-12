@@ -132,7 +132,7 @@ class LogroRepository implements LogroInterface{
     public function obtenerdataTable($request){
 
             
-            $logros =Logro::where('deleted_at' , null)->where('i_fk_id_grado' , $request['idGrado'])->with('grado','asignatura' , 'modulo' , 'vigencia')->get();
+            $logros =Logro::where('deleted_at' , null)->where('i_fk_id_grado' , $request['idGrado'])->where('i_fk_id_asignatura' , $request['idAsignatura'])->with('grado','asignatura' , 'modulo' , 'vigencia')->get();
             
             return Datatables::of($logros->sortBy('i_pk_id'))
             ->addColumn('grado', function ($row ) {
@@ -179,7 +179,7 @@ class LogroRepository implements LogroInterface{
                   
             })->addColumn('acciones', function ($row) {
               
-                 $data =[$row->i_pk_id ,$row->grado->i_pk_id ];
+                 $data =[$row->i_pk_id ,$row->grado->i_pk_id  , $row->asignatura->i_pk_id];
                 $data_String= implode(',', $data);
       
                 $estado=' <a role="button" href="" data-accion="' . $row->i_pk_id . '" class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_logro" ></a>
@@ -210,7 +210,8 @@ class LogroRepository implements LogroInterface{
                      'message'=>'Exito en la operacion',
                         'title'=>'Datos actualizados correctamente',
                         'type'=>'success',
-                        'grado'=>$logro->i_fk_id_grado
+                        'grado'=>$logro->i_fk_id_grado,
+                        'asignatura'=>$logro->i_fk_id_asignatura
                              ];
 
                     return $mensajes;
@@ -220,7 +221,8 @@ class LogroRepository implements LogroInterface{
                     'message'=>'Ocurrio un problema al actualizar los datos ',
                     'title'=>'Lo sentimos',
                     'type'=>'error',
-                    'grado'=>$logro->i_fk_id_grado
+                    'grado'=>$logro->i_fk_id_grado,
+                    'asignatura'=>$logro->i_fk_id_asignatura
                      ];
                    return $mensajes;
            
