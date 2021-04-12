@@ -135,7 +135,70 @@ class FacturaRepository implements FacturaInterface
                     $matricula = Matricula::where('vc_codigo_matricula',$data['codigo_matricula'])->first();
                     if($matricula){
                         $conceptosGrado = ConceptosGasto::where('i_grado',$matricula->vc_grado)->get();
-                        dd($conceptosGrado);
+                        
+                        $banderaNoConcidencias = true;
+                        foreach ($conceptosGrado as $key => $value) {
+                            # code...
+                            
+                            $pos = strpos($value->vc_concepto, $data['concepto']);
+                            if ($pos !== false) {
+
+                                $valorExcel = intval ($data['valor']);
+                                $valorConcepto = intval ($value->i_valor);
+                                $valorConceptoDesc = intval ($value->i_valor_descuento);
+                                $valor_ingresar=0;
+                                if($valorExcel==$valorConcepto){
+                                    $valor_ingresar=$valorConcepto;
+                                }else{
+                                    $valor_ingresar=$valorConceptoDesc;
+                                }
+
+                                       $varTipoPago= 0;
+                                        switch ($data['tipo']) {
+                                            case 'EFECTIVO':
+                                                # code...
+                                                $varTipoPago= 2601;
+                                                break;
+                                            case 'PSE':
+                                                $varTipoPago= 2602;
+                                                break;
+                                            case 'CONSIGNACION':
+                                                $varTipoPago= 2603;
+                                                break;
+                                            case 'ICETEX':
+                                                $varTipoPago= 2605;
+                                                break;
+                                            
+                                            default:
+                                            $varTipoPago= 2601;
+                                                break;
+                                        }
+
+                                    
+                                        $factura = new Facturas;
+                                        $factura->i_fk_id_matricula = $matricula->i_pk_id;
+                                        $factura->tt_fecha =   $data['fecha_pago'];
+                                        $factura->tt_fecha_registro= now();
+                                        $factura->i_valor=  $valor_ingresar;
+                                        $factura->i_usuario=  Auth::id();
+                                        $factura->i_fk_id_tipo =  $varTipoPago;
+                                        $factura->i_estado=  1;
+                                        $factura->save();
+
+                                    
+                                        $factura->conceptofacturaPivot()->attach($value->i_pk_id,  ['i_valor_aplicado' => intval($valor_ingresar)]);
+                                        $banderaNoConcidencias = false;
+                                        
+                                
+                            } 
+                        }
+
+                        if( $banderaNoConcidencias){
+                            $bandera = true;
+                            $mnj ="Concepto no encontrado";
+                        }
+
+
                     }else{
                         $bandera = true;
                         $mnj ="Cod. matricula no encontrado";
@@ -146,9 +209,11 @@ class FacturaRepository implements FacturaInterface
                     $mnj ="Valor en cero";
                 }
 
+               // dd($data['concepto']); 
+
 
                 if($bandera){
-                    $arrayNoIngresados[intval ($data['puesto'])]=$mnj;
+                    $arrayNoIngresados[intval ($data['orden'])]=$mnj;
                 }
 
                
