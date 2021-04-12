@@ -474,9 +474,9 @@ class FacturaController extends Controller {
         ];
         $view =  view('material.sections.financiero.facturaPdf',$data);
 
-        
+        //return $view;
 
-        $pdf = PDF::loadHTML($view);
+       $pdf = PDF::loadHTML($view);
 
         return $pdf->setPaper('folio', 'landscape')->download("Factura_".$id.".pdf"); 
     }

@@ -54,6 +54,8 @@ class MatriculaDatosAdicionales extends Model
     ];
     public $timestamps = true;
 
+    protected $appends = ['Full_Name_Acudiente_Uno'];
+
     public function usuario()
     {
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user', 'id');
@@ -89,6 +91,11 @@ class MatriculaDatosAdicionales extends Model
     public function municipio2()
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_municipio_f2', 'i_pk_id');
+    }
+
+    public function getFullNameAcudienteUnoAttribute()
+    {
+        return trim($this->vc_primer_apellido_f1). ' ' . trim($this->vc_segundo_apellido_f1). ' ' . trim($this->name_f1) . ' ' . trim($this->vc_segundo_nombre_f1);
     }
 
 }

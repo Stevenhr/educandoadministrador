@@ -185,7 +185,6 @@ class FacturaRepository implements FacturaInterface
                                         $factura->i_estado=  1;
                                         $factura->save();
 
-                                    
                                         $factura->conceptofacturaPivot()->attach($value->i_pk_id,  ['i_valor_aplicado' => intval($valor_ingresar)]);
                                         $banderaNoConcidencias = false;
                                         
