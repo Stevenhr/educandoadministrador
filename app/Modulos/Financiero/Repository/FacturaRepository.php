@@ -123,9 +123,9 @@ class FacturaRepository implements FacturaInterface
     public function insertarDatosMasivo()
 	{
 
-        $path = asset('assets/documentos/CONSOLIDADO PAGOS.xlsx');
+        //$path = asset('assets/documentos/CONSOLIDADO PAGOS.xlsx');
         $arrayNoIngresados = [];
-        Excel::load($path, function ($reader) {
+        Excel::load('public/assets/documentos/CONSOLIDADO PAGOS.xlsx', function ($reader) {
             $results = $reader->get();
             $mnj ="";
             foreach ($results as $key => $data) 
