@@ -187,7 +187,7 @@
                 $('#tablaPermiso').DataTable({
                     processing: true,
                     serverSide: true,
-                    responsive: true,
+                    responsive: false,
                     "destroy": true,
                     "order": [[ 6, "desc" ]],
                     language: {
