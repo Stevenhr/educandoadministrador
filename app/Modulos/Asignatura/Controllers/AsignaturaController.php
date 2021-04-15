@@ -438,13 +438,25 @@ class AsignaturaController extends Controller
                 
                 $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
 
-                $convenhtml = '';
+                $convenhtml = '<table class="table table-bordered table-sm">
+                <thead>
+                  <tr>
+                    <th scope="col">Id</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Tarea</th>
+                    <th scope="col">Descripción</th>
+                  </tr>
+                </thead>
+                <tbody>';
+
                 if($request->modulo){
                     $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
                 }
                 foreach ($trabajos as $key => $value) {
-                    $convenhtml =$convenhtml.'<li><b>'.$value->i_pk_id.'. '.$value->vc_tarea.'</b> : '.$value->tx_observacion.'</li>';
+                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td> <td>'.$value->vc_tarea.'</td><td>'.$value->tx_observacion.'</td></tr>';
                 }
+
+                $convenhtml =$convenhtml.'</tbody></table>';
 
 
                 $titulos = [];
