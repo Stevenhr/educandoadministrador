@@ -28,7 +28,7 @@
 
 @endpush
 
-@section('page-title', 'Observador Estudiantil Digital')
+@section('page-title', 'Generar Boletin Academico')
 
 @section('content')
     <div class="col-md-12">
@@ -177,6 +177,9 @@
 <!-- Select picker -->
     <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/1.3.4/jspdf.min.js"></script>
+
 @endpush
 
 
@@ -203,12 +206,13 @@
 
         function actualizarTabla(grupo) {
           var idGrupo = grupo;  
-
+          var ruta = '{!! url('/generar-boletin') !!}';
                 $('#tbl_gestor').DataTable({
                     processing: true,
                     serverSide: true,
                     responsive: false,
                     "destroy": true,
+                    "paging": false,
                     language: {
                         "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                         "sLengthMenu": "Mostrar _MENU_ registros",
@@ -236,7 +240,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_boletin') }}',
                         "type": 'GET',
-                        "data": {'idGrupo': idGrupo}
+                        "data": {'idGrupo': idGrupo, 'ruta': ruta}
                     },
                     columns: [
                         {data: 'estudiantes', name: 'estudiantes'},

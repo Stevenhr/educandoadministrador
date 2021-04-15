@@ -20,6 +20,7 @@ use App\Modulos\Configuracion\Configuracion;
 use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
+use PDF;
 
 class BoletinController extends Controller
 {
@@ -71,9 +72,8 @@ class BoletinController extends Controller
         
         $estudiantes =collect([]);
 
-
         $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
-
+        
         foreach ($grupousuarios as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
             $estudiantes->push($estudiante);
@@ -87,27 +87,39 @@ class BoletinController extends Controller
 
         })->addColumn('primer', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="primer" data-toggle="modal" data-target="#primer_periodo" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id]).'" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="primer" data-toggle="modal" data-target="#generar_boletin" ></a>';
             return $acciones;
         })->addColumn('segundo', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="segundo" data-toggle="modal" data-target="#segundo_periodo" ></a>';
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="segundo" data-toggle="modal" data-target="#generar_boletin" ></a>';
             return $acciones;
         })->addColumn('tercero', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="tercero" data-toggle="modal" data-target="#tercero_periodo" ></a>';
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="tercero" data-toggle="modal" data-target="#generar_boletin" ></a>';
             return $acciones;
         })->addColumn('cuarto', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="cuarto" data-toggle="modal" data-target="#cuarto_periodo" ></a>';
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="cuarto" data-toggle="modal" data-target="#generar_boletin" ></a>';
             return $acciones;
         })->addColumn('final', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="final" data-toggle="modal" data-target="#final_periodo" ></a>';
+            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="final" data-toggle="modal" data-target="#generar_boletin" ></a>';
             return $acciones;
         })
         ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
     
-}
+    }
+
+
+    public function boletinPdf(Request $request, $id)
+    {
+        //dd($id);
+        $view =  view('material.sections.boletin.boletinPdf');
+
+        $pdf = PDF::loadHTML($view);
+        //dd($pdf);
+        return $pdf->download("Boletin".".pdf"); 
+
+    }
 
 }

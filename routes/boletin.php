@@ -14,4 +14,9 @@
             'as' => 'obtener_tabla_boletin'
         ]);
 
+        Route::get('/generar-boletin/{id}', [
+            'uses' => $controller.'BoletinController@boletinPdf',
+            'as' => 'generar_boletin'
+        ]);
+
     });     
