@@ -78,11 +78,10 @@
 
 
                             <tr>
-                                <td>{{$concepto->conceptoGasto->vc_concepto}}</td>
-                                <td>{{$concepto->conceptoGasto->i_valor_descuento}}</td>
-                                {{--<td>{{$concepto->i_estado}}</td>--}}
+                                <td>{{$concepto->vc_concepto}}</td>
+                                <td>$ {{number_format($concepto->i_valor_descuento)}}</td>
                                 <td> 
-                                    @if($concepto->conceptoGasto->i_estado === 'Pagado')
+                                    @if($concepto->i_estado === 'Pagado')
                                      <span class="label label-success">Pagado</span>
                                 
                                 @else
@@ -113,9 +112,12 @@
                         </tfoot>
                     </table>  
                 </div>
-                <h6>Valor Total : ${{isset($matricula->valor_total) ?  $matricula->valor_total : '0' }}</h6>
-               <h6>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  $matricula->valor_Pagado : '0'}}</h6>
-               <h6>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  $matricula->valor_Pendiente : '0'}}</h6>  
+                <div align = "center">
+                  <h6><big><strong>Valor Total : ${{isset($matricula->valor_total) ? number_format($matricula->valor_total) : '0' }}</strong></big></h6>
+               <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  number_format($matricula->valor_Pagado) : '0'}}</strong></big></h6>
+               <h6><big><strong>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  number_format($matricula->valor_Pendiente) : '0'}}</strong></big></h6>   
+                </div>
+                 
             </div>
         </div>
           <div class="tab-pane" id="portlet_tab2">
@@ -148,7 +150,7 @@
 
                             <tr>
                                 <td>{{$factura->i_pk_id}}</td>
-                                <td>{{$factura->i_valor}}</td>
+                                <td>${{number_format($factura->i_valor)}}</td>
                                 <td>{{$factura->tt_fecha}}</td>
                                 <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
 
@@ -185,7 +187,11 @@
                         </tfoot>
                     </table>  
                 </div>
-                <h6>Valor Pagado : ${{isset($matricula->valor_total_factura) ? $matricula->valor_total_factura : '0'}} </h6>
+                <div align="center">
+                    <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_total_factura) ?number_format($matricula->valor_total_factura) : '0'}} 
+                   </strong></big> </h6> 
+                </div>
+               
             </div>
         </div>
        @endforeach
