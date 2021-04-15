@@ -72,13 +72,9 @@
                 <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
                 
-                <ul>
-                @if($asignatura)
-                @foreach($asignatura->trabajos->where('i_fk_id_grupo',$grupo->i_pk_id) as $trabajoaAsig)
-                    <li> <b>{{$trabajoaAsig->i_pk_id}}</b> {{$trabajoaAsig->vc_tarea}} : {{$trabajoaAsig->tx_observacion}}</li>
-                @endforeach
-                @endif
-                </ul>
+               
+
+                <div id="convencionTablaTrabajo_{{$asignatura->i_pk_id}}"></div>
               
 
             </div>
@@ -133,7 +129,8 @@ $(document).ready(function() {
                         data: {'asignatura':asignatura, 'grupo':grupo, 'estudiante':estudiante},
                         dataType: "json",
                         success: function (data) {
-                            
+                                console.log(data);
+                                $('#convencionTablaTrabajo_'+asignatura).html(data.convenhtml);
                                 var datos = [
                                     { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" },
                                     { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" }

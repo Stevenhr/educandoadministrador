@@ -442,7 +442,7 @@ class AsignaturaController extends Controller
                 <thead>
                   <tr>
                     <th scope="col">Id</th>
-                    <th scope="col">Fecha Creacion</th>
+                    <th scope="col">Fecha Creación</th>
                     <th scope="col">Fecha Limite</th>
                     <th scope="col">Tarea</th>
                     <th scope="col">Descripción</th>
