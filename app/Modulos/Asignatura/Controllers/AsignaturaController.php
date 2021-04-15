@@ -442,7 +442,8 @@ class AsignaturaController extends Controller
                 <thead>
                   <tr>
                     <th scope="col">Id</th>
-                    <th scope="col">Fecha</th>
+                    <th scope="col">Fecha Creacion</th>
+                    <th scope="col">Fecha Limite</th>
                     <th scope="col">Tarea</th>
                     <th scope="col">Descripción</th>
                   </tr>
@@ -453,7 +454,7 @@ class AsignaturaController extends Controller
                     $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
                 }
                 foreach ($trabajos as $key => $value) {
-                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td> <td>'.$value->vc_tarea.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->vc_tarea.'</td><td>'.$value->tx_observacion.'</td></tr>';
                 }
 
                 $convenhtml =$convenhtml.'</tbody></table>';
