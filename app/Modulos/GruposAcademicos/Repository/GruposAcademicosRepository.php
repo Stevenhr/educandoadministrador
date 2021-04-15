@@ -145,6 +145,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                
                 $coleccion=collect([]);
                 $listado = collect([]);
+                
                 foreach ($matriculas as $key => $matricula) {
                     $matricula->tipoDocumento =ParametroDetalles::find($matricula->i_fk_tipo_documento);
                     $matricula->grado =ParametroDetalles::find(intval($matricula->vc_grado));
@@ -164,15 +165,20 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 
                     
                 }
-
+        
          return Datatables::of($listado->sortBy('i_pk_id'))
             ->addColumn('nombre_estudiante', function ($row) {
                 return isset($row->estudiante->name)? $row->estudiante->name.' '.$row->estudiante->vc_primer_apellido
                 :'estudiante sin nombre ';
             })
             ->addColumn('foto_estudiante', function ($row) {
-                $ruta = route('descargarImg',$row->matriculaDatos->i_pk_id);
-                return '<img src="'.$row->matriculaDatos->vc_imagen_foto.'" alt="Sin foto" width="70" height="100"/><br><a href="'.$ruta.'" target="_blank">Descargar</a>';
+                if(isset($row->matriculaDatos->i_pk_id)){
+                    $ruta = route('descargarImg',$row->matriculaDatos->i_pk_id);
+                    return isset($row->matriculaDatos->i_pk_id)?'<img src="'.$row->matriculaDatos->vc_imagen_foto.'" alt="Sin foto" width="70" height="100"/><br><a href="'.$ruta.'" target="_blank">Descargar</a>':'Sin Foto';
+                }else{
+                    return 'Sin Foto';
+                }
+                    
             })
             ->addColumn('tipo_documento', function ($row) {
                 return isset($row->tipoDocumento) ?$row->tipoDocumento->vc_parametro_detalle :'sin tipo de documento';
