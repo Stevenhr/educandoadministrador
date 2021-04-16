@@ -62,7 +62,7 @@
                     <table id="tbl_conceptos{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
                         <thead>
                             <tr>
-                                
+                                <th>Id</th>
                                 <th>Concepto</th>
                                 <th>Valor</th>
                                 <th>Estado</th>
@@ -74,10 +74,11 @@
                        
                             @endphp
                             @if($matricula->conceptofactura->count())
-                            @foreach($matricula->conceptofactura as $concepto)
+                            @foreach($matricula->conceptofactura->sortBy('vc_concepto') as $concepto)
 
 
                             <tr>
+                                <td>{{$concepto->i_pk_id}}</td>
                                 <td>{{$concepto->vc_concepto}}</td>
                                 <td>$ {{number_format($concepto->i_valor_descuento)}}</td>
                                 <td> 
@@ -104,6 +105,7 @@
                         </tbody>
                         <tfoot>
                             <tr>
+                               <th>Id</th>
                                <th>Concepto</th>
                                 <th>Valor</th>
                                 <th>Estado</th>
@@ -264,7 +266,11 @@ $(document).ready(function() {
     @if($matriculas->count())
       @foreach($matriculas as $matricula)
       @if($matricula->conceptofactura->count())
-       $('#tbl_conceptos'+ {{$matricula->i_pk_id}}).DataTable(); 
+       $('#tbl_conceptos'+ {{$matricula->i_pk_id}}).DataTable({
+        paging: false,
+        "order": [[ 0, "asc" ]]
+        }); 
+
        @endif
        @if($matricula->facturas->count())
        $('#tbl_facturas'+ {{$matricula->i_pk_id}}).DataTable(); 
