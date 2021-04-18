@@ -216,7 +216,7 @@
             
             <td colspan="2" class="bordered"> 
         
-                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> No Boletin</p>
+                <b><p class="m-0 p-0  pull-right texto-tabla-8  text-center">{{$matricula->vc_codigo_matricula}}</p></b>
 
             </td>
 
@@ -225,7 +225,7 @@
         <tr class="bordered">
             <td colspan="2" class="bordered"> 
         
-                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> Fecha</p>
+                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> Fecha </p>
 
             </td>
         </tr>
@@ -235,18 +235,24 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Estudiante:</b>Nombre</td>
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> primero </td>
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Codigo:</b>01</td>
+        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Estudiante:</b>  {{$estudiante->FullApellidos}}</td>
+        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> {{ $matricula->grados->vc_parametro_detalle }} </td>
+        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo: </b> {{ $grupo->vc_descripcion }} </td>
       </tr>
 
       <tr class="bordered">
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b>1010101010</td>
+        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
         <td  Colspan="8" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Sede:</b>Primaria</td>
       </tr>
     </tbody>
   </table>
   <br>
+
+  
+
+  
+
+
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
@@ -262,26 +268,31 @@
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>NOTA</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Desempeño</b></td>
       </tr>
-
-      <tr class="bordered">
-        <td Colspan="10" style="text-align: left; font-weight: bold;"> <b>NOMBRE DEL AREA*</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Superior</b></td>
-      </tr>
-
-      <tr class="bordered">
-        <td Colspan="2" style="text-align: left; font-weight: bold;"> <b>* ASIGNATURAS</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,0</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,2</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,2</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>0</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>2</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,6</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,3</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>70%</b></td>
-      </tr>
+      
+            @foreach($areasInfo  as $key =>  $area)
+                      
+                  <tr class="bordered">
+                    <td Colspan="10" style="text-align: left; font-weight: bold;"> <b>{{ $key }}</b></td>
+                    <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
+                    <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Superior</b></td>
+                  </tr>
+                  @foreach($area  as $key =>  $asignatura)
+                 
+                    <tr class="bordered">
+                      <td Colspan="2" style="text-align: left; font-weight: bold;"> <b>* {{$asignatura['nom_asignatura']}}</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,0</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,2</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,2</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>0</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>2</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,6</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,3</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>70%</b></td>
+                    </tr>
+                  @ENDforeach
+            @ENDforeach
       <tr class="bordered">
         <td Colspan="12" style="text-align: left;">En este espacio se Listan los Logros académicos</td>
       </tr>

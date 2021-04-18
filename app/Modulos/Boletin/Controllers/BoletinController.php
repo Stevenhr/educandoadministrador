@@ -113,11 +113,43 @@ class BoletinController extends Controller
 
     public function boletinPdf(Request $request, $id)
     {
-        //dd($id);
-        $view =  view('material.sections.boletin.boletinPdf');
+        $estudiante = User::with('matriculaEstudiante')->find($id);
+        $dataAcademico =[];
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas as $asignatura){ 
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura
+                ];
+            }
+            else{
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura
+                ];
+            }
+        }
+        $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
+        
 
+        $data = [
+            'estudiante' =>$estudiante,
+            'matricula' =>$estudiante->matriculaEstudiante,
+            'grupo' =>$estudiante->grupo_estudiante->first(),
+            'areasInfo'=>$dataAcademico
+
+        ];
+        //dd($data);
+
+        $view =  view('material.sections.boletin.boletinPdf',$data);
+
+        return $view;
+        exit();
         $pdf = PDF::loadHTML($view);
-        //dd($pdf);
         return $pdf->download("Boletin".".pdf"); 
 
     }
