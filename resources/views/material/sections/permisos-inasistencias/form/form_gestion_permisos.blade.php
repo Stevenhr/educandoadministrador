@@ -134,8 +134,6 @@
                             {{ Form::submit('Enviar solicitud', [
                                 'class' => 'btn btn-block green', 
                                 'id' => 'busqueda_informe']) }}
-
-
                         </div>
                     </div>
                 </div>   
