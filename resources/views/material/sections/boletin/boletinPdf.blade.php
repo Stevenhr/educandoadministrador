@@ -291,11 +291,31 @@
                       <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,3</b></td>
                       <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>70%</b></td>
                     </tr>
+
+                    
+                    @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)  as $key =>  $logro)
+                      <tr class="bordered">
+
+                        <td Colspan="12" style="text-align: left;">
+                          @if($logro->i_fk_id_modulo==2525)
+                          MÓDULO UNO: - {{  $logro->tx_logro }} <br>
+                          @endif
+                        
+                          @if($logro->i_fk_id_modulo==2526)
+                          MÓDULO DOS: - {{  $logro->tx_logro }} <br>
+                          @endif
+                        
+                        
+                          @if($logro->i_fk_id_modulo==2527)
+                          MÓDULO TRES: - {{  $logro->tx_logro }} <br>
+                          @endif
+                        
+                        </td>
+                      </tr>
+                    @ENDforeach
+
                   @ENDforeach
             @ENDforeach
-      <tr class="bordered">
-        <td Colspan="12" style="text-align: left;">En este espacio se Listan los Logros académicos</td>
-      </tr>
     </tbody>
   </table>
   <br>

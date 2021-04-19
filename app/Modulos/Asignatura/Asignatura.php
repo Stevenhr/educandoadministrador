@@ -55,4 +55,10 @@ class Asignatura extends Model
          return $this->hasMany(config('modelos.trabajo'), 'i_fk_id_asignatura', 'i_pk_id');
     }
 
+
+    public function logros()
+    {
+         return $this->hasMany(config('modelos.logro'), 'i_fk_id_asignatura', 'i_pk_id');
+    }
+
 }
