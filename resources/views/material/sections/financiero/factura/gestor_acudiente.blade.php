@@ -43,7 +43,7 @@
     <div class="col-xs-12" id="div-gestor-factura" style="display:none">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'GESTOR FACTURACIÓN'])
         <div class="row">
-            @include('material.sections.financiero.form.Gestor-factura')
+            @include('material.sections.financiero.form.Gestor-factura-acudiente')
         </div>
         @endcomponent
     </div> 
@@ -150,7 +150,7 @@ jQuery(document).ready(function () {
                 var id_estudiante = data[0].id;
                 var nombre_acudiente = data[0].full_name;
                 var identificacion = data[0].i_cedula;
-                console.log(data[0]);
+                
                 var nombre_estudiante = data[0].estudiante;
                 var identificacionest = data[0].doc_estudiante;
                 var grado = data[0].grado;
@@ -158,6 +158,7 @@ jQuery(document).ready(function () {
                 var codigo = data[0].codigo;
                 var id_matricula = data[0].id_matricula;
                 var vigencia = data[0].vigencia;
+                var flag_user_log = data[0].flag_user_log ;
 
                 //var id_plan_accion = $(this).data('accion');
                 $('#ttl_nombre').text(nombre_acudiente);
@@ -169,6 +170,7 @@ jQuery(document).ready(function () {
                 $('#i_vigencia_fact').val(vigencia);
                 $('#ttl_nombre_estudiante').text(nombre_estudiante);
                 $('#ttl_identificacion_estudiante').text(identificacionest);
+                $('#flag_user_log').val(flag_user_log);
                 
                 actualizarTablas(id_matricula,i_grado,vigencia);
                 
@@ -420,7 +422,9 @@ jQuery(document).ready(function () {
                 e.preventDefault();
 
                 var id_matricula = $("#id_matricula").val();
+                var flag_user_log =  $("#flag_user_log").val();
                 var html;
+
                 valorGlobal=0;
                 
                 $.post(
@@ -429,11 +433,7 @@ jQuery(document).ready(function () {
                 function(data){
                     
                         if (data){
-
-                            console.log(data);
-                             
-                                
-
+                                                             
                                 $.each(data.dataConceptosContantes, function(index, dato) {
                                     var disabl ='';
                                     if(dato.estado!=''){

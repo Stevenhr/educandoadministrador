@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Modulos\Matricula\Matricula;
 use App\Modulos\Financiero\ConceptosGasto;
+use Illuminate\Support\Carbon;
 
 class FacturaRepository implements FacturaInterface
 {
@@ -84,14 +85,14 @@ class FacturaRepository implements FacturaInterface
 
 	private function procesar($factura, $request)
 	{
-        
+            //dd($request['i_estado']);
             $factura->i_fk_id_matricula = $request['id_matricula'];
-            $factura->tt_fecha =   $request['dt_fecha'];
+            $factura->tt_fecha = isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now();
             $factura->tt_fecha_registro= now();
             $factura->i_valor=  $request['i_valor'];
             $factura->i_usuario=  Auth::id();
             $factura->i_fk_id_tipo=  $request['i_tipo_pago'];
-            $factura->i_estado=  $request['i_estado'];
+            $factura->i_estado=  isset($request['i_estado']) ? $request['i_estado'] : '0';
             $factura->save();
 
             foreach ($request['i_conceptos'] as $key => $concepto) {
