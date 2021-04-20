@@ -147,8 +147,7 @@ class BoletinController extends Controller
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
 
-        return $view;
-        exit();
+       
         $pdf = PDF::loadHTML($view);
         return $pdf->download("Boletin".".pdf"); 
 

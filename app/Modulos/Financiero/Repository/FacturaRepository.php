@@ -174,7 +174,27 @@ class FacturaRepository implements FacturaInterface
                                             $varTipoPago= 2601;
                                                 break;
                                         }
-
+/*array:19 [▼
+  259 => "Cod. matricula no encontrado"
+  486 => "Cod. matricula no encontrado"
+  677 => "Cod. matricula no encontrado"
+  889 => "Cod. matricula no encontrado"
+  1259 => "Cod. matricula no encontrado"
+  1486 => "Cod. matricula no encontrado"
+  1677 => "Cod. matricula no encontrado"
+  1889 => "Cod. matricula no encontrado"
+  2259 => "Cod. matricula no encontrado"
+  2486 => "Cod. matricula no encontrado"
+  2677 => "Cod. matricula no encontrado"
+  2889 => "Cod. matricula no encontrado"
+  3259 => "Cod. matricula no encontrado"
+  3486 => "Cod. matricula no encontrado"
+  3677 => "Cod. matricula no encontrado"
+  3889 => "Cod. matricula no encontrado"
+  4259 => "Cod. matricula no encontrado"
+  4486 => "Cod. matricula no encontrado"
+  4677 => "Cod. matricula no encontrado"
+] */
                                     
                                         $factura = new Facturas;
                                         $factura->i_fk_id_matricula = $matricula->i_pk_id;

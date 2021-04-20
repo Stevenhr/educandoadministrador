@@ -1,0 +1,782 @@
+@extends('material.layouts.dashboard')
+
+
+@push('styles')
+<!-- Datatables Styles -->
+    <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
+<!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+<!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet" type="text/css" />
+<!-- Toaster Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+<!-- BEGIN PAGE LEVEL PLUGINS -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
+<!-- END PAGE LEVEL PLUGINS -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-datepicker/css/bootstrap-datepicker3.min.css') }}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/css/bootstrap-select.min.css">
+<!-- END PAGE icheck -->
+    <link href="{{ asset('assets/global/plugins/icheck/skins/all.css') }}" rel="stylesheet" type="text/css" />
+
+@endpush
+
+@section('page-title', 'Gestión de Facturación')
+@php
+    use App\Modulos\Estado\Estado;
+@endphp
+
+@section('page-description', 'gestor de facturación')
+
+@section('content')
+    <div class="content" id="main" class="row" data-url="servicio" ></div>
+    <div class="col-xs-12">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'BUSCADOR ESTUDIANTE'])
+        <div class="row">
+            @include('material.sections.financiero.form.filtroAcudiente')
+        </div>
+        @endcomponent
+    </div>
+
+
+    <div class="col-xs-12" id="div-gestor-factura" style="display:none">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'GESTOR FACTURACIÓN'])
+        <div class="row">
+            @include('material.sections.financiero.form.Gestor-factura')
+        </div>
+        @endcomponent
+    </div> 
+
+@endsection
+
+
+@push('functions')
+<!-- Toastr Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/ui-toastr.js') }}" type="text/javascript"></script>
+<!-- Datatables Scripts -->
+    <script src="{{ asset('assets/global/scripts/datatable.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/datatables.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/table-datatable.js') }}" type="text/javascript"></script>
+<!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+<!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}" type="text/javascript"></script>
+<!-- Validation Scripts -->
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/additional-methods.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/jquery-validation/js/localization/messages_es.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-maxlength/bootstrap-maxlength.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/form-validation-md.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/general-request.js') }}" type="text/javascript"></script>
+<!-- Select2 Script -->
+    <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
+<!-- BEGIN PAGE LEVEL PLUGINS -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}" type="text/javascript"></script>
+<!-- END PAGE LEVEL PLUGINS -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/js/bootstrap-datepicker.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js') }}" type="text/javascript"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
+    
+
+    <script src="{{ asset('assets/global/plugins/icheck/icheck.min.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/pages/scripts/form-icheck.min.js') }}" type="text/javascript"></script>
+
+    
+@endpush
+
+
+@push('functions')
+<script>
+jQuery(document).ready(function () {
+        vURL = $('#main').data('url');
+        $('.datepicker').datepicker();
+
+        $(".datepickerY").datepicker({
+            format: "yyyy",
+            viewMode: "years", 
+            minViewMode: "years"
+        });
+        
+        
+        let tabla_p =   $('#tbl_busqueda').DataTable({
+            responsive: false,
+            "destroy": true,
+            language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                
+            });
+
+        $('#busqueda-estudiante').submit(function(e) {
+
+            e.preventDefault();
+            var formData = new FormData(this);
+            $('#div-gestor-factura').hide();
+            $.ajax({
+                url: vURL+'/busquedaEstudianteAcu',
+                method: 'post',
+                data: formData,
+                processData: false,
+                contentType: false
+            }).done(function (data) {
+                
+                var id_estudiante = data[0].id;
+                var nombre_acudiente = data[0].full_name;
+                var identificacion = data[0].i_cedula;
+                console.log(data[0]);
+                var nombre_estudiante = data[0].estudiante;
+                var identificacionest = data[0].doc_estudiante;
+                var grado = data[0].grado;
+                var i_grado = data[0].i_grado;
+                var codigo = data[0].codigo;
+                var id_matricula = data[0].id_matricula;
+                var vigencia = data[0].vigencia;
+
+                //var id_plan_accion = $(this).data('accion');
+                $('#ttl_nombre').text(nombre_acudiente);
+                $('#ttl_identificacion').text(identificacion);
+                $('#ttl_grado').text(grado);
+                $('#ttl_codigo').text(codigo);
+                $('#id_matricula').val(id_matricula);
+                $('#id_grado_fact').val(i_grado);
+                $('#i_vigencia_fact').val(vigencia);
+                $('#ttl_nombre_estudiante').text(nombre_estudiante);
+                $('#ttl_identificacion_estudiante').text(identificacionest);
+                
+                actualizarTablas(id_matricula,i_grado,vigencia);
+                
+                $('#div-gestor-factura').show();
+            }).fail(function () {
+                swal("Error!", "Error, intente nuevamente", "error")
+            });
+
+        });
+
+        //Eliminar PAA
+        $('#tbl_busqueda').delegate('a[data-funcion="Seleccionar"]', 'click', function(e) {
+            var id_estudiante = $(this).data('rel');
+            var nombre_acudiente = $(this).data('nombre');
+            var identificacion = $(this).data('identificacion');
+
+            var nombre_estudiante = $(this).data('estudiante');
+            var identificacionest = $(this).data('identificacionest');
+            var grado = $(this).data('grado');
+            var i_grado = $(this).data('i_grado');
+            var codigo = $(this).data('codigo');
+            var id_matricula = $(this).data('id_matricula');
+            var vigencia = $(this).data('vigencia');
+
+            //var id_plan_accion = $(this).data('accion');
+            $('#ttl_nombre').text(nombre_acudiente);
+            $('#ttl_identificacion').text(identificacion);
+            $('#ttl_grado').text(grado);
+            $('#ttl_codigo').text(codigo);
+            $('#id_matricula').val(id_matricula);
+            $('#id_grado_fact').val(i_grado);
+            $('#i_vigencia_fact').val(vigencia);
+            $('#ttl_nombre_estudiante').text(nombre_estudiante);
+            $('#ttl_identificacion_estudiante').text(identificacionest);
+            
+            actualizarTablas(id_matricula,i_grado,vigencia);
+            
+            $('#modal-busqueda').modal('hide');
+            $('#div-gestor-factura').show();
+            return false;
+        });
+
+
+        let tbl_conceptos_estudiante =   $('#tbl_conceptos_estudiante').DataTable({
+            responsive: false,
+            "destroy": true,
+            "paging": false,
+            language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                
+                "footerCallback": function(row, data, start, end, display) {
+                    var api = this.api(),
+                        data;
+
+                    // Remove the formatting to get integer data for summation
+                    var intVal = function(i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+
+                    total2 = api
+                        .column(4)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(4, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(4).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+                }
+                
+            });
+
+
+            let tbl_conceptos_estudiante_otros =   $('#tbl_conceptos_estudiante_otros').DataTable({
+            responsive: false,
+            "destroy": true,
+            "paging": false,
+            language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                
+                "footerCallback": function(row, data, start, end, display) {
+                    var api = this.api(),
+                        data;
+
+                    // Remove the formatting to get integer data for summation
+                    var intVal = function(i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+
+                    total2 = api
+                        .column(4)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(4, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(4).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+                }
+                
+            });
+
+
+        let tbl_facturas_estudiante =   $('#tbl_facturas_estudiante').DataTable({
+            responsive: false,
+            "destroy": true,
+            language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                
+                "footerCallback": function(row, data, start, end, display) {
+                    var api = this.api(),
+                        data;
+
+                    // Remove the formatting to get integer data for summation
+                    var intVal = function(i) {
+                        return typeof i === 'string' ?
+                            i.replace(/[\$,]/g, '') * 1 :
+                            typeof i === 'number' ?
+                            i : 0;
+                    };
+
+
+                    total2 = api
+                        .column(3)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(3, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(3).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+                }
+                
+                
+            });
+
+            $('.ver_facturacion').click(function(e){
+
+                e.preventDefault();
+
+                var id_matricula = $("#id_matricula").val();
+                var html;
+                valorGlobal=0;
+                
+                $.post(
+                vURL+'/datosFacturas',
+                {id_matricula},
+                function(data){
+                    
+                        if (data){
+
+                            console.log(data);
+                             
+                                
+
+                                $.each(data.dataConceptosContantes, function(index, dato) {
+                                    var disabl ='';
+                                    if(dato.estado!=''){
+                                        disabl ='disabled';
+                                    }
+
+                                    html += '<option '+disabl+'  value="' + dato.i_pk_id + '"  fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
+                                });
+
+                                
+                                $.each(data.dataConceptosOtros, function(index, dato) {
+                                    var disabl ='';
+                                    if(dato.estado!=''){
+                                        disabl ='disabled';
+                                    }
+
+                                    html += '<option '+disabl+'  value="' + dato.i_pk_id + '"   fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
+                                });
+
+                            
+
+                            $("#i_conceptos").html(html);
+                            $(".selectpicker").selectpicker('refresh');
+
+                            $('#modal-facturacion').modal('show');
+
+                        }
+                        else{
+                            swal("Error!", "Datos no encontrados!", "error")
+                        }
+                    
+                    }
+                );
+                
+                    
+
+            });
+    
+
+            let valorGlobal= 0;
+            let valor_agregado = [];
+
+            $("#i_conceptos").on("changed.bs.select", function(e, clickedIndex, isSelected, oldValue) {
+                    
+                        let id, fecha, valor, valorDescu, dias;
+                        id = e.target.options[clickedIndex].getAttribute("value");
+                        fecha = e.target.options[clickedIndex].getAttribute("fechaCobro");
+                        valor = e.target.options[clickedIndex].getAttribute("valor");
+                        valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
+                        dias = parseInt(e.target.options[clickedIndex].getAttribute("diasdes"));
+                        
+                        var datearray = fecha.split("-");
+                        var fecha1 = new Date(parseInt(datearray[0]), parseInt(datearray[1]-1), parseInt(datearray[2]));
+                        fecha1.setDate(fecha1.getDate() + dias);
+                        var hoy = new Date();
+
+
+                    if(e.target.options[clickedIndex].selected){
+
+                        if(hoy>fecha1){
+                            valorGlobal+=parseFloat(valor);
+                            valor_agregado.push({id:id, valor: valor});
+                        }else{
+                            valorGlobal+=parseFloat(valorDescu);
+                            valor_agregado.push({id:id, valor: valorDescu});
+                        }
+                        $('#i_valor').val(valorGlobal);
+                        $('#valorGlobal').text(number_format(valorGlobal));
+                        
+                        $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); //store array
+
+			        }else{
+                        
+
+                        if(hoy>fecha1){
+                            valorGlobal-=parseFloat(valor);
+                        }else{
+                            valorGlobal-=parseFloat(valorDescu);
+                        }
+
+                        let valor_agregado_copia = valor_agregado;
+                        valor_agregado=[];
+                        valor_agregado_copia.forEach(element => {
+                            
+                            if(element.id != id)
+                            valor_agregado.push(element);
+
+                        });
+
+                        $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); 
+
+
+                        $('#i_valor').val(valorGlobal);
+                        $('#valorGlobal').text(number_format(valorGlobal));
+                    }
+
+                
+            });
+
+            function convert(current_datetime){                
+                let formatted_date = current_datetime.getFullYear() + "-" + current_datetime.getMonth() + "-" + current_datetime.getDate();
+                return formatted_date;
+            }
+
+
+            $('#form-crear-facturacion').submit(function(e) {
+
+                e.preventDefault();
+                var formData = new FormData(this);
+                var id_matricula = formData.get('id_matricula'); 
+                var id_grado_fact = formData.get('id_grado_fact'); 
+                var i_vigencia_fact = formData.get('i_vigencia_fact'); 
+
+                console.log(id_grado_fact);
+
+                $.ajax({
+                    url: vURL+'/crearFactura',
+                    method: 'post',
+                    data: formData,
+                    processData: false,
+                    contentType: false
+                }).done(function (data) {
+
+                    if (data){
+                        tabla_p.clear().draw();
+                        $.each(data, function(i, registro) {
+                                
+                                tabla_arm = '<tr id="' + registro.id + '">' +
+                                                '<td><b>' + registro.id + '</b></td>' +
+                                                '<td>' + registro.full_name + '</td>' +
+                                                '<td>' + registro.i_cedula + '</td>' +
+                                                '<td><b>' + registro.codigo + '<b></td>' +
+                                                '<td>' +registro.grado + '</td>' +
+                                                '<td>' +registro.doc_estudiante + '</td>' +
+                                                '<td>' +registro.estudiante + '</td>' +
+                                                '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-estudiante="' + registro.estudiante  + '"  data-identificacionest="' + registro.doc_estudiante + '"  data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
+                                            '</tr>';
+
+                                var tr = $(tabla_arm);
+                                tabla_p.row.add(tr).draw(false);
+                            });
+                            actualizarTablas(id_matricula,id_grado_fact,i_vigencia_fact);
+
+                            swal("Buen trabajo!", "Factura generada con exito!", "success")
+                            $('#modal-facturacion').modal('hide');
+                    }
+                    else{
+                        swal("Error!", "Error en la carga, intente de nuevo, o comuníquese con soporte!", "error")
+                    }
+                }).fail(function () {
+                    swal("Error!", "Error en la carga, intente de nuevo, o comuníquese con soporte", "error")
+                });
+
+                
+
+            });
+
+            
+
+            function number_format(amount, decimals) {
+
+                amount += ''; // por si pasan un numero en vez de un string
+                amount = parseFloat(amount.replace(/[^0-9\.]/g, '')); // elimino cualquier cosa que no sea numero o punto
+
+                decimals = decimals || 0; // por si la variable no fue fue pasada
+
+                // si no es un numero o es igual a cero retorno el mismo cero
+                if (isNaN(amount) || amount === 0)
+                    return parseFloat(0).toFixed(decimals);
+
+                // si es mayor o menor que cero retorno el valor formateado como numero
+                amount = '' + amount.toFixed(decimals);
+
+                var amount_parts = amount.split('.'),
+                    regexp = /(\d+)(\d{3})/;
+
+                while (regexp.test(amount_parts[0]))
+                    amount_parts[0] = amount_parts[0].replace(regexp, '$1' + ',' + '$2');
+
+                return amount_parts.join('.');
+            }
+
+
+            function actualizarTablas(id_matricula,i_grado,vigencia){
+
+
+                $.post(
+                    vURL+'/datosFinancieroMatricula',
+                    {id_matricula,i_grado,vigencia},
+                    function(data){
+                        
+                        if (data){
+                            tbl_conceptos_estudiante.clear().draw();
+                            $.each(data.dataConceptosContantes, function(i, dataConcepto) {
+                                    
+                                    tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
+                                                    '<td class="text-center">' + (i+1) + '</td>' +
+                                                    '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                    '<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
+                                                    '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
+                                                    '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                '</tr>';
+
+                                    var tr = $(tabla_arm);
+                                    tbl_conceptos_estudiante.row.add(tr).draw(false);
+                            });
+
+
+                            tbl_conceptos_estudiante_otros.clear().draw();
+                            $.each(data.dataConceptosOtros, function(i, dataConcepto) {
+                                    
+                                    tabla_arm = '<tr id="' + dataConcepto.i_pk_id + '">' +
+                                                    '<td class="text-center">' + (i+1) + '</td>' +
+                                                    '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
+                                                    '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
+                                                    '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                    
+                                                '</tr>';
+
+                                    var tr = $(tabla_arm);
+                                    tbl_conceptos_estudiante_otros.row.add(tr).draw(false);
+                            });
+                            
+
+                            tbl_facturas_estudiante.clear().draw();
+                            $.each(data.dataFacturas, function(i, dataFactura) {
+                                    
+                                    tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
+                                                    '<td class="text-center">' + (i+1) + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><b>' + dataFactura.i_pk_id + '</b></td>' +
+                                                    '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
+                                                    '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.tipo + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.estado + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.btonDescarga + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.btonEliminar + '</td>' +
+                                                '</tr>';
+
+                                    var tr = $(tabla_arm);
+                                    tbl_facturas_estudiante.row.add(tr).draw(false);
+                            });
+
+                        }
+                        else{
+                            swal("Error!", "Imagen no se cargo con éxito!", "error")
+                        }
+                    
+                    }
+                );
+            }
+
+
+            $('#tbl_facturas_estudiante').delegate('a[data-funcion="estado"]', 'click', function(e) {
+
+                var id_factura = $(this).data('id');
+                var grado =$(this).data('grado');
+                var matricula =$(this).data('matricula');
+                var vigencia =  $(this).data('vigencia');
+                
+                    swal({
+                        title: "Estas seguro?",
+                        text: "Vas a cambiar de estado a aprobado esta factura con ID "+ id_factura +"!",
+                        type: "warning",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-warning",
+                        confirmButtonText: "Si, Cambiar!",
+                        closeOnConfirm: false
+                    },
+                    function(){
+
+                        $.ajax({
+                            url: vURL+'/cambiar-estado-facturacion/'+id_factura,
+                            method: 'get',
+                            processData: false,
+                            contentType: false
+                        }).done(function (data) {
+
+                            if (data){
+                                    
+                                    actualizarTablas(matricula,grado,vigencia);
+                                    swal("Cambiado!", "El estado fue cambiado con éxito.", "success");
+                            }
+                          
+                        }).fail(function () {
+                            swal("Error!", "Error en el cambio.", "error")
+                        });
+
+                        
+                    });
+                return false;
+            });
+
+
+            $('#tbl_facturas_estudiante').delegate('a[data-funcion="eliminar"]', 'click', function(e) {
+
+                    var id_factura = $(this).data('id');
+                    var grado =$(this).data('grado');
+                    var matricula =$(this).data('matricula');
+                    var vigencia =  $(this).data('vigencia');
+
+                        swal({
+                            title: "Estas seguro?",
+                            text: "Vas a eliminar la factura con ID "+ id_factura +"!",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonClass: "btn-danger",
+                            confirmButtonText: "Si, Eliminar!",
+                            closeOnConfirm: false
+                        },
+                        function(){
+
+                            $.ajax({
+                                url: vURL+'/eliminar-facturacion/'+id_factura,
+                                method: 'get',
+                                processData: false,
+                                contentType: false
+                            }).done(function (data) {
+
+                                if (data){
+                                        
+                                        actualizarTablas(matricula,grado,vigencia);
+                                        swal("Eliminado!", "Factura eliminada con éxito.", "success");
+                                }
+                            
+                            }).fail(function () {
+                                swal("Error!", "Error en el cambio.", "error")
+                            });
+
+                            
+                        });
+                    return false;
+            });
+
+
+
+
+});
+</script>
+@endpush

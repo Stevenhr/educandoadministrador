@@ -12,4 +12,5 @@ return array(
   'asignatura' => 'App\Modulos\Asignatura\Asignatura',
   'nota' => 'App\Modulos\Nota\Nota',
   'trabajo' => 'App\Modulos\Trabajo\Trabajo',
+  'logro' => 'App\Modulos\Logro\Logro',
 );

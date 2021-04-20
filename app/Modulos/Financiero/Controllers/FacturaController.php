@@ -17,6 +17,8 @@ use Illuminate\Support\Carbon;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Usuario\User;
 use PDF;
+use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Matricula\Matricula;
 
 class FacturaController extends Controller {
 
@@ -181,7 +183,7 @@ class FacturaController extends Controller {
 
     public function datosFinancieroMatricula(Request $request)
     {
-        
+        //dd($request->all());
         $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($request->i_grado, $request->vigencia,[]);
         $matricula = $this->matriculaRepository->obtener($request->id_matricula,['facturas.conceptofactura']);
         $facturas =  $matricula->facturas;
@@ -494,6 +496,61 @@ class FacturaController extends Controller {
     public function leerFacturacion()
     {
             return $this->facturaRepository->insertarDatosMasivo();
+    }
+
+    public function gestorFacturaA()
+	{
+
+        $estudiantes=collect([]);
+    	$acudiente=auth()->user()->id;
+        $aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+
+        $matriculasAcudiente = Matricula::where('i_fk_id_user',$acudiente)
+                ->where('i_estado', $aprobacionMatricula)
+                ->with('matriculaDatos')->get();
+
+        foreach ($matriculasAcudiente as $key => $matricula) {
+            $matricula->usuario =User::where('id' , $matricula->i_fk_user_estudiante)->first();
+            if($matricula->usuario != null){
+                $estudiantes->push($matricula->usuario);
+            }
+        }
+
+        $estudiantes->each(function($estudiante){
+            $estudiante->nombre= $estudiante->name.' '.$estudiante->vc_primer_apellido;
+        });
+
+        $data = [
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+            'estudiantes'=>$estudiantes->pluck('nombre' , 'id')->toArray(),
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+        ];
+	    return view('material.sections.financiero.factura.gestor_acudiente',$data);
+	}
+
+    public function busquedaEstudianteAcu(Request $request)
+    {
+
+        $estudiante = User::with('matriculaEstudiante.usuario')->where('id' , $request->estudiante)->first();
+        $data = [];
+        if($estudiante){
+            $data [] = [
+                'id'=>$estudiante->id, //id estudiante
+                'full_name'=>$estudiante->matriculaEstudiante->usuario->name." ".$estudiante->matriculaEstudiante->usuario->vc_segundo_nombre." ".$estudiante->matriculaEstudiante->usuario->vc_primer_apellido." ".$estudiante->matriculaEstudiante->usuario->vc_segundo_apellido, //Acudiente
+                'i_cedula'=>$estudiante->matriculaEstudiante->usuario->i_cedula, //documento acudiente
+                'codigo'=>$estudiante->matriculaEstudiante->vc_codigo_matricula,
+                'estudiante'=>$estudiante->name." ".$estudiante->vc_segundo_nombre." ".$estudiante->vc_primer_apellido." ".$estudiante->vc_segundo_apellido,
+                'grado'=>$estudiante->matriculaEstudiante->grados->vc_parametro_detalle,
+                'i_grado'=>$estudiante->matriculaEstudiante->vc_grado,
+                'doc_estudiante'=> $estudiante->i_cedula,
+                'id_matricula'=> ($estudiante->matriculaEstudiante)? $estudiante->matriculaEstudiante->i_pk_id  : 0,
+                'vigencia'=> ($request)? $request->vigencia   : 0,
+                        
+            ];
+            
+        }
+        return $data;
+        
     }
 
 }

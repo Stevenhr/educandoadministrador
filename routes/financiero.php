@@ -98,6 +98,17 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'leer_facturacion'
         ]);
 
+        //index gestor factura acudiente
+        Route::get('index-gestor-factura', [
+            'uses' => 'FacturaController@gestorFacturaA',
+            'as' => 'gestorFacturaA'
+        ]);
+
+        Route::post('servicio/busquedaEstudianteAcu', [
+            'uses' => 'FacturaController@busquedaEstudianteAcu',
+            'as' => 'busquedaEstudianteAcu'
+        ]);
+
     });
 
     //Pdf Factura
@@ -106,6 +117,8 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\InformePresupuestalController@index_pdf',
         'as' => 'pdf_facturacion'
     ]);
+
+    
 
 
 });
