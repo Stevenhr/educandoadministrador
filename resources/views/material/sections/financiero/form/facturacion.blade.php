@@ -4,13 +4,20 @@
     <input type="hidden" class="form-control" name="i_vigencia_fact" id="i_vigencia_fact" >
     <input type="hidden" class="form-control" name="i_valor" id="i_valor" >
     <input type="hidden" class="form-control" name="i_valor_agregado" id="i_valor_agregado" >
+    <input type="hidden" class="form-control" name="flag_user_log" id="flag_user_log" >
 </div> 
 
 <div class="col-md-3">
     <div class="form-group form-md-line-input has-info">
         <div class="input-icon">
             <br>
-            {!!Form::date('dt_fecha', null, ['class'=>'form-control', 'required'=>'required','title'=>'Fecha de factura'])!!}         
+            {!!Form::date('dt_fecha', null, 
+            [
+                'class'=>'form-control',
+                'id' => 'dt_fecha',
+                'required'=>'required',
+                'title'=>'Fecha de factura'
+            ])!!}         
             <label for="dt_fecha">1. Fecha de factura</label>
             <span class="help-block"></span> 
         </div>
@@ -83,7 +90,7 @@
     <div class="form-group form-md-line-input has-info">
         <div class="input-icon">
             {!!Form::text('dt_referencia', null, ['class'=>'form-control', 'title'=>'N°. Referencia'])!!}         
-            <label for="dt_fecha">4. N°. Referencia</label>
+            <label for="dt_referencia">4. N°. Referencia</label>
             <span class="help-block"></span>
                     
         </div>

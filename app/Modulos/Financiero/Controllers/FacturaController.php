@@ -312,6 +312,7 @@ class FacturaController extends Controller {
 
     public function datosFacturas(Request $request)
     {
+        //dd($request->all());
         $idmatricula = $request->id_matricula;
         $matricula  = $this->matriculaRepository->obtener($idmatricula,['grados','facturas.conceptofactura']);
         $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($matricula->vc_grado,$matricula->vc_year,[]);
@@ -380,7 +381,7 @@ class FacturaController extends Controller {
 
     public function crearFactura(Request $request)
     {
-            return $this->facturaRepository->crear($request->all());
+        return $this->facturaRepository->crear($request->all());
     }
 
     public function reporteFactura(Request $request)
@@ -532,6 +533,13 @@ class FacturaController extends Controller {
     {
 
         $estudiante = User::with('matriculaEstudiante.usuario')->where('id' , $request->estudiante)->first();
+        $user_log = Auth::user()->tiposPersona;
+
+        foreach ($user_log as $key => $tipo) {
+            if($tipo->i_pk_id==Estado::ROL_ACUDIENTE)
+            $flag_user=1;
+        }
+
         $data = [];
         if($estudiante){
             $data [] = [
@@ -545,7 +553,7 @@ class FacturaController extends Controller {
                 'doc_estudiante'=> $estudiante->i_cedula,
                 'id_matricula'=> ($estudiante->matriculaEstudiante)? $estudiante->matriculaEstudiante->i_pk_id  : 0,
                 'vigencia'=> ($request)? $request->vigencia   : 0,
-                        
+                'flag_user_log'=> ($flag_user) ? $flag_user : 0,
             ];
             
         }

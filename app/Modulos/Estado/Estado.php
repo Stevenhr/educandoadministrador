@@ -35,6 +35,7 @@ class Estado
 
     //Rolles
     const ROL_ADMIN = 1;
+    const ROL_ACUDIENTE = 5;
 
     
 
