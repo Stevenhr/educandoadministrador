@@ -2,13 +2,25 @@
 
 Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
 {
-
+	 $controller = "\\App\\Modulos\\Reporte\\Controllers\\";
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Reporte\Controllers', 'prefix' => 'notas' ], function (){
         
-        Route::resource('/index', 'ReportesController');
+        Route::resource('/index', 'ReporteController');
 
     });
+
+    // Reporte Planillas de calificaciones
+    Route::get('/reporte-planilla-calificaciones', [
+        'uses' => $controller.'ReporteController@inicio_reporte_planillaCalificaciones',
+        'as' => 'reporte_planilla_calificaciones'
+    ]);
+
+     Route::post('xls_rpte_calificaciones', [
+        'uses' => $controller . 'ReporteController@exportar_planilla_calificaciones',
+        'as' => 'xls_rpte_calificaciones'
+    ]);
+
 
 });
  
