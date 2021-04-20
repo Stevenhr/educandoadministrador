@@ -10,7 +10,7 @@ use educando\usuario\Repository\UsuarioInterface;
 use educando\usuario;
 use App\Modulos\Usuario\User;
 use Yajra\DataTables\DataTables;
-use educando\usuario\ParametroDetalles;
+use App\Modulos\Parametrizable\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
 use Validator;
@@ -87,23 +87,23 @@ class BoletinController extends Controller
 
         })->addColumn('primer', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id]).'" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="primer" data-toggle="modal" data-target="#generar_boletin" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  1]).'"  class="btn btn-icon-only blue fa fa-file-o"  target="blank" title="primer" ></a>';
             return $acciones;
         })->addColumn('segundo', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="segundo" data-toggle="modal" data-target="#generar_boletin" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2]).'" class="btn btn-icon-only blue fa fa-file-o"  title="segundo" target="blank" ></a>';
             return $acciones;
         })->addColumn('tercero', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="tercero" data-toggle="modal" data-target="#generar_boletin" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3]).'" class="btn btn-icon-only blue fa fa-file-o"  title="tercero" target="blank" ></a>';
             return $acciones;
         })->addColumn('cuarto', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="cuarto" data-toggle="modal" data-target="#generar_boletin" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only blue fa fa-file-o"  title="cuarto" target="blank"></a>';
             return $acciones;
         })->addColumn('final', function ($row) {
             $acciones = '
-            <a role="button" href="" data-gram="' . $row->id .'" class="btn btn-icon-only blue fa fa-file-o"  title="final" data-toggle="modal" data-target="#generar_boletin" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only blue fa fa-file-o"  title="final" target="blank" ></a>';
             return $acciones;
         })
         ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
@@ -111,10 +111,17 @@ class BoletinController extends Controller
     }
 
 
-    public function boletinPdf(Request $request, $id)
+    public function boletinPdf(Request $request, $id, $periodo)
     {
         $estudiante = User::with('matriculaEstudiante')->find($id);
         $dataAcademico =[];
+
+        
+        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$periodo)->first();
+        $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
+
+
+
         foreach($estudiante->matriculaEstudiante->grados->asignaturas as $asignatura){ 
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
@@ -133,6 +140,7 @@ class BoletinController extends Controller
                 ];
             }
         }
+
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
 
@@ -140,13 +148,15 @@ class BoletinController extends Controller
             'estudiante' =>$estudiante,
             'matricula' =>$estudiante->matriculaEstudiante,
             'grupo' =>$estudiante->grupo_estudiante->first(),
-            'areasInfo'=>$dataAcademico
-
+            'areasInfo'=>$dataAcademico,
+            'modulos'=>$modulos,
+            'periodo'=>$periodo,
         ];
         //dd($data);
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
-
+        return $view;
+        exit();
        
         $pdf = PDF::loadHTML($view);
         return $pdf->download("Boletin".".pdf"); 

@@ -16,6 +16,11 @@ class ParametroDetalles extends ParametroDetallesM
     public function grupo()
     {
         return $this->hasMany(config('modelos.gruposAcademicos'), 'i_fk_grado', 'i_pk_id');
-        
     }
+
+    public function modulos()
+    {
+        return $this->hasMany(config('modelos.parametroDetalles'), 'i_fk_id_padre', 'i_pk_id');
+    }
+
 }

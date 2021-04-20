@@ -4,7 +4,7 @@
 <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <title>Reporte de articulación.</title>
-    <link type="text/css" rel="stylesheet" href="{{ asset('css/fotomultas.css') }}" />
+    
     <meta name="author" content="Andrés Herrera García">
     <meta name="description" content="PDF de una fotomulta">
     <meta name="keywords" content="fotomulta, comparendo">
@@ -225,7 +225,7 @@
         <tr class="bordered">
             <td colspan="2" class="bordered"> 
         
-                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> Fecha </p>
+                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> {{$periodo->vc_parametro_detalle}} </p>
 
             </td>
         </tr>
@@ -235,10 +235,10 @@
 
 
   <table style="width: 100%;">
-    <tbody class="bordered" >
+    <tbody  >
 
-      <tr class="bordered">
-        <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> </td>
+      <tr >
+        <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
       </tr> 
 
       <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
@@ -284,19 +284,93 @@
                     <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Superior</b></td>
                   </tr>
                   @foreach($area  as $key =>  $asignatura)
-                
+
+                  @php
+                 // dd($periodo);
+                      $sumaNota = 0;
+                      $numeroNota = 0;                      
+                      $promedioNota = 0;   
+
+                      $SERsumaNota = 0;
+                      $SERnumeroNota = 0;                      
+                      $SERpromedioNota = 0;           
+
+                      $SABsumaNota = 0;
+                      $SABnumeroNota = 0;                      
+                      $SABpromedioNota = 0;  
+
+                      $SAHsumaNota = 0;
+                      $SAHnumeroNota = 0;                      
+                      $SAHpromedioNota = 0; 
+
+                  @endphp
+                  @foreach($asignatura['asignatura']->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)  as $key =>  $trabajo)
+                    @if($trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first() )
+
+                      @php
+                      $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                      $sumaNota += $nota->i_calificacion;
+                      $numeroNota++;
+
+                      if($trabajo->tipo->vc_codigo_interno == "SSer"){
+                        $SERsumaNota += $nota->i_calificacion;
+                        $SERnumeroNota++;
+                      }
+
+                      if($trabajo->tipo->vc_codigo_interno == "SSa"){
+                        $SABsumaNota += $nota->i_calificacion;
+                        $SABnumeroNota++;
+                      }
+
+                      if($trabajo->tipo->vc_codigo_interno == "SH"){
+                        $SAHsumaNota += $nota->i_calificacion;
+                        $SAHnumeroNota++;
+                      }
+
+                      @endphp
+                  
+                    @endif
+                  @endforeach
+
+                  @php
+                    
+                      $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
+                      $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                      $SABpromedioNota = ($SABnumeroNota>0) ? round($SERsumaNota/$SABnumeroNota,1) : 0;                      
+                      $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;   
+
+                      $promedioAsignatura =  round(($SERpromedioNota+$SABpromedioNota+$SAHpromedioNota)/3,1);
+                      
+                      $estado = "";
+                      switch ($promedioAsignatura) {
+                          case ($promedioAsignatura < 3.4):
+                                $estado = "Bajo";
+                              break;
+                          case ($promedioAsignatura > 3.5 && $promedioAsignatura < 3.9):
+                                $estado = "Basico";
+                              break;
+                          case ($promedioAsignatura > 3.9 && $promedioAsignatura < 4.5):
+                                $estado = "Alto";
+                              break;
+                          case ($promedioAsignatura > 4.5 && $promedioAsignatura < 5):
+                                $estado = "Superior";
+                              break;
+                      }
+
+                  @endphp
+
                     <tr class="bordered" style = "background: aliceblue; " >
                       <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>* {{$asignatura['nom_asignatura']}}</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,0</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,2</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,2</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioNota}}</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                       <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>0</b></td>
                       <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>2</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,6</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,5</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>4,3</b></td>
-                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>70%</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$SERpromedioNota}}</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$SABpromedioNota}}</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$SAHpromedioNota}}</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioAsignatura}}</b></td>
+                      <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$estado}}</b></td>
                     </tr>
 
                     <tr class="bordered">
@@ -324,10 +398,10 @@
                         
                         </td>
                       </tr>
-                    @ENDforeach
+                    @endforeach
 
-                  @ENDforeach
-            @ENDforeach
+                  @endforeach
+            @endforeach
     </tbody>
   </table>
   <br>
