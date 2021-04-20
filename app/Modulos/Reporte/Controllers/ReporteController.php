@@ -1,0 +1,990 @@
+<?php
+
+namespace App\Modulos\Reporte\Controllers;
+
+use Illuminate\Http\Request;
+use App\Http\Controllers\Controller;
+use App\Modulos\Estado\Estado;
+use Illuminate\Support\Facades\Auth;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Sabana\Interfaces\SabanaInterface;
+use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Modulos\Nota\Interfaces\NotaInterface;
+use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Modulos\Usuario\User;
+use educando\usuario\ParametroDetalles;
+class ReporteController extends Controller
+{
+
+	protected $parametrosRepository;
+    protected $gruposAcademicosRepository;
+    protected $notaRepository;
+    protected $trabajoRepository;
+
+    public function __construct(ParametroDetalleRepository $configuracion, SabanaInterface $sabanaRepository, GruposAcademicosInterface $gruposAcademicosRepository, NotaInterface $notaRepository, TrabajoInterface $trabajoRepository){
+        $this->parametrosRepository=$configuracion;
+        $this->sabanaRepository=$sabanaRepository;
+        $this->gruposAcademicosRepository = $gruposAcademicosRepository;
+        $this->notaRepository = $notaRepository;
+        $this->trabajoRepository = $trabajoRepository;
+    }   
+
+
+    public function index()
+	{
+        $data = [
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+        ];
+	    return view('material.sections.reportes.notas.index',$data);
+	}
+
+	public function data()
+    {
+        
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+    
+    }
+
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id)
+    {
+        //
+    }
+
+
+   public function inicio_reporte_planillaCalificaciones(){
+       $data = [
+            'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'periodos' =>  $this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
+            
+        ]; 
+
+        
+
+        return view('material.sections.reportes.notas.reporte_planilla_calificaciones', $data);
+    }
+
+   public function exportar_planilla_calificaciones(Request $request)
+    {
+        
+
+        $datos=$this->obtener_datos_reporte($request);
+
+        Excel::create('Planilla Grupo '.$datos[0]["grupo"], function($file) use ($datos) {
+        
+             foreach ($datos as $key => $data) {
+
+               
+                $file->sheet($data["asignatura"], function ($sheet) use ($data) {
+
+                  $this->diseño_plantilla_calificaciones($sheet);
+                  $this->llenar_planilla($sheet, $data);
+
+
+                 });
+                
+             }
+             
+
+        })->export('xlsx');
+
+    }
+
+
+    public function obtener_datos_reporte($request){
+
+        $grupo = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request['grupo']);
+        $datos_reporte = [];
+        foreach ($grupo->asignaturas as $key => $asignatura) {
+
+            $datos_reporte[] = [
+                'grupo'=>$grupo->vc_grupo,
+                'idgrupo'=>$grupo->i_pk_id,
+                'asignatura'=>$asignatura->vc_nombre,
+                'idasignatura'=>$asignatura->i_pk_id,
+                'docente'=>User::find($asignatura->pivot->i_fk_id_docente),
+                'iddocente'=>$asignatura->pivot->i_fk_id_docente,
+                'trabajos'=>$this->obtener_trabajos($grupo->i_pk_id , $asignatura->i_pk_id, ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get()),
+                'periodo'=>ParametroDetalles::where('i_pk_id',$request['periodo'])->first(),
+                'grado'=>ParametroDetalles::where('i_pk_id',$request['grado'])->first()
+            ];
+        }
+        
+        return $datos_reporte;
+
+    }
+
+     public function obtener_trabajos($grupo , $asignatura, $modulos){
+                
+                
+                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($grupo,$asignatura,['notas']);
+
+                    foreach ($modulos as $key => $modulo) {
+                        $modulo->trabajos =$trabajos->where('i_fk_id_modulo',$modulo->i_pk_id);
+                    }
+                   
+            return $modulos ;
+     }
+
+
+     public function llenar_planilla($sheet, $data){
+             ///dd($data);
+             $sheet->cell('I4', function($cell) use ($data){
+              $cell->setValue($data["periodo"]->vc_parametro_detalle);                
+             });
+
+            $sheet->cell('AG3', function($cell) use ($data){
+              $cell->setValue($data["asignatura"]);                
+             });
+
+            $sheet->cell('AH4', function($cell) use ($data){
+              $cell->setValue($data["grado"]->vc_parametro_detalle);                
+             });
+            $sheet->cell('AL4', function($cell) use ($data){
+              $cell->setValue($data["grupo"]);                
+             });
+            $sheet->cell('Q4', function($cell) use ($data){
+              $nombreDocente=trim($data["docente"]->name).' '.trim($data["docente"]->vc_segundo_nombre).' '.
+              trim($data["docente"]->vc_primer_apellido).' '.trim($data["docente"]->vc_segundo_apellido) ;
+              $cell->setValue($nombreDocente);                
+             });
+
+
+            $estudiantesGrupo =GrupoAcademico::with('usuarios')->find($data['idgrupo']);
+
+            $row =8;
+             
+
+            foreach ($estudiantesGrupo->usuarios->sortBy('vc_primer_apellido') as $key => $estudiante) {
+                $sheet->cell('C'.$row, function($cell) use ($estudiante){
+                   $nombreEstudiante=
+                  trim($estudiante->vc_primer_apellido).' '.trim($estudiante->vc_segundo_apellido).
+                  ' '.trim($estudiante->name).' '.trim($estudiante->vc_segundo_nombre) ;
+                
+                  $cell->setValue($nombreEstudiante);                 
+                 
+                 });
+
+                    $promedioModulo1= 0.0;
+                    $contadorPromedio1=0;
+                    $promedioModulo2 =0.0;
+                    $contadorPromedio2=0;
+                    $promedioModulo3 = 0.0;
+                    $contadorPromedio3=0;
+                    $promedioTotal =0.0;
+
+                 foreach ($data["trabajos"] as $key => $modulo) {
+                    if($key == 0){
+                        $trabajosModulo1 =[];
+                      
+                        foreach ($modulo->trabajos as $key => $trabajo) {
+
+                            array_push($trabajosModulo1, $trabajo);
+                            
+                        }
+
+                        foreach ($trabajosModulo1 as $key => $trabajo) {
+
+                            
+                            switch ($key) {
+                                case 0:
+                                  $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'D',$trabajo,$row, '7', $estudiante);
+                                  $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+
+                                case 1:
+                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'E',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 2:
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'F',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 3:
+                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'G',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 4:
+                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'H',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 5:
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'I',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 6:
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'J',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 7:
+                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'K',$trabajo,$row, '7', $estudiante);
+                                   $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 8:
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'L',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                case 9:
+                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'M',$trabajo,$row, '7', $estudiante);
+                                   $contadorPromedio1=$contadorPromedio1+1;
+                                    break;
+                                
+                                default:
+                                    # code...
+                                    break;
+                            }
+
+                            
+                        }
+
+                    }
+                    if ($key ==1) {
+                       $trabajosModulo2 =[];
+                      
+                        foreach ($modulo->trabajos as $key => $trabajo) {
+
+                            array_push($trabajosModulo2, $trabajo);
+                            
+                        }
+
+                        foreach ($trabajosModulo2 as $key => $trabajo) {
+
+                            
+                            switch ($key) {
+                                case 0:
+                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'O',$trabajo,$row, '7', $estudiante);
+                                   $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+
+                                case 1:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'P',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 2:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'Q',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 3:
+                                    $promedioModulo2 =$promedioModulo2 + $this->llenar_notas_trabajos($sheet,'R',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 4:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'S',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 5:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'T',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 6:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'U',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 7:
+                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'V',$trabajo,$row, '7', $estudiante);
+                                   $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 8:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'W',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                case 9:
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'X',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio2=$contadorPromedio2+1;
+                                    break;
+                                
+                                default:
+                                    # code...
+                                    break;
+                            }
+
+                            
+                        }
+                    }
+
+                    if ($key == 2) {
+                        $trabajosModulo3 =[];
+                      
+                        foreach ($modulo->trabajos as $key => $trabajo) {
+
+                            array_push($trabajosModulo3, $trabajo);
+                            
+                        }
+
+                        foreach ($trabajosModulo3 as $key => $trabajo) {
+
+                            
+                            switch ($key) {
+                                case 0:
+                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'Z',$trabajo,$row, '7', $estudiante);
+                                   $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+
+                                case 1:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AA',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 2:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AB',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 3:
+                                     $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AC',$trabajo,$row, '7', $estudiante);
+                                     $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 4:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AD',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 5:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AE',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 6:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AF',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 7:
+                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AG',$trabajo,$row, '7', $estudiante);
+                                   $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 8:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AH',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                case 9:
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AI',$trabajo,$row, '7', $estudiante);
+                                    $contadorPromedio3=$contadorPromedio3+1;
+                                    break;
+                                
+                                default:
+                                    # code...
+                                    break;
+                            }
+
+                            
+                        }
+                    }
+                 }
+
+            
+            $sheet->cell('N'.$row, function($cell) use ($promedioModulo1 ,$contadorPromedio1 ){
+                  $promedioTemp =0;
+                  if($promedioModulo1!=0 && $contadorPromedio1!=0 ){
+                     $cell->setValue($promedioModulo1/$contadorPromedio1);
+                  }else{
+                     $cell->setValue(0); 
+                  }
+                                 
+                 
+                 });
+
+            $sheet->cell('Y'.$row, function($cell) use ($promedioModulo2 ,$contadorPromedio2 ){
+                    if($promedioModulo2!=0 && $contadorPromedio2!=0 ){
+                        $cell->setValue($promedioModulo2/$contadorPromedio2);
+                        $promedioModulo2 =$promedioModulo2/$contadorPromedio2;
+                    }else{
+                      $cell->setValue(0);   
+                    }
+                                   
+                 
+                 });
+            $sheet->cell('AJ'.$row, function($cell) use ($promedioModulo3 ,$contadorPromedio3 ){
+                    if($promedioModulo3!=0 && $contadorPromedio3!=0 ){
+                        $cell->setValue($promedioModulo3/$contadorPromedio3); 
+                        $promedioModulo3 =$promedioModulo3/$contadorPromedio3;
+                    }else{
+                      $cell->setValue(0);   
+                    }
+                                  
+                 
+                 });
+            $sheet->cell('AK'.$row, function($cell) use ($promedioModulo1 , $contadorPromedio1 ,$promedioModulo2 , $contadorPromedio2,$promedioModulo3 ,$contadorPromedio3 ){
+             
+                 $suma =$this->validacionPromedios($promedioModulo1 ,$contadorPromedio1)+
+                 $this->validacionPromedios($promedioModulo2 ,$contadorPromedio2)+
+                 $this->validacionPromedios($promedioModulo3 ,$contadorPromedio3);
+
+                 $operacion = $suma / 3;
+                  $cell->setValue($operacion);                 
+                 
+                 });
+            $row++;
+
+            }
+
+     }
+
+     public function validacionPromedios($promedio , $contador ){
+                $promedioTemp=0;
+                if($promedio!=0 && $contador!=0 ){
+                        $promedioTemp =$promedio/$contador;
+                    }
+            
+           return $promedioTemp;
+     }
+
+     public function llenar_notas_trabajos($sheet , $celda , $trabajo , $row , $numeroCelda ,$estudiante){
+
+                    $notaParaPromedio = 0.0;
+                    $sheet->cell($celda.$numeroCelda, function($cell) use ($trabajo){
+                        $cell->setValue($trabajo->i_pk_id);                
+                     });
+
+                     $nota = $this->notaRepository->get_nota($trabajo->i_pk_id,$estudiante->id);
+
+                            if($nota){
+                               if($nota->i_calificacion != null && $nota->i_calificacion != 0 && $nota->i_calificacion != ''){
+                                    $sheet->cell($celda.$row, function($cell) use ($nota){
+                                     $cell->setValue($nota->i_calificacion);              
+                                    });
+                                    $notaParaPromedio = $nota->i_calificacion;
+                                 }else{
+                                    $sheet->cell($celda.$row, function($cell) use ($nota){
+                                    $cell->setFontColor('#DE1714');
+                                     $cell->setValue('2.0');              
+                                  });
+
+                                    $notaParaPromedio = 2.0;
+                                 }
+
+                            }else{
+                             
+                                $sheet->cell($celda.$row, function($cell) use ($nota){
+                                    $cell->setFontColor('#DE1714');
+                                     $cell->setValue('2.0');              
+                                  });
+                                $notaParaPromedio = 2.0;
+                            }
+
+
+                            return $notaParaPromedio;
+            
+     }
+     public function diseño_plantilla_calificaciones($sheet){
+
+                    $sheet->setWidth(array(
+                        'A'     =>  3 ,
+                        'B'     =>  5 ,
+                        'C'     => 40 ,
+                        'D'     =>  5 ,
+                        'E'     =>  5 ,
+                        'F'     =>  5 ,
+                        'G'     =>  5 ,
+                        'H'     =>  5 ,
+                        'I'     =>  5 ,
+                        'J'     =>  5 ,
+                        'K'     =>  5 ,
+                        'L'     =>  5 ,
+                        'M'     =>  5 ,
+                        'N'     =>  5 ,
+                        'O'     =>  5 ,
+                        'P'     =>  5 ,
+                        'Q'     =>  5 ,
+                        'R'     =>  5 ,
+                        'S'     =>  5 ,
+                        'T'     =>  5 ,
+                        'U'     =>  5 ,
+                        'V'     =>  5 ,
+                        'W'     =>  5 ,
+                        'X'     =>  5 ,
+                        'Y'     =>  5 ,
+                        'Z'     =>  5 ,
+                        'AA'     =>  5 ,
+                        'AB'     =>  5 ,
+                        'AC'     =>  5 ,
+                        'AD'     =>  5 ,
+                        'AE'     =>  5 ,
+                        'AF'     =>  5 ,
+                        'AG'     =>  5 ,
+                        'AH'     =>  5 ,
+                        'AI'     =>  5 ,
+                        'AJ'     =>  5 ,
+                        'AK'     =>  5 ,
+                        'AL'     =>  8 ,
+                    ));
+
+                    $sheet->setHeight(array(
+                            1     =>  10,
+                            3     =>  40
+                    ));
+                   //Set all borders (top, right, bottom, left)
+                        
+                       $sheet->mergeCells('B2:C3');
+                       $sheet->mergeCells('B4:C4');
+                       $sheet->mergeCells('D2:AF3');
+                       $sheet->mergeCells('AG2:AL2');
+                       $sheet->mergeCells('AG3:AL3');
+                       $sheet->mergeCells('Q4:AF4');
+                       $sheet->mergeCells('C6:C7');
+                       $sheet->mergeCells('D4:H4');
+                       $sheet->mergeCells('I4:K4');
+                       $sheet->mergeCells('L4:P4');
+                       $sheet->mergeCells('AH4:AJ4');
+                       $sheet->mergeCells('L4:P4');
+                       $sheet->mergeCells('B5:AL5');
+                       $sheet->mergeCells('B6:B7');
+                       $sheet->mergeCells('D6:M6');
+                       $sheet->mergeCells('O6:X6');
+                       $sheet->mergeCells('Z6:AI6');
+
+
+                 for ($i=2; $i <43 ; $i++) { 
+                        $sheet->cell('B'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('N°');
+                             }
+                              if($i == 4){
+                                $cell->setValue('Colegio Finlandes Juan Pablo II');
+                             }
+
+                             if($i>7){
+                                $cell->setValue($i-7);
+                             }
+                             
+                         });
+                        $sheet->cell('C'.$i, function($cell) use ($i){
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('Lista de Estudiantes');
+                             }
+                             
+                         });
+
+                         $sheet->cell('D'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('Modulo I');
+                                $cell->setBackground('#FFC977');
+                             }
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 2){
+                               $cell->setValue('PLANILLA DE CALIFICACIONES POR PERIODO'); 
+                             }
+                             if($i == 4){
+                                $cell->setValue('PERIODO');
+                             }
+
+                             
+                     
+                             
+                         });
+                        $sheet->cell('E'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('F'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+                        $sheet->cell('G'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+
+
+                        $sheet->cell('H'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+                        $sheet->cell('I'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('J'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+                        $sheet->cell('K'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('L'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 4){
+                               $cell->setValue('DOCENTE');
+                             }
+                             
+                             
+                         });
+                        $sheet->cell('M'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('Modulo 3');
+                                $cell->setBackground('#7EEC9A');
+                             }
+                             if($i == 7){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             
+                         });
+
+                        $sheet->cell('N'.$i, function($cell) use ($i) {
+                            
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i > 6){
+                               $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 6){
+                               $cell->setValue('P');
+                               $cell->setBackground('#FFC977'); 
+                             }
+                             
+                             
+                             
+                         });
+                        $sheet->cell('O'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('Modulo 2');
+                                $cell->setBackground('#7EC7EC');
+                             }
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('P'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+                        $sheet->cell('Q'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('R'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+                        $sheet->cell('S'.$i, function($cell)use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+                        $sheet->cell('T'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+                        $sheet->cell('U'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('V'.$i, function($cell) use ($i){
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                            
+                             
+                         });
+                        $sheet->cell('W'.$i, function($cell) use ($i){
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('X'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 7){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+                             
+                         });
+                        $sheet->cell('Y'.$i, function($cell ) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('P');
+                                $cell->setBackground('#7EC7EC');
+                             }
+                              if($i >6){
+                               $cell->setBackground('#C2EAFF'); 
+                             }
+
+
+                             
+                         });
+                        $sheet->cell('Z'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('Modulo 3');
+                                $cell->setBackground('#7EEC9A');
+                             }
+                             if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+                        $sheet->cell('AA'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('AB'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+                        $sheet->cell('AC'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('AD'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+                        $sheet->cell('AE'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+
+
+
+                         $sheet->cell('AF'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+                        $sheet->cell('AG'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             if($i  == 2){
+                               $cell->setValue('ASIGNATURA');
+                             }
+                             if($i  == 4){
+                               $cell->setValue('GR'); 
+                             }
+                             
+                             
+                         });
+
+                         $sheet->cell('AH'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+                        $sheet->cell('AI'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                              if($i  == 7){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                         });
+
+                        $sheet->cell('AJ'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('P');
+                                $cell->setBackground('#7EEC9A');
+                             }
+                           
+                             if($i >6){
+                               $cell->setBackground('#BBFFCC'); 
+                             }
+                             
+                         });
+
+                         $sheet->cell('AK'.$i, function($cell) use ($i){
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             
+                              if($i == 6){
+                                $cell->setValue('PTP');
+                              }
+                              if($i == 4){
+                                $cell->setValue('GRU');
+                              }
+                              if($i >= 6){
+                                $cell->setBackground('#FFB749');
+                              }
+                             
+                             
+                             
+                         });
+                        $sheet->cell('AL'.$i, function($cell) use ($i) {
+                             $cell->setBorder('thin', 'thin', 'thin', 'thin');
+                             $cell->setValignment('center');
+                             $cell->setAlignment('center');
+                             if($i == 6){
+                                $cell->setValue('Estado'); 
+                             }
+
+                            
+                             
+                         });
+                    }
+     }
+
+
+}
