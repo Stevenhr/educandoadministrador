@@ -239,13 +239,15 @@
   <table style="width: 100%;">
     <tbody  >
 
+      <tr>
+        <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji;" >   <b>{{$estudiante->FullApellidos}}<b> <br><br></td>
+      </tr> 
+            
       <tr >
         <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
       </tr> 
 
-      <tr >
-        <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji;" >   <b>{{$estudiante->FullApellidos}}<b> <br><br></td>
-      </tr> 
+     
 
       <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
