@@ -201,9 +201,9 @@ class ReporteController extends Controller
                     $promedioModulo3 = 0.0;
                     $contadorPromedio3=0;
                     $promedioTotal =0.0;
-
+                    $contador =0;
                  foreach ($data["trabajos"] as $key => $modulo) {
-                    if($key == 0){
+                    if($contador == 0){
                         $trabajosModulo1 =[];
                       
                         foreach ($modulo->trabajos as $key => $trabajo) {
@@ -217,44 +217,44 @@ class ReporteController extends Controller
                             
                             switch ($key) {
                                 case 0:
-                                  $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'D',$trabajo,$row, '7', $estudiante);
+                                  $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'D',$trabajo,$row, $estudiante);
                                   $contadorPromedio1=$contadorPromedio1+1;
                                     break;
 
                                 case 1:
-                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'E',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'E',$trabajo,$row,  $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 2:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'F',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'F',$trabajo,$row,  $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 3:
-                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'G',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'G',$trabajo,$row,  $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 4:
-                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'H',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'H',$trabajo,$row, $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 5:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'I',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'I',$trabajo,$row,  $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 6:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'J',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'J',$trabajo,$row, $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 7:
-                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'K',$trabajo,$row, '7', $estudiante);
+                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'K',$trabajo,$row, $estudiante);
                                    $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 8:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'L',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'L',$trabajo,$row, $estudiante);
                                     $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 case 9:
-                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'M',$trabajo,$row, '7', $estudiante);
+                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'M',$trabajo,$row,  $estudiante);
                                    $contadorPromedio1=$contadorPromedio1+1;
                                     break;
                                 
@@ -267,7 +267,7 @@ class ReporteController extends Controller
                         }
 
                     }
-                    if ($key ==1) {
+                    if ($contador  ==1) {
                        $trabajosModulo2 =[];
                       
                         foreach ($modulo->trabajos as $key => $trabajo) {
@@ -281,44 +281,44 @@ class ReporteController extends Controller
                             
                             switch ($key) {
                                 case 0:
-                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'O',$trabajo,$row, '7', $estudiante);
+                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'O',$trabajo,$row, $estudiante);
                                    $contadorPromedio2=$contadorPromedio2+1;
                                     break;
 
                                 case 1:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'P',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'P',$trabajo,$row, $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 2:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'Q',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'Q',$trabajo,$row,  $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 3:
-                                    $promedioModulo2 =$promedioModulo2 + $this->llenar_notas_trabajos($sheet,'R',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 + $this->llenar_notas_trabajos($sheet,'R',$trabajo,$row,  $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 4:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'S',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'S',$trabajo,$row, $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 5:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'T',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'T',$trabajo,$row, $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 6:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'U',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'U',$trabajo,$row,  $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 7:
-                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'V',$trabajo,$row, '7', $estudiante);
+                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'V',$trabajo,$row, $estudiante);
                                    $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 8:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'W',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'W',$trabajo,$row,  $estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 case 9:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'X',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'X',$trabajo,$row,$estudiante);
                                     $contadorPromedio2=$contadorPromedio2+1;
                                     break;
                                 
@@ -331,7 +331,7 @@ class ReporteController extends Controller
                         }
                     }
 
-                    if ($key == 2) {
+                    if ($contador  == 2) {
                         $trabajosModulo3 =[];
                       
                         foreach ($modulo->trabajos as $key => $trabajo) {
@@ -345,44 +345,44 @@ class ReporteController extends Controller
                             
                             switch ($key) {
                                 case 0:
-                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'Z',$trabajo,$row, '7', $estudiante);
+                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'Z',$trabajo,$row,  $estudiante);
                                    $contadorPromedio3=$contadorPromedio3+1;
                                     break;
 
                                 case 1:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AA',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AA',$trabajo,$row,  $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 2:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AB',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AB',$trabajo,$row,  $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 3:
-                                     $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AC',$trabajo,$row, '7', $estudiante);
+                                     $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AC',$trabajo,$row, $estudiante);
                                      $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 4:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AD',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AD',$trabajo,$row, $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 5:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AE',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AE',$trabajo,$row, $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 6:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AF',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AF',$trabajo,$row, $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 7:
-                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AG',$trabajo,$row, '7', $estudiante);
+                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AG',$trabajo,$row,$estudiante);
                                    $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 8:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AH',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AH',$trabajo,$row, $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 case 9:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AI',$trabajo,$row, '7', $estudiante);
+                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AI',$trabajo,$row, $estudiante);
                                     $contadorPromedio3=$contadorPromedio3+1;
                                     break;
                                 
@@ -394,6 +394,8 @@ class ReporteController extends Controller
                             
                         }
                     }
+
+                    $contador =$contador+1;
                  }
 
             
@@ -453,11 +455,15 @@ class ReporteController extends Controller
            return $promedioTemp;
      }
 
-     public function llenar_notas_trabajos($sheet , $celda , $trabajo , $row , $numeroCelda ,$estudiante){
+     public function llenar_notas_trabajos($sheet , $celda , $trabajo , $row  ,$estudiante){
 
                     $notaParaPromedio = 0.0;
-                    $sheet->cell($celda.$numeroCelda, function($cell) use ($trabajo){
+                    $sheet->cell($celda.'7', function($cell) use ($trabajo){
                         $cell->setValue($trabajo->i_pk_id);                
+                     });
+                    $sheet->cell($celda.'6', function($cell) use ($trabajo){
+                        $tipo = ParametroDetalles::where('i_pk_id',$trabajo->i_fk_id_tipo)->first();
+                        $cell->setValue( ($tipo != null) ? $tipo->vc_codigo_interno :''  );                
                      });
 
                      $nota = $this->notaRepository->get_nota($trabajo->i_pk_id,$estudiante->id);
@@ -545,17 +551,22 @@ class ReporteController extends Controller
                        $sheet->mergeCells('AG2:AL2');
                        $sheet->mergeCells('AG3:AL3');
                        $sheet->mergeCells('Q4:AF4');
-                       $sheet->mergeCells('C6:C7');
+                      // $sheet->mergeCells('C6:C7');
+                       $sheet->mergeCells('C5:C7');
                        $sheet->mergeCells('D4:H4');
                        $sheet->mergeCells('I4:K4');
                        $sheet->mergeCells('L4:P4');
                        $sheet->mergeCells('AH4:AJ4');
                        $sheet->mergeCells('L4:P4');
-                       $sheet->mergeCells('B5:AL5');
-                       $sheet->mergeCells('B6:B7');
-                       $sheet->mergeCells('D6:M6');
-                       $sheet->mergeCells('O6:X6');
-                       $sheet->mergeCells('Z6:AI6');
+                       //$sheet->mergeCells('B5:AL5');
+                       //$sheet->mergeCells('B6:B7');
+                       $sheet->mergeCells('B5:B7');
+                       //$sheet->mergeCells('D6:M6');
+                       //$sheet->mergeCells('O6:X6');
+                       //$sheet->mergeCells('Z6:AI6');
+                      $sheet->mergeCells('D5:M5');
+                       $sheet->mergeCells('O5:X5');
+                       $sheet->mergeCells('Z5:AI5');
 
 
                  for ($i=2; $i <43 ; $i++) { 
@@ -563,7 +574,7 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('N°');
                              }
                               if($i == 4){
@@ -579,7 +590,7 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('Lista de Estudiantes');
                              }
                              
@@ -589,8 +600,11 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('Modulo I');
+                                $cell->setBackground('#FFC977');
+                             }
+                             if($i == 6){
                                 $cell->setBackground('#FFC977');
                              }
                              if($i == 7){
@@ -614,6 +628,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
+                             }
                              
                          });
 
@@ -624,6 +641,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
+                             }
                              
                          });
                         $sheet->cell('G'.$i, function($cell) use ($i) {
@@ -632,6 +652,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
                              }
                              
                          });
@@ -644,6 +667,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
+                             }
                              
                          });
                         $sheet->cell('I'.$i, function($cell) use ($i) {
@@ -652,6 +678,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
                              }
                              
                          });
@@ -663,6 +692,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
+                             }
                              
                          });
                         $sheet->cell('K'.$i, function($cell) use ($i) {
@@ -671,6 +703,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
                              }
                              
                          });
@@ -685,6 +720,9 @@ class ReporteController extends Controller
                              if($i == 4){
                                $cell->setValue('DOCENTE');
                              }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
+                             }
                              
                              
                          });
@@ -692,12 +730,12 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
-                                $cell->setValue('Modulo 3');
-                                $cell->setBackground('#7EEC9A');
-                             }
+
                              if($i == 7){
                                $cell->setBackground('#FFE3B8'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#FFC977');
                              }
                              
                          });
@@ -710,8 +748,11 @@ class ReporteController extends Controller
                              if($i > 6){
                                $cell->setBackground('#FFE3B8'); 
                              }
-                             if($i == 6){
+                             if($i == 5){
                                $cell->setValue('P');
+                               $cell->setBackground('#FFC977'); 
+                             }
+                             if($i == 6){
                                $cell->setBackground('#FFC977'); 
                              }
                              
@@ -722,8 +763,11 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('Modulo 2');
+                                $cell->setBackground('#7EC7EC');
+                             }
+                             if($i == 6){
                                 $cell->setBackground('#7EC7EC');
                              }
                              if($i == 7){
@@ -739,6 +783,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
+                             }
                              
                          });
                         $sheet->cell('Q'.$i, function($cell) use ($i) {
@@ -747,6 +794,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
                              }
                              
                          });
@@ -758,6 +808,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
+                             }
                              
                          });
                         $sheet->cell('S'.$i, function($cell)use ($i) {
@@ -766,6 +819,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
                              }
                              
                          });
@@ -776,6 +832,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
+                             }
                              
                          });
                         $sheet->cell('U'.$i, function($cell) use ($i) {
@@ -784,6 +843,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
                              }
                              
                          });
@@ -795,6 +857,9 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
+                             }
                             
                              
                          });
@@ -804,6 +869,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
                              }
                              
                          });
@@ -815,14 +883,20 @@ class ReporteController extends Controller
                              if($i == 7){
                                $cell->setBackground('#C2EAFF'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EC7EC');
+                             }
                              
                          });
                         $sheet->cell('Y'.$i, function($cell ) use ($i) {
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('P');
+                                $cell->setBackground('#7EC7EC');
+                             }
+                             if($i == 6){
                                 $cell->setBackground('#7EC7EC');
                              }
                               if($i >6){
@@ -836,8 +910,11 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('Modulo 3');
+                                $cell->setBackground('#7EEC9A');
+                             }
+                             if($i == 6){
                                 $cell->setBackground('#7EEC9A');
                              }
                              if($i  == 7){
@@ -852,6 +929,9 @@ class ReporteController extends Controller
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
+                             }
                              
                          });
 
@@ -862,6 +942,9 @@ class ReporteController extends Controller
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
+                             }
                              
                          });
                         $sheet->cell('AC'.$i, function($cell) use ($i) {
@@ -870,6 +953,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
                              }
                              
                          });
@@ -881,6 +967,9 @@ class ReporteController extends Controller
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
+                             }
                              
                          });
                         $sheet->cell('AE'.$i, function($cell) use ($i) {
@@ -889,6 +978,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
                              }
                              
                          });
@@ -901,6 +993,9 @@ class ReporteController extends Controller
                              $cell->setAlignment('center');
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
+                             }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
                              }
                              
                          });
@@ -917,6 +1012,9 @@ class ReporteController extends Controller
                              if($i  == 4){
                                $cell->setValue('GR'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
+                             }
                              
                              
                          });
@@ -928,6 +1026,9 @@ class ReporteController extends Controller
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
+                             }
                              
                          });
                         $sheet->cell('AI'.$i, function($cell) use ($i) {
@@ -937,14 +1038,20 @@ class ReporteController extends Controller
                               if($i  == 7){
                                $cell->setBackground('#BBFFCC'); 
                              }
+                             if($i == 6){
+                                $cell->setBackground('#7EEC9A');
+                             }
                          });
 
                         $sheet->cell('AJ'.$i, function($cell) use ($i) {
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('P');
+                                $cell->setBackground('#7EEC9A');
+                             }
+                             if($i == 6){
                                 $cell->setBackground('#7EEC9A');
                              }
                            
@@ -959,13 +1066,14 @@ class ReporteController extends Controller
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
                              
-                              if($i == 6){
+                              if($i == 5){
                                 $cell->setValue('PTP');
                               }
+                            
                               if($i == 4){
                                 $cell->setValue('GRU');
                               }
-                              if($i >= 6){
+                              if($i >= 5){
                                 $cell->setBackground('#FFB749');
                               }
                              
@@ -976,7 +1084,7 @@ class ReporteController extends Controller
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
-                             if($i == 6){
+                             if($i == 5){
                                 $cell->setValue('Estado'); 
                              }
 
