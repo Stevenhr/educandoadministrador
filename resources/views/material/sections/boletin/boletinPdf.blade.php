@@ -40,7 +40,9 @@
 
     table {
         border-collapse: collapse;
-        border-spacing: 0; }
+        border-spacing: 0; 
+        
+        }
 
       td,
       th {
@@ -61,7 +63,7 @@
 
     body{
         /*font-family: Arial ,sans-serif;*/
-        font-family: DejaVu Sans;   
+        font: oblique 120% sans-serif bold;
       }
 
     .bg-idartes{
@@ -241,15 +243,15 @@
         <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
       </tr> 
 
-      <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Estudiante:</b>  {{$estudiante->FullApellidos}}</td>
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> {{ $matricula->grados->vc_parametro_detalle }} </td>
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo: </b> {{ $grupo->vc_descripcion }} </td>
-      </tr>
+      <tr >
+        <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji;" >   <b>{{$estudiante->FullApellidos}}<b> <br><br></td>
+      </tr> 
 
       <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
-        <td  Colspan="4" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
-        <td  Colspan="8" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Sede:</b>Primaria</td>
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> {{ $matricula->grados->vc_parametro_detalle }} </td>
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo: </b> {{ $grupo->vc_descripcion }} </td>
+        <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Sede:</b>Primaria</td>
       </tr>
     </tbody>
   </table>
@@ -338,7 +340,7 @@
                           
                             $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
                             $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
-                            $SABpromedioNota = ($SABnumeroNota>0) ? round($SERsumaNota/$SABnumeroNota,1) : 0;                      
+                            $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
                             $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;   
 
 
@@ -427,8 +429,8 @@
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($SERpromedioNota>0) ? $SERpromedioNota : "N/A"}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($SABpromedioNota>0) ? $SABpromedioNota : "N/A"}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SERpromedioNota>0) ? $SERpromedioNota : "N/A"}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SABpromedioNota>0) ? $SABpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioAsignatura}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$estado}}</b></td>
