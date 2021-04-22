@@ -279,7 +279,7 @@
             @foreach($areasInfo  as $key =>  $area)
                       
                   <tr class="bordered">
-                    <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b>{{ $key }}</b></td>                    
+                    <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
                   </tr>
                   @php                      
                       $promedioArea = 0;
@@ -342,13 +342,63 @@
                             $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;   
 
 
-                            $porcentajeSSer = ($SERpromedioNota*30)/5;
-                            $porcentajeSah = ($SAHpromedioNota*30)/5;
-                            $porcentajeSSab = ($SABpromedioNota*40)/5;
 
-                            $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+                            $SERpromedioPonderado = 30;
+                            $SAHpromedioPonderado = 30;
+                            $SABpromedioPonderado = 40;         //111
+
+                            if($SERpromedioNota==0 && $SAHpromedioNota!=0 && $SABpromedioNota!=0  ){ //011
+                              $SERpromedioPonderado = 0;
+                              $SAHpromedioPonderado = 45;
+                              $SABpromedioPonderado = 55;
+                            }
+
+                            if($SERpromedioNota==0 && $SAHpromedioNota==0 && $SABpromedioNota!=0  ){ //001
+                              $SERpromedioPonderado = 0;
+                              $SAHpromedioPonderado = 0;
+                              $SABpromedioPonderado = 100;
+                            }
+
+                            if($SERpromedioNota!=0 && $SAHpromedioNota==0 && $SABpromedioNota!=0  ){ //101
+                              $SERpromedioPonderado = 45;
+                              $SAHpromedioPonderado = 0;
+                              $SABpromedioPonderado = 55;
+                            }
+
+
+                            if($SERpromedioNota!=0 && $SAHpromedioNota==0 && $SABpromedioNota==0  ){ //100
+                              $SERpromedioPonderado = 100;
+                              $SAHpromedioPonderado = 0;
+                              $SABpromedioPonderado = 0;
+                            }
+
+                            if($SERpromedioNota!=0 && $SAHpromedioNota!=0 && $SABpromedioNota==0  ){ //110
+                              $SERpromedioPonderado = 50;
+                              $SAHpromedioPonderado = 50;
+                              $SABpromedioPonderado = 0;
+                            }
+
+
+                            if($SERpromedioNota==0 && $SAHpromedioNota!=0 && $SABpromedioNota==0  ){ //010
+                              $SERpromedioPonderado = 0;
+                              $SAHpromedioPonderado = 100;
+                              $SABpromedioPonderado = 0;
+                            }
+
+                            if($SERpromedioNota==0 && $SAHpromedioNota==0 && $SABpromedioNota==0  ){ //000
+                              $SERpromedioPonderado = 0;
+                              $SAHpromedioPonderado = 0;
+                              $SABpromedioPonderado = 0;
+                            }
+
+                              $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
+                              $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
+                              $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+
+                              $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
                             
-                            $promedioAsignatura = round(($porcentajeTotal*5)/100,1);
+
+                            $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
                             $promedioArea+=$promedioAsignatura;
                             $contArea++;
 
@@ -357,13 +407,13 @@
                                 case ($promedioAsignatura < 3.4):
                                       $estado = "Bajo";
                                     break;
-                                case ($promedioAsignatura > 3.5 && $promedioAsignatura < 3.9):
+                                case ($promedioAsignatura > 3.5 && $promedioAsignatura <= 3.9):
                                       $estado = "Básico";
                                     break;
-                                case ($promedioAsignatura > 3.9 && $promedioAsignatura < 4.5):
+                                case ($promedioAsignatura > 3.9 && $promedioAsignatura <= 4.5):
                                       $estado = "Alto";
                                     break;
-                                case ($promedioAsignatura > 4.5 && $promedioAsignatura < 5):
+                                case ($promedioAsignatura > 4.5 && $promedioAsignatura <= 5):
                                       $estado = "Superior";
                                     break;
                             }
@@ -371,15 +421,15 @@
                         @endphp
 
                           <tr class="bordered" style = "background: aliceblue; " >
-                            <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>* {{$asignatura['nom_asignatura']}}</b></td>
+                            <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioNota}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$SERpromedioNota}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$SABpromedioNota}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$SAHpromedioNota}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($SERpromedioNota>0) ? $SERpromedioNota : "N/A"}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($SABpromedioNota>0) ? $SABpromedioNota : "N/A"}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioAsignatura}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$estado}}</b></td>
                           </tr>
@@ -414,19 +464,19 @@
                   @endforeach
 
                   @php                      
-                            $promedioArea = ($contArea>0) ? $promedioArea/$contArea  : 0 ;
+                            $promedioArea = ($contArea>0) ? round($promedioArea/$contArea,1)  : 0 ;
                             $estado = "";
-                            switch ($promedioAsignatura) {
-                                case ($promedioAsignatura < 3.4):
+                            switch ($promedioArea) {
+                                case ($promedioArea < 3.4):
                                       $estado = "BAJO";
                                     break;
-                                case ($promedioAsignatura > 3.5 && $promedioAsignatura < 3.9):
+                                case ($promedioArea > 3.5 && $promedioArea <= 3.9):
                                       $estado = "BÁSICO";
                                     break;
-                                case ($promedioAsignatura > 3.9 && $promedioAsignatura < 4.5):
+                                case ($promedioArea > 3.9 && $promedioArea <= 4.5):
                                       $estado = "ALTO";
                                     break;
-                                case ($promedioAsignatura > 4.5 && $promedioAsignatura < 5):
+                                case ($promedioArea > 4.5 && $promedioArea <= 5):
                                       $estado = "SUPERIOR";
                                     break;
                             }
@@ -434,7 +484,7 @@
 
                   <tr class="bordered">
                     <td Colspan="10" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b>NOTA ÁREA:</b></td>
-                    <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{$promedioArea}}</b></td>
+                    <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
                     <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
                   </tr>
                   <tr class="bordered">
