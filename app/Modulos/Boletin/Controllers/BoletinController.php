@@ -159,7 +159,7 @@ class BoletinController extends Controller
         //exit();
        
         $pdf = PDF::loadHTML($view);
-        return $pdf->download("Boletin".".pdf"); 
+        return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
 
     }
 

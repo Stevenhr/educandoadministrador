@@ -315,23 +315,30 @@
 
                             @php
                             $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-                            $sumaNota += $nota->i_calificacion;
-                            $numeroNota++;
+                           
+                              if($nota->i_estado_aplicacion != 1 ){
 
-                            if($trabajo->tipo->vc_codigo_interno == "SSer"){
-                              $SERsumaNota += $nota->i_calificacion;
-                              $SERnumeroNota++;
-                            }
+                                  if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                  $nota->i_calificacion = 2;
 
-                            if($trabajo->tipo->vc_codigo_interno == "SSa"){
-                              $SABsumaNota += $nota->i_calificacion;
-                              $SABnumeroNota++;
-                            }
+                                  $sumaNota += $nota->i_calificacion;
+                                  $numeroNota++;
 
-                            if($trabajo->tipo->vc_codigo_interno == "SH"){
-                              $SAHsumaNota += $nota->i_calificacion;
-                              $SAHnumeroNota++;
-                            }
+                                  if($trabajo->tipo->vc_codigo_interno == "SSer"){
+                                    $SERsumaNota += $nota->i_calificacion;
+                                    $SERnumeroNota++;
+                                  }
+
+                                  if($trabajo->tipo->vc_codigo_interno == "SSa"){
+                                    $SABsumaNota += $nota->i_calificacion;
+                                    $SABnumeroNota++;
+                                  }
+
+                                  if($trabajo->tipo->vc_codigo_interno == "SH"){
+                                    $SAHsumaNota += $nota->i_calificacion;
+                                    $SAHnumeroNota++;
+                                  }
+                              }
 
                             @endphp
                         
