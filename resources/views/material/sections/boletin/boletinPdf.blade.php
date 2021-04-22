@@ -240,7 +240,7 @@
     <tbody  >
 
       <tr>
-        <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji;" >   <b>{{$estudiante->FullApellidos}}<b> <br><br></td>
+        <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji;" >   <b>{{$estudiante->FullApellidos}}<b> <br><br><br></td>
       </tr> 
             
       <tr >
