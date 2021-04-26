@@ -57,7 +57,9 @@ class BoletinController extends Controller
 
     public function show(Request $request){}
 
-    public function edit($id){}
+    public function edit($id){
+        
+    }
 
     public function update(Request $request, $id){}
 
@@ -210,7 +212,7 @@ class BoletinController extends Controller
             return $row->tx_observacion;
         })->addColumn('editar', function ($row) {
             $acciones = '
-            <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/obtenerGestionAsignaturas'.'/'.$row->i_pk_id) .'"></a>';
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
             return $acciones;
         })
         ->addColumn('eliminar', function ($row) {
@@ -257,6 +259,13 @@ class BoletinController extends Controller
                 return $mensajes;
         }
 
-}
+    }
+
+    public function editarObservacionBoletin($idObservacion){
+
+        $observacionBoletin = ObservacionBoletin::find($idObservacion);
+		return $observacionBoletin;
+        
+    }
 
 }

@@ -37,6 +37,11 @@
         Route::get('/eliminarObservacionBoletin/{idObservacion}', [
             'uses' => $controller.'BoletinController@eliminarObservacionBoletin',
              'as' => 'eliminarObservacionBoletin'
-         ]);
+        ]);
+
+        Route::get('/editarObservacionBol/{idObservacion}', [
+            'uses' => $controller.'BoletinController@editarObservacionBoletin',
+             'as' => 'editarObservacionBoletin'
+        ]);
 
     });     

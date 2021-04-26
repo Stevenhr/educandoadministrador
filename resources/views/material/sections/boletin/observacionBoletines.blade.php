@@ -37,6 +37,7 @@
 
 
             <div class="row">
+                {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
                 <div class="col-md-8 col-md-offset-2">
                         {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
                             <div class="form-body">
@@ -351,7 +352,6 @@
 
     $('#tbl_observaciones').delegate('a[data-target="#eliminar_observacion_bol"]', 'click', function (e) {
         let idObservacion = $(this).data('gram');
-        console.log(idObservacion);
 
                 swal({
                     title: "¿Seguro de eliminar esta Observación?",
@@ -380,6 +380,41 @@
                     }
                 });
     });
+
+    $('#tbl_observaciones').delegate('a[data-target="#editar_observacion_bol"]', 'click', function (e) {
+                e.preventDefault();
+
+                let idObservacion = $(this).data('gram');
+                
+                swal({
+                    title: "¿Seguro de editar esta observación?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Editar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/editarObservacionBol') }}"+'/' + idObservacion
+                        ).done(function (data) {
+                            
+                            $('#i_pk_id').val(data.i_pk_id);
+
+                            $('#vigencia').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.vc_year).trigger('change');
+
+                            $('#grupo').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_grupo).trigger('change');
+
+                            $('#estudiante').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_estudiante).trigger('change');
+
+                            $('#observacion').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.tx_observacion).trigger('change');
+
+                        });
+                    }
+                });
+
+            });
        
 });
 </script>
