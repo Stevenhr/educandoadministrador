@@ -22,12 +22,12 @@ class ObservacionBoletin extends Model
 
     public function estudiante()
     {
-         return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_user_estudiante', 'id');
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_estudiante', 'id');
     }
 
     public function grados()
     {
-      return $this->belongsTo(config('modelos.parametroDetalles'), 'vc_grado', 'i_pk_id');
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_grado', 'i_pk_id');
     }
 
     public function vigencia()

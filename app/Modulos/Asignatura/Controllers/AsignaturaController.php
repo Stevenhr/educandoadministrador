@@ -244,7 +244,7 @@ class AsignaturaController extends Controller
                         return $mensajes;
                 }
 
-         }
+    }
 
 
         public function inicio_vinculacion_docente(){

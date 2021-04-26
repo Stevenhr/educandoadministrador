@@ -9,10 +9,15 @@ use educando\usuario\User;
 use Illuminate\Support\Facades\Auth;
 use App\Modulos\Boletin\Boletin;
 use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Boletin\ObservacionBoletin;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 
 class BoletinRepository implements BoletinInterface{
 
- 	public function crear($data){}
+ 	public function crear($data){
+		$boletinObservacion = new ObservacionBoletin;
+		return $this->procesar($boletinObservacion, $data);
+	 }
 
 	public function actualizar($request, $id){}
 
@@ -24,6 +29,27 @@ class BoletinRepository implements BoletinInterface{
 
     public function dataTable($relaciones = []){}
 
-    public function procesar($comunicado, $data){}
+    public function procesar($boletinObservacion, $data){
+
+		$grado = GrupoAcademico::with('grado')->where('i_pk_id',$data['grupo'])->first();
+		
+		if($data['estudiante']){
+			foreach ($data['estudiante'] as $key => $estudiante) {
+
+				$boletinObservacion = new ObservacionBoletin;
+				$boletinObservacion->i_fk_id_estudiante = $estudiante;
+				$boletinObservacion->i_fk_id_grado = $grado->grado->i_pk_id;
+				$boletinObservacion->i_fk_id_grupo = $data['grupo'];
+				$boletinObservacion->vc_year = $data['vigencia'];
+				$boletinObservacion->tx_observacion = $data['observacion'];
+				
+				$boletinObservacion->save();
+				
+			}
+
+			return ($boletinObservacion);	
+		}
+		
+	}
     
 }

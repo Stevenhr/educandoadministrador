@@ -21,19 +21,23 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use PDF;
+use App\Modulos\Boletin\ObservacionBoletin;
 
 class BoletinController extends Controller
 {
 
     protected $parametroRepository;
     protected $gruposAcademicosRepository;
+    protected $boletinRepository;
 
     public function __construct(
         ParametroDetalleRepository $configuracion,
-        GruposAcademicosInterface $gruposAcademicosRepository
+        GruposAcademicosInterface $gruposAcademicosRepository,
+        BoletinInterface $boletinRepository
     ){
         $this->parametrosRepository=$configuracion;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
+        $this->boletinRepository = $boletinRepository;
     }
     
     public function index(){
@@ -162,5 +166,97 @@ class BoletinController extends Controller
         return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
 
     }
+
+    public function observacionesEstudiantes(){
+
+        $id_docente=auth()->user()->id;
+        $docenteGrupos = User::with('grupos')->where('id', $id_docente)->where('deleted_at', null)->first();
+       
+        $grupos = [];
+        foreach ($docenteGrupos->grupos->unique() as $key => $grupo) {
+            $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
+
+        }
+
+        $data =[
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grupos'=>$grupos,
+        ];
+
+        return view('material.sections.boletin.observacionBoletines', $data);
+
+    }
+
+    public function createObservacionBoletin(Request $request){
+        return $this->boletinRepository->crear($request->all());
+    }
+
+    public function tableObservacionBoletin(Request $request){
+
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->get();
+        
+     return Datatables::of($observacionBoletin->sortBy('i_pk_id'))
+        ->addColumn('estudiante', function ($row) {
+            return $row->estudiante->FullApellidos;
+        })->addColumn('grado', function ($row) {
+            return $row->grados->vc_parametro_detalle;
+        })->addColumn('grupo', function ($row) {
+            return $row->grupo->vc_descripcion;
+        })->addColumn('vigencia', function ($row) {
+            return $row->vigencia->vc_parametro_detalle;
+        })->addColumn('fecha', function ($row) {
+            return $row->created_at;
+        })->addColumn('observacion', function ($row) {
+            return $row->tx_observacion;
+        })->addColumn('editar', function ($row) {
+            $acciones = '
+            <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/obtenerGestionAsignaturas'.'/'.$row->i_pk_id) .'"></a>';
+            return $acciones;
+        })
+        ->addColumn('eliminar', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_observacion_bol" ></a>';
+            return $acciones;
+        })
+        ->rawColumns(['editar','eliminar'])->make(true);
+    
+    }
+
+    public function eliminarObservacionBoletin($idObservacion){
+
+        $observacionBoletin = ObservacionBoletin::find($idObservacion);
+
+        if($observacionBoletin != null){
+           if($observacionBoletin->delete())
+           {
+                $mensajes = [
+                'message'=>'Exito en la operacion',
+                    'title'=>'Observación eliminada  del estudiante',
+                    'type'=>'success'
+                ];
+
+                return $mensajes;
+
+           }else{
+            $mensajes = [
+                'message'=>'Ocurrio un problema al eliminar la observación del estudiante',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+            
+            return $mensajes;
+
+           }
+        }else{
+            $mensajes = [
+                'message'=>'No se puede eliminar la observación del estudiante.',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+                
+                return $mensajes;
+        }
+
+}
 
 }

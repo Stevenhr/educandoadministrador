@@ -19,4 +19,24 @@
             'as' => 'generar_boletin'
         ]);
 
+        Route::get('/observaciones-boletines', [
+            'uses' => $controller.'BoletinController@observacionesEstudiantes',
+            'as' => 'observacion_boletin'
+        ]);
+
+        Route::post('/create-observacion-boletin', [
+            'uses' => $controller.'BoletinController@createObservacionBoletin',
+            'as' => 'create_observacion_boletin'
+        ]);
+
+        Route::post('/obtenerTablaObserBol', [
+            'uses' => $controller.'BoletinController@tableObservacionBoletin',
+            'as' => 'obtener_tabla_observaciones_bole'
+        ]);
+
+        Route::get('/eliminarObservacionBoletin/{idObservacion}', [
+            'uses' => $controller.'BoletinController@eliminarObservacionBoletin',
+             'as' => 'eliminarObservacionBoletin'
+         ]);
+
     });     
