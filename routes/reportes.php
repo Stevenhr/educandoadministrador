@@ -21,6 +21,17 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
         'as' => 'xls_rpte_calificaciones'
     ]);
 
+    // Reporte Docentes por vigencia
+      Route::get('/reporte-docentes-vigencia', [
+        'uses' => $controller.'ReporteController@inicio_reporte_docenteVigencia',
+        'as' => 'reporte_docentes_vigencia'
+    ]);
+
+      Route::post('docentes-vigencia', [
+        'uses' => $controller . 'ReporteController@retornar_docentes_vigencia',
+        'as' => 'docentes_vigencia'
+    ]);
+
 
 });
  

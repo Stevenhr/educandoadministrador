@@ -16,6 +16,10 @@ use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Modulos\Usuario\User;
 use educando\usuario\ParametroDetalles;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Session;
+use App\Modulos\Asignatura\Asignatura;
+
 class ReporteController extends Controller
 {
 
@@ -92,6 +96,69 @@ class ReporteController extends Controller
 
         return view('material.sections.reportes.notas.reporte_planilla_calificaciones', $data);
     }
+
+    public function inicio_reporte_docenteVigencia(){
+       $data = [
+            'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'docentes' =>null
+        ]; 
+        return view('material.sections.reportes.reporte-docente-vigencia', $data);
+    }
+
+    public function retornar_docentes_vigencia(Request $request){
+        $asignaturas =collect([]);
+        $grupos_with_docente =GrupoAcademico::where('vc_year' , $request['vigencia'])->with('docentes')->get();
+        foreach ($grupos_with_docente as $key => $grupo) {
+           $asignaturasTemP =DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('deleted_at' , null)->get();
+           foreach ($asignaturasTemP as $key => $asignaturaTemp) {
+              $asignaturas->push($asignaturaTemp);
+           }
+        }
+        
+        $docentes = collect([]);
+        foreach ($asignaturas as $key => $asignatura) {
+            $docente = User::where('id' , $asignatura->i_fk_id_docente)->with('asignaturas')->first();
+            $docentes->push($docente);
+        }
+
+        $listadocentes = $docentes->unique();
+
+        foreach ($listadocentes as $key => $docente) {
+            $asignaturasDocente =DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente' , $docente->id)->where('deleted_at' , null)->get();
+            foreach ($asignaturasDocente as $key => $asignatura) {
+                $grupo= GrupoAcademico::where('i_pk_id' ,$asignatura->i_fk_id_grupo)->with('grado')->first();
+                $asignaturaDatos =Asignatura::where('i_pk_id' , $asignatura->i_fk_id_asignatura)->first();
+                $asignatura->grupo =$grupo;
+                $asignatura->Datos =$asignaturaDatos;
+
+            }
+
+            $docente->asignaturas = $asignaturasDocente;
+            
+        }
+    
+        if($listadocentes->count()){
+            Session::flash('message', 'Resultados cargados');
+            Session::flash('title', 'Docentes cargados con exito ');
+            Session::flash('type', 'success');
+
+        }else{
+             Session::flash('message', 'Sin resultados');
+            Session::flash('title', 'No existen docentes para la vigencia indicada');
+            Session::flash('type', 'info');
+        }
+
+
+        $data = [
+            'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'docentes' => $listadocentes->sortBy('vc_primer_apellido'),
+        ]; 
+        return view('material.sections.reportes.reporte-docente-vigencia', $data);
+
+
+    }
+
+
 
    public function exportar_planilla_calificaciones(Request $request)
     {
