@@ -46,5 +46,11 @@ class User extends UserM
         return $this->belongsTo(config('usuarios.modelo_darametrodetalles'), 'i_fk_tipo_documento','i_pk_id');
     }
 
+    public function asistencias()
+    {
+        return $this->hasMany(config('modelos.asistencia'), 'i_fk_id_estudiante', 'id');
+    }
+    
+
 
 }

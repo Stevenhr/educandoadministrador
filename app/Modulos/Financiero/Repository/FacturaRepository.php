@@ -135,6 +135,7 @@ class FacturaRepository implements FacturaInterface
                 $bandera = false;
                 if(is_numeric($data['valor'])  && intval ($data['valor'])>0){
                     $matricula = Matricula::where('vc_codigo_matricula',$data['codigo_matricula'])->first();
+                    
                     if($matricula){
                         $conceptosGrado = ConceptosGasto::where('i_grado',$matricula->vc_grado)->get();
                         
@@ -208,7 +209,7 @@ class FacturaRepository implements FacturaInterface
                     $mnj ="Valor en cero";
                 }
 
-               // dd($data['concepto']); 
+               // dd($data['concepto']);  21,79,259,321,432,437,486,616,655,677,688,752,788,797,884,886,889,1021,1079,1259,1432,1486,1616,1677,1688,1752,1797,1884,1886,1889,2079,2259,2486,2677,2688,2797,2889,3259,3486,3677,3889,4259,4486,4677
 
 
                 if($bandera){
