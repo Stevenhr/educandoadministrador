@@ -429,6 +429,10 @@
                                     break;
                             }
 
+                            $ihs = $asignatura['asignatura']->docentes()->wherePivot('i_fk_id_grupo', $grupo->i_pk_id)->first();
+                            
+                            $ina = count($inasistencia->where('i_fk_id_asignatura',$asignatura['asignatura']->i_pk_id));
+
                         @endphp
 
                           <tr class="bordered" style = "background: aliceblue; " >
@@ -436,8 +440,8 @@
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioNota}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($ina) ? $ina : ""}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($ihs) ? $ihs->pivot->i_ihs : ""}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SERpromedioNota>0) ? $SERpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SABpromedioNota>0) ? $SABpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A"}}</b></td>

@@ -128,13 +128,15 @@ class BoletinController extends Controller
 
 
 
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas as $asignatura){ 
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+            
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
                     'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
                     'nom_asignatura' =>$asignatura->vc_nombre,
-                    'asignatura' =>$asignatura
+                    'asignatura' =>$asignatura,
+                    
                 ];
             }
             else{
@@ -142,7 +144,8 @@ class BoletinController extends Controller
                     'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
                     'nom_asignatura' =>$asignatura->vc_nombre,
-                    'asignatura' =>$asignatura
+                    'asignatura' =>$asignatura,
+                    
                 ];
             }
         }
@@ -157,12 +160,13 @@ class BoletinController extends Controller
             'areasInfo'=>$dataAcademico,
             'modulos'=>$modulos,
             'periodo'=>$periodo,
+            'inasistencia'=>$estudiante->asistencias,
         ];
-        //dd($data);
+       // dd($dataAcademico);
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
-        //return $view;
-        //exit();
+       // return $view;
+       // exit();
        
         $pdf = PDF::loadHTML($view);
         return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
