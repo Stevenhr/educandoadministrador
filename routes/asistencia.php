@@ -49,4 +49,14 @@ Route::group(['prefix' => 'asistencia', 'middleware' => 'auth'], function(){
       
     ]);
 
+    Route::get('/reporte-inasistencias', [
+        'uses' => $controller.'AsistenciaController@reporteInasistencias',
+        'as' => 'reporte_inasistencias'
+    ]);
+
+    Route::post('/tabla-solicitudes-permisos', [
+        'uses' => $controller.'AsistenciaController@obtenerTablaSolicitudes',
+        'as' => 'tabla_solicitudes_permisos'
+    ]);
+
 }); 
