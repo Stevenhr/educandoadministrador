@@ -44,7 +44,7 @@
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
-                                <label for="form_control_1">Titulo Trabajo</label>
+                                <label for="form_control_1">Subtema</label>
                             {!!Form::text('vc_titulo', null,[
                                 'class'=>'form-control',
                                 'id'=>'vc_titulo', 
@@ -58,7 +58,7 @@
 
                     <div class="col-md-12">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Descripción Trabajo</label>
+                            <label for="form_control_1">Mecanismo de evaluación</label>
 
                             {!!Form::textarea('tx_descripcion', null, ['class'=>'form-control','name'=>'tx_descripcion','rows' => 4, 'title'=>'Registre la descripción '])!!}  
                         </div>
@@ -67,7 +67,7 @@
 
                     <div class="col-md-6">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Tipo</label>
+                            <label for="form_control_1">Saber</label>
 
                             {!!Form::select('i_fk_id_tipo',$tipo_trabajo,null,[
                                 'class'=>'selectpicker form-control',
