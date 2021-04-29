@@ -12,9 +12,21 @@ use educando\usuario\User;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Asistencia\Asistencia;
 use Illuminate\Support\Carbon;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Estado\Estado;
+use App\Modulos\Permiso\Permiso;
 
 class AsistenciaController extends Controller
 {
+
+	protected $parametrosRepository;
+
+	public function __construct(
+		ParametroDetalleRepository $configuracion
+	){
+        $this->parametrosRepository=$configuracion;
+    }  
+
     public function inicio_asistencia_clase()
     {
         $id_docente=auth()->user()->id;
@@ -460,4 +472,121 @@ class AsistenciaController extends Controller
 		}
 
     }
+
+	public function reporteInasistencias()
+    {
+		$data = [
+            'years'  => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+        ]; 
+
+        return view("material.sections.asistencia.reporte_solicitudes_inasistencias",$data);
+    }
+
+	public function obtenerTablaSolicitudes(Request $request){
+
+		$date = Carbon::parse($request['inicio'])->format('Y-m-d');
+		$dateFin = Carbon::parse($request['fin'])->format('Y-m-d');
+		
+		if ($request->idEstado == 1) {
+			$solicitudesPermiso = Permiso::where('deleted_at', null)
+								->where('i_aprobado', 1)
+								->whereBetween('dt_fecha_permiso', array($date, $dateFin))
+								->orderBy('dt_fecha_permiso', 'DESC')
+								->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')
+								->get();
+		}
+
+		if ($request->idEstado == 2) {
+			$solicitudesPermiso = Permiso::where('deleted_at', null)
+								->where('i_aprobado', 2)
+								->whereBetween('dt_fecha_permiso', array($date, $dateFin))
+								->orderBy('dt_fecha_permiso', 'DESC')
+								->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')
+								->get();
+		}
+
+		if ($request->idEstado == 3) {
+			$solicitudesPermiso = Permiso::where('deleted_at', null)
+								->where('i_aprobado', null)
+								->whereBetween('dt_fecha_permiso', array($date, $dateFin))
+								->orderBy('dt_fecha_permiso', 'DESC')
+								->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')
+								->get();
+		}
+
+	   //dd($solicitudesPermiso);
+  
+		return Datatables::of($solicitudesPermiso->sortBy('i_pk_id'))
+		   
+		  ->addColumn('estudiante', function ($row) {
+			 return isset($row->estudiante) ? $row->estudiante->vc_primer_apellido.' '.$row->estudiante->name :'sin nombre';
+
+		   })->addColumn('grupo', function ($row) {
+
+			   $grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $row->i_fk_id_estudiante )->where('deleted_at' , null)->first();
+			   $grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
+
+			 return isset($grupo) ? $grupo->vc_grupo : 'Sin grupo';
+	   
+			   
+		   })->addColumn('asignatura', function ($row) {
+
+	   
+			   return isset($row->asignatura) ? $row->asignatura->vc_nombre : 'Sin asignatura';
+	   
+			   
+		   })->addColumn('motivo', function ($row) {
+
+				 return $row->vc_descripcion;
+	   
+			   
+		   })
+		   ->addColumn('modulo', function ($row) {
+
+		  return isset($row->modulo) ? $row->modulo->vc_parametro_detalle : 'Sin modulo';
+	   
+			   
+		   })->addColumn('tipo', function ($row) {
+				return isset($row->tipoPermiso) ? $row->tipoPermiso->vc_parametro_detalle : 'Sin tipo permiso';
+				 
+		  
+		   })->addColumn('fecha', function ($row ) {
+			   return isset($row->dt_fecha_permiso)? $row->dt_fecha_permiso
+			   :'Sin fecha';
+		   })->addColumn('evidencia', function ($row) {
+			  $evidencia =$row->vc_evidencia;
+			  $path = url('storage/assets/evidenciasPermisos/'.$evidencia);
+
+			  $acciones=' <a role="button" href="" data-boton="' .$path . '" id="visualizacion" class = "btn green btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" ><i class="fa fa-eye"></i>Ver</a>';
+
+			  return $evidencia == null ? 'Sin evidencia' : $acciones;
+
+
+		   })->addColumn('observacion', function ($row) {
+			$observacion ='
+				<textarea class="form-control observacion" id="o'.$row->i_pk_id.'" data-name="'.$row->i_pk_id.'" value="0"rows="2" cols="25"></textarea>';
+			return $observacion;
+		   })->addColumn('estado', function ($row) {
+			
+				if ($row->i_aprobado == 1) {
+					$boton='
+						<span class="label label-success">Aprobado</span>
+					';
+				}
+				if ($row->i_aprobado == 2) {
+					$boton='
+					<span class="label label-danger">Rechazado</span>
+					';
+				}
+				if ($row->i_aprobado == null) {
+					$boton='
+					<span class="label label-warning">Pendiente</span>
+					';
+				}
+			   return $boton;
+		   })->rawColumns(['evidencia', 'estado', 'observacion'])->make(true);
+
+	}
+
 }
