@@ -42,6 +42,8 @@ class Configuracion
     const ID_DESCANSO = 29;
     const ID_NA = 33;
 
+    const PERIODO_ACTIVO = 2;
+
     static function tipoUsuario($tipo)
     {
         $estado = '';

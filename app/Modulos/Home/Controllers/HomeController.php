@@ -44,7 +44,7 @@ class HomeController extends Controller {
 		}
 
 
-		$periodos = $this->parametrosRepository->obtenerPorParametro(Configuracion::PERIODO);
+		$periodos = $this->parametrosRepository->obtenerPorParametro(Configuracion::PERIODO)->where('vc_codigo_interno',Configuracion::PERIODO_ACTIVO);
 		
 		$dataInfo = [];
 		if($asignaturas){
