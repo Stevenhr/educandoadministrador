@@ -22,6 +22,7 @@ use App\Modulos\Estado\Estado;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use PDF;
 use App\Modulos\Boletin\ObservacionBoletin;
+use App\Modulos\Sedimo\Sedimo;
 
 class BoletinController extends Controller
 {
@@ -152,7 +153,10 @@ class BoletinController extends Controller
 
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->get();
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
 
+        
         $data = [
             'estudiante' =>$estudiante,
             'matricula' =>$estudiante->matriculaEstudiante,
@@ -161,12 +165,14 @@ class BoletinController extends Controller
             'modulos'=>$modulos,
             'periodo'=>$periodo,
             'inasistencia'=>$estudiante->asistencias,
+            'observacionBoletin'=>$observacionBoletin,
+            'notaComportamiento' => round($sedimos->pluck('d_nota')->avg(),1)
         ];
-       // dd($dataAcademico);
+       //dd($data);
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
-       // return $view;
-       // exit();
+        //return $view;
+        //exit();
        
         $pdf = PDF::loadHTML($view);
         return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 

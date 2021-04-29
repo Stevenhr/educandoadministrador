@@ -279,7 +279,13 @@
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>NOTA</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO</b></td>
       </tr>
-      
+                  @php                          
+                      $promedioTotalArea = 0;                      
+                      $contAreaTotal = 0;
+                      $sumaTotalArea = 0;
+                  @endphp
+
+
             @foreach($areasInfo  as $key =>  $area)
                       
                   <tr class="bordered">
@@ -289,6 +295,7 @@
                       $promedioArea = 0;
                       $contArea = 0;
                   @endphp
+
                   @foreach($area  as $key =>  $asignatura)
 
                         @php
@@ -437,7 +444,13 @@
 
                           <tr class="bordered" style = "background: aliceblue; " >
                             <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
+                            
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}}</b></td>
+                            @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioNota}}</b></td>
+                            @endif
+
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($ina) ? $ina : ""}}</b></td>
@@ -445,7 +458,14 @@
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SERpromedioNota>0) ? $SERpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SABpromedioNota>0) ? $SABpromedioNota : "N/A"}}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A"}}</b></td>
+                            
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}}</b></td>
+                            @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioAsignatura}}</b></td>
+                            @endif
+
+                            
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$estado}}</b></td>
                           </tr>
 
@@ -499,13 +519,25 @@
 
                   <tr class="bordered">
                     <td Colspan="10" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b>NOTA ÁREA:</b></td>
+                    @if($asignatura['nom_asignatura']=="Comportamiento")
+                    <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{ $notaComportamiento }}</b></td>
+                    @else
                     <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
+                    @endif
                     <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
                   </tr>
                   <tr class="bordered">
                     <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase;     background: #e6e6e6; "><br> </td>
                   </tr>
+
+                  @php                      
+                             $contAreaTotal++;
+                             $sumaTotalArea += $promedioArea;
+                  @endphp
             @endforeach
+
+           
+
     </tbody>
   </table>
   <br>
@@ -513,7 +545,26 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr>
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>PUESTO y PROMEDIO DEL ESTUDIANTE = 4 | 4,5</b></td>  
+            @php                      
+                        $promedioTotalArea = ($contAreaTotal>0) ? round($sumaTotalArea/$contAreaTotal,1) : 0;
+                            $estadoFinal = "";
+                            switch ($promedioTotalArea) {
+                                case ($promedioTotalArea < 3.4):
+                                      $estadoFinal = "BAJO";
+                                    break;
+                                case ($promedioTotalArea > 3.5 && $promedioTotalArea <= 3.9):
+                                      $estadoFinal = "BÁSICO";
+                                    break;
+                                case ($promedioTotalArea > 3.9 && $promedioTotalArea <= 4.5):
+                                      $estadoFinal = "ALTO";
+                                    break;
+                                case ($promedioTotalArea > 4.5 && $promedioTotalArea <= 5):
+                                      $estadoFinal = "SUPERIOR";
+                                    break;
+                            }
+                  @endphp
+        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = {{$promedioTotalArea}}</b></td>  
+        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= {{$estadoFinal}}</b></td>  
       </tr>
     </tbody>
   </table>
@@ -525,12 +576,19 @@
       <tr class="bordered">
         <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Observaciones</b></td>  
       </tr>
-      <tr class="bordered">
-        <td Colspan="12" style="text-align: left;">Observación numero 1</td>  
-      </tr>
-      <tr class="bordered">
-        <td Colspan="12" style="text-align: left;">Observacion numero 2</td>  
-      </tr>
+      
+      @if($observacionBoletin )
+              @foreach($observacionBoletin as $key =>  $observacion)
+                            
+                <tr class="bordered">
+                  <td Colspan="12" style="text-align: left;">{{$observacion->tx_observacion}}</td>  
+                </tr>
+              
+              @endforeach
+
+      @endif
+
+      
     </tbody>
   </table>
   <br>
