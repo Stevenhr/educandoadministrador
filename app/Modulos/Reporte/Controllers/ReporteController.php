@@ -19,6 +19,7 @@ use educando\usuario\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use App\Modulos\Asignatura\Asignatura;
+use App\Modulos\Parametro\Repository\ParametroRepository;
 
 class ReporteController extends Controller
 {
@@ -27,14 +28,18 @@ class ReporteController extends Controller
     protected $gruposAcademicosRepository;
     protected $notaRepository;
     protected $trabajoRepository;
+    protected $parametroRepository;
 
-    public function __construct(ParametroDetalleRepository $configuracion, SabanaInterface $sabanaRepository, GruposAcademicosInterface $gruposAcademicosRepository, NotaInterface $notaRepository, TrabajoInterface $trabajoRepository){
-        $this->parametrosRepository=$configuracion;
+    public function __construct(ParametroRepository $configuracion, ParametroDetalleRepository $configuracionRepor, SabanaInterface $sabanaRepository, GruposAcademicosInterface $gruposAcademicosRepository, NotaInterface $notaRepository, TrabajoInterface $trabajoRepository){
+        $this->parametrosRepository=$configuracionRepor;
         $this->sabanaRepository=$sabanaRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
         $this->notaRepository = $notaRepository;
         $this->trabajoRepository = $trabajoRepository;
+        $this->parametroRepository=$configuracion;
     }   
+
+    
 
 
     public function index()
@@ -1159,6 +1164,65 @@ class ReporteController extends Controller
                              
                          });
                     }
+     }
+
+
+
+     public function inicio_rendimiento(){
+        $user = Auth::user();
+        $dataUser = User::with('grupo_estudiante.asignaturas.trabajos.notas')->find($user->id);
+		$asignaturas = null;
+		
+		if(count($dataUser->grupo_estudiante)>0){
+			$asignaturas = $dataUser->grupo_estudiante->first()->asignaturas;
+			$idgrupo = $dataUser->grupo_estudiante->first()->i_pk_id;
+		}
+
+
+		$periodos = $this->parametroRepository->obtenerPorParametro(Configuracion::PERIODO)->where('vc_codigo_interno',Configuracion::PERIODO_ACTIVO);
+		
+		$dataInfo = [];
+		if($asignaturas){
+			foreach ($asignaturas as $key => $asignatura) {
+				# code...
+
+				foreach ($periodos as $key => $periodo) {
+					# code...
+					$modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo->i_pk_id)->get()->pluck('i_pk_id')->toArray();
+					$trabajos = $asignatura->trabajos->where('i_fk_id_grupo',$idgrupo)->whereIn('i_fk_id_modulo',$modperiodos);
+					
+					$sumnota=0;
+					$cont=0;
+					foreach ($trabajos as $key => $trabajo) {
+						# code...
+						if(count($trabajo->notas->where('i_fk_id_usu_estudiante',$user->id))>0){
+							if(empty($trabajo->notas->where('i_fk_id_usu_estudiante',$user->id)->first()->i_calificacion))
+							$cont--;
+							else
+							$sumnota += $trabajo->notas->where('i_fk_id_usu_estudiante',$user->id)->first()->i_calificacion;
+						}
+						$cont++;
+					}
+	
+					$dataInfo [] = [
+						'asignatura' => $asignatura->vc_nombre,
+						'promedio' => ($cont>0)?$sumnota/$cont:0,
+						'periodo' => $periodo->vc_parametro_detalle,
+					];
+
+				}
+
+			}
+		}
+
+		$dataColec =collect($dataInfo)->groupBy('periodo');
+
+		$data = [
+			'asignaturas' => $asignaturas,
+			'periodosAgrupa' => $dataColec,
+		];
+ 
+         return view('material.sections.reportes.rendimiento', $data);
      }
 
 

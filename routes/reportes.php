@@ -33,5 +33,11 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
     ]);
 
 
+    Route::get('/rendimiento', [
+      'uses' => $controller.'ReporteController@inicio_rendimiento',
+      'as' => 'inicio_rendimiento'
+  ]);
+
+
 });
  
