@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
+use  App\Modulos\Trabajo\Trabajo;
 
 class AsignaturaController extends Controller
 {
@@ -435,8 +436,18 @@ class AsignaturaController extends Controller
 
             public function mostrar_notas_asignatura(Request $request){
                 
-                
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
+                $trabajosModulos = collect([]);
+                $modulosperiodo = ParametroDetalles::where('i_fk_id_padre',$request->periodo)->get();
+                foreach ($modulosperiodo as $key => $modulo) {
+                   $trabajosModulos =  Trabajo::where('i_fk_id_modulo',$modulo->i_pk_id);
+                }
+
+                if($trabajosModulos->count() == 0){
+                    $trabajos = collect([]);
+                }else{
+                 $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
+                }
+              
 
                 $convenhtml = '<table class="table table-bordered table-sm">
                 <thead>

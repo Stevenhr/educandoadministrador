@@ -444,18 +444,19 @@
                 $('#name_asignatura_g').html('ASIGNATURA:'+nomasignatura);
                
                // $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
-                    actualizarTablaNotasEspecificas(asignatura , grupo , modulo);
+                var periodo = $(this).data('periodo');
+                actualizarTablaNotasEspecificas(asignatura , grupo , modulo , periodo);
 
 
             });
 
 
 
-            function actualizarTablaNotasEspecificas(asignatura , grupo , modulo){
+            function actualizarTablaNotasEspecificas(asignatura , grupo , modulo , periodo){
                   $.ajax({
                         url: '{{ route('mostrar_notas_asignatura') }}',
                         type: 'POST',
-                        data: {'asignatura':asignatura, 'grupo':grupo , 'modulo':modulo},
+                        data: {'asignatura':asignatura, 'grupo':grupo , 'modulo':modulo , 'periodo' : periodo},
                         dataType: "json",
                         success: function (data) {
                             
