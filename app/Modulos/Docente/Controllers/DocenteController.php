@@ -89,11 +89,9 @@ class DocenteController  extends Controller {
                 return '<b>'.$row->i_pk_id.'</b>';
             })
             ->addColumn('tema', function ($row) {
-                return '<div class="campoArea">'.$row->i_fk_id_tema.'</div>';
+                return '<div class="campoArea"><b>Tema: </b>'.$row->i_fk_id_tema.'<br><b>Subtema:</b>  '.$row->vc_tarea.' <br><b>Mecanismo:</b> '.$row->tx_observacion.'</div>';
             })    
-            ->addColumn('tarea', function ($row)  {
-                return '<div class="campoArea"><b>Tarea:</b>  '.$row->vc_tarea.' <br><b>Descrpción:</b> '.$row->tx_observacion.'</div>';
-            })
+           
             ->addColumn('tipo', function ($row) {
                 return (isset($row->tipo))?$row->tipo->vc_parametro_detalle:'N.R';
 
@@ -106,7 +104,7 @@ class DocenteController  extends Controller {
                 return (isset($row->tipo))?$row->modulo->vc_parametro_detalle:'N.R';
 
             })->addColumn('fecha_registro', function ($row) {
-                return $row->dt_fecha_entrega;
+                return  $row->created_at->format('Y-m-d');
 
             })->addColumn('fecha_entrega', function ($row)  {
                 return $row->dt_fecha_entrega;
@@ -144,7 +142,7 @@ class DocenteController  extends Controller {
 
                 return $ihs;
 
-            })->rawColumns(['id','menu','documento','evidencia','tema','tarea'])->make(true);
+            })->rawColumns(['id','menu','documento','evidencia','tema','tarea','fecha_registro'])->make(true);
 
     }
 

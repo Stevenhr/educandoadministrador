@@ -65,14 +65,14 @@
                             <tr>
                                 <th>Id</th>            
                                 <th>Tema</th>            
-                                <th>Tarea y Descripción</th>
                                 <th>Tipo</th>            
                                 <th>Con <br>Evidencia</th>            
                                 <th>Módulo</th>            
+                                <th>Módulo</th>            
                                 <th>Fecha <br>Registro</th>            
-                                <th>Fecha <br>Entrega</th> 
+                                <th>Fecha <br>Entrega</th>            
                                 <th>Pdf</th>  
-                                <th>Soluciones <br>Registradas</th> 
+                                <th>Solu<br>Reg</th> 
                                 <th>Menu</th>               
                             </tr>
                         </thead>
@@ -80,14 +80,14 @@
                             <tr>
                                 <th>Id</th>            
                                 <th>Tema</th>            
-                                <th>Tarea y Descripción</th>
                                 <th>Tipo</th>   
                                 <th>Con Evidencia</th>  
                                 <th>Módulo</th>                     
-                                <th>Fecha Registro</th>            
-                                <th>Fecha Entrega</th>    
+                                <th>Módulo</th>                     
+                                <th>Fecha <br>Registro</th>            
+                                <th>Fecha <br>Entrega</th>          
                                 <th>Pdf</th>    
-                                <th>Soluciones Registradas</th> 
+                                <th>Solu<br>Reg</th> 
                                 <th>Menu</th>    
                             </tr>
                         </tfoot>
@@ -158,7 +158,7 @@
             
             <p class="font-grey-cascade font-s">* Docente recuerde que las calificaciones no deben ser mayores a 5,0 , si la nota requiere decimal, debe incluir la coma. Ejemplo 4,5  - 3,2  - 2,2<br>* Docente si requiere habilitar el trabajo a alguno de sus estudiantes que por fecha de caducidad no pudo subir, y este tiene Excusa,  debe chequear en la columna de permiso. </p>
             <div id="contenido_evidencia_grupo_asignatura"></div>
-                <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
+                <table class="stripe row-border order-column display  compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
                         <thead>
                         <tr>
                             <th>Codigo</th>            
@@ -275,13 +275,19 @@ $(document).ready(function() {
             });
 
             function actualizarTabla(id_grupo,id_asignatura) {
+
+
+                var groupColumn =5;
+                   
                 
                 $('#tbl_trabajo').DataTable({
                     processing: true,
                     serverSide: true,
                     responsive: false,
                     "destroy": true,
-                    "order": [[ 4, "desc" ]],
+                    "columnDefs": [
+                            { "visible": false, "targets": groupColumn }
+                        ],
                     language: {
                         "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                         "sLengthMenu": "Mostrar _MENU_ registros",
@@ -314,9 +320,9 @@ $(document).ready(function() {
                     columns: [
                         {data: 'id', name: 'id'},
                         {data: 'tema', name: 'tema'},
-                        {data: 'tarea', name: 'tarea'},
                         {data: 'tipo', name: 'tipo'} ,
                         {data: 'evidencia', name: 'evidencia'} ,
+                        {data: 'modulo', name: 'modulo'} ,
                         {data: 'modulo', name: 'modulo'} ,
                         {data: 'fecha_registro', name: 'fecha_registro'} ,
                         {data: 'fecha_entrega', name: 'fecha_entrega'} ,
@@ -324,6 +330,22 @@ $(document).ready(function() {
                         {data: 'soluciones', name: 'soluciones'} ,
                         {data: 'menu', name: 'menu'} 
                     ],
+                    "order": [[ groupColumn, 'desc' ], [ 6, "desc" ]],
+                    "drawCallback": function ( settings ) {
+                        var api = this.api();
+                        var rows = api.rows( {page:'current'} ).nodes();
+                        var last=null;
+            
+                        api.column(groupColumn, {page:'current'} ).data().each( function ( group, i ) {
+                            if ( last !== group ) {
+                                $(rows).eq( i ).before(
+                                    '<tr class="group bg-green-soft bg-font-green-soft"><td colspan="12">'+group+'</td></tr>'
+                                );
+            
+                                last = group;
+                            }
+                        } );
+                    }
                 });
                 $('#contenido_informacion_grupo_asignatura').html('');
 
