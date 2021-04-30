@@ -240,6 +240,7 @@
                                         <input type="hidden" name="idModulo" id="idModulo">
                                         <input type="hidden" name="idTrabajo" id="idTrabajo">
                                         <input type="hidden" name="idEstudiante" id="idEstudiante">
+                                        <input type="hidden" name="idPeriodo" id="idPeriodo">
 
 
                                           <div class="col-md-6">
@@ -511,11 +512,13 @@
                 var grupo = datos[3];
                 var asignatura =datos[4];
                 var modulo =datos[5];
+                var periodo = datos[6];
 
                 $('#idEdit').val(id);
                 $('#notaEdit').val(nota);
                 $('#idGrupo').val(grupo);
                 $('#idAsignatura').val(asignatura);
+                $('#idPeriodo').val(periodo);
             
                 modulo == ''  ? $('#idModulo').val(undefined) : $('#idModulo').val(modulo) ;
                 
@@ -532,7 +535,8 @@
                         var estudiante =datos[2];
                         var grupo = datos[3];
                         var asignatura =datos[4];
-                        var modulo =datos[5]; 
+                        var modulo =datos[5];
+                        var periodo = datos[6]; 
 
                         $('#idEdit').val(0);
                         $('#idTrabajo').val(trabajo);
@@ -541,6 +545,7 @@
                         $('#notaEdit').val(0);
                         $('#idGrupo').val(grupo);
                         $('#idAsignatura').val(asignatura);
+                        $('#idPeriodo').val(periodo);
             
                          modulo == ''  ? $('#idModulo').val(undefined) : $('#idModulo').val(modulo) ;
                         $('#aplicacionEdit').val(0).trigger('change');
@@ -567,7 +572,7 @@
                 }, function (isConfirm) {
                     if (isConfirm) {
 
-                    actualizarTablaNotasEspecificas(data.asignatura , data.grupo , data.modulo);
+                    actualizarTablaNotasEspecificas(data.asignatura , data.grupo , data.modulo , data.periodo);
 
                     }
                 });

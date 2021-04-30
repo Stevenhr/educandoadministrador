@@ -197,7 +197,8 @@ class NotaRepository implements NotaInterface
                         'type'=>'success',
                         'asignatura'=>$request['idAsignatura'],
                         'grupo'=>$request['idGrupo'],
-                        'modulo'=>$request['idModulo']
+                        'modulo'=>$request['idModulo'] , 
+                        'periodo'=>$request['idPeriodo']
                              ];
 		}else{
 			$mensajes = [
@@ -206,7 +207,8 @@ class NotaRepository implements NotaInterface
                     'type'=>'error',
                     'asignatura'=>$request['idAsignatura'],
                     'grupo'=>$request['idGrupo'],
-                    'modulo'=>$request['idModulo']
+                    'modulo'=>$request['idModulo'], 
+                    'periodo'=>$request['idPeriodo']
                      ];
 		}
 
