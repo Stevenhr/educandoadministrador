@@ -502,7 +502,7 @@
                               <b>Logros</b>
                             </td>
                           </tr>
-                          @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)  as $key =>  $logro)
+                          @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_tipo',$estudiante->i_tipo_inclucion)  as $key =>  $logro)
                             <tr class="bordered">
 
                               <td Colspan="12" style="text-align: left;">
