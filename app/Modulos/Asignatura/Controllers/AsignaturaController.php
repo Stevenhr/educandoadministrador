@@ -27,6 +27,7 @@ use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
+use  App\Modulos\Trabajo\Trabajo;
 
 class AsignaturaController extends Controller
 {
@@ -435,8 +436,19 @@ class AsignaturaController extends Controller
 
             public function mostrar_notas_asignatura(Request $request){
                 
-                
+              
                 $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
+
+                $trabajosModulos = collect([]);
+                $modulosperiodo = ParametroDetalles::where('i_fk_id_padre',$request->periodo)->get();
+                foreach ($modulosperiodo as $key => $modulo) {
+                   $trabajosTemp =  $trabajos->where('i_fk_id_modulo',$modulo->i_pk_id);
+                   foreach ($trabajosTemp as $key => $trabajoTemp) {
+                      $trabajosModulos->push($trabajoTemp);
+                   }
+                   
+                }
+
 
                 $convenhtml = '<table class="table table-bordered table-sm">
                 <thead>
@@ -454,6 +466,10 @@ class AsignaturaController extends Controller
 
                 if($request->modulo){
                     $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
+                }else if ($trabajosModulos->count()) {
+                   $trabajos = $trabajosModulos;
+                }else{
+                    $trabajos = collect([]);
                 }
                 foreach ($trabajos as $key => $value) {
                     $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$value->tx_observacion.'</td></tr>';
@@ -517,10 +533,10 @@ class AsignaturaController extends Controller
                             $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
     
                             if($nota != null){
-                              $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ];
+                              $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ,($request['periodo'])? $request['periodo'] : '' ];
                              $datos_string = implode(",", $datosAEnviar);
                             }else{
-                                $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : ''   ];
+                                $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '',($request['periodo'])? $request['periodo'] : ''   ];
                              $datos_string = implode(",", $datosAEnviar);
                             }
 
