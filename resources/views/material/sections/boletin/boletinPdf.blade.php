@@ -283,6 +283,7 @@
                       $promedioTotalArea = 0;                      
                       $contAreaTotal = 0;
                       $sumaTotalArea = 0;
+                      $prueba=[];
                   @endphp
 
 
@@ -294,6 +295,7 @@
                   @php                      
                       $promedioArea = 0;
                       $contArea = 0;
+                      
                   @endphp
 
                   @foreach($area  as $key =>  $asignatura)
@@ -315,15 +317,21 @@
                             $SAHsumaNota = 0;
                             $SAHnumeroNota = 0;                      
                             $SAHpromedioNota = 0; 
-
+                          
                         @endphp
+
                         @foreach($asignatura['asignatura']->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)  as $key =>  $trabajo)
-                          @if($trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first() )
+                         
 
                             @php
+
+                                                 
+                            
+
                             $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-                           
-                              if($nota->i_estado_aplicacion != 1 ){
+                            
+
+                              if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                   if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                   $nota->i_calificacion = 2;
@@ -345,15 +353,34 @@
                                     $SAHsumaNota += $nota->i_calificacion;
                                     $SAHnumeroNota++;
                                   }
+                                    
                               }
+
+
+                              
+                              if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                $SERsumaNota += 2;
+                                $SERnumeroNota++;
+                              }
+
+                              if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                $SABsumaNota += 2;
+                                $SABnumeroNota++;
+                              }
+                              if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
+                                $SAHsumaNota += 2;
+                                $SAHnumeroNota++;
+                              }
+                              
+
 
                             @endphp
                         
-                          @endif
+                         
                         @endforeach
 
                         @php
-                          
+                       
                             $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
                             $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
                             $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
@@ -425,7 +452,7 @@
                                 case ($promedioAsignatura < 3.4):
                                       $estado = "Bajo";
                                     break;
-                                case ($promedioAsignatura > 3.5 && $promedioAsignatura <= 3.9):
+                                case ($promedioAsignatura >= 3.5 && $promedioAsignatura <= 3.9):
                                       $estado = "Básico";
                                     break;
                                 case ($promedioAsignatura > 3.9 && $promedioAsignatura <= 4.5):
@@ -505,7 +532,7 @@
                                 case ($promedioArea < 3.4):
                                       $estado = "BAJO";
                                     break;
-                                case ($promedioArea > 3.5 && $promedioArea <= 3.9):
+                                case ($promedioArea >= 3.5 && $promedioArea <= 3.9):
                                       $estado = "BÁSICO";
                                     break;
                                 case ($promedioArea > 3.9 && $promedioArea <= 4.5):
@@ -545,14 +572,17 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr>
-            @php                      
+            @php                
+            
                         $promedioTotalArea = ($contAreaTotal>0) ? round($sumaTotalArea/$contAreaTotal,1) : 0;
                             $estadoFinal = "";
+
+                          
                             switch ($promedioTotalArea) {
-                                case ($promedioTotalArea < 3.4):
+                                case ($promedioTotalArea < 3.5):
                                       $estadoFinal = "BAJO";
                                     break;
-                                case ($promedioTotalArea > 3.5 && $promedioTotalArea <= 3.9):
+                                case ($promedioTotalArea >=3.5 && $promedioTotalArea <= 3.9):
                                       $estadoFinal = "BÁSICO";
                                     break;
                                 case ($promedioTotalArea > 3.9 && $promedioTotalArea <= 4.5):
