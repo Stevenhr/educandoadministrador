@@ -51,4 +51,9 @@ class GrupoAcademico extends Model
         
     } 
 
+    public function director()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_user_director', 'id');
+    }
+
 }

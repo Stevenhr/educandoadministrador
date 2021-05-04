@@ -198,7 +198,7 @@
                     Esto debería centrarlo verticalmente
                 **/
                 bottom:   8cm;
-                left:     40%;
+                left:     30%;
 
                 /** Cambiar las dimensiones de la imagen **/
                 width:    8cm;
@@ -206,7 +206,7 @@
 
                 /** Tu marca de agua debe estar detrás de cada contenido **/
                 z-index:  -1300;
-                opacity: 0.4;
+                opacity: 0.3;
             }
 </style>
 <body>
@@ -272,7 +272,7 @@
         <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
       </tr> 
 
-     
+      
 
       <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
@@ -671,14 +671,14 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>Imagen Firma Director de Grado</b></td>  
-        <td Colspan="12" style="text-align: center;"><b>Imagen Firma Coordinación Academica</b></td>   
-        <td Colspan="12" style="text-align: center;"><b>Imagen Firma Rectoria</b></td>
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>  <img width="80px" height="80px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
+        <td Colspan="12" style="text-align: center;"><b> <img width="80px" height="80px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
+        <td Colspan="12" style="text-align: center;"><b><img width="80px" height="80px"   src="{{$director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
       </tr>
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>Firma Director de Grado</b></td>  
-        <td Colspan="12" style="text-align: center;"><b>Firma Coordinación Academica</b></td>   
-        <td Colspan="12" style="text-align: center;"><b>Firma Rectoria</b></td>
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
+        <td Colspan="12" style="text-align: center;"><b>{{$coordiandora->FullApellidos}}</b><br>Coordinación Academica</td>   
+        <td Colspan="12" style="text-align: center;"><b>{{$director->FullApellidos}}</b><br>Firma Rectoria</b></td>
       </tr>
     </tbody>
   </table>

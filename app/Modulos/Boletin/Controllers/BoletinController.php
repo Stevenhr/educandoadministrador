@@ -166,7 +166,9 @@ class BoletinController extends Controller
             'periodo'=>$periodo,
             'inasistencia'=>$estudiante->asistencias,
             'observacionBoletin'=>$observacionBoletin,
-            'notaComportamiento' => round($sedimos->pluck('d_nota')->avg(),1)
+            'notaComportamiento' => round($sedimos->pluck('d_nota')->avg(),1),
+            'coordiandora' => User::find(Configuracion::COORDINADOR_USER),
+            'director' => User::find(Configuracion::RECTOR_USER)
         ];
        //dd($data);
 
