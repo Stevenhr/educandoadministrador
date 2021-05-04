@@ -197,8 +197,8 @@
                     Establece una posición en la página para tu imagen
                     Esto debería centrarlo verticalmente
                 **/
-                bottom:   5cm;
-                left:     45%;
+                bottom:   8cm;
+                left:     40%;
 
                 /** Cambiar las dimensiones de la imagen **/
                 width:    8cm;
