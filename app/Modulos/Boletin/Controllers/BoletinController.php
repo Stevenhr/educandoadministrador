@@ -194,6 +194,7 @@ class BoletinController extends Controller
 
         $data =[
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'observacion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ANOTACIONES),
             'grupos'=>$grupos,
         ];
 

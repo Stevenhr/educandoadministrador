@@ -17,6 +17,7 @@ class ObservacionBoletin extends Model
         'i_fk_id_grupo',
         'vc_year',
         'tx_observacion',
+        'i_observacion',
     ];
     public $timestamps = true;
 
@@ -38,6 +39,11 @@ class ObservacionBoletin extends Model
     public function grupo()
     {
          return $this->belongsTo(config('modelos.gruposAcademicos'), 'i_fk_id_grupo', 'i_pk_id');
+    }
+
+    public function observacion()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_observacion', 'i_pk_id');
     }
     
 }

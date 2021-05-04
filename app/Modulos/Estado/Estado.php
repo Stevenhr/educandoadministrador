@@ -31,6 +31,7 @@ class Estado
     const CODIGO_HORAS = 28;
     const TIPO_PERMISO = 27;
     const TIPO_PAGO = 31;
+    const CODIGO_ANOTACIONES = 33;
 
 
     //Rolles

@@ -93,13 +93,13 @@
                                         <div class="col-md-12">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_1">Observación</label>
-                                                {!!Form::textarea('observacion',null,
-                                                [
-                                                    'class'=>'form-control',
+                                                {!!Form::select('observacion', $observacion ,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
                                                     'id'=>'observacion', 
-                                                    'required'=>'true', 
-                                                    'row'=>'2',
-                                                    'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',   
+                                                    'title'=>'Seleccione observación.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
                                                 ])!!}
                                             </div>
                                         </div>

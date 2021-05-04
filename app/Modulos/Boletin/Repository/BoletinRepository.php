@@ -30,7 +30,7 @@ class BoletinRepository implements BoletinInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($boletinObservacion, $data){
-
+		
 		$grado = GrupoAcademico::with('grado')->where('i_pk_id',$data['grupo'])->first();
 		
 		if($data['estudiante']){
@@ -41,7 +41,8 @@ class BoletinRepository implements BoletinInterface{
 				$boletinObservacion->i_fk_id_grado = $grado->grado->i_pk_id;
 				$boletinObservacion->i_fk_id_grupo = $data['grupo'];
 				$boletinObservacion->vc_year = $data['vigencia'];
-				$boletinObservacion->tx_observacion = $data['observacion'];
+				$boletinObservacion->tx_observacion = NULL;
+				$boletinObservacion->i_observacion = $data['observacion'];
 				
 				$boletinObservacion->save();
 				
