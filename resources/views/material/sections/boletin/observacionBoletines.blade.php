@@ -408,7 +408,7 @@
 
                             $('#estudiante').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_estudiante).trigger('change');
 
-                            $('#observacion').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.tx_observacion).trigger('change');
+                            $('#observacion').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_observacion).trigger('change');
 
                         });
                     }

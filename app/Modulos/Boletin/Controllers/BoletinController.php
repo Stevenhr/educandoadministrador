@@ -208,7 +208,7 @@ class BoletinController extends Controller
 
     public function tableObservacionBoletin(Request $request){
 
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->get();
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion')->where('deleted_at' , null)->get();
         
      return Datatables::of($observacionBoletin->sortBy('i_pk_id'))
         ->addColumn('estudiante', function ($row) {
@@ -222,7 +222,7 @@ class BoletinController extends Controller
         })->addColumn('fecha', function ($row) {
             return $row->created_at;
         })->addColumn('observacion', function ($row) {
-            return $row->tx_observacion;
+            return $row->observacion->vc_parametro_detalle;
         })->addColumn('editar', function ($row) {
             $acciones = '
             <a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
