@@ -147,15 +147,22 @@ class AsistenciaController extends Controller
         		
         		if($inasistencias === null){
         			$estudiante->inasistencia= 1;
-        			$estudiante->justificacion=1;
+        			$estudiante->justificacion=0;
         		    $estudiante->observacion=null;
 
         		}else{
         			$estudiante->inasistencia= 0;
-        			if($inasistencias->tx_observacion != null){
-        				$estudiante->justificacion=0;
-        				$estudiante->observacion=$inasistencias->tx_observacion;
-        			}
+                    if($inasistencias->i_estado_justificacion == 1){
+                        $estudiante->justificacion=$inasistencias->i_estado_justificacion;
+                        if($inasistencias->tx_observacion != null){
+                        $estudiante->observacion=$inasistencias->tx_observacion;
+                        }
+
+                    }else{
+                        $estudiante->justificacion = 0;
+
+                    }
+        			
         		}
 
         		$estudiantes->push($estudiante);
@@ -191,7 +198,7 @@ class AsistenciaController extends Controller
                 return $check;
            
             })->addColumn('justificacion', function ($row) {
-            	if($row->observacion === null){
+            	if($row->justificacion === 0 ){
             		$justificacion ='
    
                 	     <label class="mt-checkbox"> 
@@ -320,6 +327,7 @@ class AsistenciaController extends Controller
         $estudiantes_id = explode(",", $request['id_estudiantes']);
         $justificaciones_id=explode(",",$request['id_justificado']);
         $observaciones=explode("," ,$request['id_observacion']);
+        $id_estado =0;
 
         if($request['id_estudiantes'] === null){
             $mensajes = [
@@ -336,6 +344,7 @@ class AsistenciaController extends Controller
         		if($justificaciones_id != null){
         			foreach ($justificaciones_id as $key => $justificacion) {
         				if($justificacion === $id){
+                            $id_estado = 1;
         					$bandera = true;
         				}
         			}
@@ -354,13 +363,13 @@ class AsistenciaController extends Controller
         			}
         			
         			 $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
-        		 	  $request['fecha_inasistencia'] , $observacion , $id);
+        		 	  $request['fecha_inasistencia'] , $observacion , $id , $id_estado);
         	
          
         		}else{
 
         	   	 $mensajes =$this->guardarInasistencia($request['id_grupo'] , $request['id_asignatura'] ,
-        		 $request['fecha_inasistencia'] , $observacion , $id);
+        		 $request['fecha_inasistencia'] , $observacion , $id , $id_estado);
    			}
 
 
@@ -380,7 +389,7 @@ class AsistenciaController extends Controller
     }
 
 
-    public function guardarInasistencia($grupo, $asignatura, $fecha , $observacion , $id){
+    public function guardarInasistencia($grupo, $asignatura, $fecha , $observacion , $id , $id_estado){
     	$now = new \DateTime();
     	$inasistencias= Asistencia::where('i_fk_id_grupo' ,$grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('dt_fecha_inasistencia',$fecha)->where('i_fk_id_docente', auth()->user()->id)->where('i_fk_id_estudiante',$id)->where('deleted_at' , null)->first();
     			if($observacion === ''){
@@ -396,6 +405,7 @@ class AsistenciaController extends Controller
                      $inasistencia->tx_observacion =$observacion;
                      $inasistencia->created_at =$now;
                      $inasistencia->updated_at =$now;
+                     $inasistencia->i_estado_justificacion =$id_estado;
                      $inasistencia->save();
                      $mensajes = [
                 		'message'=>'Exito en la operacion',
@@ -413,6 +423,7 @@ class AsistenciaController extends Controller
                          $inasistencias->dt_fecha_inasistencia =$fecha;
                          $inasistencias->tx_observacion =$observacion;
                          $inasistencias->updated_at =$now;
+                         $inasistencias->i_estado_justificacion =$id_estado;
                          $inasistencias->save();
  						$mensajes = [
                 		'message'=>'Exito en la operacion',

@@ -17,9 +17,8 @@ class Asistencia extends Model
         'i_fk_id_estudiante',
         'i_fk_id_docente',
         'dt_fecha_inasistencia',
-        'tx_observacion'
-
-
+        'tx_observacion',
+        'i_estado_justificacion'
     ];
     public $timestamps = true;
 
