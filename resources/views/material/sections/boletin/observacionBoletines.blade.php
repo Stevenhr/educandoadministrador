@@ -224,7 +224,7 @@
         });
     @endif  
      $('#tablaObservacion').show(1000);
-     actualizarTablaObser();
+     //actualizarTablaObser();
 
     /*$(document).on("change", "#grado", function(event) {
 
@@ -250,7 +250,7 @@
     });*/
 
     $(document).on("change", "#grupo", function(event) {
-
+        var idGrupo = $("#grupo").val();
         var datos = {
         'val_grupo' : $("#grupo").val(),
         };
@@ -266,7 +266,7 @@
 
                 $("#estudiante").html($options);
                 $(".selectpicker").selectpicker('refresh');  
-
+                actualizarTablaObser(idGrupo);
             }            
         );        
 
@@ -294,12 +294,14 @@
                         success: function (data) {
                             swal("Buen trabajo!", "Observación registrada con éxito!", "success")
                             $('#tablaObservacion').show(1000);
-                            actualizarTablaObser();
+                            actualizarTablaObser(grupo);
                         }
                     });
     });
 
-    function actualizarTablaObser() {
+    function actualizarTablaObser(grupo) {
+        
+        var idGrupo=grupo;
 
                 $('#tbl_observaciones').DataTable({
                     processing: true,
@@ -333,7 +335,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_observaciones_bole') }}',
                         "type": 'POST',
-                        "data": {}
+                        "data": {'idGrupo': idGrupo}
                     },
                     columns: [
                         {data: 'estudiante', name: 'estudiante'},
