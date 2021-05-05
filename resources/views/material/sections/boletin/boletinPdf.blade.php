@@ -243,7 +243,7 @@
             
             <td colspan="2" class="bordered"> 
         
-                <b><p class="m-0 p-0  pull-right texto-tabla-8  text-center"><br>{{$matricula->vc_codigo_matricula}}</p><br><br></b>
+                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"><b>MATRICULA</b><br><br>{{$matricula->vc_codigo_matricula}}</p><br><br>
 
             </td>
 
@@ -676,7 +676,7 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
+        <td colspan="12"   style="text-align: center;">  <img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(40)->generate( 'DTEVEN' )) !!}  !!} "></td>
         <td Colspan="12" style="text-align: center;"><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
         <td Colspan="12" style="text-align: center;"><b><img width="120px" height="100px"   src="{{$director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
       </tr>
