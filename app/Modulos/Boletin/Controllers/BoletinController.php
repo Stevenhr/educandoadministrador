@@ -279,7 +279,14 @@ class BoletinController extends Controller
 
     public function tableObservacionBoletin(Request $request){
 
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion')->where('deleted_at' , null)->get();
+        $id_docente=auth()->user()->id;
+        $docenteGrupos = User::with('grupos')->where('id', $id_docente)->where('deleted_at', null)->first(); 
+        $idGrupo = $docenteGrupos->grupos[0]->i_pk_id;
+
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion')
+                                ->where('i_fk_id_grupo' , $idGrupo)
+                                ->where('deleted_at' , null)
+                                ->get();
         
      return Datatables::of($observacionBoletin->sortBy('i_pk_id'))
         ->addColumn('estudiante', function ($row) {
