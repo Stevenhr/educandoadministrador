@@ -678,7 +678,7 @@
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
         <td Colspan="12" style="text-align: center;"><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
-        <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(40)->generate( $matricula->vc_codigo_matricula )) !!}   "></td>
+        <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula )) !!}   "></td>
       </tr>
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
@@ -688,20 +688,7 @@
     </tbody>
   </table>
 
-  <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
-      <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-        <td Colspan="12" style="text-align: center;"><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
-        <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(80)->generate( $matricula->vc_codigo_matricula )) !!}   "></td>
-      </tr>
-      <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
-        <td Colspan="12" style="text-align: center;"><b>{{$coordiandora->FullApellidos}}</b><br>Coordinación Academica</td>   
-        <td Colspan="12" style="text-align: center;"><b>{{$director->FullApellidos}}</b><br>Código de Seguridad Rectoria</b></td>
-      </tr>
-    </tbody>
-  </table>
+
 
 </body>
 </html>
