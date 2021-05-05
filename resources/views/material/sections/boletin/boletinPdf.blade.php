@@ -309,6 +309,7 @@
                       $contAreaTotal = 0;
                       $sumaTotalArea = 0;
                       $prueba=[];
+                      $contt = [];
                   @endphp
 
 
@@ -320,6 +321,7 @@
                   @php                      
                       $promedioArea = 0;
                       $contArea = 0;
+                     
                       
                   @endphp
 
@@ -583,6 +585,12 @@
                         <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
                         <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
                       </tr>
+
+                      @php                      
+                             $contAreaTotal++;
+                                $sumaTotalArea += $promedioArea;
+                      @endphp
+                      
                     @endif
 
 
@@ -590,10 +598,7 @@
                     <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase;     background: #e6e6e6; "><br> </td>
                   </tr>
 
-                  @php                      
-                             $contAreaTotal++;
-                             $sumaTotalArea += $promedioArea;
-                  @endphp
+                
             @endforeach
 
            
@@ -644,7 +649,7 @@
               @foreach($observacionBoletin as $key =>  $observacion)
                             
                 <tr class="bordered">
-                  <td Colspan="12" style="text-align: left;">{{$observacion->tx_observacion}}</td>  
+                  <td Colspan="12" style="text-align: left;">{{$observacion->observacion->vc_parametro_detalle}}</td>  
                 </tr>
               
               @endforeach
@@ -671,9 +676,9 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>  <img width="80px" height="80px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-        <td Colspan="12" style="text-align: center;"><b> <img width="80px" height="80px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
-        <td Colspan="12" style="text-align: center;"><b><img width="80px" height="80px"   src="{{$director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
+        <td Colspan="12" style="text-align: center;"><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
+        <td Colspan="12" style="text-align: center;"><b><img width="120px" height="100px"   src="{{$director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
       </tr>
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  

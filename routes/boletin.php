@@ -19,6 +19,11 @@
             'as' => 'generar_boletin'
         ]);
 
+        Route::get('/generar-boletin-online/{id}/{periodo}', [
+            'uses' => $controller.'BoletinController@boletinPdfOnline',
+            'as' => 'generar_boletin_online'
+        ]);
+
         Route::get('/observaciones-boletines', [
             'uses' => $controller.'BoletinController@observacionesEstudiantes',
             'as' => 'observacion_boletin'

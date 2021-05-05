@@ -94,23 +94,25 @@ class BoletinController extends Controller
 
         })->addColumn('primer', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  1]).'"  class="btn btn-icon-only blue fa fa-file-o"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  1]).'"  class="btn btn-icon-only red glyphicon glyphicon-download-alt
+            "  target="blank" title="primer" ></a>
+            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  1]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })->addColumn('segundo', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2]).'" class="btn btn-icon-only blue fa fa-file-o"  title="segundo" target="blank" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2]).'" class="btn btn-icon-only red fa fa-file-o"  title="segundo" target="blank" ></a>';
             return $acciones;
         })->addColumn('tercero', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3]).'" class="btn btn-icon-only blue fa fa-file-o"  title="tercero" target="blank" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3]).'" class="btn btn-icon-only red fa fa-file-o"  title="tercero" target="blank" ></a>';
             return $acciones;
         })->addColumn('cuarto', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only blue fa fa-file-o"  title="cuarto" target="blank"></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only red fa fa-file-o"  title="cuarto" target="blank"></a>';
             return $acciones;
         })->addColumn('final', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only blue fa fa-file-o"  title="final" target="blank" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only red fa fa-file-o"  title="final" target="blank" ></a>';
             return $acciones;
         })
         ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
@@ -175,6 +177,70 @@ class BoletinController extends Controller
         $view =  view('material.sections.boletin.boletinPdf',$data);
         //return $view;
         //exit();
+       
+        $pdf = PDF::loadHTML($view);
+        return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
+
+    }
+
+
+    public function boletinPdfOnline(Request $request, $id, $periodo)
+    {
+        $estudiante = User::with('matriculaEstudiante')->find($id);
+        $dataAcademico =[];
+
+        
+        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$periodo)->first();
+        $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
+
+
+
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+            
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    
+                ];
+            }
+            else{
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    
+                ];
+            }
+        }
+
+        $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
+        
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->get();
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
+
+        
+        $data = [
+            'estudiante' =>$estudiante,
+            'matricula' =>$estudiante->matriculaEstudiante,
+            'grupo' =>$estudiante->grupo_estudiante->first(),
+            'areasInfo'=>$dataAcademico,
+            'modulos'=>$modulos,
+            'periodo'=>$periodo,
+            'inasistencia'=>$estudiante->asistencias,
+            'observacionBoletin'=>$observacionBoletin,
+            'notaComportamiento' => round($sedimos->pluck('d_nota')->avg(),1),
+            'coordiandora' => User::find(Configuracion::COORDINADOR_USER),
+            'director' => User::find(Configuracion::RECTOR_USER)
+        ];
+       //dd($data);
+
+        $view =  view('material.sections.boletin.boletinPdf',$data);
+        return $view;
+        exit();
        
         $pdf = PDF::loadHTML($view);
         return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
