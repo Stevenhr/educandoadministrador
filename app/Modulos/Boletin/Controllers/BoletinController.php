@@ -100,22 +100,22 @@ class BoletinController extends Controller
             return $acciones;
         })->addColumn('segundo', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2]).'" class="btn btn-icon-only red fa fa-file-o"  title="segundo" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="segundo" target="blank" ></a>
             <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  2]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })->addColumn('tercero', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3]).'" class="btn btn-icon-only red fa fa-file-o"  title="tercero" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="tercero" target="blank" ></a>
             <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  3]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })->addColumn('cuarto', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only red fa fa-file-o"  title="cuarto" target="blank"></a>
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="cuarto" target="blank"></a>
             <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  4]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })->addColumn('final', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only red fa fa-file-o"  title="final" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
             <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  5]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })
@@ -179,6 +179,7 @@ class BoletinController extends Controller
        //dd($data);
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
+        
         //return $view;
         //exit();
        
