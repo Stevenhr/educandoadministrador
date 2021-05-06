@@ -280,6 +280,10 @@
                         {data: 'estudiantes', name: 'estudiantes'},
                         {data: 'totalInsignias', name: 'totalInsignias' ,orderable: false, searchable: false},                 
                     ],
+                    dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
                 });
             }
 
@@ -344,6 +348,10 @@
                         {data: 'insignia', name: 'insignia',orderable: false, searchable: false},
                         {data: 'fecha', name: 'fecha'},
                     ],
+                    dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
                 });
             }
 

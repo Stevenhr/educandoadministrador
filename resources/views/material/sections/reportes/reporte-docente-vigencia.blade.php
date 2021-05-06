@@ -230,7 +230,12 @@
             @endif
             @if($docentes != null && $docentes->count())
              @foreach($docentes as $docente)
-             $('#tbl_asignaturas'+{{$docente->id}}).DataTable();
+             $('#tbl_asignaturas'+{{$docente->id}}).DataTable({
+                    dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
+                });
              @endforeach
             @endif
            

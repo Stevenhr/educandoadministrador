@@ -273,6 +273,10 @@
                         {data: 'totalCalificaciones', name: 'totalCalificaciones',orderable: false, searchable: false},  
                         {data: 'promedio', name: 'promedio'},                 
                     ],
+                     dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
                 });
             }
              $('#tbl_informe').delegate('a[data-target="#sedimos_estudiante"]', 'click', function (e) {
@@ -334,6 +338,10 @@
                         {data: 'nota', name: 'nota'},
                         {data: 'fecha', name: 'fecha'},
                     ],
+                     dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
                 });
             }
 

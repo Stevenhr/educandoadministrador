@@ -366,6 +366,10 @@
                         {data: 'descargos', name: 'descargos'},
                         {data: 'compromisos', name: 'compromisos'},
                     ],
+                     dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
                 });
     }
 
@@ -415,6 +419,10 @@
                         {data: 'asignatura', name: 'asignatura'}, 
                         {data: 'docente', name: 'docente'},
                     ],
+                    dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf'
+                        ],
                 });
     }
 

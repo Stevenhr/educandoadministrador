@@ -129,8 +129,8 @@
                     </form>
                 </div>
             </div>
-
-            <div class="row">
+        <div id="tabla">
+              <div class="row">
                 <div class="col-md-8 col-md-offset-2">
                 <div class="row" id="contenido_informacion_loading"></div>
                 
@@ -164,6 +164,9 @@
                         </table>         
                 </div>  
             </div>
+
+        </div>
+          
         
         @endcomponent
 
@@ -374,6 +377,7 @@
                 var periodo = $("#periodo").val();
 
                 actualizarTabla(vigencia,grado,grupo,periodo);
+                $('#tabla').show(500);
 
             });
 
@@ -426,6 +430,8 @@
                         {data: 'M3', name: 'M3'} ,
                         {data: 'Periodo', name: 'Periodo'} ,
                     ],
+                     dom: 'Bfrtip',
+                     buttons: [ 'copy', 'csv', 'excel', 'pdf'],
                 });
                 $('#contenido_informacion_loading').html('');
 
@@ -489,7 +495,11 @@
                                         "columns": data.columnas,
                                         "columnDefs": data.titulos,
                                         "data": data.datos,
-                                        "paging": false
+                                        "paging": false ,
+                                         dom: 'Bfrtip',
+                                        buttons: [
+                                            'copy', 'csv', 'excel', 'pdf'
+                                        ],
                                     });
                                 
                                 $('#idconvenciones').html(data.convenhtml);
