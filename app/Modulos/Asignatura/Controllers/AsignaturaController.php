@@ -279,7 +279,11 @@ class AsignaturaController extends Controller
         {
             
         }
-
+        public function eliminarAsignaturaDocente($id)
+        {
+            return $this->asignaturaRepository->eliminarAsignaturaDocente($id);
+            
+        }
         public function inicio_mis_asignaturas(){
 
             $id_usuario=auth()->user()->id;

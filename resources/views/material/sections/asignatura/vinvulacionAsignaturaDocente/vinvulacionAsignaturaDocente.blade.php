@@ -139,7 +139,8 @@
                                <th>Descripción Asignatura</th>
                                <th>Docente </th>
                                <th>IHS</th>            
-                               <th>%</th>            
+                               <th>%</th>
+                               <th>Eliminar</th>            
                             </tr>
                         </thead>
                          <tfoot>
@@ -150,7 +151,8 @@
                                <th>Descripción Asignatura</th>
                                <th>Docente </th>
                                <th>IHS</th>            
-                               <th>%</th>  
+                               <th>%</th> 
+                               <th>Eliminar</th>  
                             </tr>
                         </tfoot>
 
@@ -338,7 +340,7 @@
                     },
                     "ajax": {
                         "url": '{{ route('obtener_tabla_asignaturas_grupo') }}',
-                        "type": 'POST',
+                        "type": 'GET',
                         "data": {'idGrupo': idGrupo }
                     },
                     columns: [
@@ -348,7 +350,9 @@
                         {data: 'descripcion', name: 'descripcion'}, 
                         {data: 'docente', name: 'docente'} ,
                         {data: 'ihs', name: 'ihs'} ,
-                        {data: 'porcentaje', name: 'porcentaje'} 
+                        {data: 'porcentaje', name: 'porcentaje'},
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
+
                     ],
                 });
             }
@@ -428,6 +432,44 @@
                             });
                     }
                 });
+            });
+
+             $('#tbl_asignaturas_docente_grupo').delegate('a[data-target="#eliminar_asociacion"]', 'click', function (e) {
+                e.preventDefault();
+                var datosRecibidos = $(this).data('accion').split(',');
+                var idEliminar=datosRecibidos[0];
+                var idGrupo =datosRecibidos[1];
+
+                swal({
+                    title: "¿Seguro de eliminar la asociacion entre asignatura con el docente?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Confirmar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                             "{{ url('/eliminarAsignaturaDocente') }}"+'/' + idEliminar
+                        ).done(function (data) {
+                           swal({
+                            title:  data.title,
+                            text: data.message ,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                            });
+
+                            actualizarTabla(idGrupo);
+                            
+                        });
+
+
+
+                    }
+                });
+
             });
 
              $('#tbl_asignaturas_docente_grupo').delegate('a[data-target="#eliminar_asignatura"]', 'click', function (e) {

@@ -65,7 +65,7 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'api_grupos'
     ]);
 
-    Route::post('/obtener-asignaturas-grupo', [
+    Route::get('/obtener-asignaturas-grupo', [
         'uses' => $controller.'AsignaturaController@obtener_tabla_asignaturas_grupo',
         'as' => 'obtener_tabla_asignaturas_grupo'
     ]);
@@ -73,6 +73,11 @@ Route::group(['middleware' => 'auth'], function(){
     Route::post('/asignar-asignaturas-docente-grupo', [
         'uses' => $controller.'AsignaturaController@asignar_asignaturas_docente_grupo',
         'as' => 'asignar_asignaturas_docente_grupo'        
+    ]);
+
+    Route::get('/eliminarAsignaturaDocente/{id}', [
+         'uses' => $controller.'AsignaturaController@eliminarAsignaturaDocente',
+        'as' => '/eliminar_Asignatura_Docente'
     ]);
 
     //Mis asignaturas

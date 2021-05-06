@@ -181,7 +181,8 @@ class AsignaturaRepository implements AsignaturaInterface{
         $data = $grupo->grado->asignaturas->filter(function ($value, $key) {
             return $value->pivot->deleted_at === null;
         });
-        
+
+
          return Datatables::of( $data->sortBy('i_pk_id'))
           ->addColumn('check', function ($row) use ($grupo){
                     
@@ -240,8 +241,19 @@ class AsignaturaRepository implements AsignaturaInterface{
                 $porcentaje=$usu_doc->pivot->i_porcentaje;
             	
                 return $porcentaje;
+            })->addColumn('eliminar', function ($row) use ($grupo){
+  
+                $registro = DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo', $grupo->i_pk_id)->where('i_fk_id_asignatura' , $row->i_pk_id)->first();
+                $data =[$registro->i_pk_id ,$grupo->i_pk_id];
+                $data_String= implode(',', $data);
+                $estado='
 
-            })->rawColumns(['check'])->make(true);
+                <a role="button" href="" data-accion="' . $data_String . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_asociacion" ></a>';
+
+                return $estado;
+
+
+            })->rawColumns(['check' , 'eliminar'])->make(true);
 
     }
 
@@ -283,7 +295,47 @@ class AsignaturaRepository implements AsignaturaInterface{
             }
 
     }
+    public function eliminarAsignaturaDocente($id){
+        $now = new \DateTime();
+        $registro=DB::table('tbl_asignatura_docente_grupo')
+            ->where('i_pk_id', $id)->first();
+        if($registro->deleted_at === null){
+            $registroEliminar= DB::table('tbl_asignatura_docente_grupo')
+            ->where('i_pk_id', $id)
+            ->update(['deleted_at' => $now]);
 
+
+            if ($registroEliminar) {
+              $mensajes = [
+                     'message'=>'Exito en la operacion',
+                        'title'=>'Datos eliminados correctamente',
+                        'type'=>'success'
+                             ];
+
+                    return $mensajes;
+            
+             } else {
+                    $mensajes = [
+                    'message'=>'Ocurrio un problema al eliminar los datos ',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error'
+                     ];
+                   return $mensajes;
+           
+             }
+        }else{
+            $mensajes = [
+                    'message'=>'No existe registro para eliminar',
+                    'title'=>'Lo sentimos',
+                    'type'=>'info'
+                     ];
+                   return $mensajes; 
+
+        }
+
+ 
+            
+    }
     public function obtenerTablaAsignaturasAreas($request){
 
     	//dd($request->idGrado);
