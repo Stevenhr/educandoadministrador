@@ -616,17 +616,17 @@
                             $estadoFinal = "";
 
                           
-                            switch ($promedioTotalArea) {
-                                case ($promedioTotalArea < 3.5):
+                            switch ($notaComportamiento) {
+                                case ($notaComportamiento < 3.5):
                                       $estadoFinal = "BAJO";
                                     break;
-                                case ($promedioTotalArea >=3.5 && $promedioTotalArea <= 3.9):
+                                case ($notaComportamiento >=3.5 && $notaComportamiento <= 3.9):
                                       $estadoFinal = "BÁSICO";
                                     break;
-                                case ($promedioTotalArea > 3.9 && $promedioTotalArea <= 4.5):
+                                case ($notaComportamiento > 3.9 && $notaComportamiento <= 4.5):
                                       $estadoFinal = "ALTO";
                                     break;
-                                case ($promedioTotalArea > 4.5 && $promedioTotalArea <= 5):
+                                case ($notaComportamiento > 4.5 && $notaComportamiento <= 5):
                                       $estadoFinal = "SUPERIOR";
                                     break;
                             }
