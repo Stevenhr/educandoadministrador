@@ -49,4 +49,17 @@
              'as' => 'editarObservacionBoletin'
         ]);
 
+        
+        //Puestos Boletin
+        Route::get('/listado-estudiantes-puesto', [
+            'uses' => $controller.'BoletinController@index_puesto',
+            'as' => 'listado_estudiantes_puesto'
+        ]);
+
+
+        Route::get('/obtener-tabla-puesto', [
+            'uses' => $controller.'BoletinController@obtener_tabla_puesto',
+            'as' => 'obtener_tabla_puesto'
+        ]);
+
     });     
