@@ -178,9 +178,13 @@ class AsignaturaRepository implements AsignaturaInterface{
     	//dd($request->idGrado);
         //$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
         $grupo = GrupoAcademico::with('grado.asignaturas')->find($request->idGrupo);
-        $data = $grupo->grado->asignaturas->filter(function ($value, $key) {
+        if ($grupo->count()){
+            $data = $grupo->grado->asignaturas->filter(function ($value, $key) {
             return $value->pivot->deleted_at === null;
         });
+        }else{
+            $data= collect([]);
+        }
 
 
          return Datatables::of( $data->sortBy('i_pk_id'))
@@ -244,7 +248,7 @@ class AsignaturaRepository implements AsignaturaInterface{
             })->addColumn('eliminar', function ($row) use ($grupo){
   
                 $registro = DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo', $grupo->i_pk_id)->where('i_fk_id_asignatura' , $row->i_pk_id)->first();
-                $data =[$registro->i_pk_id ,$grupo->i_pk_id];
+                $data =[($registro == null) ? 0 : $registro->i_pk_id ,$grupo->i_pk_id];
                 $data_String= implode(',', $data);
                 $estado='
 
@@ -297,7 +301,16 @@ class AsignaturaRepository implements AsignaturaInterface{
     }
     public function eliminarAsignaturaDocente($id){
         $now = new \DateTime();
-        $registro=DB::table('tbl_asignatura_docente_grupo')
+        if($id == 0 ){
+            $mensajes = [
+                    'message'=>'No existe registro para eliminar',
+                    'title'=>'Lo sentimos',
+                    'type'=>'info'
+                     ];
+                   return $mensajes;
+
+        }else{
+             $registro=DB::table('tbl_asignatura_docente_grupo')
             ->where('i_pk_id', $id)->first();
         if($registro->deleted_at === null){
             $registroEliminar= DB::table('tbl_asignatura_docente_grupo')
@@ -332,6 +345,9 @@ class AsignaturaRepository implements AsignaturaInterface{
                    return $mensajes; 
 
         }
+
+        }
+       
 
  
             
