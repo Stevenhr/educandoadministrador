@@ -43,7 +43,7 @@
 
                                     <div class="row">
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_1">Vigencia (*)</label>
                                                 {!!Form::select('vigencia',$years,null,[
@@ -57,7 +57,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_1">Grado (*)</label>
                                                 {!!Form::select('grado',$grados,null,[
@@ -71,7 +71,7 @@
                                             </div>
                                         </div>
 
-                                        <div class="col-md-4">
+                                        <div class="col-md-3">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_1">Grupo (*)</label>
                                                 {!!Form::select('grupo',[],null,[
@@ -85,15 +85,39 @@
                                             </div>
                                         </div>
 
-                                    <div class="row">
-                                        
-                                        <div class="col-md-12 form-group form-md-line-input has-success">
-                                            <div class="form-actions noborder">
-                                                {{ Form::submit('Generar Puestos', [
-                                                    'class' => 'btn btn-block green', 
-                                                    'id' => 'busqueda_reporte']) }}
+                                        <div class="col-md-3">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Periodo (*)</label>
+                                                {!!Form::select('periodo',$periodos,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'periodo', 
+                                                    'title'=>'Seleccione un periodo.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',    
+                                                ])!!}
                                             </div>
                                         </div>
+
+                                    <div class="row">
+                                        
+                                        <div class="col-md-6 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder">
+                                                {{ Form::button('Actualizar Notas', [
+                                                    'class' => 'btn btn-block purple', 
+                                                    'id' => 'actualizar_notas']) }}
+                                            </div>
+                                            
+                                        </div>
+
+                                        <div class="col-md-6 form-group form-md-line-input has-success">
+                                            <div class="form-actions noborder">
+                                                {{ Form::button('Generar Puestos', [
+                                                    'class' => 'btn btn-block yellow', 
+                                                    'id' => 'generar_puestos']) }}
+                                            </div>                                            
+                                        </div>
+
                                     </div>   
 
                                     </div>
@@ -102,6 +126,12 @@
                             {{ Form::close() }}
                         
                     </form>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-8 col-md-offset-2">
+                <div id="contenido_mnj"></div>
                 </div>
             </div>
 
@@ -116,12 +146,15 @@
                         <table id="tbl_gestor" class="stripe row-border order-column compact" style="width:100%">
                             <thead>
                             <tr>
+                                <th class="text-center">Puesto</th>
                                 <th class="text-center">Estudiante</th>
-                                <th>Primer Periodo</th>
-                                <th>Segundo Periodo</th>
-                                <th>Tercer Periodo</th>
-                                <th>Cuarto Periodo</th>
-                                <th>Final</th>
+                                <th>Grado</th>
+                                <th>Grupo</th>
+                                <th>Vigencia</th>
+                                <th>Periodo</th>
+                                <th>Fecha</th>
+                                <th>Comportamiento</th>
+                                <th>Promedio Comportamiento</th>
                             </tr>
                             </thead>
                             <tbody >
@@ -129,12 +162,15 @@
                             </tbody>
                             <tfoot>
                             <tr>
+                                <th class="text-center">Puesto</th>
                                 <th class="text-center">Estudiante</th>
-                                <th>Primer Periodo</th>
-                                <th>Segundo Periodo</th>
-                                <th>Tercer Periodo</th>
-                                <th>Cuarto Periodo</th>
-                                <th>Final</th>
+                                <th>Grado</th>
+                                <th>Grupo</th>
+                                <th>Vigencia</th>
+                                <th>Periodo</th>
+                                <th>Fecha</th>
+                                <th>Comportamiento</th>
+                                <th>Promedio Comportamiento</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -201,87 +237,147 @@
                 e.preventDefault();
                   var idGrupo = $("#grupo").val();
                     $('#tabla').show(1000);
-                    actualizarTabla(idGrupo);
+                   // actualizarTabla(idGrupo);
     });
 
-        function actualizarTabla(grupo) {
-          var idGrupo = grupo;  
-          var ruta = '{!! url('/generar-boletin') !!}';
-                $('#tbl_gestor').DataTable({
-                    processing: true,
-                    serverSide: true,
-                    responsive: false,
-                    "destroy": true,
-                    "paging": false,
-                    language: {
-                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
-                        "sLengthMenu": "Mostrar _MENU_ registros",
-                        "sZeroRecords": "No se encontraron resultados",
-                        "sEmptyTable": "Ningún dato disponible en esta tabla",
-                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
-                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
-                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
-                        "sInfoPostFix": "",
-                        "sSearch": "Buscar:",
-                        "sUrl": "",
-                        "sInfoThousands": ",",
-                        "sLoadingRecords": "Cargando...",
-                        "oPaginate": {
-                            "sFirst": "Primero",
-                            "sLast": "Último",
-                            "sNext": "Siguiente",
-                            "sPrevious": "Anterior"
-                        },
-                        "oAria": {
-                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
-                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
-                        }
-                    },
-                    "ajax": {
-                        "url": '{{ route('obtener_tabla_puesto') }}',
-                        "type": 'GET',
-                        "data": {'idGrupo': idGrupo, 'ruta': ruta}
-                    },
-                    columns: [
-                        {data: 'estudiantes', name: 'estudiantes'},
-                        {data: 'primer', name: 'primer', orderable: false, searchable: false},
-                        {data: 'segundo', name: 'segundo', orderable: false, searchable: false},
-                        {data: 'tercero', name: 'tercero', orderable: false, searchable: false},
-                        {data: 'cuarto', name: 'cuarto', orderable: false, searchable: false},
-                        {data: 'final', name: 'final', orderable: false, searchable: false},
-                    ],
-                });
-        }
-
-            $('#grupo').change(function(e) {
-                 var idGrupo=$("#grupo").val();
-                 actualizarTabla(idGrupo);
-
-            });
-
-            $(document).on("change", "#grado", function(event) {
-
+    $(document).on('click','#actualizar_notas',function(e){ 
+                $('#contenido_mnj').html('<div class="loader">Espere por favor</div>');
                 var datos = {
-                'val_vigencia' : $("#vigencia").val(),
-                'val_grado' : $("#grado").val(),
+                        'val_vigencia' : $("#vigencia").val(),
+                        'val_grado' : $("#grado").val(),
+                        'val_grupo' : $("#grupo").val(),
+                        'val_periodo' : $("#periodo").val(),
                 };
                 $.post(
-                    '{{ route('api_grupos') }}',
+                    '{{ route('actualizar_notas_puesto') }}',
                     datos,
                     function(data)
                     {  
-                        $options = '';
-                        $.each(data, function(index, dato) {
-                            $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
-                        });
-
-                        $("#grupo").html($options);
-                        $(".selectpicker").selectpicker('refresh');  
+                        if(data){
+                            $('#contenido_mnj').html('');
+                            swal("Buen trabajo!", "Se genera consolidado con exito!", "success")
+                        }
 
                     }            
-                );        
+                ).fail(function(data) {
+                    $('#contenido_mnj').html('');
+                    if(data.status == 419){
+                        swal({
+                            title: `¡Algo salió Mal!`,
+                            html: `Ha caducado el tiempo de sesión, se recargará la página`,
+                            type: `error`,
+                            showConfirmButton: false,
+                            timer: 3000                         
+                        }).then(()=>{
+                            location.reload();
+                        }); 
+            
+                    }else if(data.status == 500){
+                        swal({
+                            title: `¡Algo salió Mal!`,
+                            html: `Ha ocurrido un error en el servidor, contacte al soporte de Educando`,
+                            type: `error`,
+                            showConfirmButton: false,
+                            timer: 3000                         
+                        })                    
+                    }
+                }); 	
+        
+    });
+
+    
+    $(document).on('click','#generar_puestos',function(e){
+        $('#tabla').show(1000);
+        var idGrupo=$("#grupo").val();
+        var idVigencia=$("#vigencia").val();
+        var idPeriodo=$("#periodo").val();
+        actualizarTabla(idGrupo, idVigencia, idPeriodo);
+    });
+
+    function actualizarTabla(idGrupo, idVigencia, idPeriodo) {
+        
+        var ruta = '{!! url('/generar-boletin') !!}';
+            $('#tbl_gestor').DataTable({
+                processing: true,
+                serverSide: true,
+                responsive: false,
+                "destroy": true,
+                "paging": false,
+                "order": [[ 6, 'desc' ], [ 7, 'desc' ]],
+                language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "ajax": {
+                    "url": '{{ route('obtener_tabla_puesto') }}',
+                    "type": 'GET',
+                    "data": {'val_grupo': idGrupo, 'val_vigencia': idVigencia, 'val_periodo': idPeriodo}
+                },
+                columns: [
+                    {data: 'puesto', name: 'puesto', orderable: false, searchable: false},
+                    {data: 'estudiante', name: 'estudiante', orderable: false, searchable: false},
+                    {data: 'grado', name: 'grado', orderable: false, searchable: false},
+                    {data: 'grupo', name: 'grupo', orderable: false, searchable: false},
+                    {data: 'vigencia', name: 'vigencia', orderable: false, searchable: false},
+                    {data: 'periodo', name: 'periodo', orderable: false, searchable: false},
+                    {data: 'fecha', name: 'fecha', orderable: false, searchable: false},
+                    {data: 'promedio', name: 'promedio'},
+                    {data: 'promedio_comportamiento', name: 'promedio_comportamiento'},
+                ],
+                
 
             });
+    }
+
+    
+
+    $('#grupo').change(function(e) {
+            var idGrupo=$("#grupo").val();
+    });
+
+    $(document).on("change", "#grado", function(event) {
+        
+        var datos = {
+        'val_vigencia' : $("#vigencia").val(),
+        'val_grado' : $("#grado").val(),
+        };
+        $.post(
+            '{{ route('api_grupos') }}',
+            datos,
+            function(data)
+            {  
+                $options = '';
+                $.each(data, function(index, dato) {
+                    $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                });
+
+                $("#grupo").html($options);
+                $(".selectpicker").selectpicker('refresh');  
+
+            }            
+        );        
+
+    });
 
 });
 </script>

@@ -23,6 +23,7 @@ use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use PDF;
 use App\Modulos\Boletin\ObservacionBoletin;
 use App\Modulos\Sedimo\Sedimo;
+use App\Modulos\Nota\ConsolidadoNotas;
 
 class BoletinController extends Controller
 {
@@ -357,25 +358,28 @@ class BoletinController extends Controller
 
 
     public function index_puesto(){
-
+        
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'periodos'=>$this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
         ];
 
         return view('material.sections.puestos.index', $data);
 
     }
 
-    public function obtener_tabla_puesto(Request $request) {
+    public function actualizar_notas_puesto(Request $request) {
+
+        //dd($request->all());
         
         $estudiantes =[];
 
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->val_grupo)->where('deleted_at', null)->get();
         
-        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',1)->first();
+        $periodo = ParametroDetalles::with('modulos')->find($request->val_periodo);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
-        
+      
         foreach ($grupousuarios as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
 
@@ -404,10 +408,10 @@ class BoletinController extends Controller
                             $SAHpromedioNota = 0;
 
                             
-                
-                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->idGrupo)  as $key =>  $trabajo){
-
+                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)  as $key =>  $trabajo){
+                                
                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                
                                         
 
                                     if($nota != null && $nota->i_estado_aplicacion != 1 ){
@@ -456,7 +460,7 @@ class BoletinController extends Controller
                             $SAHpromedioPonderado = 30;
                             $SABpromedioPonderado = 40;         //111
 
-
+                           
                             $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
                             $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
                             $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
@@ -466,7 +470,9 @@ class BoletinController extends Controller
                             $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
                             $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
                             $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-
+                            
+                            
+                            
                             $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
 
                             $sumaTotalAsignatura += $promedioAsignatura;
@@ -485,17 +491,73 @@ class BoletinController extends Controller
 
             $sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get();
 
-            $estudiantes [] = [
-                'notaComportamiento'=>round($sedimos->pluck('d_nota')->avg(),1),
-                'notas'=>$array_promedios,
-                'promedio'=>round($promedioTotalAsignatura,1),
-                'estudiante'=>$estudiante->id
-            ];
+            $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
+                                        ->where('i_fk_id_grupo',$request->val_grupo)
+                                        ->where('vc_year',$request->val_vigencia)
+                                        ->where('i_fk_id_periodo',$request->val_periodo)
+                                        ->first();
+                      
+            if($consolidado !=null ){
+
+                $consolidado->i_fk_id_estudiante  = $estudiante->id;
+                $consolidado->i_fk_id_grado     = $request->val_grado;
+                $consolidado->i_fk_id_grupo     = $request->val_grupo;
+                $consolidado->vc_year           = $request->val_vigencia;
+                $consolidado->i_fk_id_periodo   = $request->val_periodo;
+                $consolidado->tx_notas          = json_encode($array_promedios);
+                $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
+                $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
+                $consolidado->save();
+
+            }else{
+
+                $consolidado = new ConsolidadoNotas;
+                $consolidado->i_fk_id_estudiante  = $estudiante->id;
+                $consolidado->i_fk_id_grado     = $request->val_grado;
+                $consolidado->i_fk_id_grupo     = $request->val_grupo;
+                $consolidado->vc_year           = $request->val_vigencia;
+                $consolidado->i_fk_id_periodo   = $request->val_periodo;
+                $consolidado->tx_notas          = json_encode($array_promedios);
+                $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
+                $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
+                $consolidado->save();
+            }
+
+
        
             
         }
-        dd($estudiantes);
- 
+        return $estudiantes;
+    }
+
+    public function obtener_tabla_puesto(Request $request){
+
+        $consolidado = ConsolidadoNotas::where('i_fk_id_grupo',$request->val_grupo)
+                        ->where('vc_year',$request->val_vigencia)
+                        ->where('i_fk_id_periodo',$request->val_periodo)
+                        ->get();
+        $var=0;
+     return Datatables::of($consolidado)
+        ->addColumn('puesto', function ($row) use ($var) {
+        return $var++;
+        })->addColumn('estudiante', function ($row) {
+            return $row->estudiante->FullApellidos;
+        })->addColumn('grado', function ($row) {
+            return $row->grado->vc_parametro_detalle;
+        })->addColumn('grupo', function ($row) {
+            return $row->grupo->vc_descripcion;
+        })->addColumn('vigencia', function ($row) {
+            return $row->vigencia->vc_parametro_detalle;
+        })->addColumn('periodo', function ($row) {
+            return $row->periodo->vc_parametro_detalle;
+        })->addColumn('fecha', function ($row) {
+            return $row->created_at;
+        })->addColumn('promedio', function ($row) {
+            return floatval($row->d_promedio);
+        })->addColumn('promedio_comportamiento', function ($row) {
+            return floatval($row->d_promedio_comportamiento);
+        })
+        ->rawColumns([])->make(true);
     
     }
 

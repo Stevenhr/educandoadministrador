@@ -62,4 +62,9 @@
             'as' => 'obtener_tabla_puesto'
         ]);
 
+        Route::post('/actualizar-notas-puesto', [
+            'uses' => $controller.'BoletinController@actualizar_notas_puesto',
+            'as' => 'actualizar_notas_puesto'
+        ]);
+
     });     
