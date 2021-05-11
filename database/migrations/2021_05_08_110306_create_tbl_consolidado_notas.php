@@ -26,6 +26,7 @@ class CreateTblConsolidadoNotas extends Migration
             $table->text('tx_notas')->unsigned()->nullable();
             $table->decimal('d_promedio')->nullable();
             $table->decimal('d_promedio_comportamiento')->nullable();
+            $table->decimal('d_promedio_insignias')->nullable();
             
             $table->softDeletes();
             $table->timestamps();

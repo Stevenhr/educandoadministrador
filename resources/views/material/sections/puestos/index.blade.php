@@ -155,6 +155,8 @@
                                 <th>Fecha</th>
                                 <th>Comportamiento</th>
                                 <th>Promedio Comportamiento</th>
+                                <th>Numero Insignia</th>
+                                <th>Estado</th>
                             </tr>
                             </thead>
                             <tbody >
@@ -171,6 +173,8 @@
                                 <th>Fecha</th>
                                 <th>Comportamiento</th>
                                 <th>Promedio Comportamiento</th>
+                                <th>Numero Insignia</th>
+                                <th>Estado</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -297,13 +301,13 @@
     function actualizarTabla(idGrupo, idVigencia, idPeriodo) {
         
         var ruta = '{!! url('/generar-boletin') !!}';
-            $('#tbl_gestor').DataTable({
+            var t = $('#tbl_gestor').DataTable({
                 processing: true,
                 serverSide: true,
                 responsive: false,
                 "destroy": true,
                 "paging": false,
-                "order": [[ 6, 'desc' ], [ 7, 'desc' ]],
+                "order": [[ 7, 'desc' ], [ 8, 'desc' ], [ 9, 'desc' ]],
                 language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -343,10 +347,18 @@
                     {data: 'fecha', name: 'fecha', orderable: false, searchable: false},
                     {data: 'promedio', name: 'promedio'},
                     {data: 'promedio_comportamiento', name: 'promedio_comportamiento'},
+                    {data: 'promedio_insignia', name: 'promedio_insignia'},
+                    {data: 'estado', name: 'estado'},
                 ],
                 
 
             });
+
+            t.on( 'order.dt search.dt', function () {
+                t.column(0, {search:'applied', order:'applied'}).nodes().each( function (cell, i) {
+                    cell.innerHTML = i+1;
+                } );
+            } ).draw();
     }
 
     

@@ -24,6 +24,7 @@ use PDF;
 use App\Modulos\Boletin\ObservacionBoletin;
 use App\Modulos\Sedimo\Sedimo;
 use App\Modulos\Nota\ConsolidadoNotas;
+use App\Modulos\Insignia\Insignia;
 
 class BoletinController extends Controller
 {
@@ -496,7 +497,9 @@ class BoletinController extends Controller
                                         ->where('vc_year',$request->val_vigencia)
                                         ->where('i_fk_id_periodo',$request->val_periodo)
                                         ->first();
-                      
+            
+            $num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get();
+
             if($consolidado !=null ){
 
                 $consolidado->i_fk_id_estudiante  = $estudiante->id;
@@ -507,6 +510,7 @@ class BoletinController extends Controller
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
                 $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
+                $consolidado->d_promedio_insignias             = count($num_insignia);
                 $consolidado->save();
 
             }else{
@@ -520,6 +524,7 @@ class BoletinController extends Controller
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
                 $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
+                $consolidado->d_promedio_insignias             = count($num_insignia);
                 $consolidado->save();
             }
 
@@ -539,7 +544,7 @@ class BoletinController extends Controller
         $var=0;
      return Datatables::of($consolidado)
         ->addColumn('puesto', function ($row) use ($var) {
-        return $var++;
+
         })->addColumn('estudiante', function ($row) {
             return $row->estudiante->FullApellidos;
         })->addColumn('grado', function ($row) {
@@ -556,6 +561,26 @@ class BoletinController extends Controller
             return floatval($row->d_promedio);
         })->addColumn('promedio_comportamiento', function ($row) {
             return floatval($row->d_promedio_comportamiento);
+        })->addColumn('promedio_insignia', function ($row) {
+            return floatval($row->d_promedio_insignias);
+        })->addColumn('estado', function ($row) {
+            $estadoFinal = "";
+            switch ($row->d_promedio) {
+                case ($row->d_promedio < 3.5):
+                      $estadoFinal = "BAJO";
+                    break;
+                case ($row->d_promedio >=3.5 && $row->d_promedio <= 3.9):
+                      $estadoFinal = "BÁSICO";
+                    break;
+                case ($row->d_promedio > 3.9 && $row->d_promedio <= 4.5):
+                      $estadoFinal = "ALTO";
+                    break;
+                case ($row->d_promedio > 4.5 && $row->d_promedio <= 5):
+                      $estadoFinal = "SUPERIOR";
+                    break;
+            }
+
+            return $estadoFinal;
         })
         ->rawColumns([])->make(true);
     
