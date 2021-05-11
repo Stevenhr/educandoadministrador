@@ -33,7 +33,7 @@
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>
-                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="2522" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
                 </li>
                 @endif
             @endif
@@ -41,7 +41,7 @@
             @if($estudiante)
               
                 <li>
-                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="2522" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
                 </li>
                
             @endif
@@ -119,6 +119,7 @@ $(document).ready(function() {
                 var asignatura = $(this).data('asign');
                 var grupo = $(this).data('grupo');
                 var estudiante = $(this).data('estudiante');
+                var periodo = $(this).data('periodo');
 
                 $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
 
@@ -126,7 +127,7 @@ $(document).ready(function() {
                     $.ajax({
                         url: '{{ route('mostrar_notas_asignatura') }}',
                         type: 'POST',
-                        data: {'asignatura':asignatura, 'grupo':grupo, 'estudiante':estudiante},
+                        data: {'asignatura':asignatura, 'grupo':grupo, 'estudiante':estudiante, 'periodo':periodo},
                         dataType: "json",
                         success: function (data) {
                                 console.log(data);
