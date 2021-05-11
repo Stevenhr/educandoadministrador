@@ -284,6 +284,14 @@
                             showConfirmButton: false,
                             timer: 3000                         
                         })                    
+                    }else if(data.status == 504){
+                        swal({
+                            title: `¡Algo salió Mal!`,
+                            html: `Ha ocurrido un error en el servidor, contacte al soporte de Educando`,
+                            type: `error`,
+                            showConfirmButton: false,
+                            timer: 3000                         
+                        })                    
                     }
                 }); 	
         
