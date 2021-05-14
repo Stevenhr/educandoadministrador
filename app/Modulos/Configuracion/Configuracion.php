@@ -26,6 +26,7 @@ class Configuracion
     const TIPO_ESTUDIANTE = 3;
     const TIPO_ACUDIENTE = 5;
     const TIPO_DOCENTE = 6;
+    CONST TIPO_PREGUNTA=33;
 
     //areas
     const ACUDIENTE = 2472;

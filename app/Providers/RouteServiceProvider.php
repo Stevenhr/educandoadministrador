@@ -67,6 +67,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapLogroRoutes();
         $this->mapPermisoRoutes();
         $this->mapBoletinRoutes();
+        $this->mapEvaluacionRoutes();
 
 
 
@@ -277,6 +278,13 @@ class RouteServiceProvider extends ServiceProvider
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/boletin.php'));
     } 
+
+    protected function mapEvaluacionRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/evaluacion.php'));
+    }
 
     /**
      * Define the "api" routes for the application.
