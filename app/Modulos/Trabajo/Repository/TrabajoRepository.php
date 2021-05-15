@@ -135,7 +135,10 @@ class TrabajoRepository implements TrabajoInterface
        
         $modulo = Trabajo::with(['notas' => function ($query) use ($id) {
             $query->where('i_fk_id_usu_estudiante',$id);
-        },'modulo'])->where('i_fk_id_grupo',$idGrupo)->where('i_fk_id_asignatura',$idAsignatura)->orderBy('i_fk_id_grupo', 'ASC')->get();
+        },'modulo'])
+        ->where('i_fk_id_grupo',$idGrupo)
+        ->where('i_fk_id_asignatura',$idAsignatura)
+        ->orderBy('i_fk_id_grupo', 'ASC')->orderBy('i_fk_id_modulo', 'desc')->get();
      
 		return $modulo;
 	}

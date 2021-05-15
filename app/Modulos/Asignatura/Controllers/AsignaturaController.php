@@ -302,19 +302,30 @@ class AsignaturaController extends Controller
 
                         if($asignaturagrupo->asignatura != null){
                             
-                             $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1);
-                             $contNotas=0;
-                             $idPendeintes = '0';
-                             foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
-                                 # code...
-                                 if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario))>0)
-                                 $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
-                                 else
-                                 $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
-                             }
-                             
-                             $asignaturagrupo->trabajos_pendientes=$asignaturagrupo->trabajos->count()-$contNotas;
-                             $asignaturagrupo->trabajos_pendientes_id =$idPendeintes;
+                             $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->groupBy('i_fk_id_modulo');
+                        
+                                
+                                    $idPendeintes = '0';
+                                    foreach ($asignaturagrupo->trabajos as $key => $modulo) {
+                                    # code...
+
+                                        $contNotas=0;
+                                        $idModulo = '0';
+                                        foreach ($modulo as $key => $trabajo) {
+                                            
+                                            # code...
+                                            if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario))>0)
+                                            $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
+                                            else
+                                            $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
+
+                                            $idModulo = $trabajo->modulo->i_pk_id;
+                                        }
+                                        
+                                        $asignaturagrupo->trabajos_pendientes[$idModulo] =$modulo->count()-$contNotas;
+                                        
+                                    }
+                                    $asignaturagrupo->trabajos_pendientes_id = $idPendeintes;
                         }
 
                  }
@@ -324,13 +335,13 @@ class AsignaturaController extends Controller
             }
             
 
-           // dd($elementos_paginas);
             $data =[
                 'estudiante'=>$estudiante,
                 'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
                 'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
+                'periodos' => ParametroDetalles::where('i_fk_id_parametro',21)->where('i_estado',1)->get()
             ];
-
+            
         
            
             return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
@@ -362,6 +373,8 @@ class AsignaturaController extends Controller
     
                 $id_usuario=Auth::id();
 
+                $separada =[];
+                if($request->idPendientes)
                 $separada = explode(',', $request->idPendientes);
                 
                 $data =[
@@ -371,7 +384,7 @@ class AsignaturaController extends Controller
                     'asignatura' => Asignatura::find($request->asignatura),
                     'id_usuario' => $id_usuario,
                 ];
-               
+              
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );
             }
 

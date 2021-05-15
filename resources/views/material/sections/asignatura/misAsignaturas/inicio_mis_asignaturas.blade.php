@@ -74,11 +74,33 @@
                                                 <p class="mt-card-desc font-grey-mint">Docente : {{isset($asignatura->docente) ? $asignatura->docente->name . ' '.$asignatura->docente->vc_primer_apellido : 'Sin docente'}}</p>
                                                 <div class="mt-card-social">
                                                     <ul>
-                                                                @if($asignatura->trabajos_pendientes>0)
-                                                                    <h3 class="rounded-circle bg-red bg-font-red"><b>{{$asignatura->trabajos_pendientes}}</b></h3>
-                                                                @else
-                                                                    <h3 class="rounded-circle"><b>0</b></h3>
+                                                        <div>
+                                                        @foreach($periodos->sortBy('vc_codigo_interno', SORT_NATURAL); as $periodo)
+                                                            @php
+                                                                $numTrabajoPeriodo=0;
+                                                                
+                                                            @endphp
+                                                                
+                                                                @if(isset($asignatura->trabajos_pendientes))
+                                                                    @foreach($asignatura->trabajos_pendientes as $key => $modulo)
+                                                                        @if(in_array($key,$periodo->modulos->pluck('i_pk_id')->toArray()))
+                                                                            @php
+                                                                                $numTrabajoPeriodo+=$modulo;
+                                                                            @endphp
+                                                                        @endif
+                                                                    @endforeach
                                                                 @endif
+                                                                
+                                                                @if($numTrabajoPeriodo>0)
+                                                                    <h3 class="rounded-circle bg-red bg-font-red col-lg-3 col-md-3" style="background: #26c2811f;">P{{$periodo->vc_codigo_interno}} <b>{{$numTrabajoPeriodo}}</b></h3>
+                                                                @else
+                                                                    <h3 class="rounded-circle col-lg-3 col-md-3" style="background: #26c2811f;">P{{$periodo->vc_codigo_interno}} <b>0</b></h3>
+                                                                @endif
+
+                                                        @endforeach
+                                                             
+                                                        </div>
+
 
                                                         {!! Form::open([ 'method' => 'POST', 'url' => route('mis_trabajos_estudiante')]) !!}
                                                             <input type="hidden" name="asignatura" value="{{ $asignatura->i_fk_id_asignatura }}">

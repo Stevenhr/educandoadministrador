@@ -100,7 +100,7 @@
                                  <div class="mt-list-container list-todo">
                                      <div class="list-todo-line red"></div>
                                      <ul> 
-                                         @foreach ($trabajos->sort() as $key => $modulos)
+                                         @foreach ($trabajos as $key => $modulos)
 
                                         
 
