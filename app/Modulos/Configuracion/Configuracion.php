@@ -18,6 +18,10 @@ class Configuracion
     const JORNADA = 20;
     const SEDE = 19;
     const PERIODO = 21;
+    const PERIODO_1 = 2521;
+    const PERIODO_2 = 2522;
+    const PERIODO_3 = 2523;
+    const PERIODO_4 = 2524;
     const CONCEPTOS = 22;
     const DIMENSIONES = 23;
     const AREAS_ACADEMICAS = 25;

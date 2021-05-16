@@ -51,8 +51,29 @@
                 <h4 class="font-grey-gallery"><b>GRUPO {{$grupo->vc_grupo}}</b></h4><br><br>
             </div>
 
-            @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante]) 
-            @endcomponent
+
+            <div class="tabbable-custom nav-justified">
+                <ul class="nav nav-tabs nav-justified">
+                 
+                    <li>
+                        <a href="#tab_1_1_2" data-toggle="tab"> Periodo 2 </a>
+                    </li>
+                  
+                </ul>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="tab_1_1_2">
+                     
+                        <div class="row">
+                        @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo2]) 
+                        @endcomponent
+                        
+                        </div>
+                     
+                    </div>
+                   
+                </div>
+            </div>
+         
          
          
         </div>

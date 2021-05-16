@@ -283,7 +283,9 @@
                             type: `error`,
                             showConfirmButton: false,
                             timer: 3000                         
-                        })                    
+                        }).then(()=>{
+                            location.reload();
+                        });                     
                     }else if(data.status == 504){
                         swal({
                             title: `¡Algo salió Mal!`,
@@ -291,7 +293,9 @@
                             type: `error`,
                             showConfirmButton: false,
                             timer: 3000                         
-                        })                    
+                        }).then(()=>{
+                            location.reload();
+                        });                     
                     }
                 }); 	
         

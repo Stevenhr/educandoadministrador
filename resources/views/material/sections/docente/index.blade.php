@@ -23,7 +23,9 @@
 
 @section('page-title', 'Gestión de mis grupos')
 
+
 @section('content')
+
     <div class="col-xs-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MIS GRUPOS'])
         <div class="row" >

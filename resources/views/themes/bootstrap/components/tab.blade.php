@@ -33,7 +33,7 @@
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>
-                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="2522" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="{{$periodo->i_pk_id}}" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
                 </li>
                 @endif
             @endif
@@ -41,7 +41,7 @@
             @if($estudiante)
               
                 <li>
-                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="2522" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="{{$periodo->i_pk_id}}" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
                 </li>
                
             @endif
@@ -55,9 +55,9 @@
             <div class="tab-pane active" id="tab_0">
                 <p> LISTADO DE NOTAS </p>
                 @if($estudiante) 
-                    <p> El estudiante podrá ver en este espacio el listado de notas ingresadas durante el actual periodo. </p>
+                    <p> El estudiante podrá ver en este espacio el listado de notas ingresadas durante el actual {{$periodo->vc_parametro_detalle}}. </p>
                 @else
-                    <p> El docente podrá ver en este espacio el listado de notas ingresadas durante el actual periodo. </p>
+                    <p> El docente podrá ver en este espacio el listado de notas ingresadas durante el actual {{$periodo->vc_parametro_detalle}}. </p>
                 @endif
             </div>
         @foreach($grupo->asignaturas as $asignatura)

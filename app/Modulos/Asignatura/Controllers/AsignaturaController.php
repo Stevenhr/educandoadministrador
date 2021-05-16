@@ -408,6 +408,8 @@ class AsignaturaController extends Controller
                 $id =Auth::id();
                 $id_grupo = $request->id_grupo;
                 $id_grado = $request->id_grado;
+                $id_periodo = $request->id_periodo;
+
                 $grado = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id, $id_grupo ) {
                     $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
                 },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->find($id_grado);
@@ -427,6 +429,7 @@ class AsignaturaController extends Controller
                     'grupo'=>$filtered_collection->first(),
                     'docente'=>$id,
                     'estudiante'=>'',
+                    'periodo'=>ParametroDetalles::find($id_periodo),
                 ];
                 
                 return view("material.sections.asignatura.notas.index_notas", $data );
@@ -444,7 +447,11 @@ class AsignaturaController extends Controller
                     'docente'=>'',
                     'estudiante'=>$id,
                     'datosestudiante'=>$estudiante,
-                    'grupo'=> $estudiante->grupo_estudiante->first()
+                    'periodo1'=>ParametroDetalles::find(Configuracion::PERIODO_1),
+                    'periodo2'=>ParametroDetalles::find(Configuracion::PERIODO_2),
+                    'periodo3'=>ParametroDetalles::find(Configuracion::PERIODO_3),
+                    'periodo4'=>ParametroDetalles::find(Configuracion::PERIODO_4),
+                
                 ];
                 
                 return view("material.sections.asignatura.notas.index_notas_estudiante", $data );
