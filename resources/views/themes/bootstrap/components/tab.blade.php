@@ -33,7 +33,7 @@
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>
-                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="{{$periodo->i_pk_id}}" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                    <a href="#tab_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}" class="grupo-asignaturas-notas-{{$periodo->i_pk_id}}" data-periodo="{{$periodo->i_pk_id}}" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
                 </li>
                 @endif
             @endif
@@ -41,7 +41,7 @@
             @if($estudiante)
               
                 <li>
-                    <a href="#tab_{{$asignatura->i_pk_id}}" class="grupo-asignaturas-notas" data-periodo="{{$periodo->i_pk_id}}" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
+                    <a href="#tab_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}" class="grupo-asignaturas-notas-{{$periodo->i_pk_id}}" data-periodo="{{$periodo->i_pk_id}}" data-asign="{{$asignatura->i_pk_id}}" data-grupo="{{$grupo->i_pk_id}}" data-estudiante="{{$estudiante}}" style="color: {{$asignatura->vc_color}};" data-toggle="tab"> {{$asignatura->vc_nombre}} </a>
                 </li>
                
             @endif
@@ -55,26 +55,26 @@
             <div class="tab-pane active" id="tab_0">
                 <p> LISTADO DE NOTAS </p>
                 @if($estudiante) 
-                    <p> El estudiante podrá ver en este espacio el listado de notas ingresadas durante el actual {{$periodo->vc_parametro_detalle}}. </p>
+                    <p> El estudiante podrá ver en este espacio el listado de notas ingresadas durante el actual <b>{{$periodo->vc_parametro_detalle}}.</b> </p>
                 @else
-                    <p> El docente podrá ver en este espacio el listado de notas ingresadas durante el actual {{$periodo->vc_parametro_detalle}}. </p>
+                    <p> El docente podrá ver en este espacio el listado de notas ingresadas durante el actual <b>{{$periodo->vc_parametro_detalle}}. </b> </p>
                 @endif
             </div>
         @foreach($grupo->asignaturas as $asignatura)
             @if($asignatura->pivot->i_fk_id_docente==$docente || $estudiante>0)
-            <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}">
+            <div class="tab-pane" id="tab_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}">
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
-                <div id="loading{{$asignatura->i_pk_id}}"></div>
+                <div id="loading{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}"></div>
                 
                 
-                <table class="cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}'>
+                <table class="cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}'>
                 </table>
                 <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
                 
                
 
-                <div id="convencionTablaTrabajo_{{$asignatura->i_pk_id}}"></div>
+                <div id="convencionTablaTrabajo_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}"></div>
               
 
             </div>
@@ -114,14 +114,14 @@ $(document).ready(function() {
             $('.datepicker').datepicker();
 
             let tablaDatos = null;
-            $(document).on('click','.grupo-asignaturas-notas',function(e){ 
+            $(document).on('click','.grupo-asignaturas-notas-{{$periodo->i_pk_id}}',function(e){ 
                 
                 var asignatura = $(this).data('asign');
                 var grupo = $(this).data('grupo');
                 var estudiante = $(this).data('estudiante');
                 var periodo = $(this).data('periodo');
 
-                $('#loading'+asignatura).html('<div class="loader">Loading...</div>');
+                $('#loading'+asignatura+'_'+periodo).html('<div class="loader">Loading...</div>');
 
                 var nota = $(this).data('nota');
                     $.ajax({
@@ -131,7 +131,7 @@ $(document).ready(function() {
                         dataType: "json",
                         success: function (data) {
                                 console.log(data);
-                                $('#convencionTablaTrabajo_'+asignatura).html(data.convenhtml);
+                                $('#convencionTablaTrabajo_'+asignatura+'_'+periodo).html(data.convenhtml);
                                 var datos = [
                                     { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" },
                                     { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" }
@@ -152,11 +152,11 @@ $(document).ready(function() {
                                 ];
                                
 
-                                if ( $.fn.dataTable.isDataTable( '#tablaNotas'+asignatura ) ) {
-                                    tablaDatos = $('#tablaNotas'+asignatura).DataTable();
+                                if ( $.fn.dataTable.isDataTable( '#tablaNotas'+asignatura+'_'+periodo ) ) {
+                                    tablaDatos = $('#tablaNotas'+asignatura+'_'+periodo).DataTable();
                                 }
                                 else {
-                                    let tablaDatos = $('#tablaNotas'+asignatura).DataTable({
+                                    let tablaDatos = $('#tablaNotas'+asignatura+'_'+periodo).DataTable({
                                         "pageLength": "50",
                                         "columns": data.columnas,
                                         "columnDefs": data.titulos,
@@ -165,7 +165,7 @@ $(document).ready(function() {
                                     });
                                 }
 
-                                $('#loading'+asignatura).html('');
+                                $('#loading'+asignatura+'_'+periodo).html('');
                                 
 
                                 

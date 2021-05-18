@@ -56,19 +56,56 @@
                 <ul class="nav nav-tabs nav-justified">
                  
                     <li>
-                        <a href="#tab_1_1_2" data-toggle="tab"> Periodo 2 </a>
+                        <a href="#tab_1_1_1" data-toggle="tab"> Periodo I </a>
+                    </li>
+                    <li>
+                        <a href="#tab_1_1_2" data-toggle="tab"> Periodo II </a>
+                    </li>
+                    <li>
+                        <a href="#tab_1_1_3" data-toggle="tab"> Periodo III </a>
+                    </li>
+                    <li>
+                        <a href="#tab_1_1_4" data-toggle="tab"> Periodo IV </a>
                     </li>
                   
                 </ul>
                 <div class="tab-content">
-                    <div class="tab-pane active" id="tab_1_1_2">
+                    <div class="tab-pane " id="tab_1_1_1">
                      
                         <div class="row">
-                        @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo2]) 
+                        @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo1]) 
                         @endcomponent
                         
                         </div>
                      
+                    </div>
+
+                    <div class="tab-pane active" id="tab_1_1_2">
+                     
+                     <div class="row">
+                        @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo2]) 
+                        @endcomponent
+                        
+                        </div>
+                    
+                    </div>
+
+                    <div class="tab-pane " id="tab_1_1_3">
+                        <div class="row">
+                            @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo3]) 
+                            @endcomponent
+                        
+                        </div>
+                    
+                    </div>
+
+                    <div class="tab-pane " id="tab_1_1_4">
+                        <div class="row">
+                            @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis notas" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo4]) 
+                            @endcomponent
+                        
+                        </div>
+                    
                     </div>
                    
                 </div>
