@@ -21,6 +21,11 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
         'as' => 'xls_rpte_calificaciones'
     ]);
 
+     Route::get('/obtener-modulos', [  
+        'uses' => $controller .'ReporteController@obtenerModulosPeriodo' ,
+        'as' => 'obtener-modulos' 
+    ]);
+
     // Reporte Docentes por vigencia
       Route::get('/reporte-docentes-vigencia', [
         'uses' => $controller.'ReporteController@inicio_reporte_docenteVigencia',
@@ -37,6 +42,8 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
       'uses' => $controller.'ReporteController@inicio_rendimiento',
       'as' => 'inicio_rendimiento'
   ]);
+
+     
 
 
 });

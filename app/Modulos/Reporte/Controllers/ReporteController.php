@@ -94,6 +94,7 @@ class ReporteController extends Controller
             'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'periodos' =>  $this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
+            'modulos'  =>  $this->parametrosRepository->obtenerParametro(Estado::MODULOS),
             
         ]; 
 
@@ -171,23 +172,41 @@ class ReporteController extends Controller
 
         $datos=$this->obtener_datos_reporte($request);
 
-        Excel::create('Planilla Grupo '.$datos[0]["grupo"], function($file) use ($datos) {
-        
-             foreach ($datos as $key => $data) {
+        if($datos != null){
+            Excel::create('Planilla Grupo '.$datos[0]["grupo"], function($file) use ($datos) {
+          
+               foreach ($datos as $key => $data) {
 
+                 
+                  $file->sheet($data["asignatura"], function ($sheet) use ($data) {
+
+                    $this->diseño_plantilla_calificaciones($sheet , $data);
+                    $this->llenar_planilla($sheet, $data);
+
+
+                   });
+                  
+               }
                
-                $file->sheet($data["asignatura"], function ($sheet) use ($data) {
 
-                  $this->diseño_plantilla_calificaciones($sheet);
-                  $this->llenar_planilla($sheet, $data);
+          })->export('xlsx');
 
+          }else{
 
-                 });
-                
-             }
-             
+             Session::flash('message', 'Sin resultados');
+             Session::flash('title', 'No se eencontraron asignaturas asociadas al grupo indicado');
+             Session::flash('type', 'info');
+               $data = [
+                  'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+                  'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                  'periodos' =>  $this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
+                  'modulos'  =>  $this->parametrosRepository->obtenerParametro(Estado::MODULOS),
+            
+               ]; 
 
-        })->export('xlsx');
+            return view('material.sections.reportes.notas.reporte_planilla_calificaciones', $data);
+          }
+        
 
     }
 
@@ -196,6 +215,8 @@ class ReporteController extends Controller
 
         $grupo = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request['grupo']);
         $datos_reporte = [];
+
+       if($grupo->asignaturas->count()){
         foreach ($grupo->asignaturas as $key => $asignatura) {
 
             $datos_reporte[] = [
@@ -205,31 +226,51 @@ class ReporteController extends Controller
                 'idasignatura'=>$asignatura->i_pk_id,
                 'docente'=>User::find($asignatura->pivot->i_fk_id_docente),
                 'iddocente'=>$asignatura->pivot->i_fk_id_docente,
-                'trabajos'=>$this->obtener_trabajos($grupo->i_pk_id , $asignatura->i_pk_id, ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get()),
+                'modulos'=>ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get()->sortBy('i_pk_id'),
+
+                'trabajos'=>$this->obtener_trabajos($grupo->i_pk_id , $asignatura->i_pk_id, $request['modulos']),
                 'periodo'=>ParametroDetalles::where('i_pk_id',$request['periodo'])->first(),
                 'grado'=>ParametroDetalles::where('i_pk_id',$request['grado'])->first()
             ];
         }
+
+       }else{
+        $datos_reporte = null;
+       }
+        
         
         return $datos_reporte;
 
     }
 
-     public function obtener_trabajos($grupo , $asignatura, $modulos){
+     public function obtener_trabajos($grupo , $asignatura, $modulosRecibidos){
                 
-                
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($grupo,$asignatura,['notas']);
+            $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($grupo,$asignatura,['notas']);
 
-                    foreach ($modulos as $key => $modulo) {
+                    /*foreach ($modulos as $key => $modulo) {
                         $modulo->trabajos =$trabajos->where('i_fk_id_modulo',$modulo->i_pk_id);
-                    }
-                   
-            return $modulos ;
+                    }*/
+            $modulos= collect([]);
+            foreach ($modulosRecibidos as $key => $modulo) {
+               $moduloTemp=ParametroDetalles::find($modulo);
+               $moduloTemp->trabajos =$trabajos->where('i_fk_id_modulo',$modulo);
+               $modulos->push($moduloTemp);
+            }
+            return $modulos->sortBy('i_pk_id') ;
      }
+
+     public function obtenerModulosPeriodo(Request $request)
+    {
+
+      $modulos =ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get();
+        return response()->json([
+            'modulos' => $modulos
+        ]);
+    }
+
 
 
      public function llenar_planilla($sheet, $data){
-             ///dd($data);
              $sheet->cell('I4', function($cell) use ($data){
               $cell->setValue($data["periodo"]->vc_parametro_detalle);                
              });
@@ -274,16 +315,20 @@ class ReporteController extends Controller
                     $contadorPromedio3=0;
                     $promedioTotal =0.0;
                     $contador =0;
-                 foreach ($data["trabajos"] as $key => $modulo) {
-                    if($contador == 0){
+
+                foreach ($data['modulos'] as $key => $moduloPeriodo) {
+                if($contador == 0){
                         $trabajosModulo1 =[];
-                      
-                        foreach ($modulo->trabajos as $key => $trabajo) {
+                        foreach ($data['trabajos'] as $key => $modulo) {
+                          if($modulo->i_pk_id == $moduloPeriodo->i_pk_id){
+                            foreach ($modulo->trabajos as $key => $trabajo) {
 
                             array_push($trabajosModulo1, $trabajo);
                             
+                            }
+                          }
                         }
-
+                        
                         foreach ($trabajosModulo1 as $key => $trabajo) {
 
                             
@@ -341,11 +386,14 @@ class ReporteController extends Controller
                     }
                     if ($contador  ==1) {
                        $trabajosModulo2 =[];
-                      
-                        foreach ($modulo->trabajos as $key => $trabajo) {
+                         foreach ($data['trabajos'] as $key => $modulo) {
+                          if($modulo->i_pk_id == $moduloPeriodo->i_pk_id){
+                            foreach ($modulo->trabajos as $key => $trabajo) {
 
                             array_push($trabajosModulo2, $trabajo);
                             
+                            }
+                          }
                         }
 
                         foreach ($trabajosModulo2 as $key => $trabajo) {
@@ -405,12 +453,16 @@ class ReporteController extends Controller
 
                     if ($contador  == 2) {
                         $trabajosModulo3 =[];
-                      
-                        foreach ($modulo->trabajos as $key => $trabajo) {
+                        foreach ($data['trabajos'] as $key => $modulo) {
+                          if($modulo->i_pk_id == $moduloPeriodo->i_pk_id){
+                             foreach ($modulo->trabajos as $key => $trabajo) {
 
-                            array_push($trabajosModulo3, $trabajo);
+                                array_push($trabajosModulo3, $trabajo);
                             
+                             }
+                          }
                         }
+                       
 
                         foreach ($trabajosModulo3 as $key => $trabajo) {
 
@@ -468,8 +520,10 @@ class ReporteController extends Controller
                     }
 
                     $contador =$contador+1;
-                 }
 
+
+                }
+               
             
             $sheet->cell('N'.$row, function($cell) use ($promedioModulo1 ,$contadorPromedio1 ){
                   $promedioTemp =0;
@@ -568,8 +622,7 @@ class ReporteController extends Controller
                             return $notaParaPromedio;
             
      }
-     public function diseño_plantilla_calificaciones($sheet){
-
+     public function diseño_plantilla_calificaciones($sheet , $data){
                     $sheet->setWidth(array(
                         'A'     =>  3 ,
                         'B'     =>  5 ,
@@ -668,12 +721,25 @@ class ReporteController extends Controller
                              
                          });
 
-                         $sheet->cell('D'.$i, function($cell) use ($i) {
+                         $sheet->cell('D'.$i, function($cell) use ($i , $data) {
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
                              if($i == 5){
-                                $cell->setValue('Modulo I');
+                              
+                                $nombreModulo='Modulo 1';
+
+                                $contador = 0; 
+                               foreach ($data['modulos'] as $key => $modulo) {
+                                   if($contador === 0){
+                                    $nombreModulo =$modulo->vc_parametro_detalle;
+                                   }
+                                  $contador=$contador+1;
+                                  
+                                }
+
+                                
+                                $cell->setValue($nombreModulo);
                                 $cell->setBackground('#FFC977');
                              }
                              if($i == 6){
@@ -831,12 +897,24 @@ class ReporteController extends Controller
                              
                              
                          });
-                        $sheet->cell('O'.$i, function($cell) use ($i) {
+                        $sheet->cell('O'.$i, function($cell) use ($i , $data) {
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
                              if($i == 5){
-                                $cell->setValue('Modulo 2');
+
+                                 $nombreModulo='Modulo 2';
+                               $contador = 0; 
+                               foreach ($data['modulos'] as $key => $modulo) {
+                                   if($contador === 1){
+                                    $nombreModulo =$modulo->vc_parametro_detalle;
+                                   }
+                                  $contador=$contador+1;
+                                  
+                                }
+
+                                
+                                $cell->setValue($nombreModulo);
                                 $cell->setBackground('#7EC7EC');
                              }
                              if($i == 6){
@@ -978,12 +1056,24 @@ class ReporteController extends Controller
 
                              
                          });
-                        $sheet->cell('Z'.$i, function($cell) use ($i) {
+                        $sheet->cell('Z'.$i, function($cell) use ($i, $data) {
                              $cell->setBorder('thin', 'thin', 'thin', 'thin');
                              $cell->setValignment('center');
                              $cell->setAlignment('center');
                              if($i == 5){
-                                $cell->setValue('Modulo 3');
+
+                                 $nombreModulo='Modulo 3';
+                               $contador = 0; 
+                               foreach ($data['modulos'] as $key => $modulo) {
+                                   if($contador === 2){
+                                    $nombreModulo =$modulo->vc_parametro_detalle;
+                                   }
+                                  $contador=$contador+1;
+                                  
+                                }
+
+                                
+                                $cell->setValue($nombreModulo);
                                 $cell->setBackground('#7EEC9A');
                              }
                              if($i == 6){

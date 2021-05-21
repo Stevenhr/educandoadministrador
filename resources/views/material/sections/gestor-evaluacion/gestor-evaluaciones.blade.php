@@ -166,7 +166,7 @@
                      };
 
                      if(datosTrabajos.grupo !='' && datosTrabajos.grupo != null && datosTrabajos.asignatura !='' && datosTrabajos.asignatura != null ){
-                        llenarTrabajos(datos);
+                        llenarTrabajos(datosTrabajos);
                      } 
         
         });

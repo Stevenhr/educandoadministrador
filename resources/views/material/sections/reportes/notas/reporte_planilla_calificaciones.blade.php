@@ -34,8 +34,8 @@
 
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Generación de planillas de notas', 'color' => 'purple'])
 
-            <div class="row">
-                <div class="col-md-8 col-md-offset-2">
+            {{--<div class="row">
+                <div class="col-md-8 col-md-offset-2">--}}
                         {{ Form::open(['role' => 'form','id' => 'descargar', 'class'=> 'm-portlet',  'route' => 'xls_rpte_calificaciones' ,'method' => 'POST' ]) }}           
                             <div class="form-body">
 
@@ -107,7 +107,40 @@
                                             </div>
                         
                                          </div>
-                         
+                                       {{--<div class="col-md-3">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Modulo (*)</label>
+                                               
+
+                                                {!!Form::select('modulos[]',$modulos,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'modulos', 
+                                                    'title'=>'Seleccione un modulo',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                    'multiple'=>'true',
+                                                    ])!!}
+                                            </div>
+                        
+                                         </div>--}}
+                                         <div class="col-md-3">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Modulo (*)</label>
+                                               
+
+                                                {!!Form::select('modulos[]',[],null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'modulos', 
+                                                    'title'=>'Seleccione un modulo',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                    'multiple'=>'true',
+                                                    ])!!}
+                                            </div>
+                        
+                                         </div>
                                     
                                    
                                     <div class="row">
@@ -127,8 +160,8 @@
                         {{ Form::close() }}
                         
                     </form>
-                </div>
-            </div>
+                {{--</div>
+            </div>--}}
 
         
         @endcomponent
@@ -180,6 +213,16 @@
     <script>
         $(document).ready(function() {
 
+
+            @if (session('message')) 
+            swal({
+                title: "{{ session('title') }}",
+                text: "{{ session('message') }}",
+                buttonsStyling: false,
+                confirmButtonClass: "btn btn-success",
+                type: "{{ session('type') }}",
+            });
+            @endif
             $('#tabla').hide(500);
 
             $(document).on("change", "#grado", function(event) {
@@ -202,6 +245,33 @@
                         $("#grupo").html($options);
                         $(".selectpicker").selectpicker('refresh');  
                     }            
+                    );        
+            });
+
+
+            $(document).on("change", "#periodo", function(event) {
+
+                var datos = {
+                    'periodo' : $("#periodo").val(),
+                };
+
+                $.get(
+                        '/reporte/obtener-modulos',
+                        datos,
+                        function(data)
+                        {  
+
+
+                          $optionsModulos='';
+                          $.each(data.modulos,function(index,modulo){
+                            $optionsModulos+='<option value="'+modulo.i_pk_id+'">'+modulo.vc_parametro_detalle+'</option>';
+                          });
+                          $("#modulos").html($optionsModulos);
+                          $(".selectpicker").selectpicker('refresh');
+                          $(".selectpicker").selectpicker('refresh');
+                          
+
+                        }            
                     );        
             });
 
