@@ -681,8 +681,8 @@ $(document).ready(function() {
 
             $('#form-trabajo').on('submit', function (e) {
                 e.preventDefault();
-                    var id_grupo = $("#form_id_grupo").val();
-                    var id_asignatura = $("#form_id_asignatura").val();
+                    var id_grupo = $("#form-trabajo input[name=form_id_grupo] ").val();
+                    var id_asignatura = $("#form-trabajo input[name=form_id_asignatura]").val();
                     
                     
                     $("#crear-concepto").prop( "disabled", true);
@@ -690,8 +690,8 @@ $(document).ready(function() {
 
                     var i_id_trabajo = $("#i_id_trabajo").val();
                     
-                    var contador = $('#contador_'+id_asignatura).html();
-                
+                    var contador = $('#contador_'+id_asignatura+'_'+id_grupo).html();
+                    console.log('#contador_'+id_asignatura+'_'+id_grupo);
                     var formData = new FormData(document.getElementById('form-trabajo'));
                     $.ajax({
                         url: '{{ route('guardar_trabajo') }}',
@@ -718,11 +718,11 @@ $(document).ready(function() {
                                 $('#modal_add_grupo_asignatura').modal('hide');
                                 $("#crear-concepto").val( "Guardar");
                                 document.getElementById("form-trabajo").reset();
-
+                                console.log(contador);
                                 if(i_id_trabajo==0)
-                                $('#contador_'+id_asignatura).html(Number(contador)+1);
+                                $('#contador_'+id_asignatura+'_'+id_grupo).html(Number(contador)+1);
                                 else
-                                $('#contador_'+id_asignatura).html(Number(contador));
+                                $('#contador_'+id_asignatura+'_'+id_grupo).html(Number(contador));
 
                                 swal({
                                     title:  data.title,
