@@ -2,10 +2,7 @@
 <div class="form-body">
 
                 <div class="row">
-                    <input type="hidden" class="form-control" value="0" name="i_id_trabajo"       id ="i_id_trabajo">
-                    <input type="hidden" class="form-control" value="0" name="form_id_grupo"      id ="form_id_grupo">
-                    <input type="hidden" class="form-control" value="0" name="form_id_asignatura" id ="form_id_asignatura">
-        
+                 
                 
                     <div class="col-md-9">
                         <div class="form-group form-md-line-input has-success"> 
@@ -144,7 +141,10 @@
                 
                
                 <div class="row">
-                    
+                    <input type="text" class="form-control" value="0" name="i_id_trabajo"       id ="i_id_trabajo">
+                    <input type="text" class="form-control" value="0" name="form_id_grupo"      id ="form_id_grupo">
+                    <input type="text" class="form-control" value="0" name="form_id_asignatura" id ="form_id_asignatura">
+        
                     <div class="col-md-12 form-group form-md-line-input has-success">
                         <div class="form-actions noborder">
                             {{ Form::submit('Guardar', [

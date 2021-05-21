@@ -84,7 +84,7 @@ use App\Modulos\Configuracion\Configuracion;
                                                                         <h4 class="uppercase bold">
                                                                             <a href="javascript:;">ASIGNATURA: {{$asignatura->vc_nombre}}</a>
                                                                         </h4>
-                                                                        <p># Trabajos: <b id="contador_{{ $asignatura->i_pk_id }}" >{{count($asignatura->trabajos->where('i_fk_id_grupo',$grupoo->i_pk_id))}} </b></p>
+                                                                        <p># Trabajos: <b id="contador_{{ $asignatura->i_pk_id }}_{{$grupoo->i_pk_id}}" >{{count($asignatura->trabajos->where('i_fk_id_grupo',$grupoo->i_pk_id))}} </b></p>
                                                                     </div>
                                                                 </li>
                                                                 @endif
