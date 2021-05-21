@@ -50,6 +50,7 @@ class Configuracion
     const ID_NA = 33;
 
     const PERIODO_ACTIVO = 2;
+    const MODULOS_INHABILITADO_SUBIR_NOTAS  = [2528];
 
     static function tipoUsuario($tipo)
     {

@@ -83,7 +83,8 @@ class DocenteController  extends Controller {
                     ->get();
         $grupo = GrupoAcademico::find($request->id_grupo);
         $num_est = count($grupo->usuarios);
-  
+        $mod_inhabi_subir_notas = Configuracion::MODULOS_INHABILITADO_SUBIR_NOTAS;
+
          return Datatables::of( $trabajos->sortBy('i_pk_id'))
             ->addColumn('id', function ($row) {
                 return '<b>'.$row->i_pk_id.'</b>';
@@ -126,19 +127,27 @@ class DocenteController  extends Controller {
 
                 return $evide." de ".$num_est;
 
-            })->addColumn('menu', function ($row)  {
+            })->addColumn('menu', function ($row) use ($mod_inhabi_subir_notas)   {
 
                 $grupo = "GRUPO: ".$row->grupo->vc_grupo;
                 $asignatura = "ASIGNATURA: ".$row->asignatura->vc_nombre;
 
+              //  $row->modulo->vc_parametro_detalle
+
+                $inhabilitarSubirNotas="";
+
+                if(in_array($row->modulo->i_pk_id, $mod_inhabi_subir_notas)){
+                     $inhabilitarSubirNotas="disabled";
+                }
+
                 if($row->i_evidencia==1)
-                $ihs='<a role="button" href="" class="ver_tare btn green fa fa-eye"  data-id="'.$row->i_pk_id.'" data-tarea="'.$row->vc_tarea.'" title="ver evidencia"  data-target="#ver_registros" disabled></a>
-                <a role="button" href=""  class="editar_tarea btn btn-warning fa fa-edit"  title="Editar" data-target="#eliminar_asignatura" data-gruponame="'.$grupo.'" data-asignaturaname="'.$asignatura.'" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>
-                <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
+                    $ihs='<button role="button" href="" class="ver_tarea btn green fa fa-eye"  data-id="'.$row->i_pk_id.'" data-tarea="'.$row->vc_tarea.'" title="ver evidencia"  data-target="#ver_registros" '.$inhabilitarSubirNotas.'></button>
+                    <a role="button" href=""  class="editar_tarea btn btn-warning fa fa-edit"  title="Editar" data-target="#eliminar_asignatura" data-gruponame="'.$grupo.'" data-asignaturaname="'.$asignatura.'" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>
+                    <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
                 else
-                $ihs='<a role="button" href="" class="ver_tarea_sin_evidenci btn green fa fa-eye"  data-id="'.$row->i_pk_id.'"  data-tarea="'.$row->vc_tarea.'" title="ver evidencia"  data-target="#ver_registros" disabled ></a>
-                <a role="button" href=""  class="editar_tarea btn btn-warning fa fa-edit"  title="Editar" data-target="#eliminar_asignatura" data-gruponame="'.$grupo.'" data-asignaturaname="'.$asignatura.'" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>
-                <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
+                    $ihs='<button role="button" href="" class="ver_tarea_sin_evidencia btn green fa fa-eye"  data-id="'.$row->i_pk_id.'"  data-tarea="'.$row->vc_tarea.'" title="ver evidencia"  data-target="#ver_registros" '.$inhabilitarSubirNotas.' ></button>
+                    <a role="button" href=""  class="editar_tarea btn btn-warning fa fa-edit"  title="Editar" data-target="#eliminar_asignatura" data-gruponame="'.$grupo.'" data-asignaturaname="'.$asignatura.'" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>
+                    <a role="button" href=""  class="eliminar_tarea btn red fa fa-trash-o"  title="eliminar" data-target="#eliminar_asignatura" data-id="'.$row->i_pk_id.'" data-grupo="'.$row->i_fk_id_grupo.'" data-asignatura="'.$row->i_fk_id_asignatura.'"></a>';
 
                 return $ihs;
 
