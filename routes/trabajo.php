@@ -22,6 +22,10 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'uses' => 'TrabajoController@info_trabajo',
         'as' => 'info_trabajo'
     ]);
+    Route::get('/obtener-estudiantes', [  
+        'uses' => 'TrabajoController@obtenerEstudiantes' ,
+        'as' => 'obtener-estudiantes' 
+    ]);
 
 //Gestor de archivos
 

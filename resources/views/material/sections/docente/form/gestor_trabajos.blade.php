@@ -136,6 +136,43 @@
                             </div>
                     </div>
 
+                    <div class="col-md-2">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <div class="input-icon">
+                                <br>
+                                    <div class="md-checkbox-list">
+                                        <div class="md-checkbox">
+                                            <input type="checkbox" id="nivelacion" name="nivelacion" class="md-check" value="0" >
+                                            <label for="nivelacion">
+                                                <span></span>
+                                                <span class="check"></span>
+                                                <span class="box"></span> Nivelacion</label>
+                                        </div>
+                                    
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="selector_estudiantes" class="col-md-4">
+                        <input type="hidden" id="id_grupo_temp" name="id_grupo_temp" value="0">
+                        <input type="hidden" id="id_asignatura_temp" name="id_asignatura_temp" value="0">
+
+                            <div class="form-group form-md-line-input has-success"> 
+                                <label for="form_control_1">Estudiantes</label>
+                                     {!!Form::select('estudiantes[]',[],null,[
+                                         'class'=>'selectpicker form-control',
+                                         'data-live-search'=>'true',
+                                         'id'=>'estudiantes', 
+                                         'title'=>'Seleccione los estudiantes',                               
+                                         'data-live-search'=>'true',
+                                         'required'=>'true',
+                                         'multiple'=>'true',
+                                                    ])!!}
+                            </div>
+                        
+                    </div>
+
 
                 </div>
                 

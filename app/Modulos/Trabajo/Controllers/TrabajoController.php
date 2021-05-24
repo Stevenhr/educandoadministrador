@@ -152,6 +152,15 @@ class TrabajoController  extends Controller {
         return $this->notaRepository->eliminarEvidenciasNotas($request);
     }
 
+    public function obtenerEstudiantes(Request $request)
+    {
+
+      $estudiantes =GrupoAcademico::where('i_pk_id',$request['grupo'])->with('usuarios')->first();
+        return response()->json([
+            'estudiantes' => $estudiantes->usuarios
+        ]);
+    }
+
 
 
 }

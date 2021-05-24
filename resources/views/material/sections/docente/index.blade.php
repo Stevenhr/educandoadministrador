@@ -265,14 +265,17 @@ $(document).ready(function() {
                 $('#contenido_informacion_grupo_asignatura').html('<div class="loader">Loading...</div>');
                 
                 var id_grupo = $(this).data('grupo');
-                var id_asignatura = $(this).data('asignatura');
 
+                var id_asignatura = $(this).data('asignatura');
+  
                 var grupoName = $(this).data('gruponame');
                 $('#name_grupo_g').html(grupoName);
                 var asignaturaName = $(this).data('asignaturaname');
                 $('#name_asignatura_g').html(asignaturaName);
             
-                actualizarTabla(id_grupo,id_asignatura)
+                actualizarTabla(id_grupo,id_asignatura);
+                $("#selector_estudiantes").hide(500);
+                $("#nivelacion").val(0);
                         
             });
 
@@ -380,9 +383,12 @@ $(document).ready(function() {
                 $('#form_id_asignatura').val(id_asignatura);
                 var asignaturaName = $(this).data('asignaturaname');
                 $('#name_asignatura').html(asignaturaName);
-                
+                $('#id_grupo_temp').val($(this).data('grupo'));
+                $('#id_asignatura_temp').val($(this).data('asignatura'));
                 $('#i_id_trabajo').val(0);
                 $('#modal_add_grupo_asignatura').modal('show');
+                $("#selector_estudiantes").hide(500);
+                $("#nivelacion").val(0);
                         
             });
 
@@ -808,7 +814,44 @@ $(document).ready(function() {
                         }
                     });
             });
+            $("#selector_estudiantes").hide(500);
+            $("#nivelacion").on( 'change', function() {
+                if( $(this).is(':checked') ) {
+                    llenarEstudiantes($("#id_grupo_temp").val() , $("#id_asignatura_temp").val());
+                    $("#nivelacion").val(1);
+                     $("#selector_estudiantes").show(500);
+                } else {
+                     $("#nivelacion").val(0);
+                     $("#selector_estudiantes").hide(500);
+                }
+            });
 
+            function llenarEstudiantes(idGrupo , idAsignatura){
+                var datos = {
+                    'grupo' : idGrupo,
+                    'asignatura':idAsignatura
+                };
+
+                $.get(
+                        '/trabajo/obtener-estudiantes',
+                        datos,
+                        function(data)
+                        {  
+
+
+                          $optionsEstudiantes='';
+                          $.each(data.estudiantes,function(index,estudiante){
+                            $optionsEstudiantes+='<option value="'+estudiante.id+'">'+estudiante.name+' '+estudiante.vc_primer_apellido+'</option>';
+                          });
+                          $("#estudiantes").html($optionsEstudiantes);
+                          $(".selectpicker").selectpicker('refresh');
+                          $(".selectpicker").selectpicker('refresh');
+                          
+
+                        }            
+                    ); 
+
+            }
 
             $(document).on('click','.editar_tarea',function(e){ 
                 e.preventDefault();
