@@ -210,19 +210,21 @@
      $('#buscar').on('submit', function (e) {
                 e.preventDefault();
                   var idGrupo=$("#grupo").val();
-                  var fecha=$("#fecha").val();   
+                  var fecha=$("#fecha").val();
+                  var modulo=$("#modulo").val();   
                   $("#idGrupo").val(idGrupo);
                   $("#fecha_calificacion").val(fecha);
-                  actualizarTablaSedimo(idGrupo ,fecha);
+                  actualizarTablaSedimo(idGrupo ,fecha, modulo);
                   $('#tabla').show(250);
                 
         });
 
 
 
-       function actualizarTablaSedimo(grupo , fecha) {
+       function actualizarTablaSedimo(grupo , fecha, modulo) {
           var idGrupo=grupo;
-          var fecha=fecha;   
+          var fecha=fecha;
+          var modulo=modulo   
 
                 $('#tablaSedimo').DataTable({
                     processing: true,
@@ -257,7 +259,7 @@
                     "ajax": {
                         "url": '{{ route('sedimo_estudiantes_grupo') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo ,'fecha': fecha}
+                        "data": {'idGrupo': idGrupo ,'fecha': fecha, 'modulo': modulo}
                     },
                     columns: [
                         {data: 'fecha', name: 'fecha'},

@@ -2,7 +2,7 @@
 
                 <div class="row">
 
-                     <div class="col-md-6">
+                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Mis Grupos (*)</label>
                            
@@ -22,9 +22,27 @@
     
                      </div>
 
+                     <div class="col-md-4">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Modulo (*)</label>
+                           
+
+                            {!!Form::select('modulo',$modulos,null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'modulo', 
+                                'title'=>'Seleccione un modulo.',                               
+                                'data-live-search'=>'true',
+                                'required'=>'true',
 
 
-                      <div class="col-md-6">
+                                
+                                ])!!}
+                        </div>
+    
+                     </div>
+
+                      <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                              <label for="form_control_1">Fecha de SEDIMO (*)</label>
                             {!!Form::date('fecha', null,[
