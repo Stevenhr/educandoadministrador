@@ -87,7 +87,11 @@ class DocenteController  extends Controller {
 
          return Datatables::of( $trabajos->sortBy('i_pk_id'))
             ->addColumn('id', function ($row) {
-                return '<b>'.$row->i_pk_id.'</b>';
+                $nivelacion = '';
+                if($row->i_nivelacion==1)
+                $nivelacion = '<br><br><span class="label label-sm label-warning">Nivelación</span>';
+
+                return '<b>'.$row->i_pk_id.'</b>'.$nivelacion;
             })
             ->addColumn('tema', function ($row) {
                 return '<div class="campoArea"><b>Tema: </b>'.$row->i_fk_id_tema.'<br><b>Subtema:</b>  '.$row->vc_tarea.' <br><b>Mecanismo:</b> '.$row->tx_observacion.'</div>';

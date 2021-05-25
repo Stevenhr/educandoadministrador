@@ -833,7 +833,7 @@ $(document).ready(function() {
                 };
 
                 $.get(
-                        '/trabajo/obtener-estudiantes',
+                        '{{ route('obtener-estudiantes') }}',
                         datos,
                         function(data)
                         {  

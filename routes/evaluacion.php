@@ -8,7 +8,7 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
         'uses' => $controller.'EvalucionController@inicio_evaluacion',
         'as' => 'gestor_evaluaciones'
     ]);
-    Route::get('/obtener-asignaturas-grupo', [  
+    Route::post('/obtener-asignaturas-grupo', [  
         'uses' => $controller .'EvalucionController@obtenerAsignaturasGrupo' ,
         'as' => 'obtener-asignaturas-grupo' 
     ]); 

@@ -120,194 +120,214 @@
                                                        
                                                         @foreach ($modulos->sortByDesc('dt_fecha_entrega') as $key => $trabajo)
                                                        
-                                                      
-                                                         <li class="task-list-item done">
-                                                             <div class="task-icon">
-                                                                 <a href="javascript:;">
-                                                                     <i class="glyphicon glyphicon-tags"></i>
-                                                                 </a>
-                                                                 
-                                                             </div>
-                                                             <div class="task-status">
-                                                                 <a class="done" href="javascript:;">
-                                                                     Nota
-                                                                 </a>
-                                                                 <br>
-                                                                 <a  class="done texc-center " href="javascript:;">
-                                                                    <h3><b>{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_calificacion :'' }}</b></h3>
-                                                                 </a>
+                                                            @php
+                                                                $passNivel = true;
+                                                                $nivelacion = '';
+                                                                if($trabajo->i_nivelacion==1){
+                                                                    $array = json_decode($trabajo->js_estudiantes_nivelacion);
+                                                                    if(in_array($id_usuario, $array)){
+                                                                        $passNivel = true;
+                                                                        $nivelacion = "<br><br><span class='label label-sm label-warning'>Nivelación</span>";
+                                                                    }else{
+                                                                        $passNivel = false;
+                                                                    }
+                                                                }else{
+                                                                    $passNivel = true;
+                                                                }
+                                                            @endphp
 
-                                                                 
-                                                             </div>
-                                                             <div class="task-content">
-                                                             
-                                                                 <h4 class="uppercase bold">
-                                                                     <a href="javascript:;"><b>{{$trabajo->i_pk_id}}.</b> TEMA: {{$trabajo->i_fk_id_tema}}</a>
-                                                                 </h4>
-                                                                 <p><b>Trabajo:</b> {{$trabajo->vc_tarea}} </p>
-                                                                 <p><b>Descripción:</b> {{$trabajo->tx_observacion}}</p>
-                                                                 <div class="row">
-                                                                    <div class="col-md-4"><p><b>Fecha entrega :</b> {{$trabajo->dt_fecha_entrega}}</p></div>
-                                                                    <div class="col-md-4"> <p><b>Tipo:</b> {{$trabajo->tipo->vc_parametro_detalle}}</p></div>
-                                                                    <div class="col-md-2">
-                                                                        @if(isset($trabajo->tx_documento))
-                                                                        <a role="button" href="{{ route('ver_archivo', [ 'archivo' => isset($trabajo->tx_documento)?$trabajo->tx_documento:'', 'disk' => 'trabajos' ]) }}" class="btn btn-xs font-blue-sharp" target="_blank">
-                                                                            <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
-                                                                        </a>
-                                                                        @endif
-                                                                    </div>
+                                                            @if($passNivel)
+                                                            <li class="task-list-item done">
+                                                                <div class="task-icon">
+                                                                    <a href="javascript:;">
+                                                                        <i class="glyphicon glyphicon-tags"></i>
+                                                                    </a>
+                                                                    
+                                                                </div>
+                                                                <div class="task-status">
+                                                                    <a class="done" href="javascript:;">
+                                                                        Nota
+                                                                    </a>
+                                                                    <br>
+                                                                    <a  class="done texc-center " href="javascript:;">
+                                                                        <h3><b>{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_calificacion :'' }}</b></h3>
+                                                                    </a>
 
-                                                                    <div class="col-md-2">
-                                                                        @if(isset($trabajo->tx_documento))
-                                                                        <a role="button" href="https://www.youtube.com/watch?v=JgHWY_ffb9g" class="btn btn-xs font-red-pink" target="_blank">
-                                                                            <i class="fa fa-youtube-play"> </i> PDF (ayuda)
-                                                                        </a>
-                                                                        @endif
-                                                                    </div>
-
-                                                                 
-                                                                    @if($trabajo->i_evidencia==1)
-
-
-                                                                            @php
-                                                                                $styl = "display:none" ;
-                                                                                $fech_entrega = "" ;
-                                                                                $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
-                                                                            @endphp 
-
-                                                                            @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
-                                                                                @if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario)) >0 )
-                                                                                    @php
-
-                                                                                        $notaEstu = $trabajo->notas->firstWhere('i_fk_id_usu_estudiante' , $id_usuario);
-                                                                                        $styl = "" ;
-                                                                                        $label = ($notaEstu->i_calificacion!=null)? "<span class='label label-success'> Calificada </span>" :  "<span class='label label-warning'> En proceso de revisión </span>" ;
-                                                                                        $fech_entrega = ($notaEstu->dt_fecha_entrega!=null)? $notaEstu->dt_fecha_entrega :  "No registra" ;
-                                                                                    @endphp 
-                                                                                @else
-                                                                                    @php
-                                                                                        $styl = "" ;
-                                                                                        $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
-                                                                                    @endphp 
-                                                                                @endif
-                                                                            @endif
-
-                                                                    <div class="col-md-12"></div>
-                                                                    <div class="col-md-4">
-                                                                        <h5 class="uppercase bold ">
-                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN </a> {!! $label !!}
-                                                                        </h5>
-                                                                    </div>
-                                                                    <div class="col-md-4">
-                                                                        
-                                                                        <h5 class="uppercase  ">
-                                                                            <a class="font-blue bold " href="javascript:;">FECHA DE CARGUE </a> {!! $fech_entrega !!}
-                                                                            @if($fech_entrega!="")
-                                                                                @if($trabajo->dt_fecha_entrega >= $fech_entrega)
-                                                                                        <span class='label label-success'> a tiempo <i class="fa fa-thumbs-up"></i></span>
-                                                                                @else
-                                                                                    <span class='label label-danger'> tarde <i class="fa fa-thumbs-down"></i></span>
-                                                                                @endif
-                                                                            @endif
-
-                                                                        </h5>
-                                                                    </div>
-                                                                    <div class="col-md-4"></div>
-                                                                    <div class="col-md-12"></div>
-                                                                    {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
-                                                                        
-                                                                        @if(empty($trabajo->notas->first()->i_calificacion)  || $trabajo->notas->first()->i_calificacion==0)
-                                                                        <div class="col-md-12">
-                            
-                                                                                <div class="fileinput fileinput-new" data-provides="fileinput">
-                                                                                    <div class="input-group input-large">
-                                                                                        <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
-                                                                                            <i class="fa fa-file fileinput-exists"></i>&nbsp;
-                                                                                            <span class="fileinput-filename"> </span>
-                                                                                        </div>
-                                                                                                <span class="input-group-addon btn default btn-file">
-                                                                                                    <span class="fileinput-new"> Seleccionar archivo PDF (6Mb Max)</span>
-                                                                                                    <span class="fileinput-exists"> Cambiar </span>
-                                                                                                    <input type="file" name="documento"  accept=".pdf"> 
-                                                                                                    <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
-                                                                                                    <input type="hidden" name="id_nota"  value="{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_pk_id:0 }}"> 
-                                                                                                </span>
-                                                                                                <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
-                                                                                    </div>         
-                                                                                </div>
-                                                                        </div>
-                                                                        <div class="col-md-12">
-                                                                            {!!Form::textarea('tx_observaciones', (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_observacion :"" ,['class'=>'form-control','placeholder'=>'Mis observaciones: ','rows'=>2])!!}  
-                                                                            <br>
-                                                                        </div>
-                                                                        <div class="col-md-3">
-                                                                        @php
-                                                                        $fecha_actual = date("Y-m-d");
-
-                                                                        $bandera=false;
-                                                                        $data = json_decode($trabajo->tx_permiso);
-                                                                        if(is_array($data) && count($data)>0)
-                                                                        if (in_array($id_usuario, $data)) {
-                                                                            $bandera=true;
-                                                                        }
-                                                                        
-                                                                        @endphp
-                                                                            @if($trabajo->dt_fecha_entrega>=$fecha_actual || $bandera)
-                                                                            {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
-                                                                                @if($bandera)
-                                                                                    <span > <b>*</b> Con permiso del docente para cargue.</span>    
-                                                                                @endif
-                                                                            @else
-                                                                            <span class='label label-danger'> Tiempo de entrega finalizado - {{$trabajo->dt_fecha_entrega}}<i class="fa fa-thumbs-down"></i></span>
-                                                                            @endif
-                                                                        </div>
-                                                                        @endif
-                                                                        <div class="col-md-3">
+                                                                    
+                                                                </div>
+                                                                <div class="task-content">
                                                                 
+                                                                    <h4 class="uppercase bold">
+                                                                        <a href="javascript:;"><b>{{$trabajo->i_pk_id}}.</b> TEMA: {{$trabajo->i_fk_id_tema}}</a>
+                                                                        {!!$nivelacion!!}
+                                                                    </h4>
+                                                                    <p><b>Trabajo:</b> {{$trabajo->vc_tarea}} </p>
+                                                                    <p><b>Descripción:</b> {{$trabajo->tx_observacion}}</p>
+                                                                    <div class="row">
+                                                                        <div class="col-md-4"><p><b>Fecha entrega :</b> {{$trabajo->dt_fecha_entrega}}</p></div>
+                                                                        <div class="col-md-4"> <p><b>Tipo:</b> {{$trabajo->tipo->vc_parametro_detalle}}</p></div>
+                                                                        <div class="col-md-2">
+                                                                            @if(isset($trabajo->tx_documento))
+                                                                            <a role="button" href="{{ route('ver_archivo', [ 'archivo' => isset($trabajo->tx_documento)?$trabajo->tx_documento:'', 'disk' => 'trabajos' ]) }}" class="btn btn-xs font-blue-sharp" target="_blank">
+                                                                                <i class="glyphicon glyphicon-circle-arrow-down"> </i> Guia
+                                                                            </a>
+                                                                            @endif
+                                                                        </div>
 
-                                                                            <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
-                                                                                <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
-                                                                            </a><br>
+                                                                        <div class="col-md-2">
+                                                                            @if(isset($trabajo->tx_documento))
+                                                                            <a role="button" href="https://www.youtube.com/watch?v=JgHWY_ffb9g" class="btn btn-xs font-red-pink" target="_blank">
+                                                                                <i class="fa fa-youtube-play"> </i> PDF (ayuda)
+                                                                            </a>
+                                                                            @endif
+                                                                        </div>
+
+                                                                    
+                                                                        @if($trabajo->i_evidencia==1)
+
+
+                                                                                @php
+                                                                                    $styl = "display:none" ;
+                                                                                    $fech_entrega = "" ;
+                                                                                    $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
+                                                                                @endphp 
+
+                                                                                @if((isset($trabajo->notas) && count($trabajo->notas)>0 ))
+                                                                                    @if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario)) >0 )
+                                                                                        @php
+
+                                                                                            $notaEstu = $trabajo->notas->firstWhere('i_fk_id_usu_estudiante' , $id_usuario);
+                                                                                            $styl = "" ;
+                                                                                            $label = ($notaEstu->i_calificacion!=null)? "<span class='label label-success'> Calificada </span>" :  "<span class='label label-warning'> En proceso de revisión </span>" ;
+                                                                                            $fech_entrega = ($notaEstu->dt_fecha_entrega!=null)? $notaEstu->dt_fecha_entrega :  "No registra" ;
+                                                                                        @endphp 
+                                                                                    @else
+                                                                                        @php
+                                                                                            $styl = "" ;
+                                                                                            $label = "<span class='label label-danger'> Pendiente por solucionar </span>" ;
+                                                                                        @endphp 
+                                                                                    @endif
+                                                                                @endif
+
+                                                                        <div class="col-md-12"></div>
+                                                                        <div class="col-md-4">
+                                                                            <h5 class="uppercase bold ">
+                                                                                <a class="font-blue" href="javascript:;">SOLUCIÓN</a>  {!! $label !!}
+                                                                                
+                                                                            </h5>
+                                                                        </div>
+                                                                        <div class="col-md-4">
                                                                             
-                                                                           
-                                                                        </div>
-                                                                        @if(!empty($trabajo->notas->first()->tx_observacion_docente))
-                                                                        <div class="col-md-12">
-                                                                            <p> <b>Observación docente: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
-                                                                        </div>
-                                                                        @endif
+                                                                            <h5 class="uppercase  ">
+                                                                                <a class="font-blue bold " href="javascript:;">FECHA DE CARGUE </a> {!! $fech_entrega !!}
+                                                                                @if($fech_entrega!="")
+                                                                                    @if($trabajo->dt_fecha_entrega >= $fech_entrega)
+                                                                                            <span class='label label-success'> a tiempo <i class="fa fa-thumbs-up"></i></span>
+                                                                                    @else
+                                                                                        <span class='label label-danger'> tarde <i class="fa fa-thumbs-down"></i></span>
+                                                                                    @endif
+                                                                                @endif
 
-                                                                    {!! Form::close() !!} 
-                                                                    @else
-                                                                    <div class="col-md-12">
-                                                                        <h5 class="uppercase bold ">
-                                                                            <a class="font-blue" href="javascript:;">SOLUCIÓN </a> 
-                                                                            @if(isset($trabajo->notas) && count($trabajo->notas)>0 ) 
-                                                                                @if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario)) >0 )
-                                                                                    <span class='label label-success'> Calificada </span> 
+                                                                            </h5>
+                                                                        </div>
+                                                                        <div class="col-md-4"></div>
+                                                                        <div class="col-md-12"></div>
+                                                                        {!! Form::open(['role' => 'form', 'novalidate' => 'novalidate', 'method' => 'POST', 'id' => 'form-crear-solucion-'.$trabajo->i_pk_id ,'enctype'=>'multipart/form-data' ]) !!} 
+                                                                            
+                                                                            @if(empty($trabajo->notas->first()->i_calificacion)  || $trabajo->notas->first()->i_calificacion==0)
+                                                                            <div class="col-md-12">
+                                
+                                                                                    <div class="fileinput fileinput-new" data-provides="fileinput">
+                                                                                        <div class="input-group input-large">
+                                                                                            <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                                                                                <i class="fa fa-file fileinput-exists"></i>&nbsp;
+                                                                                                <span class="fileinput-filename"> </span>
+                                                                                            </div>
+                                                                                                    <span class="input-group-addon btn default btn-file">
+                                                                                                        <span class="fileinput-new"> Seleccionar archivo PDF (6Mb Max)</span>
+                                                                                                        <span class="fileinput-exists"> Cambiar </span>
+                                                                                                        <input type="file" name="documento"  accept=".pdf"> 
+                                                                                                        <input type="hidden" name="id_trabajo"  value="{{$trabajo->i_pk_id}}"> 
+                                                                                                        <input type="hidden" name="id_nota"  value="{{ (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->i_pk_id:0 }}"> 
+                                                                                                    </span>
+                                                                                                    <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>                                 
+                                                                                        </div>         
+                                                                                    </div>
+                                                                            </div>
+                                                                            <div class="col-md-12">
+                                                                                {!!Form::textarea('tx_observaciones', (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_observacion :"" ,['class'=>'form-control','placeholder'=>'Mis observaciones: ','rows'=>2])!!}  
+                                                                                <br>
+                                                                            </div>
+                                                                            <div class="col-md-3">
+                                                                            @php
+                                                                            $fecha_actual = date("Y-m-d");
+
+                                                                            $bandera=false;
+                                                                            $data = json_decode($trabajo->tx_permiso);
+                                                                            if(is_array($data) && count($data)>0)
+                                                                            if (in_array($id_usuario, $data)) {
+                                                                                $bandera=true;
+                                                                            }
+                                                                            
+                                                                            @endphp
+                                                                                @if($trabajo->dt_fecha_entrega>=$fecha_actual || $bandera)
+                                                                                {{ Form::submit('Guardar Solución', ['class' => 'btn btn-xs btn-block green-sharp buton-crear-solucion', 'data-form'=>'form-crear-solucion-'.$trabajo->i_pk_id ]) }}
+                                                                                    @if($bandera)
+                                                                                        <span > <b>*</b> Con permiso del docente para cargue.</span>    
+                                                                                    @endif
+                                                                                @else
+                                                                                <span class='label label-danger'> Tiempo de entrega finalizado - {{$trabajo->dt_fecha_entrega}}<i class="fa fa-thumbs-down"></i></span>
+                                                                                @endif
+                                                                            </div>
+                                                                            @endif
+                                                                            <div class="col-md-3">
+                                                                    
+
+                                                                                <a role="button" id="evidencia_btn{{$trabajo->i_pk_id}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($trabajo->notas) && count($trabajo->notas)>0 ) ? $trabajo->notas->first()->tx_evidencia:'', 'disk' => 'evidencia' ]) }}" class="btn font-white purple-soft btn-xs btn-block" style="{{$styl}}" target="_blank">
+                                                                                    <i class="glyphicon glyphicon-circle-arrow-down"></i>  evidencia
+                                                                                </a><br>
+                                                                                
+                                                                            
+                                                                            </div>
+                                                                            @if(!empty($trabajo->notas->first()->tx_observacion_docente))
+                                                                            <div class="col-md-12">
+                                                                                <p> <b>Observación docente: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
+                                                                            </div>
+                                                                            @endif
+
+                                                                        {!! Form::close() !!} 
+                                                                        @else
+                                                                        <div class="col-md-12">
+                                                                            <h5 class="uppercase bold ">
+                                                                                <a class="font-blue" href="javascript:;">SOLUCIÓN </a> 
+                                                                                @if(isset($trabajo->notas) && count($trabajo->notas)>0 ) 
+                                                                                    @if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario)) >0 )
+                                                                                        <span class='label label-success'> Calificada </span> 
+                                                                                    @else 
+                                                                                        <span class='label label-warning'> Calificando... </span> 
+                                                                                    @endif
                                                                                 @else 
                                                                                     <span class='label label-warning'> Calificando... </span> 
                                                                                 @endif
-                                                                            @else 
-                                                                                <span class='label label-warning'> Calificando... </span> 
-                                                                            @endif
-                                                                        </h5>
-                                                                            @if(!empty($trabajo->notas->first()->tx_observacion_docente))
+                                                                            </h5>
+                                                                                @if(!empty($trabajo->notas->first()->tx_observacion_docente))
+                                                                                
+                                                                                    <p> <b>Observación docente: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
                                                                             
-                                                                                <p> <b>Observación docente: </b> {{$trabajo->notas->first()->tx_observacion_docente}}</p>
-                                                                           
-                                                                            @endif
-                                                                        <h6 class="bold ">
-                                                                            NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
-                                                                           
-                                                                        </h6>
+                                                                                @endif
+                                                                            <h6 class="bold ">
+                                                                                NOTA: <a class="font-purple" href="javascript:;">Este trabajo no requiere evidencia por parte del estudiante, espere su calificación. </a>
+                                                                            
+                                                                            </h6>
+                                                                        </div>
+                                                                        
+                                                                        @endif
                                                                     </div>
-                                                                    
-                                                                    @endif
                                                                 </div>
-                                                             </div>
-                                                         </li>
-                                                         @endforeach
+                                                            </li>
+                                                            @endif
+                                                        
+                                                        @endforeach
                                                         
                                                      </ul>
                                                      <div class="task-footer bg-grey">

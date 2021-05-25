@@ -146,7 +146,7 @@
                                             <label for="nivelacion">
                                                 <span></span>
                                                 <span class="check"></span>
-                                                <span class="box"></span> Nivelacion</label>
+                                                <span class="box"></span> Nivelación</label>
                                         </div>
                                     
                                     </div>
@@ -154,12 +154,12 @@
                         </div>
                     </div>
 
-                    <div id="selector_estudiantes" class="col-md-4">
+                    <div id="selector_estudiantes" class="col-md-10">
                         <input type="hidden" id="id_grupo_temp" name="id_grupo_temp" value="0">
                         <input type="hidden" id="id_asignatura_temp" name="id_asignatura_temp" value="0">
 
                             <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Estudiantes</label>
+                                <label for="form_control_1">Estudiantes para nivelación</label>
                                      {!!Form::select('estudiantes[]',[],null,[
                                          'class'=>'selectpicker form-control',
                                          'data-live-search'=>'true',

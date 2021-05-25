@@ -109,8 +109,9 @@ class TrabajoRepository implements TrabajoInterface
         $modelo->i_fk_id_modulo= $request['i_modulo'];
         $modelo->i_evidencia = (isset($request['evidencia'])) ? 1 : 0;
         $modelo->i_estado = 1;
-        $modelo->i_nivelacion=$request['nivelacion'];
-        if($request['nivelacion'] == 1){
+        $modelo->i_nivelacion=isset($request['nivelacion']) ? $request['nivelacion'] : 0;
+        
+        if(isset($request['nivelacion']) && $request['nivelacion'] == 1){
          $modelo->js_estudiantes_nivelacion =json_encode($request['estudiantes']);
         }
 

@@ -36,6 +36,7 @@
   @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-search', 'title' => 'Filtros de busqueda', 'color' => 'green'])
 
         <div class="row">
+          <div class="portlet light" id="main" data-url="{{URL::to('/')}}">
             <div class="col-md-12">
                 
                 
@@ -136,13 +137,16 @@
          @endif  
         $('#Form_Creacion').hide();
 
+
+        vURL = $('#main').data('url');
+
         $('#buscar').on('submit', function (e) {
            e.preventDefault();
            var datos = {
                      'trabajo':$('#trabajo').val(),
                      };
         
-           $.get('/evaluacion/obtener-trabajo-especifico', datos,function(data){  
+           $.get(vURL+'/evaluacion/obtener-trabajo-especifico', datos,function(data){  
                 $('#titulo').text('Trabajo Id '+data.trabajo.i_pk_id+': '+data.trabajo.tx_observacion); 
                 $('#idTrabajo').val(data.trabajo.i_pk_id);   
               });
@@ -198,8 +202,8 @@
         
         });
         function llenarAsignaturas(datos){
-                    $.get(
-                        '/evaluacion/obtener-asignaturas-grupo',
+                    $.post(
+                        vURL+'/evaluacion/obtener-asignaturas-grupo',
                         datos,
                         function(data)
                         {  
@@ -218,7 +222,7 @@
 
         function llenarTrabajos(datos){
                     $.get(
-                        '/evaluacion/obtener-trabajos',
+                        vURL+'/evaluacion/obtener-trabajos',
                         datos,
                         function(data)
                         {  
@@ -399,7 +403,7 @@
                    var formData = new FormData(this);
     
                     $.ajax({
-                        url: '{{ route('crear_evaluacion') }}',
+                        url:  vURL+'{{ route('crear_evaluacion') }}',
                         method: 'POST',
                         data: formData,
                         processData: false,
