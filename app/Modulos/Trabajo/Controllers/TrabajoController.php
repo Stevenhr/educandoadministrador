@@ -156,8 +156,14 @@ class TrabajoController  extends Controller {
     {
 
       $estudiantes =GrupoAcademico::where('i_pk_id',$request['grupo'])->with('usuarios')->first();
+      //dd($estudiantes->usuarios->sortBy('vc_primer_apellido'));
+
+      $estudiantesEnviar = collect([]);
+      foreach ($estudiantes->usuarios->sortBy('vc_primer_apellido') as $key => $estudiante) {
+         $estudiantesEnviar->push($estudiante);
+      }
         return response()->json([
-            'estudiantes' => $estudiantes->usuarios
+            'estudiantes' => $estudiantesEnviar
         ]);
     }
 

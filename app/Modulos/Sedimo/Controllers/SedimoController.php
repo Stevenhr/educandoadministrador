@@ -32,6 +32,7 @@ class SedimoController extends Controller
 
         $data = [
             'grupos'=>$gruposDirector->unique()->pluck('vc_grupo' , 'i_pk_id')->toArray(),
+            'modulos'=> $this->parametrosRepository->obtenerParametro(Estado::MODULOS),
 
         ]; 
         
@@ -70,12 +71,18 @@ class SedimoController extends Controller
 
 
     public function obtener_tabla_sedimo_director(Request $request) {
+            
         	$director=auth()->user()->id;
 			$estudiantes = DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request['idGrupo'])->where('deleted_at',null)->get();
 			foreach ($estudiantes as $key => $estudiante) {
 			 $estudiante->usuario=User::where('id' , $estudiante->i_fk_id_usuario)->first();
 			 $estudiante->fecha =$request->fecha;
-			 $estudiante->sedimo =Sedimo::where('dt_fecha',$request->fecha)->where('i_fk_id_estudiante' ,$estudiante->i_fk_id_usuario )->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->first();
+			 $estudiante->sedimo =Sedimo::where('dt_fecha',$request->fecha)
+                                            ->where('i_fk_id_estudiante' ,$estudiante->i_fk_id_usuario )
+                                            ->where('i_fk_id_grupo' , $request->idGrupo)
+                                            ->where('i_fk_id_modulo' , $request->modulo)
+                                            ->where('deleted_at', null)
+                                            ->first();
 			}
 
          return Datatables::of($estudiantes->sortBy('i_pk_id'))

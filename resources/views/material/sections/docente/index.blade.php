@@ -838,10 +838,11 @@ $(document).ready(function() {
                         function(data)
                         {  
 
-
                           $optionsEstudiantes='';
+
                           $.each(data.estudiantes,function(index,estudiante){
-                            $optionsEstudiantes+='<option value="'+estudiante.id+'">'+estudiante.name+' '+estudiante.vc_primer_apellido+'</option>';
+
+                            $optionsEstudiantes+='<option value="'+estudiante.id+'">'+estudiante.vc_primer_apellido+' '+estudiante.name+'</option>';
                           });
                           $("#estudiantes").html($optionsEstudiantes);
                           $(".selectpicker").selectpicker('refresh');
