@@ -29,10 +29,10 @@ class SedimoController extends Controller
         $id_director=auth()->user()->id;
 
         $gruposDirector=GrupoAcademico::where('i_fk_id_user_director', $id_director)->where('deleted_at' , null)->get();
-
+        
         $data = [
             'grupos'=>$gruposDirector->unique()->pluck('vc_grupo' , 'i_pk_id')->toArray(),
-            'modulos'=> $this->parametrosRepository->obtenerParametro(Estado::MODULOS),
+            'modulos'=> $this->parametrosRepository->obtenerParametro(Estado::MODULOS)
 
         ]; 
         
@@ -389,7 +389,8 @@ class SedimoController extends Controller
 
 
     public function guardar_calificaciones_estudiantes(Request $request){
-         if($request['estudiantes'] === null){
+        //dd($request->all());
+        if($request['estudiantes'] === null){
             $mensajes = [
                 'message'=>'No se puede realizar la operacion',
                 'title'=>'No asigno la calificacion a ningun estudiante',
@@ -434,7 +435,12 @@ class SedimoController extends Controller
         			}
         		}
         		 $calificacionEnd= $contador > 0 ? $calificacionParcial/$contador : $calificacionParcial;
-        		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])->where('i_fk_id_estudiante' , $id)->where('i_fk_id_grupo',$request['idGrupo'])->where('deleted_at', null)->first();
+        		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])
+                                    ->where('i_fk_id_estudiante' , $id)
+                                    ->where('i_fk_id_grupo',$request['idGrupo'])
+                                    ->where('i_fk_id_modulo',$request['id_modulo'])
+                                    ->where('deleted_at', null)
+                                    ->first();
 
         		if($sedimos === null){
         			
@@ -446,6 +452,7 @@ class SedimoController extends Controller
         		$sedimo->tx_puntaje=$puntaje;
         		$sedimo->d_nota=$calificacionEnd;
         		$sedimo->tx_observacion_docente=$observacionEnviar;
+                $sedimo->i_fk_id_modulo=$request['id_modulo'];
         		$sedimo->save();
         		}else{
                 $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -455,6 +462,7 @@ class SedimoController extends Controller
         		$sedimos->tx_puntaje=$puntaje;
         		$sedimos->d_nota=$calificacionEnd;
         		$sedimos->tx_observacion_docente=$observacionEnviar;
+                $sedimo->i_fk_id_modulo=$request['id_modulo'];
         		$sedimos->save();
         		}
         	   

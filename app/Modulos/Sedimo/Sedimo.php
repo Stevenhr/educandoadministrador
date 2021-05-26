@@ -21,7 +21,8 @@ class Sedimo extends Model
         'd_nota',
         'tx_observacion_docente',
         'tx_observacion_acudiente',
-        'i_confirmacion'
+        'i_confirmacion',
+        'i_fk_id_modulo'
 
 
     ];
