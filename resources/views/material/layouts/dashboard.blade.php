@@ -4,6 +4,17 @@
 <!--[if !IE]><!--> <html lang="{{ config('app.locale') }}"> <!--<![endif]-->
 {{-- BEGIN HEAD --}}
 <head>
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-C1G29KME44"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-C1G29KME44');
+</script>
+
+
     <meta charset="utf-8"/>
     <title>{{ config( 'app.name' ) }} @yield('title')</title>
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
