@@ -460,6 +460,14 @@
 
 
             function actualizarTablaNotasEspecificas(asignatura , grupo , modulo , periodo){
+
+                $('#contenido_informacion_grupo_asignatura').html('<div class="loader">Loading...</div>');
+                $('#modal_informacion_grupo_asignatura_notas').modal('show'); 
+
+                table.destroy();
+                $('#tablaNotasEspecificas').empty(); // empty in case the columns change
+                $('#idconvenciones').html('');
+
                   $.ajax({
                         url: '{{ route('mostrar_notas_asignatura') }}',
                         type: 'POST',
@@ -487,8 +495,7 @@
                                 ];
                                
 
-                                table.destroy();
-                                $('#tablaNotasEspecificas').empty(); // empty in case the columns change
+                             
                         
                                 table = $('#tablaNotasEspecificas').DataTable({
                                         "pageLength": "50",
@@ -503,8 +510,8 @@
                                     });
                                 
                                 $('#idconvenciones').html(data.convenhtml);
-
-                                $('#modal_informacion_grupo_asignatura_notas').modal('show');  
+                                $('#contenido_informacion_grupo_asignatura').html('');
+                                 
 
                         }
                     });
