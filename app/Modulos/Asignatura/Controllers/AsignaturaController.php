@@ -288,7 +288,7 @@ class AsignaturaController extends Controller
 
             $id_usuario=auth()->user()->id;
             
-            $estudiante = User::where('id' ,$id_usuario )->first(['id']);
+            $estudiante = User::where('id' ,$id_usuario )->first(['id','full_name']);
             
             $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first(['i_fk_id_grupo']);
             
