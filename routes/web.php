@@ -1,5 +1,5 @@
 <?php
-//session_start();
+session_start();
 //session_set_cookie_params(5000000000, "/");
 
 ini_set('display_errors', 1);
@@ -26,10 +26,8 @@ error_reporting(E_ALL);
         'as' => 'inicio' 
     ]);       
 
-Route::group(['middleware' => 'auth'], function()
-{
-    
-
+    Route::group(['middleware' => 'auth'], function()
+    {
     Route::get('/', '\App\Modulos\Home\Controllers\HomeController@permiso')->name('permiso');
 
 
