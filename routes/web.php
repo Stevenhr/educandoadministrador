@@ -1,5 +1,5 @@
 <?php
-session_start();
+//session_start();
 //session_set_cookie_params(5000000000, "/");
 
 ini_set('display_errors', 1);
