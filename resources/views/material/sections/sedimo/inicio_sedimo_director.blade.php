@@ -134,6 +134,7 @@
                             <input type="hidden" name="calificaciones" id="calificaciones" value="0">
                             <input type="hidden" name="idGrupo" id="idGrupo" value="0">
                             <input type="hidden" name="fecha_calificacion" id="fecha_calificacion" value="0">
+                            <input type="hidden" name="id_modulo" id="id_modulo" value="0">
                             <input type="hidden" name="observaciones" id="observaciones" value="0">
 
                             <div class="form-actions text-center">
@@ -214,6 +215,7 @@
                   var modulo=$("#modulo").val();   
                   $("#idGrupo").val(idGrupo);
                   $("#fecha_calificacion").val(fecha);
+                  $("#id_modulo").val(modulo);
                   actualizarTablaSedimo(idGrupo ,fecha, modulo);
                   $('#tabla').show(250);
                 
@@ -301,7 +303,7 @@
                     }
                 });
 
-                actualizarTablaSedimo($("#idGrupo").val() , $("#fecha_calificacion").val());
+                actualizarTablaSedimo($("#idGrupo").val() , $("#fecha_calificacion").val(), $("#id_modulo").val());
             });
 
 
