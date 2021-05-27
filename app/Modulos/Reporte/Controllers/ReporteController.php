@@ -194,7 +194,7 @@ class ReporteController extends Controller
           }else{
 
              Session::flash('message', 'Sin resultados');
-             Session::flash('title', 'No se eencontraron asignaturas asociadas al grupo indicado');
+             Session::flash('title', 'No se encontraron asignaturas asociadas al grupo indicado');
              Session::flash('type', 'info');
                $data = [
                   'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
@@ -215,22 +215,23 @@ class ReporteController extends Controller
 
         $grupo = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request['grupo']);
         $datos_reporte = [];
-
        if($grupo->asignaturas->count()){
         foreach ($grupo->asignaturas as $key => $asignatura) {
-
             $datos_reporte[] = [
                 'grupo'=>$grupo->vc_grupo,
                 'idgrupo'=>$grupo->i_pk_id,
                 'asignatura'=>$asignatura->vc_nombre,
                 'idasignatura'=>$asignatura->i_pk_id,
-                'docente'=>User::find($asignatura->pivot->i_fk_id_docente),
+                'docente'=>User::find($asignatura->pivot->i_fk_id_docente , ['id', 'name', 'vc_segundo_nombre' , 'vc_primer_apellido', 'vc_segundo_apellido']),
                 'iddocente'=>$asignatura->pivot->i_fk_id_docente,
-                'modulos'=>ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get()->sortBy('i_pk_id'),
+                'modulos'=>ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get(['i_pk_id',
+                    'vc_parametro_detalle'])->sortBy('i_pk_id'),
 
                 'trabajos'=>$this->obtener_trabajos($grupo->i_pk_id , $asignatura->i_pk_id, $request['modulos']),
-                'periodo'=>ParametroDetalles::where('i_pk_id',$request['periodo'])->first(),
-                'grado'=>ParametroDetalles::where('i_pk_id',$request['grado'])->first()
+                'periodo'=>ParametroDetalles::where('i_pk_id',$request['periodo'])->first(['i_pk_id',
+                    'vc_parametro_detalle']),
+                'grado'=>ParametroDetalles::where('i_pk_id',$request['grado'])->first(['i_pk_id',
+                    'vc_parametro_detalle'])
             ];
         }
 
@@ -246,13 +247,9 @@ class ReporteController extends Controller
      public function obtener_trabajos($grupo , $asignatura, $modulosRecibidos){
                 
             $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($grupo,$asignatura,['notas']);
-
-                    /*foreach ($modulos as $key => $modulo) {
-                        $modulo->trabajos =$trabajos->where('i_fk_id_modulo',$modulo->i_pk_id);
-                    }*/
             $modulos= collect([]);
             foreach ($modulosRecibidos as $key => $modulo) {
-               $moduloTemp=ParametroDetalles::find($modulo);
+               $moduloTemp=ParametroDetalles::find($modulo , ['i_pk_id' , 'vc_parametro_detalle']);
                $moduloTemp->trabajos =$trabajos->where('i_fk_id_modulo',$modulo);
                $modulos->push($moduloTemp);
             }
@@ -262,7 +259,8 @@ class ReporteController extends Controller
      public function obtenerModulosPeriodo(Request $request)
     {
 
-      $modulos =ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get();
+      $modulos =ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get(['i_pk_id' ,
+       'vc_parametro_detalle']);
         return response()->json([
             'modulos' => $modulos
         ]);
@@ -292,7 +290,13 @@ class ReporteController extends Controller
              });
 
 
-            $estudiantesGrupo =GrupoAcademico::with('usuarios')->find($data['idgrupo']);
+            $estudiantesGrupo =GrupoAcademico::with(
+                [
+                    'usuarios' => function($query) {
+                        $query->select('id', 'name', 'vc_segundo_nombre' , 'vc_primer_apellido', 'vc_segundo_apellido');
+                    }
+                ]
+                )->find($data['idgrupo']);
 
             $row =8;
              
@@ -588,7 +592,7 @@ class ReporteController extends Controller
                         $cell->setValue($trabajo->i_pk_id);                
                      });
                     $sheet->cell($celda.'6', function($cell) use ($trabajo){
-                        $tipo = ParametroDetalles::where('i_pk_id',$trabajo->i_fk_id_tipo)->first();
+                        $tipo = ParametroDetalles::where('i_pk_id',$trabajo->i_fk_id_tipo)->first(['i_pk_id', 'vc_parametro_detalle' , 'vc_codigo_interno']);
                         $cell->setValue( ($tipo != null) ? $tipo->vc_codigo_interno :''  );                
                      });
 
@@ -676,19 +680,13 @@ class ReporteController extends Controller
                        $sheet->mergeCells('AG2:AL2');
                        $sheet->mergeCells('AG3:AL3');
                        $sheet->mergeCells('Q4:AF4');
-                      // $sheet->mergeCells('C6:C7');
                        $sheet->mergeCells('C5:C7');
                        $sheet->mergeCells('D4:H4');
                        $sheet->mergeCells('I4:K4');
                        $sheet->mergeCells('L4:P4');
                        $sheet->mergeCells('AH4:AJ4');
                        $sheet->mergeCells('L4:P4');
-                       //$sheet->mergeCells('B5:AL5');
-                       //$sheet->mergeCells('B6:B7');
                        $sheet->mergeCells('B5:B7');
-                       //$sheet->mergeCells('D6:M6');
-                       //$sheet->mergeCells('O6:X6');
-                       //$sheet->mergeCells('Z6:AI6');
                       $sheet->mergeCells('D5:M5');
                        $sheet->mergeCells('O5:X5');
                        $sheet->mergeCells('Z5:AI5');
