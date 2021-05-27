@@ -90,7 +90,7 @@ var Login = function() {
 
             // init background slide images
             $('.login-bg').backstretch([
-                "assets/pages/img/login/bg-8.jpg"
+                "assets/pages/img/login/bg-5.jpg"
             ], {
                 fade: 1000,
                 duration: 8000

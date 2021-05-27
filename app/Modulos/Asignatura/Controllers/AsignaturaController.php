@@ -288,17 +288,19 @@ class AsignaturaController extends Controller
 
             $id_usuario=auth()->user()->id;
             
-            $estudiante = User::where('id' ,$id_usuario )->first();
-            $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first();
+            $estudiante = User::where('id' ,$id_usuario )->first(['id']);
+            
+            $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first(['i_fk_id_grupo']);
+            
             $elementos =0;
             if($grupousuarios != null){
-                 $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first();
+                 $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first(['i_pk_id','vc_grupo']);
                  $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('deleted_at' , null)->get();
                  
                  foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
-                        $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first();
+                        $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);
                        
-                        $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first();
+                        $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
 
                         if($asignaturagrupo->asignatura != null){
                             
