@@ -460,7 +460,7 @@ class SedimoController extends Controller
         		$sedimos->tx_puntaje=$puntaje;
         		$sedimos->d_nota=$calificacionEnd;
         		$sedimos->tx_observacion_docente=$observacionEnviar;
-                $sedimo->i_fk_id_modulo=$id_modulo;
+                $sedimos->i_fk_id_modulo=$id_modulo;
         		$sedimos->save();
         		}
         	   
