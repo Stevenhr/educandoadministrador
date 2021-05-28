@@ -20,9 +20,7 @@ class SedimoController extends Controller
 
     public function __construct(ParametroDetalleRepository $configuracion){
      $this->parametrosRepository=$configuracion;
-
     }
-
 
     public function inicio_sedimo_director()
     {
@@ -80,11 +78,10 @@ class SedimoController extends Controller
 			 $estudiante->sedimo =Sedimo::where('dt_fecha',$request->fecha)
                                             ->where('i_fk_id_estudiante' ,$estudiante->i_fk_id_usuario )
                                             ->where('i_fk_id_grupo' , $request->idGrupo)
-                                            ->where('i_fk_id_modulo' , $request->modulo)
                                             ->where('deleted_at', null)
                                             ->first();
 			}
-
+            
          return Datatables::of($estudiantes->sortBy('i_pk_id'))
             ->addColumn('fecha', function ($row ) {
                 return isset($row->fecha)? $row->fecha
@@ -389,7 +386,9 @@ class SedimoController extends Controller
 
 
     public function guardar_calificaciones_estudiantes(Request $request){
-        //dd($request->all());
+
+        $id_modulo = $this->parametrosRepository->obtenerModulo($request['fecha_calificacion']);
+        
         if($request['estudiantes'] === null){
             $mensajes = [
                 'message'=>'No se puede realizar la operacion',
@@ -438,7 +437,7 @@ class SedimoController extends Controller
         		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])
                                     ->where('i_fk_id_estudiante' , $id)
                                     ->where('i_fk_id_grupo',$request['idGrupo'])
-                                    ->where('i_fk_id_modulo',$request['id_modulo'])
+                                    ->where('i_fk_id_modulo',$id_modulo)
                                     ->where('deleted_at', null)
                                     ->first();
 
@@ -452,7 +451,7 @@ class SedimoController extends Controller
         		$sedimo->tx_puntaje=$puntaje;
         		$sedimo->d_nota=$calificacionEnd;
         		$sedimo->tx_observacion_docente=$observacionEnviar;
-                $sedimo->i_fk_id_modulo=$request['id_modulo'];
+                $sedimo->i_fk_id_modulo=$id_modulo;
         		$sedimo->save();
         		}else{
                 $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -462,7 +461,7 @@ class SedimoController extends Controller
         		$sedimos->tx_puntaje=$puntaje;
         		$sedimos->d_nota=$calificacionEnd;
         		$sedimos->tx_observacion_docente=$observacionEnviar;
-                $sedimo->i_fk_id_modulo=$request['id_modulo'];
+                $sedimo->i_fk_id_modulo=$id_modulo;
         		$sedimos->save();
         		}
         	   
@@ -689,7 +688,5 @@ class SedimoController extends Controller
             })->rawColumns(['observacionDocente', 'calificacion'  , 'firmado'])->make(true);
         
     }
-
-
 
 }

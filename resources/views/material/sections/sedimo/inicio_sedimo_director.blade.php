@@ -134,7 +134,7 @@
                             <input type="hidden" name="calificaciones" id="calificaciones" value="0">
                             <input type="hidden" name="idGrupo" id="idGrupo" value="0">
                             <input type="hidden" name="fecha_calificacion" id="fecha_calificacion" value="0">
-                            <input type="hidden" name="id_modulo" id="id_modulo" value="0">
+                            <!--<input type="hidden" name="id_modulo" id="id_modulo" value="0">-->
                             <input type="hidden" name="observaciones" id="observaciones" value="0">
 
                             <div class="form-actions text-center">
@@ -212,21 +212,21 @@
                 e.preventDefault();
                   var idGrupo=$("#grupo").val();
                   var fecha=$("#fecha").val();
-                  var modulo=$("#modulo").val();   
+                  //var modulo=$("#modulo").val();   
                   $("#idGrupo").val(idGrupo);
                   $("#fecha_calificacion").val(fecha);
-                  $("#id_modulo").val(modulo);
-                  actualizarTablaSedimo(idGrupo ,fecha, modulo);
+                  //$("#id_modulo").val(modulo);
+                  actualizarTablaSedimo(idGrupo ,fecha);
                   $('#tabla').show(250);
                 
         });
 
 
 
-       function actualizarTablaSedimo(grupo , fecha, modulo) {
+       function actualizarTablaSedimo(grupo , fecha) {
           var idGrupo=grupo;
           var fecha=fecha;
-          var modulo=modulo   
+          //var modulo=modulo   
 
                 $('#tablaSedimo').DataTable({
                     processing: true,
@@ -261,7 +261,7 @@
                     "ajax": {
                         "url": '{{ route('sedimo_estudiantes_grupo') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo ,'fecha': fecha, 'modulo': modulo}
+                        "data": {'idGrupo': idGrupo ,'fecha': fecha}
                     },
                     columns: [
                         {data: 'fecha', name: 'fecha'},
@@ -303,7 +303,7 @@
                     }
                 });
 
-                actualizarTablaSedimo($("#idGrupo").val() , $("#fecha_calificacion").val(), $("#id_modulo").val());
+                actualizarTablaSedimo($("#idGrupo").val() , $("#fecha_calificacion").val());
             });
 
 

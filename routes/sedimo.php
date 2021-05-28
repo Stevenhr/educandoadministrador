@@ -63,5 +63,4 @@ Route::group(['prefix' => 'sedimo', 'middleware' => 'auth'], function(){
         'as' => 'sedimos_estudiante'
     ]);
 
-
 }); ; 
