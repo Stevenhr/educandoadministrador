@@ -362,7 +362,7 @@ $(document).ready(function() {
 
 
             $(document).on('click','.add_grupo_asignatura',function(e){ 
-
+                
                 $("#crear-concepto").val( "GUARDAR" );
                 var button = document.getElementById("crear-concepto");
                 button.style.background = "#32c5d2";
@@ -377,12 +377,13 @@ $(document).ready(function() {
                 titulo_edit.style.display = "none";
 
                 var id_grupo = $(this).data('grupo');
-                $('#form_id_grupo').val(id_grupo);
+                $('#form-trabajo input[name=form_id_grupo]').val(id_grupo);
                 var grupoName = $(this).data('gruponame');
                 $('#name_grupo').html(grupoName);
                 
                 var id_asignatura = $(this).data('asignatura');
-                $('#form_id_asignatura').val(id_asignatura);
+                console.log("click crear"+id_asignatura);
+                $('#form-trabajo input[name=form_id_asignatura]').val(id_asignatura);
                 var asignaturaName = $(this).data('asignaturaname');
                 $('#name_asignatura').html(asignaturaName);
 
@@ -894,6 +895,8 @@ $(document).ready(function() {
                                 
                                 $('#form-trabajo input[name=i_id_trabajo]').val(data.i_pk_id);
                                 $('#form-trabajo input[name=form_id_grupo]').val(data.i_fk_id_grupo);
+
+                                console.log("click editar"+data.i_fk_id_asignatura);
                                 $('#form-trabajo input[name=form_id_asignatura]').val(data.i_fk_id_asignatura);
 
                                 $('#form-trabajo input[name=vc_tema]').val(data.i_fk_id_tema);
