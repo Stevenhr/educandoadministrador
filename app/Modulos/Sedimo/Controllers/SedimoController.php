@@ -437,10 +437,9 @@ class SedimoController extends Controller
         		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])
                                     ->where('i_fk_id_estudiante' , $id)
                                     ->where('i_fk_id_grupo',$request['idGrupo'])
-                                    ->where('i_fk_id_modulo',$id_modulo)
                                     ->where('deleted_at', null)
                                     ->first();
-
+                
         		if($sedimos === null){
         			
         		$sedimo= new Sedimo;
