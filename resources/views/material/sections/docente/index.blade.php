@@ -385,8 +385,10 @@ $(document).ready(function() {
                 $('#form_id_asignatura').val(id_asignatura);
                 var asignaturaName = $(this).data('asignaturaname');
                 $('#name_asignatura').html(asignaturaName);
+
                 $('#id_grupo_temp').val($(this).data('grupo'));
                 $('#id_asignatura_temp').val($(this).data('asignatura'));
+                
                 $('#i_id_trabajo').val(0);
                 $('#modal_add_grupo_asignatura').modal('show');
                 $("#selector_estudiantes").hide(500);
@@ -595,7 +597,8 @@ $(document).ready(function() {
                         {data: 'nota', name: 'nota'} ,
                         {data: 'observacion_docente', name: 'observacion_docente'} ,
                         {data: 'evidencia', name: 'evidencia'} ,
-                        {data: 'permiso', name: 'permiso'} 
+                        {data: 'permiso', name: 'permiso'},
+                        {data: 'notificacion', name: 'notificacion'}
 
                     ],
                 });

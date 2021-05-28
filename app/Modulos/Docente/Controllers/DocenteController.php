@@ -246,7 +246,7 @@ class DocenteController  extends Controller {
 
                 return $checked ='<input type="checkbox" class="notificacion_trabajo" '.$estado_checkbox.' data-target="#check" data-idEstu="'.$row->id.'"  data-idTrab="'.$trabajo->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label_permiso"></span>';
 
-        })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha','permiso','notificacion'])->make(true);
+            })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha','permiso','notificacion'])->make(true);
 
     }
 
@@ -307,7 +307,11 @@ class DocenteController  extends Controller {
 
             })->addColumn('permiso', function ($row) use ($evidencias, $trabajo)  {
                 return 'N/A';
-            })->rawColumns(['evidencia','observacion','nota','observacion_docente'])->make(true);
+            })->addColumn('notificacion', function ($row) use ($trabajo)  {
+                
+                return 'N/A';
+
+            })->rawColumns(['evidencia','observacion','nota','observacion_docente','notificacion'])->make(true);
 
     }
 
