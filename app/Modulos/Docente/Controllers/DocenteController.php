@@ -235,7 +235,18 @@ class DocenteController  extends Controller {
 
                     return $checked ='<input type="checkbox" class="permiso_trabajo" '.$estado_checkbox.' data-target="#check" data-idEstu="'.$row->id.'"  data-idTrab="'.$trabajo->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label_permiso"></span>';
 
-            })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha','permiso'])->make(true);
+            })->addColumn('notificacion', function ($row) use ($evidencias, $trabajo)  {
+                $estado_checkbox ='';
+                //$estado_checkbox ='checked';
+                $data = json_decode($trabajo->tx_permiso);
+                if(is_array($data) && count($data)>0)
+                if (in_array($row->id, $data)) {
+                    $estado_checkbox ='checked';
+                }
+
+                return $checked ='<input type="checkbox" class="notificacion_trabajo" '.$estado_checkbox.' data-target="#check" data-idEstu="'.$row->id.'"  data-idTrab="'.$trabajo->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label_permiso"></span>';
+
+        })->rawColumns(['evidencia','observacion','nota','observacion_docente','fecha','permiso','notificacion'])->make(true);
 
     }
 

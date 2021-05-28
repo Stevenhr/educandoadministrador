@@ -214,5 +214,24 @@ class NotaRepository implements NotaInterface
 
 		return $mensajes;
 	}
+
+	public function guardar_notificacion_trabajo($request)
+	{
+		
+        $modelo = Nota::where('i_fk_id_trabajo',$request->idTrab)
+						->where('i_fk_id_usu_estudiante',$request->idEstu)
+						->first();
+
+        if($request['notificacion']==1){
+            $modelo->i_notificacion = $request['notificacion'];
+        }else{
+			$modelo->i_notificacion = NULL;
+		}
+
+		$modelo->save();
+		            
+        return $request->idEstu;
+    }
+
 	
 }

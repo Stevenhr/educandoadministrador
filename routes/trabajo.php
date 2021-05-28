@@ -50,5 +50,10 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'as' => 'eliminar_archivos_notas' 
     ]); 
 
+    Route::post('/guardar-notificacion-trabajo', [
+        'uses' => 'TrabajoController@guardar_notificacion_trabajo',
+        'as' => 'guardar_notificacion_trabajo'
+    ]);
+
 
 });

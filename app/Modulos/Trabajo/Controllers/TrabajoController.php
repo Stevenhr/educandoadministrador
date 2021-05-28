@@ -167,6 +167,12 @@ class TrabajoController  extends Controller {
         ]);
     }
 
+    public function guardar_notificacion_trabajo(Request $request)
+    {
+        return $this->notaRepository->guardar_notificacion_trabajo($request);
+
+    }
+
 
 
 }

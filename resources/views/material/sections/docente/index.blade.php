@@ -170,7 +170,8 @@
                             <th>Nota</th>
                             <th>observación docente</th>
                             <th>Evidencia</th>               
-                            <th>Permiso</th>               
+                            <th>Permiso</th>
+                            <th>Notificación</th>             
                         </tr>
                     </thead>
                         <tfoot>
@@ -182,7 +183,8 @@
                             <th>Nota</th>
                             <th>observación docente</th>
                             <th>Evidencia</th>               
-                            <th>Permiso</th>       
+                            <th>Permiso</th>
+                            <th>Notificación</th>      
                         </tr>
                     </tfoot>
 
@@ -518,7 +520,8 @@ $(document).ready(function() {
                         {data: 'nota', name: 'nota'} ,
                         {data: 'observacion_docente', name: 'observacion_docente'} ,
                         {data: 'evidencia', name: 'evidencia'} ,
-                        {data: 'permiso', name: 'permiso'} 
+                        {data: 'permiso', name: 'permiso'},
+                        {data: 'notificacion', name: 'notificacion'}
 
                     ],
                 });
@@ -905,6 +908,31 @@ $(document).ready(function() {
                         );
                    
                 
+            });
+
+            $(document).on('click','.notificacion_trabajo',function(e){ 
+
+                var idEstu = $(this).data('idestu');
+                var idTrab = $(this).data('idtrab');
+                var notificacion = '';
+                if(this.checked){
+                    notificacion = '1';//registrar
+                }else{
+                    notificacion = '0';//eliminar
+                }
+
+                    $.ajax({
+                        url: '{{ route('guardar_notificacion_trabajo') }}',
+                        type: 'POST',
+                        data: {'idEstu':idEstu,'idTrab':idTrab,'notificacion':notificacion},
+                        dataType: "json",
+                        success: function (data) {
+                            document.getElementById(data+"_label_notificacion").style.display="block";
+                            setTimeout(function() {
+                                document.getElementById(data+"_label_notificacion").style.display="none";
+                            },2000);
+                        }
+                    });
             });
 
 });
