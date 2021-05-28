@@ -129,7 +129,7 @@
 
                 <div class="col-md-6 col-md-offset-3">
                     {{ Form::open(['class' => 'horizontal-form', 'id' => 'form_guardar_calificaciones', 'method' => 'POST'  ]) }}
-                                                    
+                        {!! csrf_field() !!}       
                             <input type="hidden" name="estudiantes" id="estudiantes" value="0">
                             <input type="hidden" name="calificaciones" id="calificaciones" value="0">
                             <input type="hidden" name="idGrupo" id="idGrupo" value="0">
@@ -279,10 +279,10 @@
             }
 
              $('#form_guardar_calificaciones').on('submit', function (e) {
+                
                 e.preventDefault();
                 valor_checkbox();
                 var formData = new FormData(document.getElementById('form_guardar_calificaciones'));
-
                 $.ajax({
                     url: '{{ route('guardar_calificacion_estudiante') }}',
                     type: 'POST',
@@ -292,7 +292,7 @@
                     processData: false,
                     dataType: "json",
                     success: function (data) {
-           
+                        console.log(data);
                           swal({
                             title:  data.title,
                             text: data.message ,
