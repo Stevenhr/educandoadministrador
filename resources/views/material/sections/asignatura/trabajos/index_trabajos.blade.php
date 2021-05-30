@@ -57,7 +57,7 @@
                         <div class="mt-list-head list-simple font-white bg-red">
                             <div class="list-head-title-container">
                                 <div class="list-date">{{ date('d-m-y') }}</div>
-                                <h4 class="list-title">Alerta de pendientes</h4>
+                                <h4 class="list-title">Alerta trabajos pendientes</h4>
                             </div>
                         </div>
                         <div class="mt-list-container list-simple">
@@ -71,6 +71,33 @@
                                     <div class="list-item-content">
                                         <h5 >
                                             {{$t_pendiente->vc_tarea}}
+                                        </h5>
+                                    </div>
+                                </li>
+                                @endforeach
+                               
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-element-list">
+                        <div class="mt-list-head list-simple font-white bg-purple">
+                            <div class="list-head-title-container">
+                                <div class="list-date">{{ date('d-m-y') }}</div>
+                                <h4 class="list-title">Observaciones destacadas</h4>
+                            </div>
+                        </div>
+                        <div class="mt-list-container list-simple">
+                            <ul>
+                                @foreach ($notificaiones as $key => $notificaion)
+                                <li class="mt-list-item">
+                                    <div class="list-icon-container done">
+                                        <i >{{$notificaion->trabajo->i_pk_id}}</i>
+                                    </div>
+                                    <div class="list-datetime">  <h6 >{{$notificaion->trabajo->modulo->vc_parametro_detalle}} </h6></div>
+                                    <div class="list-item-content">
+                                        <h5 >
+                                            {{$notificaion->tx_observacion_docente}}
                                         </h5>
                                     </div>
                                 </li>

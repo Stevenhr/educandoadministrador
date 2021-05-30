@@ -23,7 +23,7 @@ class Nota extends Model
 
     public function trabajo()
     {
-      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
+      return $this->belongsTo(config('modelos.trabajo'), 'i_fk_id_trabajo', 'i_pk_id');
     }
 
 }

@@ -378,6 +378,7 @@ class AsignaturaController extends Controller
                 $separada =[];
                 if($request->idPendientes)
                 $separada = explode(',', $request->idPendientes);
+                $notificaiones = $this->notaRepository->observacionesNotificacion($request->grupo,$request->asignatura,$id_usuario);
                 
                 $data =[
                     'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo,$request->asignatura,$id_usuario)->groupBy('i_fk_id_modulo'),
@@ -385,6 +386,7 @@ class AsignaturaController extends Controller
                     'grupo' => GrupoAcademico::find($request->grupo),
                     'asignatura' => Asignatura::find($request->asignatura),
                     'id_usuario' => $id_usuario,
+                    'notificaiones' => $notificaiones,
                 ];
               
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );

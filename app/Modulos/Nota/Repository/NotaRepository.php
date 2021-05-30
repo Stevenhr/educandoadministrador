@@ -233,5 +233,18 @@ class NotaRepository implements NotaInterface
         return $request->idEstu;
     }
 
+	public function observacionesNotificacion($idGrupo, $idAsignatura, $idEstudiante){
+		$nota = Nota::with([
+			'trabajo'
+		])
+		->where('i_notificacion',1)
+		->where('i_fk_id_usu_estudiante',$idEstudiante)
+		->wherehas('trabajo',function($query) use ($idGrupo, $idAsignatura) {
+			$query->where('i_fk_id_grupo',$idGrupo)->where('i_fk_id_asignatura',$idAsignatura); 
+		})
+		->get(['i_pk_id', 'tx_observacion_docente','i_fk_id_trabajo']);
+		return $nota;
+	}
+
 	
 }
