@@ -158,7 +158,7 @@
                                     
             <div class="col-xs-12 col-md-12 ">
             
-            <p class="font-grey-cascade font-s">* Docente recuerde que las calificaciones no deben ser mayores a 5,0 , si la nota requiere decimal, debe incluir la coma. Ejemplo 4,5  - 3,2  - 2,2<br>* Docente si requiere habilitar el trabajo a alguno de sus estudiantes que por fecha de caducidad no pudo subir, y este tiene Excusa,  debe chequear en la columna de permiso. </p>
+            <p class="font-grey-cascade font-s">* Docente recuerde que las calificaciones no deben ser mayores a 5,0 , si la nota requiere decimal, debe incluir la coma. Ejemplo 4,5  - 3,2  - 2,2<br>* Docente si requiere habilitar el trabajo a alguno de sus estudiantes que por fecha de caducidad no pudo subir, y este tiene Excusa,  debe chequear en la columna de permiso. <br>* Docente si requiere que su observación sea visualizada como notificación al estudiante en forma destacada,  debe chequear en la columna de notificación.  </p>
             <div id="contenido_evidencia_grupo_asignatura"></div>
                 <table class="stripe row-border order-column display  compact" width="100%" cellspacing="0" id='tbl_evidencia_trabajo'>
                         <thead>
