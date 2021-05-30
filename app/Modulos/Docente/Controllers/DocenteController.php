@@ -236,12 +236,13 @@ class DocenteController  extends Controller {
                     return $checked ='<input type="checkbox" class="permiso_trabajo" '.$estado_checkbox.' data-target="#check" data-idEstu="'.$row->id.'"  data-idTrab="'.$trabajo->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label_permiso"></span>';
 
             })->addColumn('notificacion', function ($row) use ($evidencias, $trabajo)  {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
                 $estado_checkbox ='';
-                //$estado_checkbox ='checked';
-                $data = json_decode($trabajo->tx_permiso);
-                if(is_array($data) && count($data)>0)
-                if (in_array($row->id, $data)) {
-                    $estado_checkbox ='checked';
+                
+                if (isset($evi->i_notificacion)) {
+                    if($evi->i_notificacion != null){
+                        $estado_checkbox ='checked';
+                    }
                 }
 
                 return $checked ='<input type="checkbox" class="notificacion_trabajo" '.$estado_checkbox.' data-target="#check" data-idEstu="'.$row->id.'"  data-idTrab="'.$trabajo->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label_permiso"></span>';
@@ -274,7 +275,7 @@ class DocenteController  extends Controller {
         $grupo = GrupoAcademico::find($trabajo->i_fk_id_grupo);
         $evidencias = $trabajo->notas;
         $num_est = count($grupo->usuarios);
-        
+    
          return Datatables::of( $grupo->usuarios->sortBy('id'))
             ->addColumn('id', function ($row) {
                 return $row->id;
@@ -307,9 +308,17 @@ class DocenteController  extends Controller {
 
             })->addColumn('permiso', function ($row) use ($evidencias, $trabajo)  {
                 return 'N/A';
-            })->addColumn('notificacion', function ($row) use ($trabajo)  {
-                
-                return 'N/A';
+            })->addColumn('notificacion', function ($row) use ($trabajo, $evidencias)  {
+                $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
+                $estado_checkbox ='';
+        
+                if (isset($evi->i_notificacion)) {
+                    if($evi->i_notificacion != null){
+                        $estado_checkbox ='checked';
+                    }
+                }
+
+                return $checked ='<input type="checkbox" class="notificacion_trabajo" '.$estado_checkbox.' data-target="#check" data-idEstu="'.$row->id.'"  data-idTrab="'.$trabajo->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label_permiso"></span>';
 
             })->rawColumns(['evidencia','observacion','nota','observacion_docente','notificacion'])->make(true);
 
