@@ -15,6 +15,7 @@ use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Parametro\Repository\ParametroRepository;
 use educando\usuario\ParametroDetalles;
 
+
 class HomeController extends Controller {
 
 	protected $parametrosRepository;
@@ -26,16 +27,6 @@ class HomeController extends Controller {
 
 	public function inicio()
 	{
-
-		$user = null;
-		if (Auth::check())
-		{
-			$user = Auth::user();
-		}else{
-			return redirect()->away('http://finlandesjp.educandoparaunfuturo.com/');
-		}
-
-		
 		
 	    return view('material.inicio');
 	}
