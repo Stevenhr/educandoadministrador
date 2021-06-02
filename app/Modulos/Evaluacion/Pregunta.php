@@ -15,7 +15,7 @@ class Pregunta extends Model
         'i_fk_id_evaluacion',
         'tx_pregunta',
         'tx_descripcion',
-        'i_fk_id_tipo',
+        //'i_fk_id_tipo',
         'i_estado'
 
     ];
@@ -26,8 +26,8 @@ class Pregunta extends Model
     {
          return $this->belongsTo(config('modelos.evaluacion'), 'i_fk_id_evaluacion', 'i_pk_id');
     }
-    public function tipo()
+    /*public function tipo()
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_tipo', 'i_pk_id');
-    }
+    }*/
 }

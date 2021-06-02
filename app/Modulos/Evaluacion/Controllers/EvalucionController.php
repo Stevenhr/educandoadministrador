@@ -110,35 +110,49 @@ class EvalucionController extends Controller
 		$evaluacionCreada=$evaluaciones->last();
 		$bandera=true;
 		for ($i=1; $i <= $request['contadorPreguntas'] ; $i++) { 
-		  $preguntaTemp=new Pregunta();
-		  $preguntaTemp->i_fk_id_evaluacion =$evaluacionCreada->i_pk_id;
-		  //$preguntaTemp->tx_pregunta =$request['descripcionPregunta-'.$i];
-		  $preguntaTemp->tx_descripcion =$request['descripcionPregunta-'.$i];
-		  $preguntaTemp->i_fk_id_tipo =$request['tipoPregunta-'.$i];
-		  $preguntaTemp->i_estado =1;
-		  if($preguntaTemp->save()){
-		  	  	$bandera=true;
-		  	  }else{
-		  	  	$bandera=false;
-		  	  }
-		  $preguntas= Pregunta::all();
-		  $preguntaCreada=$preguntas->last();
-		  for ($j=1; $j <= $request['contadorOpciones']  ; $j++) { 
-		  	if($request['opcion-'.$i.'#'.$j]){
-		      $opcionTemp=new OpcionPregunta();
-		  	  $opcionTemp->i_fk_id_pregunta=$preguntaCreada->i_pk_id;
-		  	  $opcionTemp->tx_descripcion=$request['opcion-'.$i.'#'.$j];
-		  	  $opcionTemp->i_clasificacion=$request['radio-'.$i.'#'.$j];
-		  	  $opcionTemp->i_estado=1;	
-		  	  if($opcionTemp->save()){
-		  	  	$bandera=true;
-		  	  }else{
-		  	  	$bandera=false;
-		  	  }
-		  	}
+          if($request['descripcionPregunta-'.$i]){
+            $preguntaTemp=new Pregunta();
+          $preguntaTemp->i_fk_id_evaluacion =$evaluacionCreada->i_pk_id;
+          $preguntaTemp->tx_pregunta =$request['descripcionPregunta-'.$i];
+          //$preguntaTemp->tx_descripcion =$request['descripcionPregunta-'.$i];
+          //$preguntaTemp->i_fk_id_tipo =$request['tipoPregunta-'.$i];
+          $preguntaTemp->i_estado =1;
+          if($preguntaTemp->save()){
+                $bandera=true;
+              }else{
+                $bandera=false;
+              }
+          $preguntas= Pregunta::all();
+          $preguntaCreada=$preguntas->last();
+          for ($j=1; $j <= $request['contadorOpciones']  ; $j++) { 
+
+            if($request['opcion-'.$i.'#'.$j]){
+              $opcionTemp=new OpcionPregunta();
+              $opcionTemp->i_fk_id_pregunta=$preguntaCreada->i_pk_id;
+              if($request['opcion-'.$i.'#'.$j] == '.'){
+                $opcionTemp->tx_descripcion=null;
+              }else{
+                $opcionTemp->tx_descripcion=isset($request['opcion-'.$i.'#'.$j]) ? $request['opcion-'.$i.'#'.$j] : null;
+              }
+              
+              if($request['radioMulti-'.$i]){
+                $opcionTemp->i_clasificacion= $this->comparacionRadioMultiple($request['radioMulti-'.$i] , $j);
+              }else{
+                 $opcionTemp->i_clasificacion=$request['radio-'.$i.'#'.$j];
+              }
+             
+              $opcionTemp->i_estado=1;  
+              if($opcionTemp->save()){
+                $bandera=true;
+              }else{
+                $bandera=false;
+              }
+            }
 
 
-		  }
+          } 
+          }
+		 
 
 		}
 
@@ -165,4 +179,12 @@ class EvalucionController extends Controller
   
         return $mensajes;
     }
+    public function comparacionRadioMultiple($radio  , $opcion){
+        if(intval($radio) == $opcion ){
+            return 1;
+        }else{
+            return 0;
+        }
+    }
+
 }
