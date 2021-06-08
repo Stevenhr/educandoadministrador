@@ -568,18 +568,16 @@ class AsignaturaController extends Controller
                              $datos_string = implode(",", $datosAEnviar);
                             }
 
-                                
+                            //dd($titulo['title']);
                             if($nota){
                                 if($nota->i_estado_aplicacion == 1){
-                                $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
-
+                                    $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
                                 }else{
-
+                                    
                             $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
                                 ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
 
                                 :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
-
                                 }
 
                             }else{

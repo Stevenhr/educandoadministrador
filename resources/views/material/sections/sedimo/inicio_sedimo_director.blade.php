@@ -122,40 +122,30 @@
 
 
 
-       @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Guardar calificaciones'])
+    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Guardar calificaciones'])
 
             
-                <div class="row">
+        <div class="row">
 
-                <div class="col-md-6 col-md-offset-3">
-                    {{ Form::open(['class' => 'horizontal-form', 'id' => 'form_guardar_calificaciones', 'method' => 'POST'  ]) }}
-                        {!! csrf_field() !!}       
-                            <input type="hidden" name="estudiantes" id="estudiantes" value="0">
-                            <input type="hidden" name="calificaciones" id="calificaciones" value="0">
-                            <input type="hidden" name="idGrupo" id="idGrupo" value="0">
-                            <input type="hidden" name="fecha_calificacion" id="fecha_calificacion" value="0">
-                            <!--<input type="hidden" name="id_modulo" id="id_modulo" value="0">-->
-                            <input type="hidden" name="observaciones" id="observaciones" value="0">
+            <div class="col-md-6 col-md-offset-3">
+                {{ Form::open(['class' => 'horizontal-form', 'id' => 'form_guardar_calificaciones', 'method' => 'POST'  ]) }}
+                    {!! csrf_field() !!}       
+                        <input type="hidden" name="estudiantes" id="estudiantes" value="0">
+                        <input type="hidden" name="calificaciones" id="calificaciones" value="0">
+                        <input type="hidden" name="idGrupo" id="idGrupo" value="0">
+                        <input type="hidden" name="fecha_calificacion" id="fecha_calificacion" value="0">
+                        <!--<input type="hidden" name="id_modulo" id="id_modulo" value="0">-->
+                        <input type="hidden" name="observaciones" id="observaciones" value="0">
 
-                            <div class="form-actions text-center">
-                               {{ Form::submit('Guardar calificaciones', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
-                            </div>
-                            {{ Form::close() }}
+                        <div class="form-actions text-center">
+                            {{ Form::submit('Guardar calificaciones', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
+                        </div>
+                        {{ Form::close() }}
 
-              
-                 
-                </div>
-            </div>                              
-    
-
-         
-
-
-                                   
-
-
-                                  
-            @endcomponent
+            </div>
+        </div>                              
+                        
+    @endcomponent
     
 </div>
 @endsection

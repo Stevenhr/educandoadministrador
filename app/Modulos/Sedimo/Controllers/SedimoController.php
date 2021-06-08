@@ -386,8 +386,17 @@ class SedimoController extends Controller
 
 
     public function guardar_calificaciones_estudiantes(Request $request){
-
+        
         $id_modulo = $this->parametrosRepository->obtenerModulo($request['fecha_calificacion']);
+        
+        if($id_modulo === null){
+            $mensajes = [
+                'message'=>'No se puede realizar la operacion',
+                'title'=>'La fecha seleccionada no se encuentra dentro de ningún módulo',
+                'type'=>'error'
+                     ];
+            return $mensajes;
+        }
         
         if($request['estudiantes'] === null){
             $mensajes = [
@@ -441,7 +450,7 @@ class SedimoController extends Controller
                                     ->first();
                 
         		if($sedimos === null){
-        			
+        		
         		$sedimo= new Sedimo;
                 $sedimo->i_fk_id_user_accion = auth()->user()->id;
         		$sedimo->i_fk_id_estudiante =$id;
@@ -450,7 +459,7 @@ class SedimoController extends Controller
         		$sedimo->tx_puntaje=$puntaje;
         		$sedimo->d_nota=$calificacionEnd;
         		$sedimo->tx_observacion_docente=$observacionEnviar;
-                $sedimo->i_fk_id_modulo=$id_modulo;
+                $sedimo->i_fk_id_modulo=$id_modulo->i_pk_id;
         		$sedimo->save();
         		}else{
                 $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -460,7 +469,7 @@ class SedimoController extends Controller
         		$sedimos->tx_puntaje=$puntaje;
         		$sedimos->d_nota=$calificacionEnd;
         		$sedimos->tx_observacion_docente=$observacionEnviar;
-                $sedimos->i_fk_id_modulo=$id_modulo;
+                $sedimos->i_fk_id_modulo==$id_modulo->i_pk_id;
         		$sedimos->save();
         		}
         	   
