@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Session;
 use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Parametro\Repository\ParametroRepository;
+use App\Modulos\Nota\ConsolidadoNotas;
 
 class ReporteController extends Controller
 {
@@ -1312,6 +1313,108 @@ class ReporteController extends Controller
  
          return view('material.sections.reportes.rendimiento', $data);
      }
+
+
+    public function inicioNotasPeriodo(){
+
+        $data = [
+            'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+        ]; 
+
+        return view('material.sections.reportes.notas.notasPeriodo', $data);
+
+    }
+
+    public function getNotasPeriodo(Request $request){
+        
+      $grupo = GrupoAcademico::with('usuarios', 'asignaturas')->find($request->grupo);
+
+      $titulos = [];
+      $titulos [] = [
+          "title"=> 'Estudiante', 
+          "targets"=> 0
+      ];
+
+      if($grupo->asignaturas){
+
+          $cont=1;
+          foreach ($grupo->asignaturas as $key => $asignatura) {
+            
+              $titulos [] = [
+                  "title"=> ''.$asignatura->vc_nombre, 
+                  "targets"=> $cont
+              ];
+
+              $cont++;
+              
+          }
+          
+      }
+      
+      $columnas = [];
+      foreach ($titulos as $key => $titulo) {
+          $columnas  [] = [
+              "data" => "".$titulo['title'],
+          ];    
+      }
+       
+      $estdiantes = [];
+      $datas = $grupo->usuarios->sortBy('id');
+      
+      foreach ($datas  as $key => $estudiante) {
+          
+          foreach ($titulos as $key => $titulo) {
+              
+              if($key>0){
+                  
+                    $notasConsolidad = ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
+                                            ->where('i_fk_id_grupo',$request->grupo)
+                                            ->where('vc_year',$request->vigencia)
+                                            ->get();
+                    
+                    foreach ($notasConsolidad as $key => $notasPeriodo) {
+                        
+                        $periodo = ParametroDetalles::find($notasPeriodo->i_fk_id_periodo);
+                        $arrayNotas = json_decode($notasPeriodo->tx_notas);
+                        
+                        foreach ($arrayNotas as $key => $nota) {
+
+                            if($nota != null){
+                                $estdian[''.$titulo['title']] = ($nota->promedio > 3.5)
+                                ?'<a title="">'.$nota->promedio.'</a>'
+                                :'<a class="bg-red-intense bg-font-red-intense" title="">'.$nota->promedio.'</a>';
+
+                            }else{
+                                $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense" title="">n.p</a>'; 
+                            }
+
+                        }
+
+                    }
+                    
+                  
+              }
+              else{
+                $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
+              }
+                  
+            }
+
+          $estdiantes [] =$estdian;
+      }
+               
+                $data = [
+                    'titulos'=> $titulos,
+                    'datos'=> $estdiantes,
+                    'columnas'=> $columnas,
+                ];
+
+                dd($data);
+              
+                return response()->json($data) ;
+
+    }
 
 
 }
