@@ -126,7 +126,7 @@ class FacturaRepository implements FacturaInterface
 
         //$path = asset('assets/documentos/CONSOLIDADO PAGOS.xlsx');
         $arrayNoIngresados = [];
-        Excel::load('public/assets/documentos/CONSOLIDADO_29_05.xlsx', function ($reader) {
+        Excel::load('public/assets/documentos/CONSOLIDADO_8_06.xlsx', function ($reader) {
             $results = $reader->get();
             $mnj ="";
             foreach ($results as $key => $data) 
