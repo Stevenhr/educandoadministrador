@@ -76,9 +76,15 @@ class DocenteController  extends Controller {
 
     public function data_asignaturas_grupo(Request $request )
     {
+
+        $idPeriodo = Configuracion::getPeriodo($request->id_periodo);
+        $periodo = ParametroDetalles::with('modulos')->find($idPeriodo);
+        $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
+
         $trabajos =Trabajo::with('notas')
                     ->where('i_fk_id_grupo' , $request->id_grupo)
                     ->where('i_fk_id_asignatura' , $request->id_asignatura)
+                    ->whereIn('i_fk_id_modulo' , $modulos)
                     ->orderBy('dt_fecha_entrega', 'ASC')
                     ->get();
         $grupo = GrupoAcademico::find($request->id_grupo);

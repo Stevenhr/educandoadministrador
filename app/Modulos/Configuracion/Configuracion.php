@@ -213,5 +213,30 @@ class Configuracion
         }
         return $vigencia;
     }
+
+
+    static function getPeriodo($num)
+    {
+        $periodo = '';
+        switch ($num) {
+            case 1:
+                $periodo = self::PERIODO_1;
+            break;
+            case 2:
+                $periodo = self::PERIODO_2;
+            break;
+            case 3:
+                $periodo = self::PERIODO_3;
+            break;
+            case 3:
+                $periodo = self::PERIODO_4;
+            break;
+            default:
+                $periodo = 0;
+            break;
+        }
+
+        return $periodo;
+    }
     
 } 

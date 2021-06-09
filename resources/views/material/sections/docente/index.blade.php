@@ -49,12 +49,15 @@
     @slot('body')  
         <div class="row" id="contenido_informacion_grupo_asignatura"></div>
         
-        <div class="col-xs-12 col-md-3 "></div>
-        <div class="col-xs-12 col-md-3 text-center">
+        
+        <div class="col-xs-12 col-md-4 text-center">
         <b class="font-red-flamingo" id="name_grupo_g"></b>
         </div>
-        <div class="col-xs-12 col-md-3 text-center">
+        <div class="col-xs-12 col-md-4 text-center">
         <b class="font-red-flamingo" id="name_asignatura_g"></b>
+        </div>
+        <div class="col-xs-12 col-md-4 text-center">
+        <b class="font-red-flamingo" id="name_periodo_g"></b>
         </div>
         <div class="col-xs-12 col-md-12 "><hr></div>
 
@@ -62,7 +65,7 @@
                                     
             <div class="col-xs-12 col-md-12">
                
-                    <table class="table table-striped table-hover dt-responsive display nowrap" cellspacing="0" width="100%" id='tbl_trabajo'>
+                    <table class="table table-striped table-hover  display nowrap" cellspacing="0" width="100%" id='tbl_trabajo'>
                             <thead>
                             <tr>
                                 <th>Id</th>            
@@ -267,21 +270,25 @@ $(document).ready(function() {
                 $('#contenido_informacion_grupo_asignatura').html('<div class="loader">Loading...</div>');
                 
                 var id_grupo = $(this).data('grupo');
-
                 var id_asignatura = $(this).data('asignatura');
+                var id_periodo = $(this).data('periodo');
+
   
                 var grupoName = $(this).data('gruponame');
                 $('#name_grupo_g').html(grupoName);
                 var asignaturaName = $(this).data('asignaturaname');
                 $('#name_asignatura_g').html(asignaturaName);
+                var periodoName = $(this).data('periodoname');
+                $('#name_periodo_g').html(periodoName);
+                
             
-                actualizarTabla(id_grupo,id_asignatura);
+                actualizarTabla(id_grupo,id_asignatura,id_periodo);
                 $("#selector_estudiantes").hide(500);
                 $("#nivelacion").val(0);
                         
             });
 
-            function actualizarTabla(id_grupo,id_asignatura) {
+            function actualizarTabla(id_grupo,id_asignatura,id_periodo) {
 
 
                 var groupColumn =5;
@@ -291,6 +298,8 @@ $(document).ready(function() {
                     processing: true,
                     serverSide: true,
                     responsive: false,
+                    scrollX: true,
+                    scrollY: 350,
                     "destroy": true,
                     "columnDefs": [
                             { "visible": false, "targets": groupColumn }
@@ -322,7 +331,7 @@ $(document).ready(function() {
                     "ajax": {
                         "url": '{{ route('data_asignaturas_grupo') }}',
                         "type": 'POST',
-                        "data": {'id_grupo':id_grupo,'id_asignatura':id_asignatura}
+                        "data": {'id_grupo':id_grupo,'id_asignatura':id_asignatura,'id_periodo':id_periodo}
                     },
                     columns: [
                         {data: 'id', name: 'id'},
