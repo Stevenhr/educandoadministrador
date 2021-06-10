@@ -253,25 +253,23 @@ class SedimoController extends Controller
     				$checked ='<input type="checkbox" id="'.$i.'.'.$usuarioId.'" value="'.$this->valorScore($i).'_'.$usuarioId.'/'.$i.'" name="'.$i.'.'.$usuarioId.'"  '.$estado_checkbox.' data-target="#check" data-rel="'.$usuarioId.'" >';
     			}
 
-    		$scoreTemp ='	<div class="col-md-3">
+    		$scoreTemp ='	<div class="col-md-3  col-sm-4 col-xs-6 ">
 											 <div class="mt-element-card">
 				                                
 				                                  
 				                             
 				                                 
-				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
+				                                <div class="mt-card-item" style="width: 3.7rem; height:5rem">
   
 				                                            <div class="mt-card-avatar" >
-				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="'.  asset('images/img_sedimo/SEDIMO_'.$i.'.png') .'"  alt="Imagen " />  
+				                                                <img class="card-img-top img-fluid" width="35px"  height="40px" src="'.  asset('images/img_sedimo/SEDIMO_'.$i.'.png') .'"  alt="Imagen " />  
 				                                             <div class="mt-card-item" style="width: 4.7rem; height:2rem">
 				                                              <p>
 
 
 				                                               &nbsp<small>'.$this->valorScore($i).'</small>
 										                           		'.$checked.'
-										                                <span></span>
-										                          
-										                           
+										                                <span></span>								                           
 										                         </p>
 										                         
 				                                              
@@ -296,12 +294,12 @@ class SedimoController extends Controller
     	}else{
 
     		for($i=1 ;$i<13;$i++){
-    		$scoreTemp ='	<div class="col-md-3">
+    		$scoreTemp ='	<div class="col-md-3  col-sm-4 col-xs-6">
 											 <div class="mt-element-card">
-				                                <div class="mt-card-item" style="width: 4.7rem; height:7rem">
+				                                <div class="mt-card-item" style="width: 3.7rem; height:5rem">
   
 				                                            <div class="mt-card-avatar" >
-				                                                <img class="card-img-top img-fluid" width="45px"  height="50px" src="'.  asset('images/img_sedimo/SEDIMO_'.$i.'.png') .'" alt="Imagen" />  
+				                                                <img class="card-img-top img-fluid" width="35px"  height="40px" src="'.  asset('images/img_sedimo/SEDIMO_'.$i.'.png') .'" alt="Imagen" />  
 				                                             <div class="mt-card-item" style="width: 4.7rem; height:2rem">
 				                                              <p>
 
@@ -451,26 +449,26 @@ class SedimoController extends Controller
                 
         		if($sedimos === null){
         		
-        		$sedimo= new Sedimo;
-                $sedimo->i_fk_id_user_accion = auth()->user()->id;
-        		$sedimo->i_fk_id_estudiante =$id;
-        		$sedimo->dt_fecha=$request['fecha_calificacion'];
-        		$sedimo->i_fk_id_grupo=$request['idGrupo'];
-        		$sedimo->tx_puntaje=$puntaje;
-        		$sedimo->d_nota=$calificacionEnd;
-        		$sedimo->tx_observacion_docente=$observacionEnviar;
-                $sedimo->i_fk_id_modulo=$id_modulo->i_pk_id;
-        		$sedimo->save();
+                    $sedimo= new Sedimo;
+                    $sedimo->i_fk_id_user_accion = auth()->user()->id;
+                    $sedimo->i_fk_id_estudiante =$id;
+                    $sedimo->dt_fecha=$request['fecha_calificacion'];
+                    $sedimo->i_fk_id_grupo=$request['idGrupo'];
+                    $sedimo->tx_puntaje=$puntaje;
+                    $sedimo->d_nota=$calificacionEnd;
+                    $sedimo->tx_observacion_docente=$observacionEnviar;
+                    $sedimo->i_fk_id_modulo=$id_modulo;
+                    $sedimo->save();
         		}else{
-                $sedimos->i_fk_id_user_accion = auth()->user()->id;
-        		$sedimos->i_fk_id_estudiante =$id;
-        		$sedimos->dt_fecha=$request['fecha_calificacion'];
-        		$sedimos->i_fk_id_grupo=$request['idGrupo'];
-        		$sedimos->tx_puntaje=$puntaje;
-        		$sedimos->d_nota=$calificacionEnd;
-        		$sedimos->tx_observacion_docente=$observacionEnviar;
-                $sedimos->i_fk_id_modulo==$id_modulo->i_pk_id;
-        		$sedimos->save();
+                    $sedimos->i_fk_id_user_accion = auth()->user()->id;
+                    $sedimos->i_fk_id_estudiante =$id;
+                    $sedimos->dt_fecha=$request['fecha_calificacion'];
+                    $sedimos->i_fk_id_grupo=$request['idGrupo'];
+                    $sedimos->tx_puntaje=$puntaje;
+                    $sedimos->d_nota=$calificacionEnd;
+                    $sedimos->tx_observacion_docente=$observacionEnviar;
+                    $sedimos->i_fk_id_modulo=$id_modulo;
+                    $sedimos->save();
         		}
         	   
         		$mensajes = [

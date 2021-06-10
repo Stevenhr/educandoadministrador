@@ -84,7 +84,7 @@
 
                                             <th>Fecha</th>
                                             <th>Estudiante</th>
-                                            <th>Calificacion</th>
+                                            <th>Calificacion(Imagen/Nota)</th>
                                             <th>Observacion Docente</th>
                                             <th>Nota</th>
                                             <th>Estado visualizacion acudiente</th>
@@ -95,7 +95,7 @@
                                             
                                              <th>Fecha</th>
                                             <th>Estudiante</th>
-                                            <th>Calificacion</th>
+                                            <th>Calificacion Imagen / Nota</th>
                                             <th>Observacion Docente</th>
                                             <th>Nota</th>
                                             <th>Estado visualizacion acudiente</th>
@@ -290,10 +290,16 @@
                             confirmButtonClass: "btn btn-success",
                             type: data.type,
                             });
+
+                            if(data.type ==='error'){
+                                return  false;
+                            }else{
+                                actualizarTablaSedimo($("#idGrupo").val() , $("#fecha_calificacion").val());
+                            }
+
                     }
                 });
 
-                actualizarTablaSedimo($("#idGrupo").val() , $("#fecha_calificacion").val());
             });
 
 
