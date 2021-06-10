@@ -88,8 +88,7 @@ class SedimoController extends Controller
                 :'Sin fecha';
             })
             ->addColumn('estudiante', function ($row) {
-
-                return isset($row->usuario) ?$row->usuario->name.' '.$row->usuario->vc_primer_apellido :'sin nombre';
+                return isset($row->usuario) ? $row->usuario->FullApellidos :'sin nombre';
             })
             ->addColumn('calificacion', function ($row) {
 
@@ -161,7 +160,7 @@ class SedimoController extends Controller
             })
             ->addColumn('estudiante', function ($row) {
 
-                return isset($row->usuario) ?$row->usuario->name.' '.$row->usuario->vc_primer_apellido :'sin nombre';
+                return isset($row->usuario) ? $row->usuario->FullApellidos :'sin nombre';
             })
             ->addColumn('calificacion', function ($row) {
 
@@ -568,7 +567,7 @@ class SedimoController extends Controller
          return Datatables::of($estudiantes->sortBy('id'))
             ->addColumn('estudiantes', function ($row) {
 
-                return $row->vc_primer_apellido . ' '. $row->name;
+                return $row->usuario->FullApellidos;
 
             })->addColumn('totalCalificaciones', function ($row) {
                 $datos=[ $row->id ,$row->grupo ];
@@ -642,7 +641,7 @@ class SedimoController extends Controller
             ->addColumn('estudiante', function ($row) {
                 $estudiante =User::where('id' , auth()->user()->id)->first();
 
-                return isset($estudiante) ?$estudiante->name.' '.$estudiante->vc_primer_apellido :'sin nombre';
+                return isset($estudiante) ?$estudiante->FullApellidos :'sin nombre';
             })
             ->addColumn('calificacion', function ($row) {
 
