@@ -8,6 +8,16 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
         
         Route::resource('/index', 'ReporteController');
 
+        Route::get('/reporte-notas-periodo', [
+          'uses' => 'ReporteController@inicioNotasPeriodo',
+          'as' => 'reporte-notas-periodo'
+        ]);
+
+        Route::post('/get-notas-periodo', [
+            'uses' => 'ReporteController@getNotasPeriodo',
+            'as' => 'get_notas_periodo'
+        ]);
+
     });
 
     // Reporte Planillas de calificaciones
@@ -16,23 +26,23 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
         'as' => 'reporte_planilla_calificaciones'
     ]);
 
-     Route::post('xls_rpte_calificaciones', [
+    Route::post('xls_rpte_calificaciones', [
         'uses' => $controller . 'ReporteController@exportar_planilla_calificaciones',
         'as' => 'xls_rpte_calificaciones'
     ]);
 
-     Route::get('/obtener-modulos', [  
+    Route::get('/obtener-modulos', [  
         'uses' => $controller .'ReporteController@obtenerModulosPeriodo' ,
         'as' => 'obtener-modulos' 
     ]);
 
     // Reporte Docentes por vigencia
-      Route::get('/reporte-docentes-vigencia', [
+    Route::get('/reporte-docentes-vigencia', [
         'uses' => $controller.'ReporteController@inicio_reporte_docenteVigencia',
         'as' => 'reporte_docentes_vigencia'
     ]);
 
-      Route::post('docentes-vigencia', [
+    Route::post('docentes-vigencia', [
         'uses' => $controller . 'ReporteController@retornar_docentes_vigencia',
         'as' => 'docentes_vigencia'
     ]);
@@ -41,10 +51,7 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
     Route::get('/rendimiento', [
       'uses' => $controller.'ReporteController@inicio_rendimiento',
       'as' => 'inicio_rendimiento'
-  ]);
-
-     
-
+    ]);
 
 });
  
