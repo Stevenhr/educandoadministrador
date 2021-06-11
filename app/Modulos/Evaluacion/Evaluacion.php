@@ -26,5 +26,6 @@ class Evaluacion extends Model
     {
          return $this->belongsTo(config('modelos.trabajo'), 'i_fk_id_trabajo', 'i_pk_id');
     }
+   
 
 }

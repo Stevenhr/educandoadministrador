@@ -250,6 +250,7 @@
 
         var contadorPreguntas =0;
         var contadorOpciones = 0;
+        var contadorPreguntasAuxiliar = 0;
 
 
          $('body #Form_Creacion').on('click', 'button', function(){
@@ -313,8 +314,9 @@
                     if(tipoPregunta == 0){
                       //contadorPreguntas= contadorPreguntas-1;
                       //contadorOpciones= contadorOpciones-2;
+                      contadorPreguntasAuxiliar=contadorPreguntasAuxiliar-1;
                     }else{
-
+                      contadorPreguntasAuxiliar=contadorPreguntasAuxiliar-1;
                       //contadorPreguntas= contadorPreguntas-1;
                       //contadorOpciones= contadorOpciones-1;
                     }
@@ -326,6 +328,7 @@
 
         function añadirPreguntaMultiple(){
           contadorPreguntas= contadorPreguntas+1;
+          contadorPreguntasAuxiliar = contadorPreguntasAuxiliar+1;
           var  contadorOpcionesTemp =contadorOpciones+1;
           contadorOpciones= contadorOpciones+2;
 
@@ -404,6 +407,7 @@
 
           contadorPreguntas= contadorPreguntas+1;
           contadorOpciones= contadorOpciones+1;
+          contadorPreguntasAuxiliar = contadorPreguntasAuxiliar+1;
           var bloque =
 
           '<div id="pregunta-'+contadorPreguntas+'">'+
@@ -466,7 +470,7 @@
         $('#crear').on('submit', function (e) {
                   e.preventDefault();
 
-                  if(contadorPreguntas == 0){
+                  if(contadorPreguntasAuxiliar == 0){
                       swal({
                             title:'Debe agregar preguntas',
                            text: 'Por favor agregue preguntas para poder crear la evaluacion' ,

@@ -31,7 +31,16 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
         'uses' => $controller.'EvalucionController@crearEvaluacion',
         'as' => 'crear_evaluacion'
     ]); 
+ // evaluaciones estudiantes
+    Route::get('/gestor-evaluacion-estudiantes', [
+        'uses' => $controller.'EvalucionController@inicio_evaluacion_estudiante',
+        'as' => 'gestor_evaluacion_estudiantes'
+    ]);
 
+    Route::post('/guardar-evaluacion-estudiante', [
+        'uses' => $controller.'EvalucionController@guardarEvaluacionEstudiante',
+        'as' => 'guardar_evaluacion_estudiante'
+    ]);
 
     
 
