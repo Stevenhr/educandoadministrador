@@ -72,7 +72,16 @@ use App\Modulos\Configuracion\Configuracion;
                                                                     </div>
                                                                     <div class="task-status">
                                                                         <a class="done" href="javascript:;">
-                                                                            <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"  data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
+                                                                            <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"  data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}" data-periodo="1"  data-periodoName="PERIODO: 1"> P1</i>
+                                                                        </a>
+                                                                        <a class="done" href="javascript:;">
+                                                                            <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"   data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}" data-periodo="2"  data-periodoName="PERIODO: 2"> P2</i>
+                                                                        </a>
+                                                                        <a class="done" href="javascript:;">
+                                                                            <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"  data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}" data-periodo="3"   data-periodoName="PERIODO: 3"> P3</i>
+                                                                        </a>
+                                                                        <a class="done" href="javascript:;">
+                                                                            <i class="glyphicon glyphicon-list-alt grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}"  data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}"   data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}" data-periodo="4"  data-periodoName="PERIODO: 4"> P4</i>
                                                                         </a>
                                                                         <a  class="done" href="javascript:;">
                                                                             <i class="glyphicon glyphicon-plus add_grupo_asignatura" data-grupo="{{ $grupoo->i_pk_id }}" data-grupoName="GRUPO: {{ $grupoo->vc_grupo }}" data-asignatura="{{ $asignatura->i_pk_id }}" data-asignaturaName="ASIGNATURA: {{$asignatura->vc_nombre}}"></i>
