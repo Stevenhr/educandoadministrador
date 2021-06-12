@@ -636,7 +636,6 @@ $(document).ready(function() {
                             return response.ok ?  response.json(): Promise.reject(response);
                         })
                         .then(function(data){
-                                console.log(data);
                                 document.getElementById(data.i_pk_id+"_label").style.display="block";
                                 setTimeout(function() {
                                     document.getElementById(data.i_pk_id+"_label").style.display="none";
@@ -658,18 +657,31 @@ $(document).ready(function() {
                 var estudiante = $(this).data('estudiante');
                 var calificacion = $(this).val();
                     if(calificacion<=5){
-                        $.ajax({
-                            url: '{{ route('guardar_nota_sin_evidencia') }}',
-                            type: 'POST',
-                            data: {'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante},
-                            dataType: "json",
-                            success: function (data) {
+
+                        
+                        fetch('{{ route('guardar_nota_sin_evidencia') }}', {
+                            headers:{
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                            },
+                            method:'POST',
+                            body: JSON.stringify({'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante})
+                        })
+                        .then((response) => {
+                            return response.ok ?  response.json(): Promise.reject(response);
+                        })
+                        .then(function(data){
                                 document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="block";
                                 setTimeout(function() {
                                     document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="none";
                                 },2000);
-                            }
+                        })
+                        .catch(function (error) {
+                            $('#modal_lista_evidencia').modal('hide');
+                            swal("Error!", "Error de conexión de internet: "+error, "error")
                         });
+
+
                     }else{
                                 $(this).val("");
                     }
