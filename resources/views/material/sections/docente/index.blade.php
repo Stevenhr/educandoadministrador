@@ -623,18 +623,30 @@ $(document).ready(function() {
                 var calificacion = $(this).val();
 
                     if(calificacion<=5){
-                        $.ajax({
-                            url: '{{ route('guardar_nota') }}',
-                            type: 'POST',
-                            data: {'nota':nota,'calificacion':calificacion},
-                            dataType: "json",
-                            success: function (data) {
+
+                        fetch('{{ route('guardar_nota') }}', {
+                            headers:{
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                            },
+                            method:'POST',
+                            body: JSON.stringify({'nota':nota,'calificacion':calificacion})
+                        })
+                        .then((response) => {
+                            return response.ok ?  response.json(): Promise.reject(response);
+                        })
+                        .then(function(data){
+                                console.log(data);
                                 document.getElementById(data.i_pk_id+"_label").style.display="block";
                                 setTimeout(function() {
                                     document.getElementById(data.i_pk_id+"_label").style.display="none";
                                 },2000);
-                            }
+                        })
+                        .catch(function (error) {
+                            $('#modal_lista_evidencia').modal('hide');
+                            swal("Error!", "Error de conexión de internet: "+error, "error")
                         });
+
                     }else{
                                 $(this).val("");
                     }

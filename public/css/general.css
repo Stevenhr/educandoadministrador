@@ -242,6 +242,9 @@ table.dataTable thead td {
 .loader:after {
     left: 1.5em;
 }
+.swal-container {
+    z-index: 20000;
+  };
 
 @-webkit-keyframes load1 {
     0%,
@@ -268,3 +271,4 @@ table.dataTable thead td {
         height: 5em;
     }
 }
+
