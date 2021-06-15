@@ -437,6 +437,7 @@ class SedimoController extends Controller
         			$observacionTemp=explode(".",$observacion);
         			if($observacionTemp[1] === $id){
         				$observacionEnviar=$observacionTemp[0];
+                        $name = html_entity_decode($observacionEnviar, ENT_QUOTES | ENT_HTML401, "UTF-8");
         			}
         		}
         		 $calificacionEnd= $contador > 0 ? $calificacionParcial/$contador : $calificacionParcial;
@@ -455,7 +456,7 @@ class SedimoController extends Controller
                     $sedimo->i_fk_id_grupo=$request['idGrupo'];
                     $sedimo->tx_puntaje=$puntaje;
                     $sedimo->d_nota=$calificacionEnd;
-                    $sedimo->tx_observacion_docente=$observacionEnviar;
+                    $sedimo->tx_observacion_docente=$name;
                     $sedimo->i_fk_id_modulo=$id_modulo;
                     $sedimo->save();
         		}else{
@@ -465,7 +466,7 @@ class SedimoController extends Controller
                     $sedimos->i_fk_id_grupo=$request['idGrupo'];
                     $sedimos->tx_puntaje=$puntaje;
                     $sedimos->d_nota=$calificacionEnd;
-                    $sedimos->tx_observacion_docente=$observacionEnviar;
+                    $sedimos->tx_observacion_docente=$name;
                     $sedimos->i_fk_id_modulo=$id_modulo;
                     $sedimos->save();
         		}
