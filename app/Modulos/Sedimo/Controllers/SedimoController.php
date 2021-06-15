@@ -541,17 +541,20 @@ class SedimoController extends Controller
 
 
     public function obtener_tabla_informe(Request $request) {
-           $estudiantes =collect([]);
+        
+            $estudiantes =collect([]);
 
 
             $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
+            
             foreach ($grupousuarios as $key => $value) {
                $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
                 $estudiantes->push($estudiante);
             
             }
-
+            
             foreach ($estudiantes as $key => $estudiante) {
+                
                 $estudiante->grupo=$request->idGrupo;
                 $sedimos=Sedimo::where('i_fk_id_estudiante', $estudiante->id)->where('i_fk_id_grupo',$estudiante->grupo)->where('deleted_at', null)->get();
 
@@ -564,11 +567,11 @@ class SedimoController extends Controller
                 $estudiante->promedio =$suma>0 ? sprintf('%.2f', $suma/doubleval($sedimos->count())) : 0;
                 $estudiante->calificaciones =$sedimos->count();
             }
-
+            
          return Datatables::of($estudiantes->sortBy('id'))
             ->addColumn('estudiantes', function ($row) {
-
-                return $row->usuario->FullApellidos;
+                
+                return $row->FullApellidos;
 
             })->addColumn('totalCalificaciones', function ($row) {
                 $datos=[ $row->id ,$row->grupo ];
