@@ -406,6 +406,8 @@ class SedimoController extends Controller
         	$estudiantes_id = explode(",", $request['estudiantes']);
         	$observaciones=explode("," ,$request['observaciones']);
         	$calificaciones =explode("," ,$request['calificaciones']);
+        
+         //   dd($observaciones);
        
         	foreach ($estudiantes_id as $key => $id) {
         		 	$calificacionParcial=0.0;
@@ -434,7 +436,8 @@ class SedimoController extends Controller
 
         		}
         		foreach ($observaciones as $key => $observacion) {
-        			$observacionTemp=explode(".",$observacion);
+        			$observacionTemp=explode("#*",$observacion);
+                    
         			if($observacionTemp[1] === $id){
         				$observacionEnviar=$observacionTemp[0];
                         $name = html_entity_decode($observacionEnviar, ENT_QUOTES | ENT_HTML401, "UTF-8");

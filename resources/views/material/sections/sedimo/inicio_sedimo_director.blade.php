@@ -135,7 +135,7 @@
                         <input type="hidden" name="idGrupo" id="idGrupo" value="0">
                         <input type="hidden" name="fecha_calificacion" id="fecha_calificacion" value="0">
                         <!--<input type="hidden" name="id_modulo" id="id_modulo" value="0">-->
-                        <input type="hidden" name="observaciones" id="observaciones" value="0">
+                        <input type="text" name="observaciones" id="observaciones" value="0">
 
                         <div class="form-actions text-center">
                             {{ Form::submit('Guardar calificaciones', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
@@ -309,8 +309,8 @@
                  var calificaciones = [];
                  var observaciones= [];
                  var estudiantes= [];
-                
-                     $('input[type=checkbox]:checked').each(function() {
+                 $('input[type=checkbox]:checked').each(function() {
+                        console.log($(this).val());
                             if($(this).val()!= 'on'){
                                   var arrayDeCadenas = $(this).val().split('_');
                                     calificaciones.push($(this).val());
@@ -318,13 +318,17 @@
                                    estudiantes.push(idEstudiantes[0]);
                             }
                   
-                     });
+                    });
 
-             $("#calificaciones").val(calificaciones);
-             var unique = estudiantes.filter( onlyUnique ); 
-             $("#estudiantes").val(unique);
-             unique.forEach(element => observaciones.push($("#o"+element).val()+'.'+element));
-             $("#observaciones").val(observaciones);
+                    $("#calificaciones").val(calificaciones);
+                    var unique = estudiantes.filter( onlyUnique ); 
+                    $("#estudiantes").val(unique);
+                    
+                    
+
+                    unique.forEach(element => 
+                    observaciones.push($("#o"+element).val().replace(/,/g, " ") +'#*'+element));
+                    $("#observaciones").val(observaciones);
 
 
             }
