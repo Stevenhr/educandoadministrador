@@ -403,6 +403,7 @@ class SedimoController extends Controller
                      ];
             return $mensajes;
         }else{
+            
         	$estudiantes_id = explode(",", $request['estudiantes']);
         	$observaciones=explode("," ,$request['observaciones']);
         	$calificaciones =explode("," ,$request['calificaciones']);
@@ -437,7 +438,6 @@ class SedimoController extends Controller
         			$observacionTemp=explode(".",$observacion);
         			if($observacionTemp[1] === $id){
         				$observacionEnviar=$observacionTemp[0];
-                        $name = html_entity_decode($observacionEnviar, ENT_QUOTES | ENT_HTML401, "UTF-8");
         			}
         		}
         		 $calificacionEnd= $contador > 0 ? $calificacionParcial/$contador : $calificacionParcial;
@@ -448,7 +448,6 @@ class SedimoController extends Controller
                                     ->first();
                 
         		if($sedimos === null){
-        		
                     $sedimo= new Sedimo;
                     $sedimo->i_fk_id_user_accion = auth()->user()->id;
                     $sedimo->i_fk_id_estudiante =$id;
@@ -456,8 +455,8 @@ class SedimoController extends Controller
                     $sedimo->i_fk_id_grupo=$request['idGrupo'];
                     $sedimo->tx_puntaje=$puntaje;
                     $sedimo->d_nota=$calificacionEnd;
-                    $sedimo->tx_observacion_docente=$name;
-                    $sedimo->i_fk_id_modulo=$id_modulo;
+                    $sedimo->tx_observacion_docente=$observacionEnviar;
+                    $sedimo->i_fk_id_modulo=$id_modulo['i_pk_id'];
                     $sedimo->save();
         		}else{
                     $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -466,8 +465,8 @@ class SedimoController extends Controller
                     $sedimos->i_fk_id_grupo=$request['idGrupo'];
                     $sedimos->tx_puntaje=$puntaje;
                     $sedimos->d_nota=$calificacionEnd;
-                    $sedimos->tx_observacion_docente=$name;
-                    $sedimos->i_fk_id_modulo=$id_modulo;
+                    $sedimos->tx_observacion_docente=$observacionEnviar;
+                    $sedimos->i_fk_id_modulo=$id_modulo['i_pk_id'];
                     $sedimos->save();
         		}
         	   
