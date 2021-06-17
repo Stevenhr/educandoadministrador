@@ -2,7 +2,7 @@
 
                 <div class="row">
 
-                      <div class="col-md-6">
+                      <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Grado (*)</label>
                            
@@ -19,7 +19,7 @@
                         </div>
     
                      </div>
-                      <div class="col-md-6">
+                      <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Grupo (*)</label>
                          <select class="form-control" data-live-search="true" name="grupo" id="grupo" data-value="" required>
@@ -30,6 +30,25 @@
                         </div>
     
                      </div>
+
+                     <div class="col-md-4">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Modulo (*)</label>
+                           
+
+                            {!!Form::select('modulo',$modulos,null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'modulo', 
+                                'title'=>'Seleccione un modulo',                               
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                             
+                                ])!!}
+                        </div>
+    
+                     </div>
+                
                 
                
                 <div class="row">
