@@ -403,6 +403,7 @@ class SedimoController extends Controller
                      ];
             return $mensajes;
         }else{
+            
         	$estudiantes_id = explode(",", $request['estudiantes']);
         	$observaciones=explode("," ,$request['observaciones']);
         	$calificaciones =explode("," ,$request['calificaciones']);
@@ -440,7 +441,6 @@ class SedimoController extends Controller
                     
         			if($observacionTemp[1] === $id){
         				$observacionEnviar=$observacionTemp[0];
-                        $name = html_entity_decode($observacionEnviar, ENT_QUOTES | ENT_HTML401, "UTF-8");
         			}
         		}
         		 $calificacionEnd= $contador > 0 ? $calificacionParcial/$contador : $calificacionParcial;
@@ -451,7 +451,6 @@ class SedimoController extends Controller
                                     ->first();
                 
         		if($sedimos === null){
-        		
                     $sedimo= new Sedimo;
                     $sedimo->i_fk_id_user_accion = auth()->user()->id;
                     $sedimo->i_fk_id_estudiante =$id;
@@ -459,8 +458,8 @@ class SedimoController extends Controller
                     $sedimo->i_fk_id_grupo=$request['idGrupo'];
                     $sedimo->tx_puntaje=$puntaje;
                     $sedimo->d_nota=$calificacionEnd;
-                    $sedimo->tx_observacion_docente=$name;
-                    $sedimo->i_fk_id_modulo=$id_modulo;
+                    $sedimo->tx_observacion_docente=$observacionEnviar;
+                    $sedimo->i_fk_id_modulo=$id_modulo['i_pk_id'];
                     $sedimo->save();
         		}else{
                     $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -469,8 +468,8 @@ class SedimoController extends Controller
                     $sedimos->i_fk_id_grupo=$request['idGrupo'];
                     $sedimos->tx_puntaje=$puntaje;
                     $sedimos->d_nota=$calificacionEnd;
-                    $sedimos->tx_observacion_docente=$name;
-                    $sedimos->i_fk_id_modulo=$id_modulo;
+                    $sedimos->tx_observacion_docente=$observacionEnviar;
+                    $sedimos->i_fk_id_modulo=$id_modulo['i_pk_id'];
                     $sedimos->save();
         		}
         	   
@@ -534,7 +533,8 @@ class SedimoController extends Controller
     {
         $data =[
                  'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
-                 'grupos'=>null
+                 'grupos'=>null,
+                 'modulos'=> $this->parametrosRepository->obtenerParametro(Estado::MODULOS)
                  ];
         
         return view("material.sections.sedimo.informe_sedimo.informe_sedimo" , $data);
@@ -544,7 +544,7 @@ class SedimoController extends Controller
 
 
     public function obtener_tabla_informe(Request $request) {
-        
+            
             $estudiantes =collect([]);
 
 
@@ -559,12 +559,15 @@ class SedimoController extends Controller
             foreach ($estudiantes as $key => $estudiante) {
                 
                 $estudiante->grupo=$request->idGrupo;
-                $sedimos=Sedimo::where('i_fk_id_estudiante', $estudiante->id)->where('i_fk_id_grupo',$estudiante->grupo)->where('deleted_at', null)->get();
-
+                $sedimos=Sedimo::where('i_fk_id_estudiante', $estudiante->id)
+                                 ->where('i_fk_id_grupo',$estudiante->grupo)
+                                 ->where('i_fk_id_modulo',$request->idModulo)
+                                 ->where('deleted_at', null)
+                                 ->get();
                 
-                $suma =0.0;
+                $suma = 0.0;
                 foreach ($sedimos as $key => $sedimo) {
-                    $suma =$suma+doubleval($sedimo->d_nota);
+                    $suma = $suma+doubleval($sedimo->d_nota);
 
                 }
                 $estudiante->promedio =$suma>0 ? sprintf('%.2f', $suma/doubleval($sedimos->count())) : 0;
@@ -576,8 +579,9 @@ class SedimoController extends Controller
                 
                 return $row->FullApellidos;
 
-            })->addColumn('totalCalificaciones', function ($row) {
-                $datos=[ $row->id ,$row->grupo ];
+            })->addColumn('totalCalificaciones', function ($row) use ($request) {
+                
+                $datos=[ $row->id ,$row->grupo ,$request->idModulo ];
 
                 $datos_string = implode(",", $datos);
 
@@ -595,13 +599,17 @@ class SedimoController extends Controller
 
 
     public function obtener_tabla_sedimos_informe(Request $request) {
-    
+            
             $estudiante =User::where('id', $request['idEstudiante'])->first();
             $grupo=GrupoAcademico::where('i_pk_id',$request['idGrupo'])->where('deleted_at',null)->first();
             $director=User::where('id', $grupo->i_fk_id_user_director)->first();
 
 
-            $sedimos=Sedimo::where('i_fk_id_estudiante', $request['idEstudiante'])->where('i_fk_id_grupo',$request['idGrupo'])->where('deleted_at', null)->get();
+            $sedimos=Sedimo::where('i_fk_id_estudiante', $request['idEstudiante'])
+                             ->where('i_fk_id_grupo',$request['idGrupo'])
+                             ->where('i_fk_id_modulo',$request['idModulo'])
+                             ->where('deleted_at', null)
+                             ->get();
             foreach ($sedimos as $key => $sedimo) {
                 $sedimo->director =$director;
             }

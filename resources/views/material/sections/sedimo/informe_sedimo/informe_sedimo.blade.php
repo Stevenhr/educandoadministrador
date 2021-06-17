@@ -222,15 +222,17 @@
        $('#buscar').on('submit', function (e) {
                   e.preventDefault();
                   var idGrupo=$("#grupo").val();
-                  actualizarTabla(idGrupo);
+                  var idModulo=$("#modulo").val();
+                  actualizarTabla(idGrupo, idModulo);
                   $('#tabla').show(250);
                 
         });
 
-       function actualizarTabla(grupo ) {
+       function actualizarTabla(grupo, modulo) {
 
 
                 var idGrupo=grupo;
+                var idModulo=modulo;
                 $('#tbl_informe').DataTable({
                     "lengthMenu": [[ 10, 15,-1], [ 10, 15 ,"All" ]],
                     processing: true,
@@ -265,7 +267,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_informe_sedimo') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo}
+                        "data": {'idGrupo': idGrupo, 'idModulo':idModulo}
                     },
                     columns: [
                         
@@ -286,16 +288,18 @@
                  var arrayDeCadenas = data.split(',');
                  var Estudiante= arrayDeCadenas[0];
                  var Grupo = arrayDeCadenas[1];
+                 var modulo = arrayDeCadenas[2];
 
-                 actualizarTablaListado(Estudiante , Grupo);
+                 actualizarTablaListado(Estudiante , Grupo, modulo);
                 $('#modal_listado_sedimos_estudiante').modal('toggle');
 
             });
 
-              function actualizarTablaListado(estudiante, grupo) {
+              function actualizarTablaListado(estudiante, grupo, modulo) {
 
                 var idEstudiante=estudiante;
                 var idGrupo=grupo;
+                var idModulo = modulo;
                 
                 $('#tbl_sedimos').DataTable({
                     "lengthMenu": [[ 10, 15,-1], [ 10, 15 ,"All" ]],
@@ -330,7 +334,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_sedimos') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo ,'idEstudiante': idEstudiante}
+                        "data": {'idGrupo': idGrupo ,'idEstudiante': idEstudiante, 'idModulo': idModulo}
                     },
                     columns: [
                        
