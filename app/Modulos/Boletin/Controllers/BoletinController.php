@@ -371,18 +371,16 @@ class BoletinController extends Controller
     }
 
     public function actualizar_notas_puesto(Request $request) {
-
-        //dd($request->all());
         
         $estudiantes =[];
 
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->val_grupo)->where('deleted_at', null)->get();
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->val_grupo)->where('deleted_at', null)->get(['i_fk_id_usuario']);
         
         $periodo = ParametroDetalles::with('modulos')->find($request->val_periodo);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
       
         foreach ($grupousuarios as $key => $value) {
-            $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
+            $estudiante =User::where('id', $value->i_fk_id_usuario)->first(['id']);
 
                 $array_promedios = [];
                 $sumaTotalAsignatura = 0;
@@ -490,15 +488,15 @@ class BoletinController extends Controller
 
             $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
 
-            $sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get();
+            $sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
 
             $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                                         ->where('i_fk_id_grupo',$request->val_grupo)
                                         ->where('vc_year',$request->val_vigencia)
                                         ->where('i_fk_id_periodo',$request->val_periodo)
-                                        ->first();
+                                        ->first(['i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
             
-            $num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get();
+            $num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
 
             if($consolidado !=null ){
 
