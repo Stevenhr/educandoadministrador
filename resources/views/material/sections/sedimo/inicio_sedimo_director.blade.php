@@ -135,7 +135,7 @@
                         <input type="hidden" name="idGrupo" id="idGrupo" value="0">
                         <input type="hidden" name="fecha_calificacion" id="fecha_calificacion" value="0">
                         <!--<input type="hidden" name="id_modulo" id="id_modulo" value="0">-->
-                        <input type="text" name="observaciones" id="observaciones" value="0">
+                        <input type="hidden" name="observaciones" id="observaciones" value="0">
 
                         <div class="form-actions text-center">
                             {{ Form::submit('Guardar calificaciones', ['class' => 'btn green', 'id' => 'btn_submit_2']) }}
