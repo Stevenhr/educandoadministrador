@@ -589,10 +589,11 @@ class SedimoController extends Controller
                 return $acciones;
 
             })->addColumn('promedio', function ($row) {
+    
+                $resultado = $row->promedio <= 3.5 ?  '<span style="font-size:14px;" class="label label-danger">'.$row->promedio.'</span>' : '<span style="font-size:14px;" class="label label-success">'.$row->promedio.'</span>';
+                return $resultado;
 
-                return $row->promedio;
-
-            })->rawColumns(['totalCalificaciones'])->make(true);
+            })->rawColumns(['totalCalificaciones','promedio'])->make(true);
         
     }
 
@@ -622,13 +623,14 @@ class SedimoController extends Controller
 
             }) ->addColumn('nota', function ($row) {
 
-                return $row->d_nota;
+                $resultado = $row->d_nota <= 3.5 ?  '<span style="font-size:12px;" class="label label-danger">'.$row->d_nota.'</span>' : '<span style="font-size:12px;" class="label label-success">'.$row->d_nota.'</span>';
+                return $resultado;
 
             })->addColumn('fecha', function ($row) {
    
                  return $row->dt_fecha ;
 
-            })->make(true);
+            })->rawColumns(['nota'])->make(true);
         
     }
 
