@@ -459,7 +459,7 @@ class SedimoController extends Controller
                     $sedimo->tx_puntaje=$puntaje;
                     $sedimo->d_nota=$calificacionEnd;
                     $sedimo->tx_observacion_docente=$observacionEnviar;
-                    $sedimo->i_fk_id_modulo=$id_modulo['i_pk_id'];
+                    $sedimo->i_fk_id_modulo = $id_modulo;
                     $sedimo->save();
         		}else{
                     $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -469,7 +469,7 @@ class SedimoController extends Controller
                     $sedimos->tx_puntaje=$puntaje;
                     $sedimos->d_nota=$calificacionEnd;
                     $sedimos->tx_observacion_docente=$observacionEnviar;
-                    $sedimos->i_fk_id_modulo=$id_modulo['i_pk_id'];
+                    $sedimos->i_fk_id_modulo = $id_modulo;
                     $sedimos->save();
         		}
         	   
