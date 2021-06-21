@@ -226,13 +226,33 @@
                                 tablaDatos = $('#tbl_notas_periodo').DataTable();
                             }
                             else {
+                                var groupColumn = 0;
                                 let tablaDatos = $('#tbl_notas_periodo').DataTable({
                                     "pageLength": "50",
                                     "columns": data.columnas,
                                     "columnDefs": data.titulos,
                                     "data": data.datos,
-                                    "paging": false
+                                    "paging": false,
+                                    "order": [[ groupColumn, 'asc',  1, 'asc' ]],
+                                    "drawCallback": function ( settings ) {
+                                        var api = this.api();
+                                        var rows = api.rows( {page:'current'} ).nodes();
+                                        var last=null;
+                                        var num = 0;
+                                        api.column(groupColumn, {page:'current'} ).data().each( function ( group, i, num ) {
+                                            console.log(group);
+                                            if ( last !== group ) {
+                                                $(rows).eq( i ).before(
+                                                    '<tr class="group bg-green-soft bg-font-green-soft"><td colspan="17">'+group+'</td></tr>'
+                                                );
+                            
+                                                last = group;
+                                            }
+                                            num++;
+                                        } );
+                                    }
                                 });
+
                             }                      
                     }
                 });

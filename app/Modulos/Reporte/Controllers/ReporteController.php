@@ -1338,12 +1338,18 @@ class ReporteController extends Controller
         $titulos = [];
         $titulos [] = [
             "title"=> 'Estudiante', 
-            "targets"=> 0
+            "targets"=> 0,
+            "visible"=> false
+        ];
+
+        $titulos [] = [
+            "title"=> 'Periodo', 
+            "targets"=> 1
         ];
         
       if($consolidadosNotas){
 
-          $cont=1;
+          $cont=2;
           $arrayConsolidado = json_decode($consolidadosNotas->tx_notas);
           foreach ($arrayConsolidado as $key => $consolidado) {
             
@@ -1380,11 +1386,12 @@ class ReporteController extends Controller
         
         foreach ($titulos as $key => $titulo) {
             
-            if($key>0){
+            if($key>1){
                 
                 $arrayNotas = json_decode($notasPeriodo->tx_notas);
                 
                 foreach ($arrayNotas as $key => $nota) {
+
                     
                     if($nota != null){
                         if($titulo['title'] == $nota->asignatura){
@@ -1401,7 +1408,11 @@ class ReporteController extends Controller
                 
             }
             else{
-               $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos.'-'.$periodo->vc_parametro_detalle;
+                if($key==0)
+                    $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
+                
+                if($key==1)
+                    $estdian ['Periodo'] = $periodo->vc_parametro_detalle;
             }
                 
         }
