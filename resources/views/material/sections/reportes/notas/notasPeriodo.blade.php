@@ -245,7 +245,7 @@
                                             console.log(group);
                                             if ( last !== group ) {
                                                 $(rows).eq( i ).before(
-                                                    '<tr class="group bg-green-soft bg-font-green-soft"><td colspan="17">'+data.numTitulos+'</td></tr>'
+                                                    '<tr class="group bg-green-soft bg-font-green-soft"><td colspan="'+data.numTitulos+'">'+group+'</td></tr>'
                                                 );
                             
                                                 last = group;
