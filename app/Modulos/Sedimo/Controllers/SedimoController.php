@@ -459,7 +459,7 @@ class SedimoController extends Controller
                     $sedimo->tx_puntaje=$puntaje;
                     $sedimo->d_nota=$calificacionEnd;
                     $sedimo->tx_observacion_docente=$observacionEnviar;
-                    $sedimo->i_fk_id_modulo=$id_modulo['i_pk_id'];
+                    $sedimo->i_fk_id_modulo = $id_modulo;
                     $sedimo->save();
         		}else{
                     $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -469,7 +469,7 @@ class SedimoController extends Controller
                     $sedimos->tx_puntaje=$puntaje;
                     $sedimos->d_nota=$calificacionEnd;
                     $sedimos->tx_observacion_docente=$observacionEnviar;
-                    $sedimos->i_fk_id_modulo=$id_modulo['i_pk_id'];
+                    $sedimos->i_fk_id_modulo = $id_modulo;
                     $sedimos->save();
         		}
         	   
@@ -589,10 +589,11 @@ class SedimoController extends Controller
                 return $acciones;
 
             })->addColumn('promedio', function ($row) {
+    
+                $resultado = $row->promedio <= 3.5 ?  '<span style="font-size:14px;" class="label label-danger">'.$row->promedio.'</span>' : '<span style="font-size:14px;" class="label label-success">'.$row->promedio.'</span>';
+                return $resultado;
 
-                return $row->promedio;
-
-            })->rawColumns(['totalCalificaciones'])->make(true);
+            })->rawColumns(['totalCalificaciones','promedio'])->make(true);
         
     }
 
@@ -622,13 +623,14 @@ class SedimoController extends Controller
 
             }) ->addColumn('nota', function ($row) {
 
-                return $row->d_nota;
+                $resultado = $row->d_nota <= 3.5 ?  '<span style="font-size:12px;" class="label label-danger">'.$row->d_nota.'</span>' : '<span style="font-size:12px;" class="label label-success">'.$row->d_nota.'</span>';
+                return $resultado;
 
             })->addColumn('fecha', function ($row) {
    
                  return $row->dt_fecha ;
 
-            })->make(true);
+            })->rawColumns(['nota'])->make(true);
         
     }
 
