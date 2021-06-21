@@ -223,9 +223,9 @@
                             
 
                             if ( $.fn.dataTable.isDataTable( '#tbl_notas_periodo') ) {
-                                tablaDatos = $('#tbl_notas_periodo').DataTable();
+                                $('#tbl_notas_periodo').DataTable().clear().destroy();
                             }
-                            else {
+                          
                                 var groupColumn = 0;
                                 let tablaDatos = $('#tbl_notas_periodo').DataTable({
                                     "pageLength": "50",
@@ -233,6 +233,8 @@
                                     "columnDefs": data.titulos,
                                     "data": data.datos,
                                     "paging": false,
+                                    scrollX: true,
+                                    scrollY: 400,
                                     "order": [[ groupColumn, 'asc',  1, 'asc' ]],
                                     "drawCallback": function ( settings ) {
                                         var api = this.api();
@@ -252,8 +254,7 @@
                                         } );
                                     }
                                 });
-
-                            }                      
+                                             
                     }
                 });
                 return false;
