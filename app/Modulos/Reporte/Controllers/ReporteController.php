@@ -1423,9 +1423,9 @@ class ReporteController extends Controller
             'titulos'=> $titulos,
             'datos'=> $estdiantes,
             'columnas'=> $columnas,
+            'numTitulos'=> count($titulos),
         ];
 
-        
         return response()->json($data) ;
 
     }
