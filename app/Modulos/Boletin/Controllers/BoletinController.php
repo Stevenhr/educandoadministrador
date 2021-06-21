@@ -25,6 +25,7 @@ use App\Modulos\Boletin\ObservacionBoletin;
 use App\Modulos\Sedimo\Sedimo;
 use App\Modulos\Nota\ConsolidadoNotas;
 use App\Modulos\Insignia\Insignia;
+use App\Modulos\Trabajo\ViewTrabajoNota;
 
 class BoletinController extends Controller
 {
@@ -535,6 +536,32 @@ class BoletinController extends Controller
 
     public function obtener_tabla_puesto(Request $request){
 
+
+        /*$periodo = ParametroDetalles::with('modulos')->find($request->val_periodo);
+        $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
+        
+        $datos = ViewTrabajoNota::where('i_fk_id_grupo',$request->val_grupo)
+                                ->whereIn('i_fk_id_modulo',$modulos)
+                                ->get(['vc_tarea',
+                                'tx_observacion',
+                                'vc_grupo',
+                                'vc_nombre',
+                                'i_calificacion',
+                                'dt_fecha_entrega',
+                                'tx_observacion_docente',
+                                'name',
+                                'vc_segundo_nombre',
+                                'vc_primer_apellido',
+                                'vc_segundo_apellido',
+                                'dt_fecha_nacimiento',
+                                'i_fk_id_modulo',
+                                'i_fk_id_tipo',
+                                'id',
+                                'i_cedula',
+                                'i_fk_id_grupo',
+                                'i_fk_id_asignatura']);
+        //dd($datos->groupBy('i_cedula'));*/
+        
         $consolidado = ConsolidadoNotas::where('i_fk_id_grupo',$request->val_grupo)
                         ->where('vc_year',$request->val_vigencia)
                         ->where('i_fk_id_periodo',$request->val_periodo)
