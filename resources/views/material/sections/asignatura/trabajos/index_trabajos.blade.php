@@ -90,7 +90,7 @@
                                             </div>
                                             <div class="list-datetime">  <h6 >{{$t_pendiente->modulo->vc_parametro_detalle}} </h6></div>
                                             <div class="list-item-content">
-                                                <h5 class="font-yellow-crusta font-lg bold">
+                                                <h5 class="font-yellow-crusta font-md bold">
                                                     {{$t_pendiente->vc_tarea}}
                                                 </h5>
                                             </div>

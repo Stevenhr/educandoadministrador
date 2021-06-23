@@ -313,24 +313,40 @@ class AsignaturaController extends Controller
 
                                         $contNotas=0;
                                         $idModulo = '0';
+                                        $contNivela = 0;
                                         foreach ($modulo as $key => $trabajo) {
                                             
                                             # code...
-                                            if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario))>0)
-                                            $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
-                                            else
-                                            $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
+                                            if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario))>0){
+                                                $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
+                                            }
+                                            else{
+                                                if($trabajo->i_nivelacion == 0){
+                                                    $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
+                                                    
+                                                }else{
+                                                    $arrayNivel = json_decode($trabajo->js_estudiantes_nivelacion);
+                                                    if(in_array($id_usuario, $arrayNivel)){
+                                                        $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
+                                                        $contNivela ++;
+                                                    }
+                                                }
+
+                                            }
 
                                             $idModulo = $trabajo->modulo->i_pk_id;
                                         }
                                         
-                                        $asignaturagrupo->trabajos_pendientes[$idModulo] =$modulo->count()-$contNotas;
+                                        $asignaturagrupo->trabajos_pendientes[$idModulo] =$modulo->where('i_nivelacion',0)->count()-$contNotas+$contNivela;
                                         
                                     }
+
+                                    
                                     $asignaturagrupo->trabajos_pendientes_id = $idPendeintes;
                         }
 
                  }
+                 
                  //$asignaturadocentegrupo->elementos=$asignaturadocentegrupo->count();
              
 
@@ -344,6 +360,7 @@ class AsignaturaController extends Controller
                 'periodos' => ParametroDetalles::where('i_fk_id_parametro',21)->where('i_estado',1)->get()
             ];
             
+            //dd($asignaturadocentegrupo);
         
            
             return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
