@@ -63,18 +63,42 @@
                         <div class="mt-list-container list-simple">
                             <ul>
                                 @foreach ($pendientes as $key => $t_pendiente)
-                                <li class="mt-list-item">
-                                    <div class="list-icon-container done">
-                                        <i >{{$t_pendiente->i_pk_id}}</i>
-                                    </div>
-                                    <div class="list-datetime">  <h6 >{{$t_pendiente->modulo->vc_parametro_detalle}} </h6></div>
-                                    <div class="list-item-content">
-                                        <h5 >
-                                            {{$t_pendiente->vc_tarea}}
-                                        </h5>
-                                    </div>
-                                </li>
-                                @endforeach
+                                    @if($t_pendiente->i_nivelacion == 0) 
+                                    <li class="mt-list-item">
+                                        <div class="list-icon-container done">
+                                            <i >{{$t_pendiente->i_pk_id}}</i>
+                                        </div>
+                                        <div class="list-datetime">  <h6 >{{$t_pendiente->modulo->vc_parametro_detalle}} </h6></div>
+                                        <div class="list-item-content">
+                                            <h5 >
+                                                {{$t_pendiente->vc_tarea}}
+                                            </h5>
+                                        </div>
+                                    </li>
+                                    @endif
+
+                                    @if($t_pendiente->i_nivelacion == 1 ) 
+
+                                    @php
+                                    $arrayNivel = json_decode($t_pendiente->js_estudiantes_nivelacion);
+                                    @endphp
+
+                                        @if(in_array($id_usuario, $arrayNivel)) 
+                                        <li class="mt-list-item purple">
+                                            <div class="list-icon-container done">
+                                                <i >{{$t_pendiente->i_pk_id}}</i>
+                                            </div>
+                                            <div class="list-datetime">  <h6 >{{$t_pendiente->modulo->vc_parametro_detalle}} </h6></div>
+                                            <div class="list-item-content">
+                                                <h5 class="font-yellow-crusta font-lg bold">
+                                                    {{$t_pendiente->vc_tarea}}
+                                                </h5>
+                                            </div>
+                                        </li>
+                                        @endif
+                                    @endif
+
+                                @endforeach 
                                
                             </ul>
                         </div>
