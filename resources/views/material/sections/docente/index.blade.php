@@ -913,6 +913,9 @@ $(document).ready(function() {
                 $('#titulo_edit').html("Esta editando el trabajo con id: " + id_trabajo);
                 var titulo_edit = document.getElementById("titulo_edit_cont");
                 titulo_edit.style.display = "block";
+
+                $('#contenido_add_grupo_asignatura').html('<div class="loader">Loading...</div>');
+                $('#modal_add_grupo_asignatura').modal('show');
                 
                         var url = '{{ route("info_trabajo_editar", ":id") }}';
                         url = url.replace(':id', id_trabajo);
@@ -969,7 +972,7 @@ $(document).ready(function() {
 
                                 $('.selectpicker').selectpicker('refresh');
 
-                                $('#modal_add_grupo_asignatura').modal('show');
+                                $('#contenido_add_grupo_asignatura').html('');
                                 
                             }
                         );
