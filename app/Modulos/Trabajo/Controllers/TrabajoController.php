@@ -121,8 +121,33 @@ class TrabajoController  extends Controller {
 
     public function info_trabajo(Request $request, $id)
     {
-
         return $this->trabajoRepository->obtener($id);
+    }
+
+    public function info_trabajo_editar(Request $request, $id)
+    {
+        $infoTrabajo = $this->trabajoRepository->obtener($id);
+        $idEstudiantes = [];
+        $estudiantesEnviar = null;
+
+        $estudiantes =GrupoAcademico::where('i_pk_id',$infoTrabajo->i_fk_id_grupo)->with('usuarios')->first();
+
+        $estudiantesEnviar = collect([]);
+        foreach ($estudiantes->usuarios->sortBy('vc_primer_apellido') as $key => $estudiante) {
+            $estudiantesEnviar->push($estudiante);
+        }
+
+        if($infoTrabajo->js_estudiantes_nivelacion){
+            $idEstudiantes = json_decode($infoTrabajo->js_estudiantes_nivelacion);
+            
+        }
+
+
+        return response()->json([
+            'trabajo' => $infoTrabajo,
+            'estudiantes' => $estudiantesEnviar,
+            'estudiantesid' => $idEstudiantes
+        ]);
     }
 
     public function inicio_gestor_archivos()

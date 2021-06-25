@@ -914,30 +914,58 @@ $(document).ready(function() {
                 var titulo_edit = document.getElementById("titulo_edit_cont");
                 titulo_edit.style.display = "block";
                 
-                        var url = '{{ route("info_trabajo", ":id") }}';
+                        var url = '{{ route("info_trabajo_editar", ":id") }}';
                         url = url.replace(':id', id_trabajo);
                         $.get(
                             url,
                             function(data)
                             {
-
-                                if (data.i_evidencia=='1')
+                                console.log(data);
+                                if (data.trabajo.i_evidencia=='1')
                                 $('#form-trabajo input[name=evidencia]').prop("checked", true);
                                 else
                                 $('#form-trabajo input[name=evidencia]').prop("checked", false);
+
+
+                                if (data.trabajo.i_nivelacion=='1'){
+                                        $('#form-trabajo input[name=nivelacion]').prop("checked", true);
+                                        $('#form-trabajo input[name=nivelacion]').val(1);
+                                        $("#selector_estudiantes").show();
+
+                                        $optionsEstudiantes='';
+
+                                        $.each(data.estudiantes,function(index,estudiante){
+                                            $optionsEstudiantes+='<option value="'+estudiante.id+'">'+estudiante.vc_primer_apellido+' '+estudiante.name+'</option>';
+                                        });
+                                        $("#estudiantes").html($optionsEstudiantes);
+                                        $('#estudiantes').selectpicker('val', data.estudiantesid);
+                                        $(".selectpicker").selectpicker('refresh');
+
+                                }
+                                else{
+                                    $('#form-trabajo input[name=nivelacion]').prop("checked", false);
+                                    $('#form-trabajo input[name=nivelacion]').val(0);
+                                    $("#selector_estudiantes").hide();
+                                }
                                 
-                                $('#form-trabajo input[name=i_id_trabajo]').val(data.i_pk_id);
-                                $('#form-trabajo input[name=form_id_grupo]').val(data.i_fk_id_grupo);
+                                
+                                $('#form-trabajo input[name=i_id_trabajo]').val(data.trabajo.i_pk_id);
+                                $('#form-trabajo input[name=form_id_grupo]').val(data.trabajo.i_fk_id_grupo);
 
-                                console.log("click editar"+data.i_fk_id_asignatura);
-                                $('#form-trabajo input[name=form_id_asignatura]').val(data.i_fk_id_asignatura);
+                                
+                                $('#form-trabajo input[name=form_id_asignatura]').val(data.trabajo.i_fk_id_asignatura);
+                               
+                                
+                                $('#form-trabajo input[name=id_grupo_temp]').val(data.trabajo.i_fk_id_grupo);
+                                $('#form-trabajo input[name=id_asignatura_temp]').val(data.trabajo.i_fk_id_asignatura);
+                               
 
-                                $('#form-trabajo input[name=vc_tema]').val(data.i_fk_id_tema);
-                                $('#form-trabajo select[name=i_modulo]').val(data.i_fk_id_modulo);
-                                $('#form-trabajo input[name=vc_titulo]').val(data.vc_tarea);
-                                $('#form-trabajo textarea[name=tx_descripcion]').text(data.tx_observacion);
-                                $('#form-trabajo select[name=i_fk_id_tipo]').val(data.i_fk_id_tipo);
-                                $('#form-trabajo input[name=dt_fecha_entrega]').val(data.dt_fecha_entrega);
+                                $('#form-trabajo input[name=vc_tema]').val(data.trabajo.i_fk_id_tema);
+                                $('#form-trabajo select[name=i_modulo]').val(data.trabajo.i_fk_id_modulo);
+                                $('#form-trabajo input[name=vc_titulo]').val(data.trabajo.vc_tarea);
+                                $('#form-trabajo textarea[name=tx_descripcion]').text(data.trabajo.tx_observacion);
+                                $('#form-trabajo select[name=i_fk_id_tipo]').val(data.trabajo.i_fk_id_tipo);
+                                $('#form-trabajo input[name=dt_fecha_entrega]').val(data.trabajo.dt_fecha_entrega);
 
                                 $('.selectpicker').selectpicker('refresh');
 

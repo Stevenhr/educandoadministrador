@@ -22,6 +22,11 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'uses' => 'TrabajoController@info_trabajo',
         'as' => 'info_trabajo'
     ]);
+
+    Route::get('/info_trabajo_editar/{id}', [
+        'uses' => 'TrabajoController@info_trabajo_editar',
+        'as' => 'info_trabajo_editar'
+    ]);
     Route::get('/obtener-estudiantes', [  
         'uses' => 'TrabajoController@obtenerEstudiantes' ,
         'as' => 'obtener-estudiantes' 
