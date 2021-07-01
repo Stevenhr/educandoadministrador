@@ -504,6 +504,7 @@ class AsignaturaController extends Controller
                     <th scope="col">Módulo</th>
                     <th scope="col">Tipo</th>
                     <th scope="col">Tarea</th>
+                    <th scope="col">Evidencia</th>
                     <th scope="col">Descripción</th>
                   </tr>
                 </thead>
@@ -516,8 +517,11 @@ class AsignaturaController extends Controller
                 }else{
                     $trabajos = collect([]);
                 }
+                
                 foreach ($trabajos as $key => $value) {
-                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                    $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
+
+                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$value->tx_observacion.'</td></tr>';
                 }
 
                 $convenhtml =$convenhtml.'</tbody></table>';
