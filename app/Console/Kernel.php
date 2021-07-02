@@ -14,7 +14,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         //
-        'App\Console\Commands\TesTack'
+       // 'App\Console\Commands\TesTack'
     ];
 
     /**
@@ -25,8 +25,18 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-         $schedule->command('test:task')->everyMinute();
+         //$schedule->command('test:task')->everyMinute();
         //          ->hourly();
+
+        $schedule->call(function () {
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, "http://localhost:8300/public/prueba-job");
+            curl_setopt($ch, CURLOPT_HEADER, 0);
+            curl_exec($ch);
+            curl_close($ch);
+        })->everyMinute()->appendOutputTo(storage_path('logs/inspire.log'));;
+
+
     }
 
     /**

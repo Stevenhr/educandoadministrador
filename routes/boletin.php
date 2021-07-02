@@ -67,4 +67,9 @@
             'as' => 'actualizar_notas_puesto'
         ]);
 
+        Route::get('/prueba-job', [
+            'uses' => $controller.'BoletinController@prueba_job',
+            'as' => 'prueba-job'
+        ]);
+
     });     
