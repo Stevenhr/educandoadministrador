@@ -47,10 +47,19 @@ Route::group(['prefix' => 'reporte', 'middleware' => 'auth'], function()
         'as' => 'docentes_vigencia'
     ]);
 
-
     Route::get('/rendimiento', [
       'uses' => $controller.'ReporteController@inicio_rendimiento',
       'as' => 'inicio_rendimiento'
+    ]);
+
+    Route::get('/indicadoresReporte', [
+        'uses' => $controller.'ReporteController@indicadoresReporte',
+        'as' => 'inicio_reporte_indicadores'
+    ]);
+
+    Route::post('/obtener_tabla_informe_indicadores', [
+        'uses' => $controller.'ReporteController@obtener_tabla_indicadores',
+        'as' => 'obtener_tabla_informe_indicadores'
     ]);
 
 });

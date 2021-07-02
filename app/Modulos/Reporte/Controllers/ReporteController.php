@@ -22,6 +22,8 @@ use App\Modulos\Asignatura\Asignatura;
 use App\Modulos\Parametro\Repository\ParametroRepository;
 use App\Modulos\Nota\ConsolidadoNotas;
 use educando\usuario\Repository\UsuarioInterface;
+use App\Modulos\Logro\Logro;
+use Yajra\DataTables\DataTables;
 
 class ReporteController extends Controller
 {
@@ -1428,6 +1430,50 @@ class ReporteController extends Controller
 
         return response()->json($data) ;
 
+    }
+
+    public function indicadoresReporte(){
+
+        $data = [
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'grupos'=>null,
+            'modulos'=> $this->parametrosRepository->obtenerParametroAll(Estado::MODULOS)
+        ];
+
+	    return view('material.sections.reportes.indicadores.index_indicadores',$data);
+    }
+
+    public function obtener_tabla_indicadores(Request $request){
+        
+		$indicadores = Logro::with('grado','asignatura','modulo','vigencia','user_accion')
+                                ->where('i_fk_id_grado',$request->idGrado)
+                                ->where('i_fk_id_modulo',$request->idModulo)
+                                ->where('i_fk_id_vigencia',$request->idVigencia)
+                                ->get();
+			
+            
+         return Datatables::of($indicadores->sortBy('i_pk_id'))
+
+            ->addColumn('vigencia', function ($row) {
+                return isset($row->vigencia->vc_parametro_detalle) ? $row->vigencia->vc_parametro_detalle : 'Sin vigencia';
+            })
+            ->addColumn('grado', function ($row) {
+                return isset($row->grado->vc_parametro_detalle) ? $row->grado->vc_parametro_detalle : 'Sin grado';
+            })
+            ->addColumn('asignatura', function ($row) {
+                return isset($row->asignatura->vc_nombre) ? $row->asignatura->vc_nombre : 'Sin grado';   
+            })
+            ->addColumn('modulo', function ($row) {
+                return isset($row->modulo->vc_parametro_detalle) ? $row->modulo->vc_parametro_detalle : 'Sin modulo';   
+            }) 
+            ->addColumn('usuario', function ($row) {
+                return isset($row->user_accion->FullApellidos) ? $row->user_accion->FullApellidos : 'Sin usuario';   
+            })
+            ->addColumn('indicador', function ($row) {
+                return isset($row->tx_logro) ? $row->tx_logro : 'Sin indicador';   
+            })->rawColumns([])->make(true);
+        
     }
 
 
