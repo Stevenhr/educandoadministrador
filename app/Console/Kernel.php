@@ -4,6 +4,7 @@ namespace App\Console;
 
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use App\Modulos\Boletin\Controllers\BoletinController;
 
 class Kernel extends ConsoleKernel
 {
@@ -14,7 +15,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         //
-       // 'App\Console\Commands\TesTack'
+        'App\Console\Commands\TesTack'
     ];
 
     /**
@@ -25,16 +26,12 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-         //$schedule->command('test:task')->everyMinute();
+        //$jobInstance = new \App\Console\Commands\TesTack();
+        //$schedule->job($jobInstance)->everyMinute();
+        // $schedule->command('test:task')->everyMinute();
         //          ->hourly();
-
-        $schedule->call(function () {
-            $ch = curl_init();
-            curl_setopt($ch, CURLOPT_URL, "http://localhost:8300/public/prueba-job");
-            curl_setopt($ch, CURLOPT_HEADER, 0);
-            curl_exec($ch);
-            curl_close($ch);
-        })->everyMinute()->appendOutputTo(storage_path('logs/inspire.log'));;
+        $schedule->call(join('@', [ BoletinController::class, 'prueba_job' ]))->everyMinute();
+       // $schedule->call('App/Modulos/Boletin/Controllers/BoletinController@prueba_job')->everyMinute()->appendOutputTo(storage_path('logs/inspire.log'));;
 
 
     }

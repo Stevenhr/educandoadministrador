@@ -29,6 +29,7 @@ class TesTack extends Command
     public function __construct()
     {
         parent::__construct();
+        echo "0000¡Usuario creado correctamente!" ; 
     }
 
     /**
@@ -39,7 +40,8 @@ class TesTack extends Command
     public function handle()
     {
         //
-        $texto =date("Y-m-d H:i:s")." hola mundo Steven";
-        Storage::append("archivo.txt", $texto);
+        //$texto =date("Y-m-d H:i:s")." hola mundo Steven";
+        echo "1111¡Usuario creado correctamente!" ; 
+        //Storage::append("archivo.txt", $texto);
     }
 }
