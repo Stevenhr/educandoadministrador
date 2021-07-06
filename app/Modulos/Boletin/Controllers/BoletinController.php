@@ -619,7 +619,7 @@ class BoletinController extends Controller
         $prueb->i_fk_id_grado = 2459;
         $prueb->i_fk_id_grupo = 11;
         $prueb->vc_year= 2470;
-        $prueb->tx_observacion= "prueba job";
+        $prueb->tx_observacion= "prueba job hora";
         $prueb->i_observacion = 2607;
         $prueb->save();
         echo "¡Usuario creado correctamente!" ; 
