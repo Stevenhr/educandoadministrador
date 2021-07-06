@@ -52,5 +52,7 @@ class BoletinRepository implements BoletinInterface{
 		}
 		
 	}
+
+
     
 }

@@ -14,8 +14,6 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        //
-        'App\Console\Commands\TesTack'
     ];
 
     /**
@@ -28,7 +26,7 @@ class Kernel extends ConsoleKernel
     {
         //$jobInstance = new \App\Console\Commands\TesTack();
         //$schedule->job($jobInstance)->everyMinute();
-        // $schedule->command('test:task')->everyMinute();
+        //$schedule->command('test:task')->everyMinute();
         //          ->hourly();
         $schedule->call(join('@', [ BoletinController::class, 'prueba_job' ]))->everyMinute();
        // $schedule->call('App/Modulos/Boletin/Controllers/BoletinController@prueba_job')->everyMinute()->appendOutputTo(storage_path('logs/inspire.log'));;
