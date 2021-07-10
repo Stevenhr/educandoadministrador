@@ -462,7 +462,7 @@ class AsignaturaController extends Controller
                 $id =Auth::id();
                 $estudiante = User::with('grupo_estudiante.asignaturas')->find($id);
                 //dd($estudiante->grupo_estudiante->first()->asignaturas->pluck('i_pk_id')->toArray());
-
+                
                 $data = [
                     'grupo'=>$estudiante->grupo_estudiante->first(),
                     'docente'=>'',

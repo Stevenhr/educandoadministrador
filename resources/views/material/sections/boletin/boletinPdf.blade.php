@@ -318,213 +318,67 @@
                   <tr class="bordered">
                     <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
                   </tr>
-                  @php                      
-                      $promedioArea = 0;
-                      $contArea = 0;
-                     
-                      
-                  @endphp
-
+     
                   @foreach($area  as $key =>  $asignatura)
 
-                        @php
+                              
+                          @php                      
+                              $promedioArea = 0;
+                              $estado = 0;
+                              $contArea = 0;
+                              $promedioAsignaturaP1 = ($notasP1) ? $notasP1->where('id_asignatura',$asignatura['asignatura']->i_pk_id)->first() : '';
+                              $promedioAsignaturaP2 = ($notasP2) ? $notasP2->where('id_asignatura',$asignatura['asignatura']->i_pk_id)->first(): '';
+                              $promedioAsignaturaP3 = ($notasP3) ? $notasP3->where('id_asignatura',$asignatura['asignatura']->i_pk_id)->first(): '';
+                              $promedioAsignaturaP4 = ($notasP4) ? $notasP4->where('id_asignatura',$asignatura['asignatura']->i_pk_id)->first(): '';
+
+                              $promedioAsignatura = null;
+
+                              switch ($periodo->vc_codigo_interno) {
+                                  case '1':
+                                      $promedioAsignatura = $promedioAsignaturaP1;
+                                      break;
+                                  case '2':
+                                      $promedioAsignatura = $promedioAsignaturaP2;
+                                      break;
+                                  case '3':
+                                      $promedioAsignatura = $promedioAsignaturaP3;
+                                      break;
+                                  case '4':
+                                      $promedioAsignatura = $promedioAsignaturaP4;
+                                      break;
+                                  default:
+                                      $promedioAsignatura =null;
+                                      break;
+                              }
+                              
+                          @endphp
+
                       
-                            $sumaNota = 0;
-                            $numeroNota = 0;                      
-                            $promedioNota = 0;   
-
-                            $SERsumaNota = 0;
-                            $SERnumeroNota = 0;                      
-                            $SERpromedioNota = 0;           
-
-                            $SABsumaNota = 0;
-                            $SABnumeroNota = 0;                      
-                            $SABpromedioNota = 0;  
-
-                            $SAHsumaNota = 0;
-                            $SAHnumeroNota = 0;                      
-                            $SAHpromedioNota = 0; 
-                          
-                        @endphp
-
-                        @foreach($asignatura['asignatura']->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)  as $key =>  $trabajo)
-                         
-
-                            @php
-
-                                                 
-                            
-
-                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-                            
-
-                              if($nota != null && $nota->i_estado_aplicacion != 1 ){
-
-                                  if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                  $nota->i_calificacion = 2;
-
-                                  $sumaNota += $nota->i_calificacion;
-                                  $numeroNota++;
-
-                                  if($trabajo->tipo->vc_codigo_interno == "SSer"){
-                                    $SERsumaNota += $nota->i_calificacion;
-                                    $SERnumeroNota++;
-                                  }
-
-                                  if($trabajo->tipo->vc_codigo_interno == "SSa"){
-                                    $SABsumaNota += $nota->i_calificacion;
-                                    $SABnumeroNota++;
-                                  }
-
-                                  if($trabajo->tipo->vc_codigo_interno == "SH"){
-                                    $SAHsumaNota += $nota->i_calificacion;
-                                    $SAHnumeroNota++;
-                                  }
-                                    
-                              }
-
-
-                              
-                              if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                $SERsumaNota += 2;
-                                $SERnumeroNota++;
-                              }
-
-                              if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                $SABsumaNota += 2;
-                                $SABnumeroNota++;
-                              }
-                              if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
-                                $SAHsumaNota += 2;
-                                $SAHnumeroNota++;
-                              }
-                              
-
-
-                            @endphp
-                        
-                         
-                        @endforeach
-
-                        @php
-                       
-                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
-                            $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
-                            $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
-                            $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;   
-
-
-
-                            $SERpromedioPonderado = 30;
-                            $SAHpromedioPonderado = 30;
-                            $SABpromedioPonderado = 40;         //111
-
-                            if($SERpromedioNota==0 && $SAHpromedioNota!=0 && $SABpromedioNota!=0  ){ //011
-                              $SERpromedioPonderado = 0;
-                              $SAHpromedioPonderado = 45;
-                              $SABpromedioPonderado = 55;
-                            }
-
-                            if($SERpromedioNota==0 && $SAHpromedioNota==0 && $SABpromedioNota!=0  ){ //001
-                              $SERpromedioPonderado = 0;
-                              $SAHpromedioPonderado = 0;
-                              $SABpromedioPonderado = 100;
-                            }
-
-                            if($SERpromedioNota!=0 && $SAHpromedioNota==0 && $SABpromedioNota!=0  ){ //101
-                              $SERpromedioPonderado = 45;
-                              $SAHpromedioPonderado = 0;
-                              $SABpromedioPonderado = 55;
-                            }
-
-
-                            if($SERpromedioNota!=0 && $SAHpromedioNota==0 && $SABpromedioNota==0  ){ //100
-                              $SERpromedioPonderado = 100;
-                              $SAHpromedioPonderado = 0;
-                              $SABpromedioPonderado = 0;
-                            }
-
-                            if($SERpromedioNota!=0 && $SAHpromedioNota!=0 && $SABpromedioNota==0  ){ //110
-                              $SERpromedioPonderado = 50;
-                              $SAHpromedioPonderado = 50;
-                              $SABpromedioPonderado = 0;
-                            }
-
-
-                            if($SERpromedioNota==0 && $SAHpromedioNota!=0 && $SABpromedioNota==0  ){ //010
-                              $SERpromedioPonderado = 0;
-                              $SAHpromedioPonderado = 100;
-                              $SABpromedioPonderado = 0;
-                            }
-
-                            if($SERpromedioNota==0 && $SAHpromedioNota==0 && $SABpromedioNota==0  ){ //000
-                              $SERpromedioPonderado = 0;
-                              $SAHpromedioPonderado = 0;
-                              $SABpromedioPonderado = 0;
-                            }
-
-                              $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
-                              $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
-                              $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
-
-                              $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                            
-
-                            $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
-                            $promedioArea+=$promedioAsignatura;
-                            $contArea++;
-
-                            $estado = "";
-
-                            $notaMedir = 0;
-                            if($asignatura['nom_asignatura']=="Comportamiento")
-                            $notaMedir = $notaComportamiento;
-                            else
-                            $notaMedir = $promedioAsignatura;
-
-
-                            switch ($notaMedir) {
-                                case ($notaMedir <= 3.4):
-                                      $estado = "Bajo";
-                                    break;
-                                case ($notaMedir >= 3.5 && $notaMedir <= 3.9):
-                                      $estado = "Básico";
-                                    break;
-                                case ($notaMedir > 3.9 && $notaMedir <= 4.5):
-                                      $estado = "Alto";
-                                    break;
-                                case ($notaMedir > 4.5 && $notaMedir <= 5):
-                                      $estado = "Superior";
-                                    break;
-                            }
-
-                            $ihs = $asignatura['asignatura']->docentes()->wherePivot('i_fk_id_grupo', $grupo->i_pk_id)->first();
-                            
-                            $ina = count($inasistencia->where('i_fk_id_asignatura',$asignatura['asignatura']->i_pk_id));
-
-                        @endphp
 
                           <tr class="bordered" style = "background: aliceblue; " >
                             <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            @if($asignatura['nom_asignatura']=="Comportamient2o")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}}</b></td>
                             @else
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioAsignatura}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignaturaP1) ? $promedioAsignaturaP1->promedio : ''}}</b></td>
                             @endif
 
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b></b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($ina) ? $ina : ""}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($ihs) ? $ihs->pivot->i_ihs : ""}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SERpromedioNota>0) ? $SERpromedioNota : "N/A"}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SABpromedioNota>0) ? $SABpromedioNota : "N/A"}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A"}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignaturaP2) ? $promedioAsignaturaP2->promedio : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignaturaP3) ? $promedioAsignaturaP3->promedio : ''}}</b></td>
+
+
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ina : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ihs : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ser : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saber : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saberh : ''}}</b></td>
                             
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+
+                            @if($asignatura['nom_asignatura']=="Comportamient2o")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}}</b></td>
                             @else
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$promedioAsignatura}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignatura) ? $promedioAsignatura->promedio : ''}}</b></td>
                             @endif
 
                             
@@ -537,6 +391,9 @@
                               <b>Logros</b>
                             </td>
                           </tr>
+
+
+
                           @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_tipo',$estudiante->i_tipo_inclucion)->sortBy('i_fk_id_modulo')  as $key =>  $logro)
                             <tr class="bordered">
 
