@@ -350,6 +350,30 @@
                                       $promedioAsignatura =null;
                                       break;
                               }
+
+
+                              $promedioDesemp  = ($promedioAsignatura) ? $promedioAsignatura->promedio : ''; 
+                              $estadoDesempeño = "";
+                              
+                              switch ($promedioDesemp) {
+                                  case ($promedioDesemp <= 3.4):
+                                        $estadoDesempeño = "BAJO";
+                                      break;
+                                  case ($promedioDesemp >= 3.5 && $promedioDesemp <= 3.9):
+                                        $estadoDesempeño = "BÁSICO";
+                                      break;
+                                  case ($promedioDesemp > 3.9 && $promedioDesemp <= 4.5):
+                                        $estadoDesempeño = "ALTO";
+                                      break;
+                                  case ($promedioDesemp > 4.5 && $promedioDesemp <= 5):
+                                        $estadoDesempeño = "SUPERIOR";
+                                      break;
+                                  default:
+                                    $estadoDesempeño = "";
+                                  break;
+                              }
+
+                              
                               
                           @endphp
 
@@ -358,31 +382,51 @@
                           <tr class="bordered" style = "background: aliceblue; " >
                             <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
-                            @if($asignatura['nom_asignatura']=="Comportamient2o")
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}}</b></td>
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ $notaComportamiento1 }}</b></td>
                             @else
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignaturaP1) ? $promedioAsignaturaP1->promedio : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP1) ? $promedioAsignaturaP1->promedio : '' }}</b></td>
                             @endif
 
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignaturaP2) ? $promedioAsignaturaP2->promedio : ''}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignaturaP3) ? $promedioAsignaturaP3->promedio : ''}}</b></td>
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ $notaComportamiento2}}</b></td>
+                            @else
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP2) ? $promedioAsignaturaP2->promedio : '' }}</b></td>
+                            @endif
+
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ $notaComportamiento3}}</b></td>
+                            @else
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP3) ? $promedioAsignaturaP3->promedio : '' }}</b></td>
+                            @endif
 
 
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ina : ''}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ihs : ''}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ser : ''}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saber : ''}}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saberh : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ina : '' }}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ihs : '' }}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ser : '' }}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saber : '' }}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saberh : '' }}</b></td>
                             
 
-                            @if($asignatura['nom_asignatura']=="Comportamient2o")
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}}</b></td>
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento1}}</b></td>
+                                @php
+                                  $contAreaTotal++;
+                                  $sumaTotalArea = $sumaTotalArea +  $notaComportamiento1;
+                                @endphp
                             @else
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{($promedioAsignatura) ? $promedioAsignatura->promedio : ''}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->promedio : '' }}  - {{ $contAreaTotal}}</b></td>
+                                @php
+                                if($promedioAsignatura) {
+                                  $contAreaTotal++;
+                                  $sumaTotalArea = $sumaTotalArea +  $promedioAsignatura->promedio ;
+                                }
+                                @endphp
+                                
                             @endif
 
                             
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$estado}}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ $estadoDesempeño }}</b></td>
                           </tr>
 
                           <tr class="bordered">
@@ -392,22 +436,70 @@
                             </td>
                           </tr>
 
-
+                          
 
                           @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_tipo',$estudiante->i_tipo_inclucion)->sortBy('i_fk_id_modulo')  as $key =>  $logro)
                             <tr class="bordered">
 
                               <td Colspan="12" style="text-align: left;">
-                                @if($logro->i_fk_id_modulo==2525)
-                                MÓDULO UNO: - {{  $logro->tx_logro }} <br>
+                                
+                                @if($periodo->vc_codigo_interno=='1')
+                                    @if($logro->i_fk_id_modulo==2525)
+                                    MÓDULO UNO: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2526)
+                                    MÓDULO DOS: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2527)
+                                    MÓDULO TRES: - {{  $logro->tx_logro }} <br>
+                                    @endif
                                 @endif
-                              
-                                @if($logro->i_fk_id_modulo==2526)
-                                MÓDULO DOS: - {{  $logro->tx_logro }} <br>
+
+
+                                @if($periodo->vc_codigo_interno=='2')
+                                    @if($logro->i_fk_id_modulo==2528)
+                                    MÓDULO CUATRO: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2529)
+                                    MÓDULO CINCO: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2530)
+                                    MÓDULO SEIS: - {{  $logro->tx_logro }} <br>
+                                    @endif
                                 @endif
-                              
-                                @if($logro->i_fk_id_modulo==2527)
-                                MÓDULO TRES: - {{  $logro->tx_logro }} <br>
+
+
+                                @if($periodo->vc_codigo_interno=='3')
+                                    @if($logro->i_fk_id_modulo==2531)
+                                    MÓDULO SIETE: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2532)
+                                    MÓDULO OCHO: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2533)
+                                    MÓDULO NUEVE: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                @endif
+
+
+                                @if($periodo->vc_codigo_interno=='4')
+                                    @if($logro->i_fk_id_modulo==2534)
+                                    MÓDULO DIEZ: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2535)
+                                    MÓDULO ONCE: - {{  $logro->tx_logro }} <br>
+                                    @endif
+                                  
+                                    @if($logro->i_fk_id_modulo==2536)
+                                    MÓDULO DOCE: - {{  $logro->tx_logro }} <br>
+                                    @endif
                                 @endif
                               
                               </td>
@@ -444,7 +536,7 @@
                       </tr>
 
                       @php                      
-                             $contAreaTotal++;
+                              //  $contAreaTotal++;
                                 $sumaTotalArea += $promedioArea;
                       @endphp
                       
@@ -468,7 +560,7 @@
     <tbody class="bordered" style=" font-size:14">
       <tr>
             @php                
-            
+            dd($contAreaTotal);
                         $promedioTotalArea = ($contAreaTotal>0) ? round($sumaTotalArea/$contAreaTotal,1) : 0;
                             $estadoFinal = "";
 
