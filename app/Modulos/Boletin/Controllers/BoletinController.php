@@ -287,6 +287,7 @@ class BoletinController extends Controller
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'observacion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ANOTACIONES),
             'grupos'=>$grupos,
+            'periodos'=>$this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
         ];
 
         return view('material.sections.boletin.observacionBoletines', $data);
@@ -298,9 +299,10 @@ class BoletinController extends Controller
     }
 
     public function tableObservacionBoletin(Request $request){
-
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion')
+        
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion','periodos')
                                 ->where('i_fk_id_grupo' , $request['idGrupo'])
+                                ->where('i_fk_id_periodo' , $request['idPeriodo'])
                                 ->where('deleted_at' , null)
                                 ->get();
         
@@ -317,6 +319,8 @@ class BoletinController extends Controller
             return $row->created_at;
         })->addColumn('observacion', function ($row) {
             return $row->observacion->vc_parametro_detalle;
+        })->addColumn('periodo', function ($row) {
+            return $row->periodos->vc_parametro_detalle;
         })->addColumn('editar', function ($row) {
             $acciones = '
             <a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';

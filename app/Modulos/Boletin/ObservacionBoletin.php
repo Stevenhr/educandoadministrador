@@ -18,6 +18,7 @@ class ObservacionBoletin extends Model
         'vc_year',
         'tx_observacion',
         'i_observacion',
+        'i_fk_id_periodo',
     ];
     public $timestamps = true;
 
@@ -44,6 +45,11 @@ class ObservacionBoletin extends Model
     public function observacion()
     {
       return $this->belongsTo(config('modelos.parametroDetalles'), 'i_observacion', 'i_pk_id');
+    }
+
+    public function periodos()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_periodo', 'i_pk_id');
     }
     
 }

@@ -44,7 +44,7 @@
 
                                 <div class="row">
 
-                                    <div class="col-md-6">
+                                    <div class="col-md-4">
                                         <div class="form-group form-md-line-input has-success"> 
                                             <label for="form_control_2">Vigencia (*)</label> 
 
@@ -60,7 +60,7 @@
                                         </div>                        
                                      </div>
 
-                                        <div class="col-md-6">
+                                        <div class="col-md-4">
                                             <div class="form-group form-md-line-input has-success"> 
                                                 <label for="form_control_1">Grupo (*)</label>
                                                 {!!Form::select('grupo',$grupos,null,[
@@ -68,6 +68,20 @@
                                                     'data-live-search'=>'true',
                                                     'id'=>'grupo', 
                                                     'title'=>'Seleccione un grupo.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                ])!!}
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-4">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Periodo (*)</label>
+                                                {!!Form::select('periodo',$periodos,null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'periodo', 
+                                                    'title'=>'Seleccione un periodo.',                               
                                                     'data-live-search'=>'true',
                                                     'required'=>'true',
                                                 ])!!}
@@ -142,6 +156,7 @@
                             <th class="text-center">Vigencia</th>
                             <th class="text-center">Fecha de Observación</th>
                             <th class="text-center">Observación</th>
+                            <th class="text-center">Periodo</th>
                             <th class="text-center">Editar</th>
                             <th class="text-center">Eliminar</th>
                         </tr>
@@ -157,6 +172,7 @@
                             <th class="text-center">Vigencia</th>
                             <th class="text-center">Fecha de Observación</th>
                             <th class="text-center">Observación</th>
+                            <th class="text-center">Periodo</th>
                             <th class="text-center">Editar</th>
                             <th class="text-center">Eliminar</th>
                         </tr>
@@ -251,6 +267,7 @@
 
     $(document).on("change", "#grupo", function(event) {
         var idGrupo = $("#grupo").val();
+        var periodo = $("#periodo").val();
         var datos = {
         'val_grupo' : $("#grupo").val(),
         };
@@ -266,12 +283,19 @@
 
                 $("#estudiante").html($options);
                 $(".selectpicker").selectpicker('refresh');  
-                actualizarTablaObser(idGrupo);
+                //actualizarTablaObser(idGrupo, periodo);
             }            
         );        
 
     });
 
+    $(document).on("change", "#periodo", function(event) {
+        var idGrupo = $("#grupo").val();
+        var periodo = $("#periodo").val();
+        
+        actualizarTablaObser(idGrupo, periodo);
+
+    });
 
     $('#buscar').on('submit', function (e) {
         e.preventDefault();
@@ -280,6 +304,7 @@
         var estudiante = $("#estudiante").val();
         var observacion = $("#observacion").val();
         var vigencia = $("#vigencia").val();
+        var periodo = $("#periodo").val();
         
                     $.ajax({
                         url: '{{ route('create_observacion_boletin') }}',
@@ -289,19 +314,21 @@
                             'grupo':grupo,
                             'estudiante':estudiante,
                             'observacion':observacion,
+                            'periodo':periodo,
                         },
                         dataType: "json",
                         success: function (data) {
                             swal("Buen trabajo!", "Observación registrada con éxito!", "success")
                             $('#tablaObservacion').show(1000);
-                            actualizarTablaObser(grupo);
+                            actualizarTablaObser(grupo, periodo);
                         }
                     });
     });
 
-    function actualizarTablaObser(grupo) {
+    function actualizarTablaObser(grupo, periodo) {
         
         var idGrupo=grupo;
+        var idPeriodo=periodo;
 
                 $('#tbl_observaciones').DataTable({
                     processing: true,
@@ -335,7 +362,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_observaciones_bole') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo}
+                        "data": {'idGrupo': idGrupo, 'idPeriodo': idPeriodo}
                     },
                     columns: [
                         {data: 'estudiante', name: 'estudiante'},
@@ -344,6 +371,7 @@
                         {data: 'vigencia', name: 'vigencia'}, 
                         {data: 'fecha', name: 'fecha'},
                         {data: 'observacion', name: 'observacion'},
+                        {data: 'periodo', name: 'periodo'},
                         {data: 'editar', name: 'editar', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
                     ],
@@ -407,6 +435,8 @@
                             $('#vigencia').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.vc_year).trigger('change');
 
                             $('#grupo').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_grupo).trigger('change');
+
+                            $('#periodo').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_periodo).trigger('change');
 
                             $('#estudiante').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_estudiante).trigger('change');
 
