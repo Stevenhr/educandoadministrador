@@ -318,9 +318,20 @@
                         },
                         dataType: "json",
                         success: function (data) {
-                            swal("Buen trabajo!", "Observación registrada con éxito!", "success")
-                            $('#tablaObservacion').show(1000);
-                            actualizarTablaObser(grupo, periodo);
+                            if (data.type == 'error') {
+                                console.log(data.type);
+                                swal({
+                                title:  data.title,
+                                text: data.message ,
+                                buttonsStyling: false,
+                                confirmButtonClass: "btn btn-success",
+                                type: data.type,
+                                });
+                            }else{
+                                swal("Buen trabajo!", "Observación registrada con éxito!", "success")
+                                $('#tablaObservacion').show(1000);
+                                actualizarTablaObser(grupo, periodo);
+                            }
                         }
                     });
     });

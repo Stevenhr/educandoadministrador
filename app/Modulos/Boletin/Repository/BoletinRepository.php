@@ -31,25 +31,43 @@ class BoletinRepository implements BoletinInterface{
 
     public function procesar($boletinObservacion, $data){
 		
-		$grado = GrupoAcademico::with('grado')->where('i_pk_id',$data['grupo'])->first();
+		$observaciones = ObservacionBoletin::whereIn('i_fk_id_estudiante',$data['estudiante'])
+												->where('i_observacion', $data['observacion'])
+												->where('i_fk_id_periodo', $data['periodo'])
+												->get();
+	
+		if ($observaciones->count() > 0) {
+
+			$mensajes = [
+				'message'=>'Error',
+				'title'=>'La observación ya se encuentra registrada, para el estudiante seleccionado',
+				'type'=>'error'
+			];
+	
+			return $mensajes;
+
+		}else {
+
+			$grado = GrupoAcademico::with('grado')->where('i_pk_id',$data['grupo'])->first();
 		
-		if($data['estudiante']){
-			foreach ($data['estudiante'] as $key => $estudiante) {
+			if($data['estudiante']){
+				foreach ($data['estudiante'] as $key => $estudiante) {
 
-				$boletinObservacion = new ObservacionBoletin;
-				
-				$boletinObservacion->i_fk_id_estudiante = $estudiante;
-				$boletinObservacion->i_fk_id_grado = $grado->grado->i_pk_id;
-				$boletinObservacion->i_fk_id_grupo = $data['grupo'];
-				$boletinObservacion->vc_year = $data['vigencia'];
-				$boletinObservacion->tx_observacion = NULL;
-				$boletinObservacion->i_observacion = $data['observacion'];
-				$boletinObservacion->i_fk_id_periodo = $data['periodo'];
-				$boletinObservacion->save();
-				
+					$boletinObservacion = new ObservacionBoletin;
+					
+					$boletinObservacion->i_fk_id_estudiante = $estudiante;
+					$boletinObservacion->i_fk_id_grado = $grado->grado->i_pk_id;
+					$boletinObservacion->i_fk_id_grupo = $data['grupo'];
+					$boletinObservacion->vc_year = $data['vigencia'];
+					$boletinObservacion->tx_observacion = NULL;
+					$boletinObservacion->i_observacion = $data['observacion'];
+					$boletinObservacion->i_fk_id_periodo = $data['periodo'];
+					$boletinObservacion->save();
+					
+				}
+
+				return ($boletinObservacion);	
 			}
-
-			return ($boletinObservacion);	
 		}
 		
 	}
