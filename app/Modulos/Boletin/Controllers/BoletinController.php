@@ -215,13 +215,13 @@ class BoletinController extends Controller
     }
 
 
-    public function boletinPdfOnline(Request $request, $id, $periodo)
+    public function boletinPdfOnline(Request $request, $id, $idperiodo)
     {
         $estudiante = User::with('matriculaEstudiante')->find($id);
         $dataAcademico =[];
 
         
-        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$periodo)->first();
+        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
 
         $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_1)->get()->pluck('i_pk_id')->toArray();
         $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
@@ -260,7 +260,7 @@ class BoletinController extends Controller
 
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->get();
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_fk_id)->get();
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
 
         $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
