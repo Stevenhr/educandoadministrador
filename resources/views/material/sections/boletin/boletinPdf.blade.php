@@ -360,7 +360,31 @@
                               }
 
 
-                              $promedioDesemp  = ($promedioAsignatura) ? $promedioAsignatura->promedio : ''; 
+                              if($asignatura['nom_asignatura']=="Comportamiento"){
+                                
+                                    
+                                    switch ($periodo->vc_codigo_interno) {
+                                      case ($periodo->vc_codigo_interno == 1):
+                                            $promedioDesemp  = $notaComportamiento1;
+                                          break;
+                                      case ($periodo->vc_codigo_interno  == 2):
+                                            $promedioDesemp  = $notaComportamiento2;
+                                          break;
+                                      case ($periodo->vc_codigo_interno  == 3 ):
+                                            $promedioDesemp  = $notaComportamiento3;
+                                          break;
+                                      case ($periodo->vc_codigo_interno  == 4 ):
+                                        $promedioDesemp  = $notaComportamiento4;
+                                          break;
+                                      default:
+                                        $promedioDesemp  = "";
+                                      break;
+                                    }
+
+                              }else{
+                                  $promedioDesemp  = ($promedioAsignatura) ? $promedioAsignatura->promedio : ''; 
+                              }
+
                               $estadoDesempeño = "";
                               
                               switch ($promedioDesemp) {
@@ -545,10 +569,6 @@
                         <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
                         <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
                       </tr>
-
-                      @php                      
-                                $sumaTotalArea += $promedioArea;
-                      @endphp
                       
                     @endif
 
@@ -570,7 +590,7 @@
     <tbody class="bordered" style=" font-size:14">
       <tr>
             @php                
-            
+                        //  dd($contAreaTotal." - ".$sumaTotalArea);
                         $promedioTotalArea = ($contAreaTotal>0) ? round($sumaTotalArea/$contAreaTotal,1) : 0;
                             $estadoFinal = "";
 
@@ -606,7 +626,10 @@
       
       @if($observacionBoletin )
               @foreach($observacionBoletin as $key =>  $observacion)
-                            
+
+              @php   
+              //dd($observacion);    
+              @endphp      
                 <tr class="bordered">
                   <td Colspan="12" style="text-align: left;">{{$observacion->observacion->vc_parametro_detalle}}</td>  
                 </tr>
