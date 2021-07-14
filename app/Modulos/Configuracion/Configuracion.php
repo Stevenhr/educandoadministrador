@@ -52,6 +52,13 @@ class Configuracion
     const PERIODO_ACTIVO = 2;
     const MODULOS_INHABILITADO_SUBIR_NOTAS  = [2526,2527];
 
+
+    // Ponderados Pesos
+
+    const SER_PONDERADO = 30;
+    const SAH_PONDERADO = 30;
+    const SAB_PONDERADO = 40;
+
     static function tipoUsuario($tipo)
     {
         $estado = '';
