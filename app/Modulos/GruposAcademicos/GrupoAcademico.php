@@ -20,7 +20,8 @@ class GrupoAcademico extends Model
         'i_estado',
         'i_fk_id_user_director',
         'i_fk_sede',
-        'i_fk_jornada'
+        'i_fk_jornada',
+        't_hora'
     ];
     public $timestamps = true;
 

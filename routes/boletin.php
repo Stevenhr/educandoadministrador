@@ -72,4 +72,9 @@
             'as' => 'prueba-job'
         ]);
 
+        Route::post('/actualizar-notas-puesto-job', [
+            'uses' => $controller.'BoletinController@actualizar_notas_puesto_job',
+            'as' => 'actualizar_notas_puesto_job'
+        ]);
+
     });     
