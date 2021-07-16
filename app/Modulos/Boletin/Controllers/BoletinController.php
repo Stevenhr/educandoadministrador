@@ -716,10 +716,10 @@ class BoletinController extends Controller
         }
 
         switch ($date) {
-            case '22:51:00':
+            case '22:53:00':
                 $var = 2;
                 break;
-            case ' 22:53:00':
+            case ' 22:55:00':
                 $var = 3;
                 break;
 
@@ -738,7 +738,7 @@ class BoletinController extends Controller
             $prueb->i_fk_id_grado = 2459;
             $prueb->i_fk_id_grupo = 11;
             $prueb->vc_year= 2470;
-            $prueb->tx_observacion= "prueba job grupo: ".$date;
+            $prueb->tx_observacion= "prueba job grupo: ".$grupo->i_fk_grado;
             $prueb->i_observacion = 2607;
             $prueb->save();
             echo "¡Usuario creado correctamente!" ; 
