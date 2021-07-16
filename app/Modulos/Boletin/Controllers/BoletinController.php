@@ -706,7 +706,7 @@ class BoletinController extends Controller
 
         $grupo = GrupoAcademico::find(21);
         $var = 0;
-        if (!$estado->count())
+        if (!$grupo->count())
         {
             $var = '1111';
         }else{
