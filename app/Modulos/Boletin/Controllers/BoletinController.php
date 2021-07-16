@@ -708,12 +708,7 @@ class BoletinController extends Controller
         
 
         $var = 0;
-        if (!$grupo->count())
-        {
-            $var = '1111';
-        }else{
-            $var =$grupo->i_fk_grado;
-        }
+        
 
         switch ($date) {
             case '22:53:00':
