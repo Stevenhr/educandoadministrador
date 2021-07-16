@@ -705,8 +705,7 @@ class BoletinController extends Controller
     public function prueba_job(Request $request){
         $date = date("H:i:00");
 
-        $grupo = GrupoAcademico::where('i_estado', 1)
-        ->first();
+        
 
         $var = 0;
         if (!$grupo->count())
@@ -716,15 +715,34 @@ class BoletinController extends Controller
             $var =$grupo->i_fk_grado;
         }
 
-        $prueb = new ObservacionBoletin;
-        $prueb->i_fk_id_estudiante = 1043;
-        $prueb->i_fk_id_grado = 2459;
-        $prueb->i_fk_id_grupo = 11;
-        $prueb->vc_year= 2470;
-        $prueb->tx_observacion= "prueba job grupo: ".$date;
-        $prueb->i_observacion = 2607;
-        $prueb->save();
-        echo "¡Usuario creado correctamente!" ; 
+        switch ($date) {
+            case '22:51:00':
+                $var = 2;
+                break;
+            case ' 22:53:00':
+                $var = 3;
+                break;
+
+            default:
+            $var = 0;
+                break;
+        }
+
+
+        if($var>0){
+            
+            $grupo = GrupoAcademico::find($var);
+    
+            $prueb = new ObservacionBoletin;
+            $prueb->i_fk_id_estudiante = 1043;
+            $prueb->i_fk_id_grado = 2459;
+            $prueb->i_fk_id_grupo = 11;
+            $prueb->vc_year= 2470;
+            $prueb->tx_observacion= "prueba job grupo: ".$date;
+            $prueb->i_observacion = 2607;
+            $prueb->save();
+            echo "¡Usuario creado correctamente!" ; 
+        }
 
     }
 
