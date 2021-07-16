@@ -717,6 +717,24 @@ class BoletinController extends Controller
             case '23:20:00':
                 $var = 4;
                 break;
+            case '23:30:00':
+                $var = 5;
+                break;
+            case '23:40:00':
+                $var = 6;
+                break;
+            case '23:50:00':
+                $var = 7;
+                break;
+            case '24:00:00':
+                $var = 8;
+                break;
+            case '24:10:00':
+                $var = 9;
+                break;
+            case '24:20:00':
+                $var = 10;
+                break;
 
             default:
             $var = 0;
