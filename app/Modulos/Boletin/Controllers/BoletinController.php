@@ -703,12 +703,15 @@ class BoletinController extends Controller
 
 
     public function prueba_job(Request $request){
+
+        $grupo = GrupoAcademico::find(21);
+
         $prueb = new ObservacionBoletin;
         $prueb->i_fk_id_estudiante = 1043;
         $prueb->i_fk_id_grado = 2459;
         $prueb->i_fk_id_grupo = 11;
         $prueb->vc_year= 2470;
-        $prueb->tx_observacion= "prueba job hora";
+        $prueb->tx_observacion= "prueba job grupo: ".$grupo->i_fk_grado;
         $prueb->i_observacion = 2607;
         $prueb->save();
         echo "¡Usuario creado correctamente!" ; 
