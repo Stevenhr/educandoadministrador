@@ -704,10 +704,7 @@ class BoletinController extends Controller
 
     public function prueba_job(Request $request){
 
-        $grupo = GrupoAcademico::where('i_estado', 1)
-                                ->whereTime('t_hora', '=' ,$date)
-                                ->where('deleted_at' , null)
-                                ->first();
+        $grupo = GrupoAcademico::find(21);
         $var = 0;
         if (!$estado->count())
         {
