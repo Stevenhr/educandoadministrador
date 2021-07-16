@@ -729,12 +729,88 @@ class BoletinController extends Controller
             case '24:00:00':
                 $var = 8;
                 break;
-            case '24:10:00':
+            case '00:10:00':
                 $var = 9;
                 break;
-            case '24:20:00':
+            case '00:20:00':
                 $var = 10;
                 break;
+            case '00:30:00':
+                $var = 11;
+                break;
+            case '00:40:00':
+                $var = 12;
+                break;
+            case '00:50:00':
+                $var = 13;
+                break;
+            case '1:00:00':
+                $var = 14;
+                break;
+            case '1:10:00':
+                $var = 15;
+                break;
+            case '1:20:00':
+                $var = 16;
+                break;
+            case '1:30:00':
+                $var = 17;
+                break;
+            case '1:40:00':
+                $var = 18;
+                break;
+            case '1:50:00':
+                $var = 19;
+                break;
+            case '2:00:00':
+                $var = 20;
+                break;
+            case '2:10:00':
+                $var = 21;
+                break;
+            case '2:20:00':
+                $var = 22;
+                break;
+            case '2:30:00':
+                $var = 23;
+                break;
+            case '2:40:00':
+                $var = 24;
+                break;
+            case '2:50:00':
+                $var = 25;
+                break;
+            case '3:00:00':
+                $var = 26;
+                break;
+            case '3:10:00':
+                $var = 27;
+                break;
+            case '3:20:00':
+                $var = 28;
+                break;
+            case '3:30:00':
+                $var = 29;
+                break;
+            case '3:40:00':
+                $var = 30;
+                break;
+            case '3:50:00':
+                $var = 31;
+                break;
+            case '4:00:00':
+                $var = 32;
+                break;
+            case '4:10:00':
+                $var = 33;
+                break;
+            case '4:20:00':
+                $var = 34;
+                break;
+            case '4:30:00':
+                $var = 35;
+                break;
+        
 
             default:
             $var = 0;
@@ -751,7 +827,7 @@ class BoletinController extends Controller
             $prueb->i_fk_id_grado = 2459;
             $prueb->i_fk_id_grupo = 11;
             $prueb->vc_year= 2470;
-            $prueb->tx_observacion= "prueba job grupo: ".$grupo->i_fk_grado;
+            $prueb->tx_observacion= $date." - ".$grupo->i_fk_grado;
             $prueb->i_observacion = 2607;
             $prueb->save();
             echo "¡Usuario creado correctamente!" ; 
