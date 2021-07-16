@@ -723,8 +723,20 @@ class BoletinController extends Controller
                                 ->whereTime('t_hora', '=' ,$date)
                                 ->where('deleted_at' , null)
                                 ->first();
-        
-        if ($grupo != null) {
+
+        if(!$grupo)
+        $grupo->i_fk_grado="vacio";
+
+        $prueb = new ObservacionBoletin;
+        $prueb->i_fk_id_estudiante = 1043;
+        $prueb->i_fk_id_grado = 2459;
+        $prueb->i_fk_id_grupo = 11;
+        $prueb->vc_year= 2470;
+        $prueb->tx_observacion= "Grupo: ".$grupo->i_fk_grado;
+        $prueb->i_observacion = 2607;
+        $prueb->save();
+        echo "¡Usuario creado correctamente!" ; 
+        /*if ($grupo != null) {
             
             $idVigencia = $grupo->vc_year;
             $idGrado = $grupo->i_fk_grado;
@@ -929,7 +941,7 @@ class BoletinController extends Controller
             }
             return $estudiantes;
             
-        }
+        }*/
             
     }
             
