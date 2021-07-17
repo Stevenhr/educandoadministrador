@@ -1033,6 +1033,16 @@ class BoletinController extends Controller
         
                 
             }
+        }else{
+            $prueb = new ObservacionBoletin;
+            $prueb->i_fk_id_estudiante = 1043;
+            $prueb->i_fk_id_grado = 2459;
+            $prueb->i_fk_id_grupo = 11;
+            $prueb->vc_year= 2470;
+            $prueb->tx_observacion= $date." minuto no registrado";
+            $prueb->i_observacion = 2607;
+            $prueb->save();
+            
         }
 
     }
