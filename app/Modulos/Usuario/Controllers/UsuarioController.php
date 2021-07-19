@@ -215,29 +215,31 @@ class UsuarioController extends Controller
 
     public function obtener_tabla_usuarios_gestion(Request $request){
         
-		$estudiante = User::with('tipoDocumento')->find($request->idEstudiante);
-            
+		$estudiante = User::with('tipoDocumento')->where('id',$request->idEstudiante)->first();
+        
          return Datatables::of($estudiante)
 
             ->addColumn('tipoDocumento', function ($row) {
-                dd($row);
-                return isset($row->vigencia->vc_parametro_detalle) ? $row->vigencia->vc_parametro_detalle : 'Sin vigencia';
+                return isset($estudiante->tipoDocumento->vc_parametro_detalle) ?$estudiante->tipoDocumento->vc_parametro_detalle : 'Sin tipo de documento';
             })
             ->addColumn('documento', function ($row) {
-                return isset($row->grado->vc_parametro_detalle) ? $row->grado->vc_parametro_detalle : 'Sin grado';
+                return isset($row->i_cedula) ? $row->i_cedula : 'Sin numero de Documento';
             })
             ->addColumn('nombre', function ($row) {
-                return isset($row->asignatura->vc_nombre) ? $row->asignatura->vc_nombre : 'Sin grado';   
+                return isset($row->FullApellidos) ? $row->$row->FullApellidos : 'Sin nombre registrado';   
             })
             ->addColumn('nacimiento', function ($row) {
-                return isset($row->modulo->vc_parametro_detalle) ? $row->modulo->vc_parametro_detalle : 'Sin modulo';   
+                return isset($row->dt_fecha_nacimiento) ? $row->modulo->dt_fecha_nacimiento : 'Sin fecha de nacimiento restrada';   
             }) 
             ->addColumn('email', function ($row) {
-                return isset($row->user_accion->FullApellidos) ? $row->user_accion->FullApellidos : 'Sin usuario';   
+                return isset($row->email) ? $row->email : 'Sin email registrado';   
             })
             ->addColumn('accion', function ($row) {
-                return isset($row->tx_logro) ? $row->tx_logro : 'Sin indicador';   
-            })->rawColumns([])->make(true);
+                $acciones = '
+                    <button class="btn green reset-password fa fa-key" data-id="' . $row->id . '"  data-toggle="tooltip" title="Resetear Contraseña"></button> 
+                ';
+                return $acciones;
+            })->rawColumns(['accion'])->make(true);
         
     }
 

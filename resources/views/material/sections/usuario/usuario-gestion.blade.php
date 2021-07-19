@@ -267,6 +267,44 @@
                         ],
                 });
             }
+        
+        $("#tbl_usuarios_gestion").on('click', ' .reset-password', function(e) {
+            alert('Holi');
+            var id = $(this).data('id');
+            swal({
+                title: "Mensaje de confirmación",
+                html: "¿Desea Resetear la contraseña del usuario?",
+                type: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Si',
+                showCancelButton: true,
+                cancelButtonText: 'No',
+            }).then((result) => {
+
+                if (result.dismiss != "cancel") {
+
+                    var datos = {
+                        'id': id
+                    };
+                    $.post(
+                        vURL + '/reset-password',
+                        datos,
+                        function(data) {
+                            swal({
+                                title: data.title,
+                                html: data.message,
+                                type: data.type,
+                            });
+                        }
+                    );
+                } else {
+                    //console.log("No se actualizará");
+                }
+            }).catch(swal.noop);
+
+        });
 
 });
 
