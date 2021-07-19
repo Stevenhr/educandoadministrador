@@ -10,6 +10,9 @@ use educando\usuario\Requests\CrearUsuarioRequest;
 use educando\usuario\Requests\ActualizarUsuarioRequest; 
 use educando\usuario\Estado;
 use App\Modulos\Configuracion\Configuracion;
+use educando\usuario\User;
+use Yajra\DataTables\DataTables;
+use Illuminate\Support\Facades\DB;
 
 class UsuarioController extends Controller
 {
@@ -196,5 +199,46 @@ class UsuarioController extends Controller
             ];            
         }
         return response()->json($mensaje); 
-    }     
+    }  
+    
+    public function index_gestion()
+    {
+        $data = [
+            'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'grupos'=>null,
+            'estudiantes'=>null,
+        ];
+
+	    return view('material.sections.usuario.usuario-gestion',$data);
+    } 
+
+    public function obtener_tabla_usuarios_gestion(Request $request){
+        
+		$estudiante = User::with('tipoDocumento')->find($request->idEstudiante);
+            
+         return Datatables::of($estudiante)
+
+            ->addColumn('tipoDocumento', function ($row) {
+                dd($row);
+                return isset($row->vigencia->vc_parametro_detalle) ? $row->vigencia->vc_parametro_detalle : 'Sin vigencia';
+            })
+            ->addColumn('documento', function ($row) {
+                return isset($row->grado->vc_parametro_detalle) ? $row->grado->vc_parametro_detalle : 'Sin grado';
+            })
+            ->addColumn('nombre', function ($row) {
+                return isset($row->asignatura->vc_nombre) ? $row->asignatura->vc_nombre : 'Sin grado';   
+            })
+            ->addColumn('nacimiento', function ($row) {
+                return isset($row->modulo->vc_parametro_detalle) ? $row->modulo->vc_parametro_detalle : 'Sin modulo';   
+            }) 
+            ->addColumn('email', function ($row) {
+                return isset($row->user_accion->FullApellidos) ? $row->user_accion->FullApellidos : 'Sin usuario';   
+            })
+            ->addColumn('accion', function ($row) {
+                return isset($row->tx_logro) ? $row->tx_logro : 'Sin indicador';   
+            })->rawColumns([])->make(true);
+        
+    }
+
 }
