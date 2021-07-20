@@ -36,13 +36,16 @@ use App\Modulos\Configuracion\Configuracion;
                                          @foreach ($filtered_collection as $key => $grupoo)
                                             @php
                                                 $id_grupo =$grupoo->i_pk_id;
-                                                $filtered_asign = $grupoo->asignaturas->unique()->filter(function($item) use ($docente)
+                                                $filtered_asign = $grupoo->asignaturas->filter(function($item) use ($docente)
                                                                     {
                                                                         if($item->pivot->i_fk_id_docente==$docente)
                                                                         {
                                                                             return $item;
                                                                         }
                                                                     });
+
+                                                $filtered_asign = $filtered_asign->unique('i_pk_id');
+                                                
                                             @endphp
                                             <li class="mt-list-item">
                                                 <div class="list-todo-icon bg-white font-blue-steel">
@@ -60,7 +63,7 @@ use App\Modulos\Configuracion\Configuracion;
                                                             
                                                            
 
-                                                            @foreach ($grupoo->asignaturas->unique() as $key => $asignatura)
+                                                            @foreach ( $filtered_asign->sortBy('vc_nombre'); as $key => $asignatura)
                                                                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                                                             
                                                                 <li class="task-list-item done">

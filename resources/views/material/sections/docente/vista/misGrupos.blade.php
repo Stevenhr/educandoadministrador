@@ -18,6 +18,7 @@ $var =  1;
     @endif 
 
     @php
+   // dd(count($grado->grupo));
     $var++;
     @endphp 
 @endif
