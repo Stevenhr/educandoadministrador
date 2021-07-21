@@ -295,7 +295,7 @@ class AsignaturaController extends Controller
             $elementos =0;
             if($grupousuarios != null){
                  $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first(['i_pk_id','vc_grupo']);
-                 $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('deleted_at' , null)->get();
+                 $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_estado_temp',0)->where('deleted_at' , null)->get();
                  
                  foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
                         $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);
