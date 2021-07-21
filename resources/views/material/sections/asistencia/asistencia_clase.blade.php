@@ -243,7 +243,7 @@
                     dataType: "json",
                     success: function (data) {
                           
-                          if (data.type == 'error') {
+                        if (data.type == 'error') {
                             console.log(data.type);
                             swal({
                             title:  data.title,
@@ -252,7 +252,7 @@
                             confirmButtonClass: "btn btn-success",
                             type: data.type,
                             });
-                          }
+                        }
                            
                     }
                  });

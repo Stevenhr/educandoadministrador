@@ -98,6 +98,7 @@ class AsistenciaController extends Controller
     public function obtener_tabla(Request $request) {
         	$docente=auth()->user()->id;
         	$date_act=date('l', strtotime($request->fecha));
+			//dd($date_act);
 			$listado = $this->busqueda_por_dia($date_act , $docente , $request->idGrupo , $request->idAsignatura);
 			
         	foreach ($listado as $key => $elemento) {
@@ -262,7 +263,7 @@ class AsistenciaController extends Controller
     		 }else{
 
     		 	$lista = collect([]);
-    		 return $lista;
+    		 return $asignaturadocentegrupo;  //antes lista
     		 	
     		 }
     		 break;
@@ -274,7 +275,7 @@ class AsistenciaController extends Controller
     		 	return $asignaturadocentegrupo;
     		 }else{
     		 	$lista = collect([]);
-    		 return $lista;
+    		 return $asignaturadocentegrupo;
     		 	
     		 }
     		 break;
@@ -285,7 +286,7 @@ class AsistenciaController extends Controller
     		 	return $asignaturadocentegrupo;
     		 }else{
     		 	$lista = collect([]);
-    		 return $lista;
+    		 return $asignaturadocentegrupo;
     		 	
     		 }
     		 break;
@@ -296,7 +297,7 @@ class AsistenciaController extends Controller
     		 	return $asignaturadocentegrupo;
     		 }else{
     		 	$lista = collect([]);
-    		 return $lista;
+    		 return $asignaturadocentegrupo;
     		 	
     		 }
     		 break;
@@ -307,7 +308,7 @@ class AsistenciaController extends Controller
     		 	return $asignaturadocentegrupo;
     		 }else{
     		 	$lista = collect([]);
-    		 return $lista;
+    		 return $asignaturadocentegrupo;
 
     		 }
     		 break;
