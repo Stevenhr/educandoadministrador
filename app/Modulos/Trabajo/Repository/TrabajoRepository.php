@@ -131,6 +131,48 @@ class TrabajoRepository implements TrabajoInterface
 
 
 		$modelo->save();
+
+
+        if($request['i_grupos_adicional']){
+        
+            foreach ($request['i_grupos_adicional'] as $key => $grupo) {
+                # code...
+                    $modelo2 = new Trabajo;
+                    $modelo2->i_fk_id_grupo = $grupo;
+                    $modelo2->i_fk_id_asignatura= $request['form_id_asignatura'];
+                    $modelo2->i_fk_id_tema= $request['vc_tema'];
+                    $modelo2->i_fk_id_usu_accion= Auth::id();
+                    $modelo2->vc_tarea= $request['vc_titulo'];
+                    $modelo2->tx_observacion= $request['tx_descripcion'];
+                    $modelo2->dt_fecha_entrega= $request['dt_fecha_entrega'];
+                    $modelo2->i_fk_id_tipo= $request['i_fk_id_tipo'];
+                    $modelo2->i_fk_id_modulo= $request['i_modulo'];
+                    $modelo2->i_evidencia = (isset($request['evidencia'])) ? 1 : 0;
+                    $modelo2->i_estado = 1;
+                    $modelo2->i_nivelacion=isset($request['nivelacion']) ? $request['nivelacion'] : 0;
+                    
+                    if(isset($request['nivelacion']) && $request['nivelacion'] == 1){
+                    $modelo2->js_estudiantes_nivelacion =json_encode($request['estudiantes']);
+                    }
+
+                    if(isset($request['documento'])){
+                        $file = $request['documento'];
+                        $nombre = $this->generateRandomString(20, $modelo2->i_pk_id )."_tarea.".$file->clientExtension();
+                            
+                            $oldfileexists = \Storage::disk('trabajos')->exists($modelo->tx_documento);
+                        
+                            if($oldfileexists){
+                                \Storage::disk('trabajos')->delete( $modelo2->tx_documento );
+                            } 
+
+                        $modelo2->tx_documento=$nombre;
+                        \Storage::disk('trabajos')->put($nombre,  \File::get($file));
+                    }
+
+                    $modelo2->save();
+
+            }
+        }
 		            
         return $modelo;
     }

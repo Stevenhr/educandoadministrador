@@ -32,6 +32,11 @@ Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabaj
         'as' => 'obtener-estudiantes' 
     ]);
 
+    Route::post('/grupos-adicionales', [
+        'uses' => 'TrabajoController@grupos_adicionales',
+        'as' => 'grupos_adicionales'
+    ]);
+
 //Gestor de archivos
 
     Route::get('/gestor-archivos', [

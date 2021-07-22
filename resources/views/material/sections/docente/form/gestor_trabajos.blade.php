@@ -4,7 +4,7 @@
                 <div class="row">
                  
                 
-                    <div class="col-md-9">
+                    <div class="col-md-6">
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
@@ -20,7 +20,23 @@
                         </div>
                     </div>
 
-                    
+                    <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Grupos Adicionales</label>
+
+                            {!!Form::select('i_grupos_adicional[]',[],null,[
+                                'class'=>'selectpicker  form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_grupos_adicional',            
+                                'data-size'=>"5",
+                                'data-actions-box'=>'true',    
+                                'multiple'=>'multiple',                
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione el grupos adicionales'])!!}
+                        </div>
+                    </div>
+
+                  
                     <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Módulo</label>

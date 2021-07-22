@@ -371,6 +371,9 @@ $(document).ready(function() {
 
 
             $(document).on('click','.add_grupo_asignatura',function(e){ 
+
+               
+
                 
                 $("#crear-concepto").val( "GUARDAR" );
                 var button = document.getElementById("crear-concepto");
@@ -396,6 +399,26 @@ $(document).ready(function() {
                 var asignaturaName = $(this).data('asignaturaname');
                 $('#name_asignatura').html(asignaturaName);
 
+
+                    $.ajax({
+                        url: '{{ route('grupos_adicionales') }}',
+                        type: 'POST',
+                        data: {'grupo':id_grupo},
+                        dataType: "json",
+                        success: function (data) {
+                            $optionsGrupoAdic='';
+
+                            $.each(data,function(index,grupoAdi){
+
+                            $optionsGrupoAdic+='<option value="'+index+'">'+grupoAdi+'</option>';
+                            });
+                            
+                            $("#i_grupos_adicional").html($optionsGrupoAdic);
+                            $(".selectpicker").selectpicker('refresh');
+                        }
+                    });
+
+
                 $('#id_grupo_temp').val($(this).data('grupo'));
                 $('#id_asignatura_temp').val($(this).data('asignatura'));
                 
@@ -403,6 +426,7 @@ $(document).ready(function() {
                 $('#modal_add_grupo_asignatura').modal('show');
                 $("#selector_estudiantes").hide(500);
                 $("#nivelacion").val(0);
+                
                         
             });
 
