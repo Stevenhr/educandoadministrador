@@ -133,7 +133,7 @@ class TrabajoRepository implements TrabajoInterface
 		$modelo->save();
 
 
-        if($request['i_grupos_adicional']){
+        if(isset($request['i_grupos_adicional'])){
         
             foreach ($request['i_grupos_adicional'] as $key => $grupo) {
                 # code...
