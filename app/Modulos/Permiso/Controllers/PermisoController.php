@@ -62,7 +62,7 @@ class PermisoController extends Controller
      public function obtenerAsignaturasEstudiante(Request $request)
     {
 
-    	$grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $request['estudiante'] )->where('deleted_at' , null)->first();
+    	/*$grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $request['estudiante'] )->where('deleted_at' , null)->first();
     	$grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
 
     	$asignaturasGrado=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado',$grupo->grado->i_pk_id)->where('deleted_at' , null)->get();
@@ -75,12 +75,17 @@ class PermisoController extends Controller
     	}
 
     	$date_act=date('l', strtotime($request->fecha));
-		$listado = $this->busqueda_por_dia($date_act ,  $grupo->i_pk_id , $asignaturas);
+		$listado = $this->busqueda_por_dia($date_act ,  $grupo->i_pk_id , $asignaturas);*/
 
+		$listado = Asignatura::where('i_pk_id','!=',Configuracion::ID_DESCANSO)
+								->where('i_pk_id', '!=', Configuracion::ID_NA)
+								->where('deleted_at' , null)
+								->get();
 
         return response()->json([
             'asignaturas' => $listado
         ]);
+
     }
 
 
