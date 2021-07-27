@@ -183,6 +183,7 @@ class UsuarioController extends Controller
     }     
 
     public function resetPassword(Request $request){ 
+
         $mensaje=[]; 
         if($this->usuarioRepository->resetPassword($request['id'])){
             $mensaje=[
@@ -212,35 +213,5 @@ class UsuarioController extends Controller
 
 	    return view('material.sections.usuario.usuario-gestion',$data);
     } 
-
-    public function obtener_tabla_usuarios_gestion(Request $request){
-        
-		$estudiante = User::with('tipoDocumento')->where('id',$request->idEstudiante)->first();
-        
-         return Datatables::of($estudiante)
-
-            ->addColumn('tipoDocumento', function ($row) {
-                return isset($estudiante->tipoDocumento->vc_parametro_detalle) ?$estudiante->tipoDocumento->vc_parametro_detalle : 'Sin tipo de documento';
-            })
-            ->addColumn('documento', function ($row) {
-                return isset($row->i_cedula) ? $row->i_cedula : 'Sin numero de Documento';
-            })
-            ->addColumn('nombre', function ($row) {
-                return isset($row->FullApellidos) ? $row->$row->FullApellidos : 'Sin nombre registrado';   
-            })
-            ->addColumn('nacimiento', function ($row) {
-                return isset($row->dt_fecha_nacimiento) ? $row->modulo->dt_fecha_nacimiento : 'Sin fecha de nacimiento restrada';   
-            }) 
-            ->addColumn('email', function ($row) {
-                return isset($row->email) ? $row->email : 'Sin email registrado';   
-            })
-            ->addColumn('accion', function ($row) {
-                $acciones = '
-                    <button class="btn green reset-password fa fa-key" data-id="' . $row->id . '"  data-toggle="tooltip" title="Resetear Contraseña"></button> 
-                ';
-                return $acciones;
-            })->rawColumns(['accion'])->make(true);
-        
-    }
 
 }

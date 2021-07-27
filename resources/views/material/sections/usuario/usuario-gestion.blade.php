@@ -45,9 +45,9 @@
                     <div class="tab-content">
                         <div class="tab-pane active" id="tab_filtro">
 
-                          {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
                            @include('material.sections.usuario.form.filtro_usuarios_gestion')
-                            {{ Form::close() }}
+                        {{ Form::close() }}
 
                                 
                         </div>
@@ -58,45 +58,6 @@
         </div>
                                        
     @endcomponent 
-
-    <div id="tabla">
-            
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados busqueda', 'color' => 'green'])    
-
-                <div class="clearfix">
-                    <div class="col-md-12">
-                        <div class="row">   
-                            <div class="col-xs-12 col-md-12 ">
-                                <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_usuarios_gestion'>
-                                    <thead>
-                                        <tr>
-                                            <th>Tipo de Documento</th>
-                                            <th>Documento</th>
-                                            <th>Nombre</th>
-                                            <th>Fecha de Nacimiento</th>
-                                            <th>Email</th>
-                                            <th>Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tfoot>
-                                        <tr>
-                                            <th>Tipo de Documento</th>
-                                            <th>Documento</th>
-                                            <th>Nombre</th>
-                                            <th>Fecha de Nacimiento</th>
-                                            <th>Email</th>
-                                            <th>Acciones</th>
-                                        </tr>
-                                    </tfoot>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div> 
-
-            @endcomponent
-
-    </div>
 </div>
 @endsection
 
@@ -146,8 +107,6 @@
                 type: "{{ session('type') }}",
             });
         @endif
-
-      $('#tabla').hide(250);
 
     $(document).on("change", "#grado", function(event) {
 
@@ -202,107 +161,22 @@
             var idGrado = $("#grado").val();
             var idGrupo = $("#grupo").val();
             var idEstudiante = $("#estudiantes").val();
+            var datos = {
+                'id' : idEstudiante,
+            };
+            $.post(
+            '{{ route('reset-password') }}',
+            datos,
+            function(data)
+            {  
 
-            actualizarTabla(idVigencia, idGrado, idGrupo, idEstudiante);
-            $('#tabla').show(250);  
-
-        });
-
-       function actualizarTabla(vigencia, grado, grupo, estudiante) {
-
-                var idVigencia = vigencia;
-                var idGrado = grado;
-                var idGrupo = grupo;
-                var idEstudiante = estudiante;
-
-                $('#tbl_usuarios_gestion').DataTable({
-                    "lengthMenu": [[ 10, 15,-1], [ 10, 15 ,"All" ]],
-                    processing: true,
-                    serverSide: true,
-                    responsive: false,
-                    "destroy": true,
-                    "paging": false,
-                    language: {
-                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
-                        "sLengthMenu": "Mostrar _MENU_ registros",
-                        "sZeroRecords": "No se encontraron resultados",
-                        "sEmptyTable": "Ningún dato disponible en esta tabla",
-                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
-                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
-                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
-                        "sInfoPostFix": "",
-                        "sSearch": "Buscar:",
-                        "sUrl": "",
-                        "sInfoThousands": ",",
-                        "sLoadingRecords": "Cargando...",
-                        "oPaginate": {
-                            "sFirst": "Primero",
-                            "sLast": "Último",
-                            "sNext": "Siguiente",
-                            "sPrevious": "Anterior"
-                        },
-                        "oAria": {
-                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
-                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
-                        }
-                    },
-                    "ajax": {
-                        "url": '{{ route('obtener_tabla_usuarios_gestion') }}',
-                        "type": 'POST',
-                        "data": {'idVigencia': idVigencia, 'idGrado':idGrado, 'idGrupo':idGrupo, 'idEstudiante':idEstudiante}
-                    },
-                    columns: [
-                        
-                        {data: 'tipoDocumento', name: 'tipoDocumento'},
-                        {data: 'documento', name: 'documento'},
-                        {data: 'nombre', name: 'nombre'},
-                        {data: 'nacimiento', name: 'nacimiento'},
-                        {data: 'email', name: 'email'},
-                        {data: 'accion', name: 'accion'},
-                        
-                    ],
-                     dom: 'Bfrtip',
-                        buttons: [
-                            'copy', 'csv', 'excel', 'pdf'
-                        ],
+                swal({
+                    title: data.title,
+                    html: data.message,
+                    type: data.type,
                 });
-            }
-        
-        $("#tbl_usuarios_gestion").on('click', ' .reset-password', function(e) {
-            alert('Holi');
-            var id = $(this).data('id');
-            swal({
-                title: "Mensaje de confirmación",
-                html: "¿Desea Resetear la contraseña del usuario?",
-                type: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Si',
-                showCancelButton: true,
-                cancelButtonText: 'No',
-            }).then((result) => {
-
-                if (result.dismiss != "cancel") {
-
-                    var datos = {
-                        'id': id
-                    };
-                    $.post(
-                        vURL + '/reset-password',
-                        datos,
-                        function(data) {
-                            swal({
-                                title: data.title,
-                                html: data.message,
-                                type: data.type,
-                            });
-                        }
-                    );
-                } else {
-                    //console.log("No se actualizará");
-                }
-            }).catch(swal.noop);
+            }            
+        );   
 
         });
 

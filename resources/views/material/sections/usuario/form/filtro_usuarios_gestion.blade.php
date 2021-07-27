@@ -77,8 +77,8 @@
     <div class="row">
         
         <div class="col-md-12 form-group form-md-line-input has-success">
-            <div class="form-actions noborder">
-                {{ Form::submit('Buscar', [
+            <div class="form-actions noborder"> 
+                {{ Form::submit('Reestablecer Contraseña', [
                     'class' => 'btn btn-block green', 
                     'id' => 'busqueda_reporte']) }}
             </div>

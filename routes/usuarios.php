@@ -28,9 +28,4 @@
             'as' => 'usuarios-gestion'
         ]);
 
-        Route::post('/obtener_tabla_usuarios_gestion', [
-            'uses' => $controller.'UsuarioController@obtener_tabla_usuarios_gestion',
-            'as' => 'obtener_tabla_usuarios_gestion'
-        ]);
-
     });  
