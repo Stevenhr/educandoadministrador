@@ -284,87 +284,100 @@ class AsignaturaController extends Controller
             return $this->asignaturaRepository->eliminarAsignaturaDocente($id);
             
         }
-        public function inicio_mis_asignaturas(){
+        public function inicio_mis_asignaturas_p1(){
+            return $this->numTrabajosPeriodo(Configuracion::PERIODO_1);          
+        }
+        public function inicio_mis_asignaturas_p2(){
+            return $this->numTrabajosPeriodo(Configuracion::PERIODO_2);          
+        }
+        public function inicio_mis_asignaturas_p3(){
+            return $this->numTrabajosPeriodo(Configuracion::PERIODO_3);          
+        }
+        public function inicio_mis_asignaturas_p4(){
+            return $this->numTrabajosPeriodo(Configuracion::PERIODO_4);          
+        }
 
-            $id_usuario=auth()->user()->id;
-            
-            $estudiante = User::where('id' ,$id_usuario )->first(['id']);
-            
-            $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first(['i_fk_id_grupo']);
-            
-            $elementos =0;
-            if($grupousuarios != null){
-                 $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first(['i_pk_id','vc_grupo']);
-                 $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_estado_temp',0)->where('deleted_at' , null)->get();
-                 
-                 foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
-                        $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);
-                       
-                        $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
 
-                        if($asignaturagrupo->asignatura != null){
-                            
-                             $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->groupBy('i_fk_id_modulo');
+      private function numTrabajosPeriodo($numperiodo){
+
+        $id_usuario=auth()->user()->id;
+        $estudiante = User::where('id' ,$id_usuario )->first(['id']);
+            
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first(['i_fk_id_grupo']);
+        $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',$numperiodo)->get()->pluck('i_pk_id')->toArray();
+        
+        $elementos =0;
+        if($grupousuarios != null){
+             $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first(['i_pk_id','vc_grupo']);
+             $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_estado_temp',0)->where('deleted_at' , null)->get();
+            
+             foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
+                    $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);
+                   
+                    $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
+
+                    if($asignaturagrupo->asignatura != null){
                         
-                                
-                                    $idPendeintes = '0';
-                                    foreach ($asignaturagrupo->trabajos as $key => $modulo) {
+                         $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->whereIn('i_fk_id_modulo',$periodo1Mod);
+                    
+                            
+                                $idPendeintes = '0';
+        
+                                if(count($asignaturagrupo->trabajos)>0){
+                                    $contNotas=0;
+                                    $idModulo = '0';
+                                    $contNivela = 0;
+                                    
+                                    foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
+                                        $numTrabajos = $trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario);
                                     # code...
 
-                                        $contNotas=0;
-                                        $idModulo = '0';
-                                        $contNivela = 0;
-                                        foreach ($modulo as $key => $trabajo) {
-                                            
-                                            # code...
-                                            if(count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario))>0){
-                                                $contNotas += count($trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario));
-                                            }
-                                            else{
-                                                if($trabajo->i_nivelacion == 0){
-                                                    $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
-                                                    
-                                                }else{
-                                                    $arrayNivel = json_decode($trabajo->js_estudiantes_nivelacion);
-                                                    if(in_array($id_usuario, $arrayNivel)){
-                                                        $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
-                                                        $contNivela ++;
-                                                    }
-                                                }
-
-                                            }
-
-                                            $idModulo = $trabajo->modulo->i_pk_id;
+                              
+                                        # code...
+                                        if(count($numTrabajos)>0){
+                                            $contNotas += count($numTrabajos);
                                         }
-                                        
-                                        $asignaturagrupo->trabajos_pendientes[$idModulo] =$modulo->where('i_nivelacion',0)->count()-$contNotas+$contNivela;
-                                        
+                                        else{
+                                            if($trabajo->i_nivelacion == 0){
+                                                $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
+                                                
+                                            }else{
+                                                $arrayNivel = json_decode($trabajo->js_estudiantes_nivelacion);
+                                                if(in_array($id_usuario, $arrayNivel)){
+                                                    $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
+                                                    $contNivela ++;
+                                                }
+                                            }
+
+                                        }
+
                                     }
+                                }
+                                $asignaturagrupo->trabajos_pendientes =$asignaturagrupo->trabajos->where('i_nivelacion',0)->count()-$contNotas+$contNivela;
 
-                                    
-                                    $asignaturagrupo->trabajos_pendientes_id = $idPendeintes;
-                        }
+                                
+                                $asignaturagrupo->trabajos_pendientes_id = $idPendeintes;
+                    }
 
-                 }
-                 
-                 //$asignaturadocentegrupo->elementos=$asignaturadocentegrupo->count();
-             
+             }
 
-            }
-            
 
-            $data =[
-                'estudiante'=>$estudiante,
-                'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
-                'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
-                'periodos' => ParametroDetalles::where('i_fk_id_parametro',21)->where('i_estado',1)->get()
-            ];
-            
-            //dd($asignaturadocentegrupo);
-        
-           
-            return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
         }
+        
+
+        $data =[
+            'estudiante'=>$estudiante,
+            'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
+            'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
+            'periodos' => ParametroDetalles::with('modulos')->find($numperiodo),
+        ];
+        
+        //dd($asignaturadocentegrupo);
+    
+       
+        return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
+
+      }
 
        public function paginateCollection($collection, $perPage, $pageName = 'page', $fragment = null)
             {

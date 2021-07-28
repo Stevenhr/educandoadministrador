@@ -75,29 +75,20 @@
                                                 <div class="mt-card-social">
                                                     <ul>
                                                         <div>
-                                                        @foreach($periodos->sortBy('vc_codigo_interno', SORT_NATURAL); as $periodo)
+                                                     
                                                             @php
                                                                 $numTrabajoPeriodo=0;
                                                                 
                                                             @endphp
                                                                 
-                                                                @if(isset($asignatura->trabajos_pendientes))
-                                                                    @foreach($asignatura->trabajos_pendientes as $key => $modulo)
-                                                                        @if(in_array($key,$periodo->modulos->pluck('i_pk_id')->toArray()))
-                                                                            @php
-                                                                                $numTrabajoPeriodo+=$modulo;
-                                                                            @endphp
-                                                                        @endif
-                                                                    @endforeach
-                                                                @endif
+                                                
                                                                 
-                                                                @if($numTrabajoPeriodo>0)
-                                                                    <h3 class="rounded-circle bg-red bg-font-red col-lg-3 col-md-3" style="background: #26c2811f;">P{{$periodo->vc_codigo_interno}} <b>{{$numTrabajoPeriodo}}</b></h3>
+                                                                @if($asignatura->trabajos_pendientes>0)
+                                                                    <h3 class="rounded-circle bg-red bg-font-red col-lg-12 col-md-12" style="background: #26c2811f;">P{{$periodos->vc_codigo_interno}} <b>{{$asignatura->trabajos_pendientes}}</b></h3>
                                                                 @else
-                                                                    <h3 class="rounded-circle col-lg-3 col-md-3" style="background: #26c2811f;">P{{$periodo->vc_codigo_interno}} <b>0</b></h3>
+                                                                    <h3 class="rounded-circle col-lg-12 col-md-12" style="background: #26c2811f;">P{{$periodos->vc_codigo_interno}} <b>0</b></h3>
                                                                 @endif
 
-                                                        @endforeach
                                                              
                                                         </div>
 

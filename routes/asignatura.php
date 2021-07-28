@@ -81,9 +81,21 @@ Route::group(['middleware' => 'auth'], function(){
     ]);
 
     //Mis asignaturas
-    Route::get('/mis-asignaturas', [
-        'uses' => $controller.'AsignaturaController@inicio_mis_asignaturas',
-        'as' => 'mis_asignaturas'
+    Route::get('/mis-asignaturas/p1', [
+        'uses' => $controller.'AsignaturaController@inicio_mis_asignaturas_p1',
+        'as' => 'mis_asignaturas_p1'
+    ]);
+    Route::get('/mis-asignaturas/p2', [
+        'uses' => $controller.'AsignaturaController@inicio_mis_asignaturas_p2',
+        'as' => 'mis_asignaturas_p2'
+    ]);
+    Route::get('/mis-asignaturas/p3', [
+        'uses' => $controller.'AsignaturaController@inicio_mis_asignaturas_p3',
+        'as' => 'mis_asignaturas_p3'
+    ]);
+    Route::get('/mis-asignaturas/p4', [
+        'uses' => $controller.'AsignaturaController@inicio_mis_asignaturas_p4',
+        'as' => 'mis_asignaturas_p4'
     ]);
 
     Route::post('/trabajos_estudiante', [
