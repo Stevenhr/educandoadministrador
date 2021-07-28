@@ -102,7 +102,7 @@ class PermisoController extends Controller
             where('i_fk_id_asignatura',$asignatura)->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('deleted_at' , null)->first();
             
             if($asignaturadocentegrupo != null){
-
+				
 		            $permiso = new Permiso;
 
 		    		if(isset($request['archivo']) ){
@@ -153,7 +153,7 @@ class PermisoController extends Controller
 
             }else{
             	 $mensajes = [
-                    'message'=>'No se han regitrado todas las solicitudes, no hay docente asignado para una de las asignaturas',
+                    'message'=>'No se han registrado todas las solicitudes, no hay docente asignado para una de las asignaturas',
                     'title'=>'Lo sentimos',
                     'type'=>'info'
                      ];
