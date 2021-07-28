@@ -323,10 +323,10 @@ class AsignaturaController extends Controller
                             
                                 $idPendeintes = '0';
         
+                                $contNotas=0;
+                                $idModulo = '0';
+                                $contNivela = 0;
                                 if(count($asignaturagrupo->trabajos)>0){
-                                    $contNotas=0;
-                                    $idModulo = '0';
-                                    $contNivela = 0;
                                     
                                     foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
                                         $numTrabajos = $trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario);
