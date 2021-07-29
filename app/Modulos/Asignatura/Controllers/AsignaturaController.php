@@ -301,7 +301,7 @@ class AsignaturaController extends Controller
       private function numTrabajosPeriodo($numperiodo){
 
         $id_usuario=auth()->user()->id;
-        $estudiante = User::where('id' ,$id_usuario )->first(['id']);
+        $estudiante = User::where('id' ,$id_usuario )->first(['id','vc_primer_apellido','vc_segundo_apellido','name']);
             
         $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first(['i_fk_id_grupo']);
         $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',$numperiodo)->get()->pluck('i_pk_id')->toArray();
@@ -411,12 +411,13 @@ class AsignaturaController extends Controller
                 $notificaiones = $this->notaRepository->observacionesNotificacion($request->grupo,$request->asignatura,$id_usuario);
                 
                 $data =[
-                    'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo,$request->asignatura,$id_usuario)->groupBy('i_fk_id_modulo'),
+                    'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo, $request->asignatura, $id_usuario, $request->idperiodo)->groupBy('i_fk_id_modulo'),
                     'pendientes'=> $this->trabajoRepository->obtenerVarios($separada),
                     'grupo' => GrupoAcademico::find($request->grupo),
                     'asignatura' => Asignatura::find($request->asignatura),
                     'id_usuario' => $id_usuario,
                     'notificaiones' => $notificaiones,
+                    'periodo' => Configuracion::getPeriodoId($request->idperiodo),
                 ];
               
                 return view("material.sections.asignatura.trabajos.index_trabajos", $data );

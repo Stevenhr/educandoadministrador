@@ -177,14 +177,18 @@ class TrabajoRepository implements TrabajoInterface
         return $modelo;
     }
 
-    public function misTrabajos($idGrupo, $idAsignatura, $id)
+    public function misTrabajos($idGrupo, $idAsignatura, $id, $periodo)
 	{
-       
+        
+        $modulos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get();
+        $modulos = $modulos->pluck('i_pk_id')->toArray();
+
         $modulo = Trabajo::with(['notas' => function ($query) use ($id) {
             $query->where('i_fk_id_usu_estudiante',$id);
         },'modulo'])
         ->where('i_fk_id_grupo',$idGrupo)
         ->where('i_fk_id_asignatura',$idAsignatura)
+        ->whereIn('i_fk_id_modulo',$modulos)
         ->orderBy('i_fk_id_grupo', 'ASC')->orderBy('i_fk_id_modulo', 'desc')->get();
      
 		return $modulo;

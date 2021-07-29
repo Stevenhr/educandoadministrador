@@ -54,7 +54,8 @@
                     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' =>"GESTOR DE MIS TRABAJOS" , 'color' => 'green']) 
                     <div class="row">
                         <div class="col-md-12 text-center ">
-                            <h2><b>{{$estudiante->full_name}}</b></h2>
+                            <h2><b>{{$estudiante->vc_primer_apellido}} {{$estudiante->vc_segundo_apellido}} {{$estudiante->name}}</b></h2>
+                            <h3 class="font-grey-gallery"><b>PERIODO {{$periodos->vc_codigo_interno}}</b></h3>
                             <h4 class="font-grey-gallery"><b>GRUPO {{$grupo}}</b></h4><br><br>
                         </div>
                       
@@ -97,6 +98,8 @@
                                                             <input type="hidden" name="asignatura" value="{{ $asignatura->i_fk_id_asignatura }}">
                                                             <input type="hidden" name="grupo" value="{{ $asignatura->i_fk_id_grupo }}">
                                                             <input type="hidden" name="idPendientes" value="{{$asignatura->trabajos_pendientes_id }}">
+                                                            <input type="hidden" name="idperiodo" value="{{$periodos->i_pk_id }}">
+
                                                           
                                                             {{ Form::submit('Trabajos Pendientes', ['class' => 'btn btn-xs green', 'style' => 'background-color: #1eb1a6;']) }}
 

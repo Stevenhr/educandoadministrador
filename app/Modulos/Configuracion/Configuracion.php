@@ -245,5 +245,30 @@ class Configuracion
 
         return $periodo;
     }
+
+
+    static function getPeriodoId($idPeriodo)
+    {
+        $periodo = '';
+        switch ($idPeriodo) {
+            case self::PERIODO_1:
+                $periodo = 1;
+            break;
+            case self::PERIODO_2:
+                $periodo = 2;
+            break;
+            case self::PERIODO_3:
+                $periodo = 3;
+            break;
+            case self::PERIODO_4:
+                $periodo = 4;
+            break;
+            default:
+                $periodo = 0;
+            break;
+        }
+
+        return $periodo;
+    }
     
 } 
