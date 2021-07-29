@@ -842,7 +842,7 @@ class BoletinController extends Controller
                                 ->where('deleted_at', null)
                                 ->get(['i_fk_id_usuario']);
             
-            $periodo = ParametroDetalles::with('modulos')->find(Configuracion::PERIODO_2);
+            $periodo = ParametroDetalles::with('modulos')->find(Configuracion::PERIODO_3);
             $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
         
             foreach ($grupousuarios as $key => $value) {
