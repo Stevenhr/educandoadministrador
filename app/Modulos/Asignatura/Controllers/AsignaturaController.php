@@ -334,8 +334,9 @@ class AsignaturaController extends Controller
 
                               
                                         # code...
-                                        if(count($numTrabajos)>0){
-                                            $contNotas += count($numTrabajos);
+                                        $numTra = count($numTrabajos);
+                                        if($numTra>0){
+                                            $contNotas += $numTra;
                                         }
                                         else{
                                             if($trabajo->i_nivelacion == 0){
