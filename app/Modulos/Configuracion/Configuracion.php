@@ -235,7 +235,7 @@ class Configuracion
             case 3:
                 $periodo = self::PERIODO_3;
             break;
-            case 3:
+            case 4:
                 $periodo = self::PERIODO_4;
             break;
             default:
