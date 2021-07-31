@@ -650,7 +650,7 @@ $(document).ready(function() {
 
                     if(calificacion<=5){
 
-                        $.ajax({
+                        /*$.ajax({
                             url: '{{ route('guardar_nota') }}',
                             type: 'POST',
                             data: {'nota':nota,'trabajo':trabajo,'estudiante':estudiante,'calificacion':calificacion},
@@ -658,7 +658,7 @@ $(document).ready(function() {
                             success: function (data) {
                                 console.log(data);
                             }
-                        });
+                        });*/
 
                         fetch('{{ route('guardar_nota') }}', {
                             headers:{
