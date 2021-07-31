@@ -79,8 +79,8 @@ class DocenteController  extends Controller {
 
         $idPeriodo = Configuracion::getPeriodo($request->id_periodo);
         $periodo = ParametroDetalles::with('modulos')->find($idPeriodo);
+    
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
-
         $trabajos =Trabajo::with('notas')
                     ->where('i_fk_id_grupo' , $request->id_grupo)
                     ->where('i_fk_id_asignatura' , $request->id_asignatura)
@@ -199,13 +199,14 @@ class DocenteController  extends Controller {
                 }
             })->addColumn('estado', function ($row) use ($evidencias)  {
                 return "";
-            })->addColumn('nota', function ($row) use ($evidencias)  {
+            })->addColumn('nota', function ($row) use ($evidencias , $trabajo)  {
                 $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
                 
                 if($evi)
-                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota" value="'.$evi->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-nota="'.$evi->i_pk_id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label"> </span> ';
+                    return '<input type="number"  style="width : 70px; " step="0.5" min="0" max="5" class="form-control califica_nota" value="'.$evi->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura"  data-nota="'.$evi->i_pk_id.'" data-trabajo="0" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$evi->i_pk_id.'_label"> </span> ';
                 else
-                    return '';
+                    return '<input type="number"  style="width : 70px; background: antiquewhite;" step="0.5" min="0" max="5" class="form-control califica_nota" value="" name="form_id_asignatura" id ="form_id_asignatura" data-nota=""  data-estudiante="'.$row->id.'" data-trabajo="'.$trabajo->i_pk_id.'"><span style="display:none; " class="glyphicon glyphicon-ok font-green-jungle" id="'.$row->id.'_label"> </span> ';
+
             })->addColumn('observacion_docente', function ($row) use ($evidencias)  {
                 $evi = $evidencias->firstWhere('i_fk_id_usu_estudiante',$row->id);
                 
@@ -259,10 +260,20 @@ class DocenteController  extends Controller {
 
     public function guardar_nota(Request $request )
     {
-            $nota = Nota::find($request->nota);
-            $nota->i_calificacion = $request->calificacion;
+            
+            if($request->trabajo>0){
+                $nota =  new Nota();
+                $nota->i_fk_id_trabajo = $request->trabajo;
+                $nota->i_fk_id_usu_estudiante = $request->estudiante;
+                $nota->i_calificacion = $request->calificacion;
+
+            }else{
+                $nota = Nota::find($request->nota);
+                $nota->i_calificacion = $request->calificacion;
+            }
             $nota->save();
             return $nota;
+          
     }
 
     public function guardar_observacion(Request $request )

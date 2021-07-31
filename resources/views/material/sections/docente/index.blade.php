@@ -644,9 +644,21 @@ $(document).ready(function() {
          
             $(document).on('blur','.califica_nota',function(e){ 
                 var nota = $(this).data('nota');
+                var trabajo = $(this).data('trabajo');
+                var estudiante = $(this).data('estudiante');
                 var calificacion = $(this).val();
 
                     if(calificacion<=5){
+
+                        $.ajax({
+                            url: '{{ route('guardar_nota') }}',
+                            type: 'POST',
+                            data: {'nota':nota,'trabajo':trabajo,'estudiante':estudiante,'calificacion':calificacion},
+                            dataType: "json",
+                            success: function (data) {
+                                console.log(data);
+                            }
+                        });
 
                         fetch('{{ route('guardar_nota') }}', {
                             headers:{
@@ -654,12 +666,15 @@ $(document).ready(function() {
                                 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
                             },
                             method:'POST',
-                            body: JSON.stringify({'nota':nota,'calificacion':calificacion})
+                            body: JSON.stringify({'nota':nota,'trabajo':trabajo,'estudiante':estudiante,'calificacion':calificacion})
                         })
                         .then((response) => {
                             return response.ok ?  response.json(): Promise.reject(response);
                         })
                         .then(function(data){
+                                if(trabajo>0)
+                                data.i_pk_id = estudiante;
+                                
                                 document.getElementById(data.i_pk_id+"_label").style.display="block";
                                 setTimeout(function() {
                                     document.getElementById(data.i_pk_id+"_label").style.display="none";
