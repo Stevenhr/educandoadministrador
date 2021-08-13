@@ -647,8 +647,8 @@ $(document).ready(function() {
                 var trabajo = $(this).data('trabajo');
                 var estudiante = $(this).data('estudiante');
                 var calificacion = $(this).val();
-
-                    if(calificacion<=5){
+                
+                    if(calificacion<=5 && calificacion>=0 && calificacion!=""){
 
                         /*$.ajax({
                             url: '{{ route('guardar_nota') }}',
@@ -672,13 +672,21 @@ $(document).ready(function() {
                             return response.ok ?  response.json(): Promise.reject(response);
                         })
                         .then(function(data){
+
+                            console.log(data);
+                            
                                 if(trabajo>0)
                                 data.i_pk_id = estudiante;
                                 
-                                document.getElementById(data.i_pk_id+"_label").style.display="block";
-                                setTimeout(function() {
-                                    document.getElementById(data.i_pk_id+"_label").style.display="none";
-                                },2000);
+
+
+                                if(data){
+
+                                    document.getElementById(data.i_pk_id+"_label").style.display="block";
+                                    setTimeout(function() {
+                                        document.getElementById(data.i_pk_id+"_label").style.display="none";
+                                    },2000);
+                                }
                         })
                         .catch(function (error) {
                             $('#modal_lista_evidencia').modal('hide');
@@ -686,7 +694,7 @@ $(document).ready(function() {
                         });
 
                     }else{
-                                $(this).val("");
+                        $(this).val("");
                     }
             });
 

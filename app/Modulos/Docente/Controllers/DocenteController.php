@@ -260,20 +260,35 @@ class DocenteController  extends Controller {
 
     public function guardar_nota(Request $request )
     {
-            
-            if($request->trabajo>0){
-                $nota =  new Nota();
-                $nota->i_fk_id_trabajo = $request->trabajo;
-                $nota->i_fk_id_usu_estudiante = $request->estudiante;
-                $nota->i_calificacion = $request->calificacion;
 
-            }else{
-                $nota = Nota::find($request->nota);
-                $nota->i_calificacion = $request->calificacion;
+        $nota = [];
+
+            if($request->calificacion != ""){
+            
+                if($request->trabajo>0){
+                
+                    $nota = Nota::where('i_fk_id_trabajo', $request->trabajo)->where( 'i_fk_id_usu_estudiante', $request->estudiante)->first();
+                    
+                    if($nota==null)
+                    $nota =  new Nota();
+
+
+                    $nota->i_fk_id_trabajo = $request->trabajo;
+                    $nota->i_fk_id_usu_estudiante = $request->estudiante;
+                    $nota->i_calificacion = $request->calificacion;
+
+                }else{
+                    $nota = Nota::find($request->nota);
+                    $nota->i_calificacion = $request->calificacion;
+                }
+
+                $nota->save();
+                return $nota;
+
             }
-            $nota->save();
+            
             return $nota;
-          
+            
     }
 
     public function guardar_observacion(Request $request )
