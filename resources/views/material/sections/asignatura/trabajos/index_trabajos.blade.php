@@ -472,9 +472,11 @@
                         dataType: "json",
                         success: function (data) {
                             
-                            document.getElementById('evidencia_btn'+data.id_trabajo).style.display="block";
-                            document.getElementById('evidencia_btn'+data.id_trabajo).setAttribute('href', data.ruta);
-                            document.getElementById(formm).elements['id_nota'].value=data.id_nota;
+                            if(data.type!="error"){
+                                document.getElementById('evidencia_btn'+data.id_trabajo).style.display="block";
+                                document.getElementById('evidencia_btn'+data.id_trabajo).setAttribute('href', data.ruta);
+                                document.getElementById(formm).elements['id_nota'].value=data.id_nota;
+                            }
                             
                             btuto.value = 'Guardar Solución';
                             btuto.disabled = false;
