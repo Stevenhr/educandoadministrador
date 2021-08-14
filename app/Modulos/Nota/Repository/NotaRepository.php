@@ -63,6 +63,7 @@ class NotaRepository implements NotaInterface
 
 
 				$ext = strtolower($file->clientExtension());
+				
 				if($ext!="pdf"){
 					$mensajes = [
 						'message'=>'Debe ser un PDF',
@@ -85,6 +86,18 @@ class NotaRepository implements NotaInterface
 	        $nota->tx_evidencia=$nombre;
             \Storage::disk('evidencia')->put($nombre,  \File::get($file));
         }
+		else{
+			$mensajes = [
+				'message'=>'No se puede realizar la operacion',
+				'title'=>'No se ha selecionado ningun archivo. ',
+                'type'=>'error',
+                'id_trabajo'=>$nota->i_fk_id_trabajo,
+                'id_nota'=>$nota->i_pk_id,
+                'ruta' =>''
+			];
+								
+			return $mensajes;
+		}
 
 
 		$nota->save();
