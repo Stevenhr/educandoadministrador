@@ -27,6 +27,20 @@
 @section('content')
     <div class="col-md-12">
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Vinculación de matrícula', 'color' => 'purple'])
+            
+            <div class="col-md-4 col-md-offset-4 text-center">
+                <button type="button" class="btn green  btn_anualizacion"   value="2021">  2021 </button>
+                <button type="button" class="btn green  btn_anualizacion"   value="2022">  2022 </button>
+                <button type="button" class="btn green  btn_anualizacion"   value="2023">  2023 </button>
+                <button type="button" class="btn green  btn_anualizacion"   value="2024">  2024 </button>
+                <button type="button" class="btn green  btn_anualizacion"   value="2025">  2025 </button>
+            </div>
+
+            <div class="col-md-4 col-md-offset-4 text-center">
+                <h1 id="tit_anualizacion"></h1>
+                <h3 class="page-title" id="stit_anualizacion"></h3>
+            </div>
+
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
                 @slot('columns', ['Id Matricula', 'Acudiente','Tipo de Documento','Numero de documento','Numero de celular','Email', 'Grado','Año','Codigo Matricula','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
@@ -36,23 +50,27 @@
             @component('themes.bootstrap.components.modal', ['id' => 'create-asignado', 'title' => 'Vinculación de Matrícula.'])
                     @slot('body')
                     <div class="row">
+                        
                         <div class="col-md-6 col-md-offset-3">
                             {!! Form::open(['role' => 'form', 'id' => 'form-create-relacion', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_vincular_matricula')]) !!} 
 
                             <div class="form-body">
+                                <h3>Datos Acudiente Académico:</h3><br><br>
+
                                 {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
 
-                                {!! Field::select('i_usuario', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario','label' => 'Usuario','data-live-search'=>'true',]) !!}                          
+                                {!! Field::select('i_usuario', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario','label' => 'Usuario acudiente','data-live-search'=>'true',]) !!}                          
 
-                                {!! Field::select('i_grados', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_grados','label' => 'Grados','data-live-search'=>'true']) !!} 
+                                {!! Field::select('i_tipo', $tipoDocumentos ,[ 'class'=>'form-control pmd-select2','id' => 'i_tipo','label' => 'Tipo de Documento acudiente','data-live-search'=>'true']) !!} 
 
-                                {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año','data-live-search'=>'true']) !!} 
+                                {!! Field::text('i_number', null ,[ 'class'=>'form-control','id' => 'i_number','label' => 'Numero de documento acudiente','data-live-search'=>'true']) !!} 
+
+                                {!! Field::select('i_grados', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_grados','label' => 'Grados de la matricula','data-live-search'=>'true']) !!} 
+
+                                {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año de la matricula','data-live-search'=>'true']) !!} 
 
                                 {!! Field::text('i_name', null ,[ 'class'=>'form-control mayuscula','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
 
-                                {!! Field::select('i_tipo', $tipoDocumentos ,[ 'class'=>'form-control pmd-select2','id' => 'i_tipo','label' => 'Tipo de Documento','data-live-search'=>'true']) !!} 
-
-                                {!! Field::text('i_number', null ,[ 'class'=>'form-control','id' => 'i_number','label' => 'Numero de documento','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_estado', [0 => 'Inactivo', 1 => 'Activo', 2 => 'Eliminar'],['label' => 'Estado', 'id' => 'i_estado']) !!}
 
@@ -132,7 +150,6 @@
         var table, url, columns, modal;
 
         table = $('#modulo-table');
-        url = "{{ route('table_vinculacion_matricula') }}";
         columns = [
 
             {data: 'i_pk_id', name: 'i_pk_id'},
@@ -162,8 +179,8 @@
 
         ];
        modal = 'create-asignado';
-       dataTableServer.init(table, url, columns, modal);
-       var table = table.DataTable(); 
+       table = $('#modulo-table').DataTable();
+       
 
        table.on('click', '.edit', function () {
             
@@ -214,7 +231,8 @@
                     $('#btn_create').attr('disabled', 'disabled');
                     var table = $('#modulo-table');
                     var modal = 'create-asignado';
-                    var tableRoute = "{{ route('table_vinculacion_matricula') }}";
+                    var tableRoute = "{{ route('table_vinculacion_matricula', ':anualizacion') }}";
+                    tableRoute = tableRoute.replace(':anualizacion',  $('#i_year').val());
                     $('.progress').show();
                     ajaxRequest.init(route, type, data, modal, validateForm, table, tableRoute, true);
                 }
@@ -254,14 +272,36 @@
 
                 var form = $('#form-create-relacion');
                 var table = $('#modulo-table');
-                var tableRoute = "{{ route('table_vinculacion_matricula') }}";
+
+                var tableRoute = "{{ route('table_vinculacion_matricula', ':anualizacion') }}";
+                tableRoute = tableRoute.replace(':anualizacion',  $('#i_year').val());
+
                 ajaxRequest.init(route, type, data, modal, form, table, tableRoute, true);
                 $('#btn_cancel_create').removeAttr("disabled");
                 $('#btn_create').removeAttr("disabled");
                 $('.progress').hide();
             }
         });
-   
+
+        $('.btn_anualizacion').unbind('click').click(function (e) {
+            
+            url = "{{ route('table_vinculacion_matricula', ':anualizacion') }}";
+            url = url.replace(':anualizacion', $(this).val());
+
+            $('#tit_anualizacion').html($(this).val());
+            $('#stit_anualizacion').html("ANUALIZACIÓN");
+            
+            if ( $.fn.dataTable.isDataTable( '#modulo-table' ) ) {
+                table = $('#modulo-table').DataTable().clear().destroy();
+                table = $('#modulo-table');
+            }
+            
+
+            dataTableServer.init(table, url, columns, modal);
+            e.preventDefault();
+
+        });
+
         $(document).on('keyup', '.mayuscula', function() {
             $(this).val($(this).val().toUpperCase());
         });

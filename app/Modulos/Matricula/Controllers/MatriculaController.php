@@ -182,9 +182,13 @@ class MatriculaController  extends Controller {
         }
     }
 
-    public function obtenerVinculacion()
+    public function obtenerVinculacion(Request $request, $anualizacion)
     {
-        return $this->matriculaRepository->obtenerVinculacion(['usuario']); 
+        $anualizacion = $this->parametrosRepository->obtenerPorParametro(14)->where('vc_parametro_detalle',$anualizacion)->first();
+        if($anualizacion)
+        return $this->matriculaRepository->obtenerVinculacion($anualizacion->i_pk_id, ['usuario']); 
+        else
+        return [];
     }
     
     public function index_aprobacion_matricula()
