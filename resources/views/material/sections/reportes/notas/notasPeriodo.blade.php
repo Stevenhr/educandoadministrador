@@ -192,6 +192,16 @@
                 var vigencia =$("#vigencia").val();
                 var grado = $("#grado").val();
                 var grupo = $("#grupo").val();
+
+                if ( $.fn.dataTable.isDataTable( '#tbl_notas_periodo') ) {
+                    $('#tbl_notas_periodo').empty();
+                    $('#tbl_notas_periodo').dataTable().fnClearTable(); 
+                    $('#tbl_notas_periodo').DataTable().clear().destroy();
+                   
+                }
+
+               
+
               
                 
                 $.ajax({
@@ -200,7 +210,7 @@
                     data: {'vigencia':vigencia, 'grado':grado, 'grupo':grupo},
                     dataType: "json",
                     success: function (data) {
-                            console.log(data);
+                            
                             
                             var datos = [
                                 { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" },
@@ -222,16 +232,19 @@
                             ];
                             
 
-                            if ( $.fn.dataTable.isDataTable( '#tbl_notas_periodo') ) {
-                                $('#tbl_notas_periodo').DataTable().clear().destroy();
-                            }
-                          
+                             if (tablaDatos != null && tablaDatos.columns.length != data.columnas.length) {
+                                    $('#tbl_notas_periodo').empty();
+                             }
+
+
+
                                 var groupColumn = 0;
-                                let tablaDatos = $('#tbl_notas_periodo').DataTable({
+                                tablaDatos = $('#tbl_notas_periodo').DataTable({
                                     "pageLength": "50",
                                     "columns": data.columnas,
                                     "columnDefs": data.titulos,
                                     "data": data.datos,
+                                    "destroy": true,
                                     "paging": false,
                                     scrollX: true,
                                     scrollY: 400,
@@ -242,7 +255,7 @@
                                         var last=null;
                                         var num = 0;
                                         api.column(groupColumn, {page:'current'} ).data().each( function ( group, i, num ) {
-                                            console.log(group);
+                                            
                                             if ( last !== group ) {
                                                 $(rows).eq( i ).before(
                                                     '<tr class="group bg-green-soft bg-font-green-soft"><td colspan="'+data.numTitulos+'">'+group+'</td></tr>'
@@ -254,6 +267,9 @@
                                         } );
                                     }
                                 });
+
+
+                               
                                              
                     }
                 });
