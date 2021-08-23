@@ -136,6 +136,7 @@ class MatriculaRepository implements MatriculaInterface
 		{
 
 			$modulo->i_fk_id_user = $request['i_usuario'];
+			$modulo->i_fk_id_user_acud_financiero = $request['i_usuario_financiero'];
 			$modulo->vc_grado = $request['i_grados'];
 			$modulo->vc_year = $request['i_year'];
 			$modulo->i_id_user_action = Auth::user()->id;
@@ -155,6 +156,7 @@ class MatriculaRepository implements MatriculaInterface
 		
 		if ($identificar == 1) {
 			$modulo->i_fk_id_user = $request['i_usuario'];
+			$modulo->i_fk_id_user_acud_financiero = $request['i_usuario_financiero'];
 			$modulo->vc_grado = $request['i_grados'];
 			$modulo->vc_year = $request['i_year'];
 			$modulo->i_id_user_action = Auth::user()->id;
@@ -169,6 +171,7 @@ class MatriculaRepository implements MatriculaInterface
 		}
 
 		$modulo->i_fk_id_user = $request['i_usuario'];
+		$modulo->i_fk_id_user_acud_financiero = $request['i_usuario_financiero'];
         $modulo->vc_grado = $request['i_grados'];
 		$modulo->vc_year = $request['i_year'];
 		$modulo->i_id_user_action = Auth::user()->id;
@@ -188,10 +191,11 @@ class MatriculaRepository implements MatriculaInterface
 		
 		foreach (Matricula::cursor() as $matricula) {
 				
-                $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+                $actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'"  data-idnombrefinan="'.$matricula->i_fk_id_user_acud_financiero.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'" data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 				$table[] = [
                     'i_pk_id' => $matricula->i_pk_id,
 					'i_fk_id_user' => $matricula->usuario->fullname,
+					'i_fk_id_user_acud_financiero' => $matricula->usuario_financiero->fullname,
 					'i_fk_tipo_documento_acu' => ParametroDetalles::find($matricula->usuario->i_fk_tipo_documento)->vc_parametro_detalle,//Tipo documento Acudiente
 					'i_cedula' => $matricula->usuario->i_cedula,  //Numero de documento acudiente
 					'vc_celular' => $matricula->usuario->vc_celular, //Numero de celular acudiente
@@ -227,10 +231,11 @@ class MatriculaRepository implements MatriculaInterface
 			if($matriculas) {
 				foreach ($matriculas as $key => $matricula) {
 					
-					$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
+					$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'"  data-idnombrefinan="'.$matricula->i_fk_id_user_acud_financiero.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 					$table[] = [
 						'i_pk_id' => $matricula->i_pk_id,
 						'i_fk_id_user' => $matricula->usuario->fullname,
+						'i_fk_id_user_acud_financiero' => $matricula->usuario_financiero->fullname,
 						'i_fk_tipo_documento_acu' => ParametroDetalles::find($matricula->usuario->i_fk_tipo_documento)->vc_parametro_detalle,//Tipo documento Acudiente
 						'i_cedula' => $matricula->usuario->i_cedula,  //Numero de documento acudiente
 						'vc_celular' => $matricula->usuario->vc_celular, //Numero de celular acudiente
@@ -346,6 +351,8 @@ class MatriculaRepository implements MatriculaInterface
 	public function obtenerEstudianteMatricula($vigencia, $grado, $relaciones = [])
 	{
 		//dd($grado);
+		
+
 		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
 		$data = Matricula::where('vc_grado',$grado)
 				->where('vc_year',$vigencia)

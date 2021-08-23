@@ -43,7 +43,7 @@
 
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['Id Matricula', 'Acudiente','Tipo de Documento','Numero de documento','Numero de celular','Email', 'Grado','Año','Codigo Matricula','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
+                @slot('columns', ['Id Matricula', 'Acudiente Académico',  'Acudiente Financiero', 'Tipo de Documento ','Numero de documento','Numero de celular','Email', 'Grado','Año','Codigo Matricula','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -51,23 +51,26 @@
                     @slot('body')
                     <div class="row">
                         
-                        <div class="col-md-6 col-md-offset-3">
+                        <div class="col-md-10 col-md-offset-1">
                             {!! Form::open(['role' => 'form', 'id' => 'form-create-relacion', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_vincular_matricula')]) !!} 
 
                             <div class="form-body">
-                                <h3>Datos Acudiente Académico:</h3><br><br>
+                                <h4><b>Datos Acudientes:</b></h4><br><br>
 
                                 {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
 
-                                {!! Field::select('i_usuario', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario','label' => 'Usuario acudiente','data-live-search'=>'true',]) !!}                          
+                                {!! Field::select('i_usuario', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario','label' => 'Usuario acudiente académico','data-live-search'=>'true',]) !!}                          
+                                {!! Field::select('i_usuario_financiero', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario_financiero','label' => 'Usuario acudiente financiero','data-live-search'=>'true',]) !!}                          
 
-                                {!! Field::select('i_tipo', $tipoDocumentos ,[ 'class'=>'form-control pmd-select2','id' => 'i_tipo','label' => 'Tipo de Documento acudiente','data-live-search'=>'true']) !!} 
+                                <h4><b>Datos Estudiante :</b></h4><br><br>
 
-                                {!! Field::text('i_number', null ,[ 'class'=>'form-control','id' => 'i_number','label' => 'Numero de documento acudiente','data-live-search'=>'true']) !!} 
+                                {!! Field::select('i_tipo', $tipoDocumentos ,[ 'class'=>'form-control pmd-select2','id' => 'i_tipo','label' => 'Tipo de Documento','data-live-search'=>'true']) !!} 
+
+                                {!! Field::text('i_number', null ,[ 'class'=>'form-control','id' => 'i_number','label' => 'Numero de documento','data-live-search'=>'true']) !!} 
 
                                 {!! Field::select('i_grados', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_grados','label' => 'Grados de la matricula','data-live-search'=>'true']) !!} 
 
-                                {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año de la matricula','data-live-search'=>'true']) !!} 
+                                {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año de la atricula','data-live-search'=>'true']) !!} 
 
                                 {!! Field::text('i_name', null ,[ 'class'=>'form-control mayuscula','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
 
@@ -143,7 +146,8 @@
             'i_estado':  {  required: true },
             'i_name':  {  required: true },
             'i_tipo':  {  required: true },
-            'i_number':  {  required: true }
+            'i_number':  {  required: true },
+            'i_usuario_financiero':  {  required: true }
         };
         var validateMessage = {};
 
@@ -154,6 +158,7 @@
 
             {data: 'i_pk_id', name: 'i_pk_id'},
             {data: 'i_fk_id_user', name: 'i_fk_id_user'},
+            {data: 'i_fk_id_user_acud_financiero', name: 'i_fk_id_user_acud_financiero'},
             {data: 'i_fk_tipo_documento_acu', name: 'i_fk_tipo_documento_acu'},
             {data: 'i_cedula', name: 'i_cedula'},
             {data: 'vc_celular', name: 'vc_celular'},
@@ -193,6 +198,7 @@
             $('#i_pk_id').val($(this).data('id'));
 
             $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombre')).trigger('change');
+            $('#i_usuario_financiero').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombrefinan')).trigger('change');
 
             $('#i_grados').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idgrado')).trigger('change');
 
@@ -219,6 +225,7 @@
                     data.append('_method', 'PUT')
                     data.append("i_pk_id", $('#i_pk_id').val());
                     data.append("i_usuario", $('#i_usuario').val());
+                    data.append("i_usuario_financiero", $('#i_usuario_financiero').val());
                     data.append("i_grados", $('#i_grados').val());
                     data.append("i_year", $('#i_year').val());
                     data.append("vc_codigo_matricula", $('#vc_codigo_matricula').val());
@@ -263,6 +270,7 @@
 
                 data.append("i_pk_id", $('#i_pk_id').val());
                 data.append("i_usuario", $('#i_usuario').val());
+                data.append("i_usuario_financiero", $('#i_usuario_financiero').val());
                 data.append("i_grados", $('#i_grados').val());
                 data.append("i_year", $('#i_year').val());
                 data.append("i_estado", $('#i_estado').val());
