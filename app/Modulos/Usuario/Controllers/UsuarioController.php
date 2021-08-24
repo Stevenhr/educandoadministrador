@@ -45,8 +45,9 @@ class UsuarioController extends Controller
             'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),
+            'tipoCliente'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_CLIENTE),
         ]; 
-        //dd($mensajes)     ;
+        //dd($data);
         return view('material.sections.usuario.gestionar-usuarios',$data);         
         
     }
@@ -69,6 +70,7 @@ class UsuarioController extends Controller
      */
     public function store(CrearUsuarioRequest $request) 
     { 
+        
         $areaAcudiente = Configuracion::ACUDIENTE;
         $areaDocente = Configuracion::AREA_ACADEMICOPEDAGOGICO;
 

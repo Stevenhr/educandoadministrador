@@ -1,6 +1,16 @@
         <div class="col-xs-12">
  
-            <div class="row">
+            <div class="row"> 
+                <div class="col-md-3">
+                    <div class="form-group form-md-line-input @if ($errors->has('i_fk_tipo_cliente')) has-error @else has-info @endif">
+                        <div class="input-icon">
+                            {!!Form::select('i_fk_tipo_cliente',$tipoCliente, null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Indique el tipo de cliente'])!!}                                
+                            <label for="i_fk_tipo_cliente">Tipo de Cliente (*)</label>
+                            <span class="help-block @if ($errors->has('i_fk_tipo_cliente')) help-block-error @endif">@if ($errors->has('i_fk_tipo_cliente')) {{ $errors->first('i_fk_tipo_cliente')}}  @endif</span>
+                            <i class="fa fa-user-o"></i>
+                        </div>                
+                    </div>                 
+                </div> 
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ($errors->has('i_fk_tipo_documento')) has-error @else has-info @endif">
                         {!!Form::select('i_fk_tipo_documento',$tipoDocumentos, null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Indique el tipo de documento'])!!}                                
@@ -27,16 +37,16 @@
                             <span class="help-block @if ($errors->has('dt_fecha_nacimiento')) help-block-error @endif">@if ($errors->has('dt_fecha_nacimiento')) {{ $errors->first('dt_fecha_nacimiento')}}  @endif</span>
                         </div>
                     </div>                
-                </div> 
+                </div>                                                  
+            </div>
+            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         {!!Form::select('i_fk_area',$areas, null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la dependencia','data-size'=>'7'])!!}                                
                         <label for="i_fk_area">Dependencia (*)</label>
                         <span class="help-block"></span>
                     </div>                                   
-                </div>                                                   
-            </div>
-            <div class="row">
+                </div> 
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ($errors->has('name')) has-error @else has-info @endif">
                         <div class="input-icon">
@@ -66,7 +76,9 @@
                             <span class="help-block @if ($errors->has('vc_primer_apellido')) help-block-error @endif">@if ($errors->has('vc_primer_apellido')) {{ $errors->first('vc_primer_apellido')}}  @endif</span>
                         </div>
                     </div>                    
-                </div>
+                </div>                                   
+            </div>   
+            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         <div class="input-icon">
@@ -76,9 +88,7 @@
                             <span class="help-block"></span>
                         </div>
                     </div>                  
-                </div>                                    
-            </div>   
-            <div class="row">
+                </div> 
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ( $errors->has('email')) has-error @else has-info @endif">
                         <div class="input-icon">
@@ -103,6 +113,8 @@
                         <span class="help-block @if ($errors->has('i_fk_genero')) help-block-error @endif">@if ($errors->has('i_fk_genero')) {{ $errors->first('i_fk_genero')}}  @endif</span>
                     </div>                  
                 </div>
+            </div> 
+            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         {!!Form::select('i_fk_etnia',$etnias,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Etnia','data-size'=>'8'])!!}                                
@@ -110,8 +122,6 @@
                         <span class="help-block"></span>
                     </div>                  
                 </div>                                     
-            </div> 
-            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ( $errors->has('i_fk_eps')) has-error @else has-info @endif">
                         {!!Form::select('i_fk_eps',$eps,null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
