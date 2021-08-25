@@ -215,7 +215,7 @@ class TrabajoRepository implements TrabajoInterface
                 $query->where('i_fk_id_usu_estudiante',$estudiante);
             })->orderBy('i_fk_id_tipo')->get();
         
-        dd($trabajo->toArray());
+        //dd($trabajo->toArray());
         
 		return $trabajo;
 	}

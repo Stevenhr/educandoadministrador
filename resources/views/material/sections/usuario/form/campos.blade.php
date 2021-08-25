@@ -41,6 +41,13 @@
             </div>
             <div class="row">
                 <div class="col-md-3">
+                    <div class="form-group form-md-line-input @if ( $errors->has('i_fk_lugar')) has-error @else has-info @endif"> 
+                        {!!Form::select('i_fk_lugar',$ciudades,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Lugar de Nacimiento','data-size'=>'8'])!!}                                
+                        <label for="i_fk_lugar">Lugar de Nacimiento (*)</label>
+                        <span class="help-block @if ($errors->has('i_fk_lugar')) help-block-error @endif">@if ($errors->has('i_fk_lugar')) {{ $errors->first('i_fk_lugar')}}  @endif</span>
+                    </div>               
+                </div>
+                <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         {!!Form::select('i_fk_area',$areas, null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione la dependencia','data-size'=>'7'])!!}                                
                         <label for="i_fk_area">Dependencia (*)</label>
@@ -66,7 +73,9 @@
                             <span class="help-block"></span>
                         </div>
                     </div>                 
-                </div>
+                </div>                                  
+            </div>   
+            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ($errors->has('vc_primer_apellido')) has-error @else has-info @endif">
                         <div class="input-icon">
@@ -76,9 +85,7 @@
                             <span class="help-block @if ($errors->has('vc_primer_apellido')) help-block-error @endif">@if ($errors->has('vc_primer_apellido')) {{ $errors->first('vc_primer_apellido')}}  @endif</span>
                         </div>
                     </div>                    
-                </div>                                   
-            </div>   
-            <div class="row">
+                </div> 
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         <div class="input-icon">
@@ -104,8 +111,10 @@
                         {!!Form::select('i_fk_ciudad',$ciudades,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Ciudad','data-size'=>'8'])!!}                                
                         <label for="i_fk_ciudad">Ciudad Expedición (*)</label>
                         <span class="help-block @if ($errors->has('i_fk_ciudad')) help-block-error @endif">@if ($errors->has('i_fk_ciudad')) {{ $errors->first('i_fk_ciudad')}}  @endif</span>
-                    </div>                  
+                    </div>               
                 </div>
+            </div> 
+            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ( $errors->has('i_fk_genero')) has-error @else has-info @endif">
                         {!!Form::select('i_fk_genero',$generos,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Genero'])!!}                                
@@ -113,8 +122,6 @@
                         <span class="help-block @if ($errors->has('i_fk_genero')) help-block-error @endif">@if ($errors->has('i_fk_genero')) {{ $errors->first('i_fk_genero')}}  @endif</span>
                     </div>                  
                 </div>
-            </div> 
-            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         {!!Form::select('i_fk_etnia',$etnias,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Etnia','data-size'=>'8'])!!}                                
@@ -138,7 +145,9 @@
                             <span class="help-block"></span>
                         </div>
                     </div>              
-                </div>
+                </div>                                    
+            </div>
+            <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
                         <div class="input-icon">
@@ -158,8 +167,8 @@
                             <span class="help-block"></span>
                         </div>
                     </div>                   
-                </div>                                      
-            </div> 
+                </div>  
+            </div>
             <div class="row mb-3"></div>
             <div class="form-actions noborder">
                 {{ Form::submit('Guardar', ['class' => 'form-control btn green']) }}
