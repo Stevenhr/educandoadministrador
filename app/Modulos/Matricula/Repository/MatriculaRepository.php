@@ -236,7 +236,7 @@ class MatriculaRepository implements MatriculaInterface
 			$table = [];
 			if($matriculas) {
 				foreach ($matriculas as $key => $matricula) {
-					
+					//dd($matricula->i_entrevista);
 					$actions = '<a href="javascript:;" data-id="'.$matricula->i_pk_id.'" data-idnombre="'.$matricula->i_fk_id_user.'"  data-idnombrefinan="'.$matricula->i_fk_id_user_acud_financiero.'" data-estado="'.$matricula->i_estado.'"  data-idgrado="'.$matricula->vc_grado.'" data-idcode="'.$matricula->vc_codigo_matricula.'" data-idyear="'.$matricula->vc_year.'" data-idname="'.$matricula->vc_nombre_estudiante.'"data-idtipo="'.$matricula->i_fk_tipo_documento.'"data-idnumber="'.$matricula->vc_numero_documento.'"data-identre="'.$matricula->i_entrevista.'"  data-to="false" class="btn btn-simple btn-warning btn-icon edit"><i class="icon-pencil"></i></a>';
 					$table[] = [
 						'i_pk_id' => $matricula->i_pk_id,
@@ -253,6 +253,7 @@ class MatriculaRepository implements MatriculaInterface
 						'vc_nombre_estudiante' => strtoupper($matricula->vc_nombre_estudiante ? $matricula->vc_nombre_estudiante :'No Registra'),
 						'i_fk_tipo_documento' => $matricula->i_fk_tipo_documento ? ParametroDetalles::find($matricula->i_fk_tipo_documento)->vc_parametro_detalle :'No Registra',
 						'vc_numero_documento' => $matricula->vc_numero_documento ? $matricula->vc_numero_documento :'No Registra',
+						'i_entrevista' => ($matricula->i_entrevista == NULL) ? ($matricula->i_entrevista == 0) ? 'No' : 'No Registro' : 'Si',
 						'link' => $actions
 					];
 				}

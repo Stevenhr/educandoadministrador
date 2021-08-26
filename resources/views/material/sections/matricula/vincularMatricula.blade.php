@@ -43,7 +43,7 @@
 
             {{-- Datatable --}}
             @component('themes.bootstrap.components.datatable', ['id' => 'modulo-table'])
-                @slot('columns', ['Id Matricula', 'Acudiente Académico',  'Acudiente Financiero', 'Tipo de Documento ','Numero de documento','Numero de celular','Email', 'Grado','Año','Codigo Matricula','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante', 'Acciones'])
+                @slot('columns', ['Id Matricula', 'Acudiente Académico',  'Acudiente Financiero', 'Tipo de Documento ','Numero de documento','Numero de celular','Email', 'Grado','Año','Codigo Matricula','Nombre de Estudiante','Tipo de Documento Estudiante','Numero de Documento Estudiante','Requiere Entrevista','Acciones'])
             @endcomponent
 
             {{-- Modal Crear --}}
@@ -149,7 +149,8 @@
             'i_name':  {  required: true },
             'i_tipo':  {  required: true },
             'i_number':  {  required: true },
-            'i_usuario_financiero':  {  required: true }
+            'i_usuario_financiero':  {  required: true },
+            'i_entrevista':{required: true},
         };
         var validateMessage = {};
 
@@ -172,6 +173,7 @@
             {data: 'vc_nombre_estudiante', name: 'vc_nombre_estudiante'},
             {data: 'i_fk_tipo_documento', name: 'i_fk_tipo_documento'},
             {data: 'vc_numero_documento', name: 'vc_numero_documento'},
+            {data: 'i_entrevista', name: 'i_entrevista'},
             {
                 data: 'link',
                 name: 'link',
