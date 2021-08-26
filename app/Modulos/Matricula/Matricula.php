@@ -13,7 +13,7 @@ class Matricula extends Model
     protected $dates = ['deleted_at'];
 
     protected $fillable = [
-        'i_fk_id_user',  'i_fk_id_user_acud_financiero', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula', 'i_estado', 'vc_nombre_estudiante','i_fk_tipo_documento','vc_numero_documento','tx_observacion','i_fk_user_estudiante'
+        'i_fk_id_user',  'i_fk_id_user_acud_financiero', 'vc_grado','vc_year','i_id_user_action','vc_codigo_matricula', 'i_estado', 'vc_nombre_estudiante','i_fk_tipo_documento','vc_numero_documento','tx_observacion','i_fk_user_estudiante','i_entrevista'
     ];
     public $timestamps = true;
 

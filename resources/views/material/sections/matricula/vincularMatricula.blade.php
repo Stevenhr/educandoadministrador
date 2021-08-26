@@ -74,10 +74,12 @@
 
                                 {!! Field::text('i_name', null ,[ 'class'=>'form-control mayuscula','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
 
-
                                 {!! Field::select('i_estado', [0 => 'Inactivo', 1 => 'Activo', 2 => 'Eliminar'],['label' => 'Estado', 'id' => 'i_estado']) !!}
 
+                                {!! Field::select('i_entrevista', [0 => 'No', 1 => 'Si'],['label' => '¿Requiere Entrevista? (*)', 'id' => 'i_entrevista']) !!}
+
                             </div>
+                           
                             <div class="form-actions">
                                 {{ Form::button('Cancelar', ['class' => 'btn red', 'data-dismiss' =>"modal", 'id' => 'btn_cancel_create']) }}
                                 {{ Form::button('Asignar', ['class' => 'btn green', 'id' => 'btn_create']) }}
@@ -194,7 +196,7 @@
             $('.progress').hide();
             $('#btn_cancel_create').removeAttr('disabled');
             $('#btn_create').removeAttr('disabled');
-           
+          
             $('#i_pk_id').val($(this).data('id'));
 
             $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombre')).trigger('change');
@@ -212,16 +214,17 @@
 
             $('#i_number').text({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnumber')).trigger('change');
 
+            $('#i_entrevista').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('identre')).trigger('change');
+
             $('#create-asignado').modal('show');
             
-
             var sendAjax = function () {
                 var dataRequest = function () {
                     var route, type;
                     route = '{{ route('crear_vincular_matricula') }}';
                     type = 'POST';
                    
-                    var data = new FormData();
+                    var data = new FormData(document.getElementById('form-create-relacion'));
                     data.append('_method', 'PUT')
                     data.append("i_pk_id", $('#i_pk_id').val());
                     data.append("i_usuario", $('#i_usuario').val());
@@ -266,7 +269,7 @@
                 var route, type;
                 route = '{{ route('crear_vincular_matricula') }}';
                 type = 'POST';
-                var data = new FormData();
+                var data = new FormData(document.getElementById('form-create-relacion'));
 
                 data.append("i_pk_id", $('#i_pk_id').val());
                 data.append("i_usuario", $('#i_usuario').val());

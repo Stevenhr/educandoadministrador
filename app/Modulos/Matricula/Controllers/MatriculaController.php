@@ -151,6 +151,7 @@ class MatriculaController  extends Controller {
     
     public function crearVincularMatricula(Request $request)
     {
+        
         if($request['i_pk_id']==0){
             if ($this->matriculaRepository->crearVinculacion($request->all()))
             {
