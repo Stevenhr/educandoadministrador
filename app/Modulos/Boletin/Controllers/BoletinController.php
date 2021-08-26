@@ -708,7 +708,7 @@ class BoletinController extends Controller
     public function actualizar_notas_puesto_job(Request $request){
         $date = date("H:i:00");
 
-        
+        $periodo_conf = Configuracion::PERIODO_2;
 
         $var = 0;
         
@@ -845,7 +845,7 @@ class BoletinController extends Controller
                                 ->where('deleted_at', null)
                                 ->get(['i_fk_id_usuario']);
             
-            $periodo = ParametroDetalles::with('modulos')->find(Configuracion::PERIODO_3);
+            $periodo = ParametroDetalles::with('modulos')->find($periodo_conf);
             $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
         
             foreach ($grupousuarios as $key => $value) {
@@ -1002,7 +1002,7 @@ class BoletinController extends Controller
                 $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                                             ->where('i_fk_id_grupo',$grupo->i_pk_id)
                                             ->where('vc_year',$idVigencia)
-                                            ->where('i_fk_id_periodo',Configuracion::PERIODO_2)
+                                            ->where('i_fk_id_periodo',$periodo_conf)
                                             ->first(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
             
                 $num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
@@ -1013,7 +1013,7 @@ class BoletinController extends Controller
                     $consolidado->i_fk_id_grado     = $idGrado;
                     $consolidado->i_fk_id_grupo     = $grupo->i_pk_id;
                     $consolidado->vc_year           = $idVigencia;
-                    $consolidado->i_fk_id_periodo   = Configuracion::PERIODO_2;
+                    $consolidado->i_fk_id_periodo   = $periodo_conf;
                     $consolidado->tx_notas          = json_encode($array_promedios);
                     $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
                     $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
@@ -1027,7 +1027,7 @@ class BoletinController extends Controller
                     $consolidado->i_fk_id_grado     = $idGrado;
                     $consolidado->i_fk_id_grupo     = $grupo->i_pk_id;
                     $consolidado->vc_year           = $idVigencia;
-                    $consolidado->i_fk_id_periodo   = Configuracion::PERIODO_2;
+                    $consolidado->i_fk_id_periodo   = $periodo_conf;
                     $consolidado->tx_notas          = json_encode($array_promedios);
                     $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
                     $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
