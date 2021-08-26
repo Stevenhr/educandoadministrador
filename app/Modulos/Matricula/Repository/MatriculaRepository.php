@@ -235,7 +235,7 @@ class MatriculaRepository implements MatriculaInterface
 					$table[] = [
 						'i_pk_id' => $matricula->i_pk_id,
 						'i_fk_id_user' => $matricula->usuario->fullname,
-						'i_fk_id_user_acud_financiero' => $matricula->usuario_financiero->fullname,
+						'i_fk_id_user_acud_financiero' => ($matricula->usuario_financiero ) ? $matricula->usuario_financiero->fullname : '',
 						'i_fk_tipo_documento_acu' => ParametroDetalles::find($matricula->usuario->i_fk_tipo_documento)->vc_parametro_detalle,//Tipo documento Acudiente
 						'i_cedula' => $matricula->usuario->i_cedula,  //Numero de documento acudiente
 						'vc_celular' => $matricula->usuario->vc_celular, //Numero de celular acudiente
