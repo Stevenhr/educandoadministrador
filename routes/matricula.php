@@ -101,6 +101,16 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
     Route::post('pdf-matricula',[
         'uses'=>'\App\Modulos\Matricula\Controllers\MatriculaController@pdf_matricula',
         'as'=>'pdf-matricula'
-    ]);  
+    ]); 
+    
+    Route::get('/entrevistas', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@entrevistas',
+        'as' => 'desarrollo entrevistas-matricula'
+    ]);
+
+    Route::post('/tabla-entrevistas', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@dataEntrevistas',
+        'as' => 'tabla_entrevistas'
+    ]);
 
 });

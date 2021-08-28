@@ -392,6 +392,57 @@ class MatriculaRepository implements MatriculaInterface
 		
 		return $select;
 	}
+
+	public function dataEntrevistas($request)
+    {
+		
+        $idYear = ParametroDetalles::where('vc_parametro_detalle', $request['idVigencia'])->first();
+		
+        $matriculas = Matricula::with('tipoDocumento','usuario','usuario_financiero')->where('vc_year', $idYear->i_pk_id)->where('i_entrevista', Configuracion::ID_ENTREVISTA)->get();
+		
+        return Datatables::of($matriculas->sortBy('i_pk_id'))
+            ->addColumn('idMatricula', function ($row) {
+                return '<b>'.$row->i_pk_id.'</b>';
+            })
+            ->addColumn('tipoDoc', function ($row) {
+                return $row->tipoDocumento->vc_parametro_detalle;
+            })    
+            ->addColumn('numDoc', function ($row) {
+                return $row->vc_numero_documento;
+            })
+            ->addColumn('estudiante', function ($row) {
+                return $row->vc_nombre_estudiante;
+            })
+			->addColumn('grado', function ($row) {
+                return ParametroDetalles::find($row->vc_grado)->vc_parametro_detalle;
+            })
+            ->addColumn('acudiente', function ($row) {
+                return ParametroDetalles::find($row->usuario->i_fk_tipo_documento)->vc_parametro_detalle;;
+            })
+			->addColumn('celAcu', function ($row) {
+                return  $row->usuario->vc_celular;
+            })
+			->addColumn('acudienteF', function ($row)  {
+                return ($row->usuario_financiero) ? $row->usuario_financiero->fullname : '';
+            })
+			->addColumn('celAcuF', function ($row)  {
+                return ($row->usuario_financiero) ? $row->usuario_financiero->vc_celular : '';
+            })
+			->addColumn('codigo', function ($row){
+                return $row->vc_codigo_matricula;
+            })
+			->addColumn('year', function ($row){
+				return ParametroDetalles::find($row->vc_year)->vc_parametro_detalle;
+            })
+			->addColumn('accion', function ($row){
+				$acciones = '
+					<a role="button" href="" data-gram="' . $row->i_pk_id .'" class="btn btn-primary"  title="Registrar" data-toggle="modal" data-target="#registrar_entrevista" ><i class="fa fa-file"></i></a>
+					';
+			   	return $acciones;
+            })
+			->rawColumns(['idMatricula','accion'])->make(true);
+
+    }
 	
 
 }

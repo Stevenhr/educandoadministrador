@@ -72,4 +72,9 @@ class Matricula extends Model
          return $this->hasMany(config('modelos.factura'), 'i_fk_id_matricula', 'i_pk_id');
     }
 
+    public function tipoDocumento()
+    {
+         return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_documento', 'i_pk_id');
+    }
+
 }

@@ -300,5 +300,15 @@ class MatriculaController  extends Controller {
 
     }
 
+    public function entrevistas()
+    {   
+        return view('material.sections.matricula.indexEntrevistas');
+    }
+
+    public function dataEntrevistas(Request $request)
+    {   
+        return $this->matriculaRepository->dataEntrevistas($request->all());
+    }
+
 
 }
