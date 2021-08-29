@@ -52,7 +52,7 @@
          //dd($porcionesObservaciones);
         @endphp
 
-
+        
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => $tituloMatricula ])
         
         @if($matricula['i_estado']==Estado::APROBADO)
@@ -79,8 +79,13 @@
             <div class="col-xs-12">
                 <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b><br> <b><p>GRADO {{$matricula->grados->vc_parametro_detalle}}</p></b></h3>
                 <p>Se habilita el registro del alumno con registro de matricula numero: {{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} <b>Siga los siguientes pasos: </b></p>
+            
+                @if($matricula['i_entrevista']>0)      
+                <p>* <b>Recuerde que su matricula requiere entrevista</b>, por tal motivo usted debe registrar los pasos del 1 a 4 y esperar que la entrevista sea aprobada para que sea activado el paso 5 el cual envía la matricula a revisión para su posterior aprobación.</p>
+                @endif
                 <br><br>
             </div>
+
         </div>
         
         <div class="row">

@@ -27,6 +27,10 @@
                                     <span class="label label-sm label-warning "> <i class="fa fa-cog"></i> Con observaciones </span>&nbsp;&nbsp;&nbsp;&nbsp;
                                     @endif
 
+                                    @if($matricula['i_entrevista']== 1)
+                                    <span class="label label-sm bg-purple-wisteria bg-font-purple-wisteria"> <i class="fa fa-eye"></i> Requiere Entrevista </span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                    @endif
+
                                     </div>
                                 </div>
                             </div>

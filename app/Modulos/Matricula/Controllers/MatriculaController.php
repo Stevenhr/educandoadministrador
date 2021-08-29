@@ -69,7 +69,7 @@ class MatriculaController  extends Controller {
             'capacidades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CAPACIDADES),
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'situacion_academica'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_SITUACION_ACADEMICA),
-            'revision'=>false,
+            'revision'=>false
             
         ];
 
@@ -308,6 +308,18 @@ class MatriculaController  extends Controller {
     public function dataEntrevistas(Request $request)
     {   
         return $this->matriculaRepository->dataEntrevistas($request->all());
+    }
+
+
+    public function entrevistas_estado()
+    {   
+
+        $id =Auth::id();
+        $data = [
+            'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id)->where('i_entrevista','>',0),            
+        ];
+
+        return view('material.sections.matricula.indexEstadoEntrevistas',$data);
     }
 
 

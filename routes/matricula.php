@@ -105,7 +105,7 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
     
     Route::get('/entrevistas', [
         'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@entrevistas',
-        'as' => 'desarrollo entrevistas-matricula'
+        'as' => 'desarrollo-entrevistas-matricula'
     ]);
 
     Route::post('/tabla-entrevistas', [
@@ -113,4 +113,10 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'tabla_entrevistas'
     ]);
 
+    Route::get('/entrevistasestado', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@entrevistas_estado',
+        'as' => 'estado-entrevistas-matricula'
+    ]);
+
 });
+

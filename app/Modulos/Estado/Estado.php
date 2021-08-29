@@ -157,6 +157,36 @@ class Estado
         return $seguimientos;        
     }    
 
+
+    
+    static function estadoEntrevista($idestado)
+    {
+        $estado = '';
+        switch ($idestado) {
+            case 0:
+                $estado = 'Sin entrevista';
+                $estado = '<span class="label label-default"> Sin entrevista</span>';
+            break;
+            case 1:
+                $estado = '<span class="label label-warning"> En Revisión </span>';
+            break;
+
+            case 2:
+                $estado = '<span class="label label-success"> Aprobada </span>';
+            break;
+
+            case 3:
+                $estado = '<span class="label label-danger"> No Aprobada </span>';
+            break;
+
+            default:
+                $estado = "";
+            break;
+        }
+
+        return $estado;
+    }
+
     
 
 

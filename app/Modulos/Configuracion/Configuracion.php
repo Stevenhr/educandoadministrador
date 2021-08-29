@@ -270,5 +270,7 @@ class Configuracion
 
         return $periodo;
     }
+
+    
     
 } 

@@ -1,0 +1,31 @@
+@php
+    use App\Modulos\Estado\Estado;
+@endphp
+<table id="tbl_mis_entrevistas" class="table table-striped table-bordered" style="width:100%">
+    <thead>
+    <tr>
+        <th class="text-center">Grado</th>
+        <th class="text-center">Matricula</th>
+        <th class="text-center">Estudiante</th>
+        <th class="text-center">Estado Entrevista</th>
+    </tr>
+    </thead>
+    <tbody >
+        @foreach($matriculas as $matricula)
+        <tr>
+            <td class="text-center">{{$matricula->grados->vc_parametro_detalle}}</td>
+            <td class="text-center">{{str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT)}}</td>
+            <td class="text-center"> {{$matricula['vc_nombre_estudiante']}}</td>
+            <td class="text-center"> {!!Estado::estadoEntrevista($matricula['i_entrevista']) !!}</td>       
+        </tr>
+        @endforeach
+    </tbody>
+    <tfoot>
+    <tr>
+    <th class="text-center">Grado</th>
+        <th class="text-center">Matricula</th>
+        <th class="text-center">Estudiante</th>
+        <th class="text-center">Estado Entrevista</th>
+    </tr>
+    </tfoot>
+</table>
