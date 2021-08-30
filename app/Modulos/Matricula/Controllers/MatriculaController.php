@@ -40,15 +40,28 @@ class MatriculaController  extends Controller {
         $cod_metricula =1;
         if( $cod_metricula2 && $cod_metricula2!='1'){
             $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
+            $matricula = ($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null;
         }
-
+        
 
         $id =Auth::id();
         $datosMatricula = $this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula);
+
+        $datosMatriculaPasda = null;
+        if(!$datosMatricula){
+
+            $matriculasPasadas = $this->matriculaRepository->obtenerMisMatriculas($id)->where('vc_numero_documento',$matricula->vc_numero_documento)->firstWhere('i_pk_id', '!=', $cod_metricula);
+            if($matriculasPasadas)
+            $datosMatriculaPasda = $this->matriculaDatosRepository->obtenerPorMatricula($matriculasPasadas->i_pk_id);
+            
+        }
+       
+       
         $data = [
             'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id),
-            'matricula'=>($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null,
-            'matriculaDatos'=>($cod_metricula>1)?$datosMatricula:null,
+            'matricula'=>$matricula,
+            'matriculaDatos'=>($datosMatricula)?$datosMatricula:null,
+            'matriculaDatosPasada'=>($datosMatriculaPasda)?$datosMatriculaPasda:null,
             'matriculaDatosAcademicos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAcademica($cod_metricula,['grados']):null,
             'matriculaDatosAdicional'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]):null,
             'matriculaDatosDocumentos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($cod_metricula,[]):null,

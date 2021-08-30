@@ -87,6 +87,19 @@
             </div>
 
         </div>
+
+        @php
+            $matriculaDatosBandera = false;
+        @endphp
+
+        @if($matriculaDatos)
+            $matriculaDatosBandera = ture;
+        @elseif($matriculaDatosPasada)
+            @php
+                $matriculaDatos = $matriculaDatosPasada;
+            @endphp
+        @endif
+
         
         <div class="row">
                 
@@ -124,7 +137,7 @@
                 <div class="tabbable-custom nav-justified"  id="tabs">
                     <ul class="nav nav-tabs nav-justified">
                         <li class="active" >
-                            <a href="#tab_1_1_1" data-toggle="tab" style="@if(isset($matriculaDatos->vc_num_documento)) background: #e9f9eb; @endif"> <b>  <i class="fa @if(isset($matriculaDatos->vc_num_documento)) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE</b> </a>
+                            <a href="#tab_1_1_1" data-toggle="tab" style="@if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosBandera==true) background: #e9f9eb; @endif"> <b>  <i class="fa @if(isset($matriculaDatos->vc_num_documento)) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE</b> </a>
                         </li>
                         <li>
                             <a href="#tab_1_1_2" data-toggle="tab" style="@if(count($matriculaDatosAcademicos)>0) background: #e9f9eb; @endif"> <b> <i class="fa @if(count($matriculaDatosAcademicos)>0) fa-check success @else fa-remove @endif"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>

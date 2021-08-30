@@ -62,6 +62,7 @@ class MatriculaRepository implements MatriculaInterface
 	{
 		$matriculas = Matricula::with('grados')
 					  ->where('i_fk_id_user',$id)
+					  ->orderBy('i_pk_id', 'DESC')
 					  ->get();
 
 		if (count($relaciones))
