@@ -323,6 +323,10 @@ class MatriculaController  extends Controller {
         return $this->matriculaRepository->dataEntrevistas($request->all());
     }
 
+    public function crearEntrevista(Request $request)
+    {   
+        return $this->matriculaRepository->crearEntrevista($request->all());
+    }
 
     public function entrevistas_estado()
     {   

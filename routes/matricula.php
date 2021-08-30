@@ -118,5 +118,10 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'estado-entrevistas-matricula'
     ]);
 
+    Route::post('/crear-entrevista', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@crearEntrevista',
+        'as' => 'crear_entrevista'
+    ]);
+
 });
 

@@ -5,15 +5,11 @@
 <!-- Datatables Styles -->
     <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
-<!-- Modal Styles -->
-    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
-    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
 
 <!-- Toaster Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
     <!-- SweetAlert Styles -->
-    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
-          type="text/css"/>
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet" type="text/css"/>
 
 <!-- Select picker -->
     <link href="{{ asset('assets/global/plugins/bootstrap-select/css/bootstrap-select.min.css') }}" rel="stylesheet" type="text/css" />
@@ -97,6 +93,47 @@
                 </table>
             </div>
 
+            <!-- Modal -->
+            <div class="modal fade" id="create-entrevista" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Entrevista de Admisión</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                    </div>
+                    {!! Form::open(['role' => 'form', 'id' => 'form-create-entrevista', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_entrevista')]) !!} 
+                    <div class="form-body">
+                        {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
+
+                        {!! Field::date('d_fecha_entrevista', ['auto' => 'off', 'class' => 'timepicker timepicker-no-seconds', 'label' => 'Fecha de la Entrevista', 'required' => 'required'], ['icon' => 'fa fa-clock-o', 'help' => 'Digita la fecha de la entrevista']) !!}
+                        {!! Field::time('d_hora_entrevista', ['auto' => 'off', 'label' => 'Hora de la Entrevista', 'required' => 'required'], ['icon' => 'fa fa-clock-o', 'help' => 'Digita la hora de la entrevista']) !!}
+
+                        {!! Form::label('path', 'Selecciona el archivo: Información de la Entrevista', array('class' => 'negrita')) !!}
+                        <br>                          
+                        {{ Form::file("pdf",[ 
+                            'class' => 'form-group', 
+                            'id' => 'pdfEntrevista',
+                            'accept'=>'.pdf', 
+                            'name'=> 'pdfEntrevista',
+                            'required' => 'true',])
+                        }}
+
+                        {!! Field::textarea('i_obser', null ,[ 'class'=>'form-control mayuscula','id' => 'i_obser','label' => 'Observaciones','data-live-search'=>'true']) !!} 
+
+                        {!! Field::select('i_estado', [0 => 'Rechazado', 1 => 'Aprobado'],['label' => 'Estado', 'id' => 'i_estado']) !!}
+
+                    </div>
+                    <div class="modal-footer">
+                        {{ Form::button('Cancelar', ['class' => 'btn red', 'data-dismiss' =>"modal", 'id' => 'btn_cancel_create']) }}
+                        {{ Form::button('Guardar', ['class' => 'btn green', 'id' => 'btn_create']) }}
+                    </div>
+                    {!! Form::close() !!} 
+                </div>
+                </div>
+            </div>
+
         @endcomponent
 
 @endsection
@@ -111,12 +148,9 @@
     <script src="{{ asset('assets/global/plugins/datatables/datatables.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.js') }}" type="text/javascript"></script>
     <script src="{{ asset('assets/pages/scripts/table-datatable.js') }}" type="text/javascript"></script>
-<!-- Modal Scripts -->
-    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
-    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
-        <!-- SweetAlert Scripts -->
-    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}"
-            type="text/javascript"></script>
+
+<!-- SweetAlert Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.min.js') }}" type="text/javascript"></script>
 
 <!-- Validation Scripts -->
     <script src="{{ asset('assets/global/plugins/jquery-validation/js/jquery.validate.min.js') }}" type="text/javascript"></script>
@@ -154,6 +188,15 @@
         });
     @endif  
      $('#tablaEntrevistas').hide(500);
+
+    var validateRules = {
+        'd_fecha_entrevista': {  required: true },
+        'd_hora_entrevista':  {  required: true },
+        'path':    {  required: true },
+        'pdfEntrevista':  {  required: true },
+        'i_obser':  {  required: true },
+        'i_estado':  {  required: true },
+    };
 
     function actualizarTabla(vigencia) {
 
@@ -224,6 +267,28 @@
         e.preventDefault();
 
     });
+
+    $('#btn_create').unbind('click').click(function (e) {
+            e.preventDefault();
+            
+            var validateForm = $('#form-create-entrevista');
+            FormValidationMd.init(validateForm, validateRules, false, false);
+            
+            if(validateForm.valid()) {
+                $('.progress').show();
+                $('#btn_cancel_create').attr('disabled', 'disabled');
+                $('#btn_create').attr('disabled', 'disabled');
+                var route, type;
+                route = '{{ route('crear_entrevista') }}';
+                type = 'POST';
+                var data = new FormData(document.getElementById('form-create-entrevista'));
+
+                ajaxRequest.init(route, type, data, true);
+                $('#btn_cancel_create').removeAttr("disabled");
+                $('#btn_create').removeAttr("disabled");
+                $('.progress').hide();
+            }
+        });
        
 });
 </script>

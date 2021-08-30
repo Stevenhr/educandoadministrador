@@ -437,13 +437,17 @@ class MatriculaRepository implements MatriculaInterface
             })
 			->addColumn('accion', function ($row){
 				$acciones = '
-					<a role="button" href="" data-gram="' . $row->i_pk_id .'" class="btn btn-primary"  title="Registrar" data-toggle="modal" data-target="#registrar_entrevista" ><i class="fa fa-file"></i></a>
+					<a role="button" href="" data-gram="' . $row->i_pk_id .'" class="btn btn-primary"  title="Registrar" data-toggle="modal" data-target="#create-entrevista" ><i class="fa fa-file"></i></a>
 					';
 			   	return $acciones;
             })
 			->rawColumns(['idMatricula','accion'])->make(true);
 
     }
+
+	public function crearEntrevista($request){
+		dd($request);
+	}
 	
 
 }
