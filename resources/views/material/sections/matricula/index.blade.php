@@ -91,14 +91,20 @@
         @php
             $matriculaDatosBandera = false;
         @endphp
-
+      
         @if($matriculaDatos)
-            $matriculaDatosBandera = ture;
+        
+            @php
+                $matriculaDatosBandera = true;
+            @endphp
+            
         @elseif($matriculaDatosPasada)
             @php
                 $matriculaDatos = $matriculaDatosPasada;
             @endphp
         @endif
+
+       
 
         
         <div class="row">
@@ -133,6 +139,8 @@
                         <br><br><br><br>
                     </div>
                 </div>
+
+               
 
                 <div class="tabbable-custom nav-justified"  id="tabs">
                     <ul class="nav nav-tabs nav-justified">
