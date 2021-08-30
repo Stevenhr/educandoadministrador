@@ -200,6 +200,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'entrevistasDocumentos' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/entrevistasDocumentos'),
+            'url' => env('APP_URL').'/storage/assets/entrevistasDocumentos/',
+            'visibility' => 'public',
+        ],
+
     ],
 
 ];
