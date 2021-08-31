@@ -4,7 +4,7 @@ $edit=0;
 @endphp
 @if($matriculaDatos)
     @php 
-        $edit=$matriculaDatos['i_pk_id'];
+        $edit= ($matriculaDatosBandera) ? $matriculaDatos['i_pk_id'] : 0 ;
     @endphp
 @endif
 {!!Form::hidden('id',$edit,['class'=>'form-control'])!!} 
