@@ -11,6 +11,7 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use App\Modulos\Usuario\User;
 use Illuminate\Support\Facades\DB;
+use App\Modulos\Matricula\Entrevista;
 
 class MatriculaRepository implements MatriculaInterface
 {
@@ -437,7 +438,7 @@ class MatriculaRepository implements MatriculaInterface
             })
 			->addColumn('accion', function ($row){
 				$acciones = '
-					<a role="button" href="" data-gram="' . $row->i_pk_id .'" class="btn btn-primary"  title="Registrar" data-toggle="modal" data-target="#create-entrevista" ><i class="fa fa-file"></i></a>
+					<a role="button" href="" data-gram="' . $row->i_pk_id .'" data-id="'.$row->i_pk_id.'" class="btn btn-primary crearEntrevista"  title="Registrar" data-toggle="modal" data-target="" ><i class="fa fa-file"></i></a>
 					';
 			   	return $acciones;
             })
@@ -446,8 +447,81 @@ class MatriculaRepository implements MatriculaInterface
     }
 
 	public function crearEntrevista($request){
-		dd($request);
+		$entrevista = new Entrevista;
+		return $this->procesarEntrevista($entrevista, $request);
 	}
+
+	public function procesarEntrevista($entrevista, $request){
+		
+		$entrevista->i_fk_id_matricula = $request['idMatricula'];
+		$entrevista->d_fecha_entrevista = $request['d_fecha_entrevista'];
+		$entrevista->d_hora_entrevista = $request['d_hora_entrevista'];
+
+		if(isset($request['pdfEntrevista'])){
+
+			$file = $request['pdfEntrevista'];
+            $nombre = $this->generateRandomString(20, $entrevista->i_pk_id )."_entrevista.".$file->clientExtension();
+
+			$ext = strtolower($file->clientExtension());
+				
+			if($ext!="pdf"){
+				$mensajes = [
+					'message'=>'Debe ser un PDF',
+					'title'=>'No puede cargar el archivo, debe ser en PDF.',
+					'type'=>'error',
+				];
+									
+				return $mensajes;
+			}
+
+			$oldfileexists = \Storage::disk('entrevistasDocumentos')->exists($entrevista->vc_form_documento_entrevista);
+		
+			if($oldfileexists){
+				\Storage::disk('entrevistasDocumentos')->delete($entrevista->vc_form_documento_entrevista );
+			} 
+
+	        $entrevista->vc_form_documento_entrevista = $nombre;
+            \Storage::disk('entrevistasDocumentos')->put($nombre,  \File::get($file));
+			
+		}else{
+			$mensajes = [
+				'message'=>'No se puede realizar la operacion',
+				'title'=>'No se ha selecionado ningun archivo. ',
+                'type'=>'error',
+			];
+								
+			return $mensajes;
+		}
+		
+		$entrevista->tx_observacion = $request['i_obser'];
+		$entrevista->i_estado = $request['i_estado'];
+
+		$entrevista->save();
+
+		if($entrevista->i_pk_id != 0){
+
+			$mensajes = [
+				'message'=>'Exito en la operacion',
+				'title'=>'Entrevista guardada correctamente',
+                'type'=>'success',
+			];
+			return $mensajes;
+		}else{
+			$mensajes = [
+				'message'=>'No se puede realizar la operacion',
+				'title'=>'No se ha podido cargar la solución',
+                'type'=>'error',
+			];
+								
+			return $mensajes;
+		}
+
+	}
+
+	public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
+	
 	
 
 }

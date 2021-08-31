@@ -5,7 +5,7 @@ namespace App\Modulos\Matricula;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class Matricula extends Model
+class Entrevista extends Model
 {
     use SoftDeletes;
     protected $table = 'tbl_entrevistas';
@@ -17,7 +17,8 @@ class Matricula extends Model
         'd_hora_entrevista',
         'vc_form_documento_entrevista',
         'tx_observacion',
-        'i_estado'
+        'i_estado',
+        'i_fk_id_matricula'
     ];
     public $timestamps = true;
 

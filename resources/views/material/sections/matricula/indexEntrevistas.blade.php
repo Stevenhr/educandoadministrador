@@ -105,6 +105,7 @@
                     </div>
                     {!! Form::open(['role' => 'form', 'id' => 'form-create-entrevista', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_entrevista')]) !!} 
                     <div class="form-body">
+                        {!! Field::hidden('idMatricula', 0, ['id' => 'idMatricula']) !!}
                         {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
 
                         {!! Field::date('d_fecha_entrevista', ['auto' => 'off', 'class' => 'timepicker timepicker-no-seconds', 'label' => 'Fecha de la Entrevista', 'required' => 'required'], ['icon' => 'fa fa-clock-o', 'help' => 'Digita la fecha de la entrevista']) !!}
@@ -275,6 +276,7 @@
             FormValidationMd.init(validateForm, validateRules, false, false);
             
             if(validateForm.valid()) {
+
                 $('.progress').show();
                 $('#btn_cancel_create').attr('disabled', 'disabled');
                 $('#btn_create').attr('disabled', 'disabled');
@@ -287,8 +289,17 @@
                 $('#btn_cancel_create').removeAttr("disabled");
                 $('#btn_create').removeAttr("disabled");
                 $('.progress').hide();
+                $('#create-entrevista').modal('hide');
             }
-        });
+    });
+
+    $('#tablaEntrevistas').delegate(".crearEntrevista", 'click', function (e) {
+
+        let idMatricula = $(this).data('id');
+        $('#idMatricula').val(idMatricula);
+        
+        $('#create-entrevista').modal('show');
+    });
        
 });
 </script>
