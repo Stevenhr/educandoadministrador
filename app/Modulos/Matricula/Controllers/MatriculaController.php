@@ -46,20 +46,36 @@ class MatriculaController  extends Controller {
 
         $id =Auth::id();
         $datosMatricula = $this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula);
+        $matriculaDatosAcademicos = $this->matriculaDatosRepository->obtenerPorMatriculaAcademica($cod_metricula,['grados']);
 
         $datosMatriculaPasda = null;
+        $matriculaDatosAcademicosPasada = null;
+        $municipio_resi    =  null;
+        $municipio_naci    =  null;
+        $municipio_expul   =  null;
+        $municipio_expedi  =  null;
         
         if(!$datosMatricula   && $matricula){
 
             $matriculasPasadas = $this->matriculaRepository->obtenerMisMatriculas($id)->where('vc_numero_documento',$matricula->vc_numero_documento)->firstWhere('i_pk_id', '!=', $cod_metricula);
-            if($matriculasPasadas)
-            $datosMatriculaPasda = $this->matriculaDatosRepository->obtenerPorMatricula($matriculasPasadas->i_pk_id);
+            if($matriculasPasadas){
+                $datosMatriculaPasda = $this->matriculaDatosRepository->obtenerPorMatricula($matriculasPasadas->i_pk_id);
+            }
 
                 $municipio_resi    =  ($datosMatriculaPasda)? $this->parametrosRepository->obtenerPorPadre( $datosMatriculaPasda->i_fk_departamento_resi)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
                 $municipio_naci    =  ($datosMatriculaPasda)? $this->parametrosRepository->obtenerPorPadre( $datosMatriculaPasda->i_fk_departamento_naci)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
                 $municipio_expul   =  ($datosMatriculaPasda)? $this->parametrosRepository->obtenerPorPadre( $datosMatriculaPasda->i_fk_departamento_expul)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
-                $municipio_expedi  =  ($datosMatriculaPasda)? $this->parametrosRepository->obtenerPorPadre( $datosMatriculaPasda->i_fk_departamento)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
-            
+                $municipio_expedi  =  ($datosMatriculaPasda)? $this->parametrosRepository->obtenerPorPadre( $datosMatriculaPasda->i_fk_departamento)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];  
+        }
+
+        
+        if(count($matriculaDatosAcademicos)==0   && $matricula){
+
+            $matriculasPasadas = $this->matriculaRepository->obtenerMisMatriculas($id)->where('vc_numero_documento',$matricula->vc_numero_documento)->firstWhere('i_pk_id', '!=', $cod_metricula);
+            if($matriculasPasadas){
+                $matriculaDatosAcademicosPasada =  $this->matriculaDatosRepository->obtenerPorMatriculaAcademica($matriculasPasadas->i_pk_id,['grados']) ;
+            }
+
         }
 
         if($datosMatricula){
@@ -74,7 +90,8 @@ class MatriculaController  extends Controller {
             'matricula'=>$matricula,
             'matriculaDatos'=>($datosMatricula)?$datosMatricula:null,
             'matriculaDatosPasada'=>($datosMatriculaPasda)?$datosMatriculaPasda:null,
-            'matriculaDatosAcademicos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAcademica($cod_metricula,['grados']):null,
+            'matriculaDatosAcademicos'=>$matriculaDatosAcademicos,
+            'matriculaDatosAcademicosPasada'=>$matriculaDatosAcademicosPasada,
             'matriculaDatosAdicional'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]):null,
             'matriculaDatosDocumentos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($cod_metricula,[]):null,
             'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
@@ -98,7 +115,6 @@ class MatriculaController  extends Controller {
             
         ];
 
-        
 
         return view('material.sections.matricula.index',$data);
     }
@@ -347,7 +363,7 @@ class MatriculaController  extends Controller {
         $data = [
             'matriculas'=>$this->matriculaRepository->obtenerMisMatriculas($id)->where('i_entrevista','>',0),            
         ];
-
+        
         return view('material.sections.matricula.indexEstadoEntrevistas',$data);
     }
 

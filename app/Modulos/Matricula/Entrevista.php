@@ -7,11 +7,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Entrevista extends Model
 {
-    use SoftDeletes;
+  
     protected $table = 'tbl_entrevistas';
     protected $primaryKey= 'i_pk_id';
-    protected $dates = ['deleted_at'];
-
+   
     protected $fillable = [
         'd_fecha_entrevista',
         'd_hora_entrevista',

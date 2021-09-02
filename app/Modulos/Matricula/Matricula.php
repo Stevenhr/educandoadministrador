@@ -77,4 +77,9 @@ class Matricula extends Model
          return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_tipo_documento', 'i_pk_id');
     }
 
+    public function entrevista()
+    {
+      return $this->belongsTo(config('modelos.entrevista'), 'i_entrevista', 'i_pk_id');
+    }
+
 }

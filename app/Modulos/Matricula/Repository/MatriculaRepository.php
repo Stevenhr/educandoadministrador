@@ -61,7 +61,7 @@ class MatriculaRepository implements MatriculaInterface
 	
 	public function obtenerMisMatriculas($id, $relaciones = [])
 	{
-		$matriculas = Matricula::with('grados')
+		$matriculas = Matricula::with('grados','entrevista')
 					  ->where('i_fk_id_user',$id)
 					  ->orderBy('i_pk_id', 'DESC')
 					  ->get();

@@ -150,7 +150,11 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo->i_p2_beneficiario_heroe = $request['i_p2_beneficiario_heroe'];
         $modulo->i_resguardo = $request['i_resguardo'];
         $modulo->i_etnia = $request['i_etnia'];
-		$modulo->save();
+        
+        if($request['idimagen']!="") 
+        $modulo->vc_imagen_foto = ($request['idimagen']) ? $request['idimagen'] : null;
+		
+        $modulo->save();
 		            
         return $modulo;
 	}
@@ -205,7 +209,23 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
     
 	private function procesar_academico($modulo, $request)
 	{
-		
+		if($request['id_matricula_pasada']>0){
+            $datosPasados = MatriculaDatosAcademicos::where('i_fk_id_matricula',$request['id_matricula_pasada'])->get();
+
+            foreach ($datosPasados as $key => $datosPasa) {
+                # code...
+                $modulop = new MatriculaDatosAcademicos;
+                $modulop->i_fk_id_user = Auth::id();
+                $modulop->i_fk_id_matricula = $request['id_matricula'];
+                $modulop->i_fk_grado = $datosPasa->i_fk_grado;
+                $modulop->i_fk_tipo_institucion = $datosPasa->i_fk_tipo_institucion;
+                $modulop->vc_year =  $datosPasa->vc_year;
+                $modulop->vc_institucion =  $datosPasa->vc_institucion;
+                $modulop->save();
+            }
+
+        }
+
 		$modulo->i_fk_id_user = Auth::id();
         $modulo->i_fk_id_matricula = $request['id_matricula'];
         $modulo->i_fk_grado = $request['i_fk_grado'];

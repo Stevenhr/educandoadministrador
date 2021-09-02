@@ -81,7 +81,7 @@
                 <p>Se habilita el registro del alumno con registro de matricula numero: {{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} <b>Siga los siguientes pasos: </b></p>
             
                 @if($matricula['i_entrevista']>0)      
-                <p>* <b>Recuerde que su matricula requiere entrevista</b>, por tal motivo usted debe registrar los pasos del 1 a 4 y esperar que la entrevista sea aprobada para que sea activado el paso 5 el cual envía la matricula a revisión para su posterior aprobación.</p>
+                <p>* <b>Recuerde que su matricula requiere entrevista</b>, por tal motivo, usted debe registrar los pasos del 1 a 4 y esperar que la entrevista sea aprobada para que sea activado el paso 5 el cual envía la matricula a revisión para su posterior aprobación.</p>
                 @endif
                 <br><br>
             </div>
@@ -101,6 +101,25 @@
         @elseif($matriculaDatosPasada)
             @php
                 $matriculaDatos = $matriculaDatosPasada;
+            @endphp
+        @endif
+
+
+
+        
+        @php
+            $matriculaDatosAcademicosBandera = false;
+        @endphp
+      
+        @if(count($matriculaDatosAcademicos)>0)
+        
+            @php
+                $matriculaDatosAcademicosBandera = true;
+            @endphp
+            
+        @elseif($matriculaDatosAcademicosPasada)
+            @php
+                $matriculaDatosAcademicos = $matriculaDatosAcademicosPasada;
             @endphp
         @endif
 
@@ -124,7 +143,7 @@
                                 <div>
                                     <form method="POST" enctype="multipart/form-data" id="upload_image_form" action="javascript:void(0)" >
                                         <span class="btn red btn-outline btn-file">
-                                            <span class="fileinput-new"> Selecionar imagen </span>
+                                            <span class="fileinput-new"> Selecionar imagen....... </span>
                                             <span class="fileinput-exists"> cambiar </span>  
                                             <input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>
                                         <a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>
@@ -148,7 +167,7 @@
                             <a href="#tab_1_1_1" data-toggle="tab" style="@if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosBandera==true) background: #e9f9eb; @endif"> <b>  <i class="fa @if(isset($matriculaDatos->vc_num_documento)) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE</b> </a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_2" data-toggle="tab" style="@if(count($matriculaDatosAcademicos)>0) background: #e9f9eb; @endif"> <b> <i class="fa @if(count($matriculaDatosAcademicos)>0) fa-check success @else fa-remove @endif"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>
+                            <a href="#tab_1_1_2" data-toggle="tab" style="@if(count($matriculaDatosAcademicos)>0  && $matriculaDatosAcademicosBandera==true ) background: #e9f9eb; @endif"> <b> <i class="fa @if(count($matriculaDatosAcademicos)>0) fa-check success @else fa-remove @endif"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>
                         </li>
                         <li>
                             <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADICIONAL </b> </a>
@@ -194,7 +213,7 @@
                                     {!! Form::open(['role' => 'form', 'id' => 'form-enviar-matricula', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
                                         @php 
                                         $activar ="disabled";
-                                        if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional) 
+                                        if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional && ($matricula['i_entrevista']==0 || $matricula['i_entrevista']==2)) 
                                             $activar="";
 
                                         @endphp
@@ -486,7 +505,7 @@ jQuery(document).ready(function () {
                                 num++;
                             });
                             $('#registrosAcademicos').html(html);
-
+                            $('#form-datos-academicos #id_matricula_pasada').val(0);
                             validador2(data.errors);
                             swal("Buen trabajo!", "Registro de Datos académicos con éxito!", "success")
                         

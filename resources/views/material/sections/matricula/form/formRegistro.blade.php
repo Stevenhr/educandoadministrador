@@ -1,13 +1,18 @@
 {!! Form::open(['role' => 'form', 'id' => 'form-datos-personales', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
 @php 
 $edit=0;
+$imagen_foto="";
 @endphp
+
 @if($matriculaDatos)
     @php 
         $edit= ($matriculaDatosBandera) ? $matriculaDatos['i_pk_id'] : 0 ;
+        $imagen_foto= ($matriculaDatosBandera) ? $matriculaDatos->vc_imagen_foto : (($matriculaDatosPasada) ? $matriculaDatosPasada->vc_imagen_foto : "") ;
     @endphp
 @endif
+
 {!!Form::hidden('id',$edit,['class'=>'form-control'])!!} 
+{!!Form::hidden('idimagen',$imagen_foto,['class'=>'form-control'])!!} 
 {!!Form::hidden('id_matricula',$matricula['i_pk_id'],['class'=>'form-control','placeholder'=>'# de documento'])!!} 
 
 @php 
