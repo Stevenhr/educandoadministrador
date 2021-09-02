@@ -128,7 +128,8 @@ class UsuarioController extends Controller
             'generos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GENERO),
             'etnias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_ETNIA),
             'eps'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_EPS),            
-            'usuario'=> $usuario
+            'usuario'=> $usuario,
+            'tipoCliente'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_CLIENTE),
         ]; 
         //dd($mensajes)     ;
         return view('material.sections.usuario.gestionar-usuarios',$data);            
