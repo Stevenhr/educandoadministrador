@@ -317,8 +317,8 @@ class AsignaturaController extends Controller
                     $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
 
                     if($asignaturagrupo->asignatura != null){
+                        $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->whereIn('i_fk_id_modulo',$periodo1Mod);
                         
-                         $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->whereIn('i_fk_id_modulo',$periodo1Mod);
                     
                             
                                 $idPendeintes = '0';
@@ -330,18 +330,16 @@ class AsignaturaController extends Controller
                                     
                                     foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
                                         $numTrabajos = $trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario);
-                                    # code...
-
-                              
+                                    
                                         # code...
                                         $numTra = count($numTrabajos);
                                         if($numTra>0){
-                                            $contNotas += $numTra;
+                                            $contNotas += 1;
                                         }
                                         else{
                                             if($trabajo->i_nivelacion == 0){
                                                 $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
-                                                
+
                                             }else{
                                                 $arrayNivel = json_decode($trabajo->js_estudiantes_nivelacion);
                                                 if(in_array($id_usuario, $arrayNivel)){
@@ -354,6 +352,7 @@ class AsignaturaController extends Controller
 
                                     }
                                 }
+                             
                                 $asignaturagrupo->trabajos_pendientes =$asignaturagrupo->trabajos->where('i_nivelacion',0)->count()-$contNotas+$contNivela;
 
                                 
