@@ -2,9 +2,12 @@
         $matricula_pasada=  0 ;
 @endphp
 @if(!$matriculaDatosAcademicosBandera)
-    @php 
+    @if (!is_null($matriculaDatosAcademicosPasada))
+        @php 
+        //dd($matriculaDatosAcademicosPasada);
         $matricula_pasada= (count($matriculaDatosAcademicosPasada)>0) ? $matriculaDatosAcademicosPasada[0]->i_fk_id_matricula : 0 ;
-    @endphp
+        @endphp 
+    @endif
 @endif
 
 {!! Form::open(['role' => 'form', 'id' => 'form-datos-academicos', 'novalidate', 'method' => 'POST', 'url' => route('registro_academico')]) !!}
