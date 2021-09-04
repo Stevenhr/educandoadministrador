@@ -5,7 +5,8 @@
 
     @php 
         $matricula_pasada= ($matriculaDatosAcademicosPasada) ? $matriculaDatosAcademicosPasada[0]->i_fk_id_matricula : 0 ;
-    @endphp
+        @endphp
+@endif
 
 {!! Form::open(['role' => 'form', 'id' => 'form-datos-academicos', 'novalidate', 'method' => 'POST', 'url' => route('registro_academico')]) !!}
 
