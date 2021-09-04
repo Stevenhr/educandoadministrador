@@ -79,7 +79,7 @@ class Matricula extends Model
 
     public function entrevista()
     {
-      return $this->belongsTo(config('modelos.entrevista'), 'i_entrevista', 'i_pk_id');
+      return $this->hasOne(config('modelos.entrevista'), 'i_fk_id_matricula', 'i_pk_id');
     }
 
 }
