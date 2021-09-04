@@ -188,8 +188,10 @@
 
         ];
        modal = 'create-asignado';
-       table = $('#modulo-table').DataTable();
-       
+       table = $('#modulo-table').DataTable({
+            responsive: false
+        });
+            
 
        table.on('click', '.edit', function () {
             

@@ -8,7 +8,8 @@ $edit2=0;
 
 @if($matriculaDatosAdicional)
     @php 
-        $edit2=$matriculaDatosAdicional['i_pk_id'];
+        $edit2= ($matriculaDatosAdicionalBandera) ? $matriculaDatosAdicional['i_pk_id'] : 0 ;
+        
     @endphp
 @endif
 {!!Form::hidden('id',$edit2,['class'=>'form-control'])!!} 
@@ -174,7 +175,7 @@ $edit2=0;
         </div> 
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
-                {!!Form::select('i_fk_municipio_f1',[],($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_municipio_f1:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio_f1','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+                {!!Form::select('i_fk_municipio_f1',$municipio_exp_1,($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_municipio_f1:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio_f1','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
                 <label for="i_fk_municipio_f1">Municipio Expedición(*)</label>
                 <span class="help-block"></span>
             </div>                                   
@@ -337,7 +338,7 @@ $edit2=0;
         </div> 
         <div class="col-md-3">
             <div class="form-group form-md-line-input has-info">
-                {!!Form::select('i_fk_municipio_f2',[],($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_municipio_f2:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio_f2','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+                {!!Form::select('i_fk_municipio_f2',$municipio_exp_2,($matriculaDatosAdicional)?$matriculaDatosAdicional->i_fk_municipio_f2:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio_f2','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
                 <label for="i_fk_municipio_f2">Municipio Expedición(*)</label>
                 <span class="help-block"></span>
             </div>                                   
