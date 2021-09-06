@@ -106,6 +106,7 @@
                     {!! Form::open(['role' => 'form', 'id' => 'form-create-entrevista', 'novalidate' => 'novalidate', 'method' => 'POST', 'url' => route('crear_entrevista')]) !!} 
                     <div class="form-body">
                         {!! Field::hidden('idMatricula', 0, ['id' => 'idMatricula']) !!}
+                        {!! Field::hidden('idEntrevista', 0, ['id' => 'idEntrevista']) !!}
                         {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
 
                         {!! Field::date('d_fecha_entrevista', ['auto' => 'off', 'class' => 'timepicker timepicker-no-seconds', 'label' => 'Fecha de la Entrevista', 'required' => 'required'], ['icon' => 'fa fa-clock-o', 'help' => 'Digita la fecha de la entrevista']) !!}
@@ -296,7 +297,27 @@
     $('#tablaEntrevistas').delegate(".crearEntrevista", 'click', function (e) {
 
         let idMatricula = $(this).data('id');
+        let idEntrevista = $(this).data('identre');
+
+        if (idEntrevista != 0) {
+            $.ajax({
+                url: '{{ route('get_entrevista') }}',
+                type: 'POST',
+                data: {'idEntrevista':idEntrevista},
+                dataType: "json",
+                success: function (resp) {
+                    $('#idEntrevista').val(resp.i_pk_id);
+                    $('#idMatricula').val(resp.i_fk_id_matricula);
+                    $('#d_fecha_entrevista').val(resp.d_fecha_entrevista);
+                    $('#d_hora_entrevista').val(resp.d_hora_entrevista);
+                    $('#i_obser').val(resp.tx_observacion);
+                    $('#i_estado').val(resp.i_estado);
+                }
+            });
+        }
+
         $('#idMatricula').val(idMatricula);
+        $('#idEntrevista').val(idEntrevista);
         
         $('#create-entrevista').modal('show');
     });

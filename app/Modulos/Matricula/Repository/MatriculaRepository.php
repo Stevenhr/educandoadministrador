@@ -400,7 +400,7 @@ class MatriculaRepository implements MatriculaInterface
 		
         $idYear = ParametroDetalles::where('vc_parametro_detalle', $request['idVigencia'])->first();
 		
-        $matriculas = Matricula::with('tipoDocumento','usuario','usuario_financiero')->where('vc_year', $idYear->i_pk_id)->where('i_entrevista', Configuracion::ID_ENTREVISTA)->get();
+        $matriculas = Matricula::with('tipoDocumento','usuario','usuario_financiero','entrevista')->where('vc_year', $idYear->i_pk_id)->where('i_entrevista', Configuracion::ID_ENTREVISTA)->get();
 		
         return Datatables::of($matriculas->sortBy('i_pk_id'))
             ->addColumn('idMatricula', function ($row) {
@@ -437,8 +437,9 @@ class MatriculaRepository implements MatriculaInterface
 				return ParametroDetalles::find($row->vc_year)->vc_parametro_detalle;
             })
 			->addColumn('accion', function ($row){
+				$idEntre = ($row->entrevista == null) ? 0 : $row->entrevista->i_pk_id;
 				$acciones = '
-					<a role="button" href="" data-gram="' . $row->i_pk_id .'" data-id="'.$row->i_pk_id.'" class="btn btn-primary crearEntrevista"  title="Registrar" data-toggle="modal" data-target="" ><i class="fa fa-file"></i></a>
+					<a role="button" href="" data-gram="' . $row->i_pk_id .'" data-id="'.$row->i_pk_id.'" data-identre="'.$idEntre.'" class="btn btn-primary crearEntrevista"  title="Registrar" data-toggle="modal" data-target="" ><i class="fa fa-file"></i></a>
 					';
 			   	return $acciones;
             })
@@ -448,6 +449,11 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function crearEntrevista($request){
 		$entrevista = new Entrevista;
+		return $this->procesarEntrevista($entrevista, $request);
+	}
+
+	public function actualizarEntrevista($request, $id){
+		$entrevista = Entrevista::find($id);
 		return $this->procesarEntrevista($entrevista, $request);
 	}
 
@@ -520,8 +526,12 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function generateRandomString($length = 10, $id) { 
 	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
-    } 
-	
-	
+    }
 
+	public function getEntrevista($request)
+    {   
+		$entrevista = Entrevista::where('i_pk_id', $request['idEntrevista'])->first();
+		return $entrevista;
+    }
+	
 }

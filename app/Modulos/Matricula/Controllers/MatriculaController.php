@@ -390,7 +390,13 @@ class MatriculaController  extends Controller {
 
     public function crearEntrevista(Request $request)
     {   
-        return $this->matriculaRepository->crearEntrevista($request->all());
+        
+        if ($request['idEntrevista'] != 0) {
+            return $this->matriculaRepository->actualizarEntrevista($request->all(),$request['idEntrevista']);
+        }else{
+            return $this->matriculaRepository->crearEntrevista($request->all());
+        }
+        
     }
 
     public function entrevistas_estado()
@@ -402,6 +408,11 @@ class MatriculaController  extends Controller {
         ];
         
         return view('material.sections.matricula.indexEstadoEntrevistas',$data);
+    }
+
+    public function getEntrevista(Request $request)
+    {   
+        return $this->matriculaRepository->getEntrevista($request->all());
     }
 
 

@@ -123,5 +123,10 @@ Route::group(['prefix' => 'matricula', 'middleware' => 'auth'], function()
         'as' => 'crear_entrevista'
     ]);
 
+    Route::post('/obtener-entrevista', [
+        'uses' => '\App\Modulos\Matricula\Controllers\MatriculaController@getEntrevista',
+        'as' => 'get_entrevista'
+    ]);
+
 });
 
