@@ -139,6 +139,9 @@
                                                             <div>
                                                                 <small> 
                                                                     <b>
+                                                                        @if ($registro->entrevista == null)
+                                                                            <span class="badge badge-dark" id="label_{{ $registro['i_pk_id'] }}">-Sin entrevista</span>
+                                                                        @endif
                                                                         @if ($registro->entrevista != null)
                                                                             @if ($registro->entrevista->i_estado == 1)
                                                                             <span class="badge badge-success" id="label_{{ $registro['i_pk_id'] }}">-Aprobado</span>
@@ -147,7 +150,7 @@
                                                                                 <span class="badge badge-danger" id="label_{{ $registro['i_pk_id'] }}">-Rechazado</span>
                                                                             @endif
                                                                             @if ($registro->entrevista->i_estado == null)
-                                                                                <span class="badge badge-dark" id="label_{{ $registro['i_pk_id'] }}">-En proceso de revisión</span>
+                                                                                <span class="badge badge-warning" id="label_{{ $registro['i_pk_id'] }}">-En proceso de revisión</span>
                                                                             @endif
                                                                         @endif
                                                                     </b>
@@ -164,7 +167,7 @@
                                                         <td>{!!($registro->matriculaDatos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td>{!!(count($registro->matriculaDatosAcademicos)>0)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td>{!!($registro->matriculaDatosAdicionales)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
-                                                        <td>{!!($registro->matriculaDatosDocumentos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
+                                                        <td>{!!($registro->matriculaDatosDocumentos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td> 
                                                         <td class="text-center">
                                                             <div>
                                                                 <small> 
