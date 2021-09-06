@@ -86,6 +86,7 @@
                                             <tr>
                                             <th><input type="checkbox" name="select_all" value="1" id="example-select-all"></th>
                                             <th>ID</th>
+                                            <th>Estado Entrevista</th>
                                             <th>Acudiente</th>
                                             <th>No Celular</th>
                                             <th>Estudiante</th>
@@ -106,6 +107,7 @@
                                             <tr>
                                             <th>Check</th>
                                             <th>ID</th>
+                                            <th>Estado Entrevista</th>
                                             <th>Acudiente</th>
                                             <th>No Celular</th>
                                             <th>Estudiante</th>
@@ -133,6 +135,25 @@
                                                     <tr data-row="{{ $registro['i_pk_id'] }}" id="tr_{{ $registro['i_pk_id'] }}" >
                                                         <td></td>                                                   
                                                         <td><h2>{{$registro['i_pk_id']}}</h2> </td>
+                                                        <td class="text-center">
+                                                            <div>
+                                                                <small> 
+                                                                    <b>
+                                                                        @if ($registro->entrevista != null)
+                                                                            @if ($registro->entrevista->i_estado == 1)
+                                                                            <span class="badge badge-success" id="label_{{ $registro['i_pk_id'] }}">-Aprobado</span>
+                                                                            @endif
+                                                                            @if ($registro->entrevista->i_estado == 2)
+                                                                                <span class="badge badge-danger" id="label_{{ $registro['i_pk_id'] }}">-Rechazado</span>
+                                                                            @endif
+                                                                            @if ($registro->entrevista->i_estado == null)
+                                                                                <span class="badge badge-dark" id="label_{{ $registro['i_pk_id'] }}">-En proceso de revisión</span>
+                                                                            @endif
+                                                                        @endif
+                                                                    </b>
+                                                                </small>
+                                                            </div>
+                                                        </td>
                                                         <td>{{$registro->usuario->fullname}}</td>
                                                         <td>{{$registro->usuario->vc_celular}}</td>
                                                         <td>{{($registro->vc_nombre_estudiante)?$registro->vc_nombre_estudiante:'No Registra'}}</td>
