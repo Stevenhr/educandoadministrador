@@ -148,10 +148,20 @@ class MatriculaController  extends Controller {
     public function inicio_consulta($cod_metricula2)
     {
         $cod_metricula =1;
-        if($cod_metricula2 && $cod_metricula2!=1)        
-        $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
+        $matriculaDatosAdicional = null;
+
+        if($cod_metricula2 && $cod_metricula2!=1){
+
+            $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
+            $matriculaDatosAdicional  = $this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]);
+        }
 
 
+        if($matriculaDatosAdicional){
+            $municipio_exp_1    =  ($matriculaDatosAdicional)? $this->parametrosRepository->obtenerPorPadre( $matriculaDatosAdicional->i_fk_municipio_f1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
+            $municipio_exp_2    =  ($matriculaDatosAdicional)? $this->parametrosRepository->obtenerPorPadre( $matriculaDatosAdicional->i_fk_municipio_f2)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
+        }
+        
         $id =Auth::id();
         $datosMatricula = $this->matriculaDatosRepository->obtenerPorMatricula($cod_metricula);
         $data = [
@@ -172,6 +182,8 @@ class MatriculaController  extends Controller {
             'municipio_naci' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento_naci)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
             'municipio_expul' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento_expul)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
             'municipio_expedi' =>  ($datosMatricula)? $this->parametrosRepository->obtenerPorPadre( $datosMatricula->i_fk_departamento)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[],
+            'municipio_exp_1' =>  $municipio_exp_1,
+            'municipio_exp_2' =>  $municipio_exp_2,
             'tipo_sangre'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_SANGRE),
             'tipo_institucion'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_INSTITUCION),
             'limitaciones'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_LIMITACIONES),
