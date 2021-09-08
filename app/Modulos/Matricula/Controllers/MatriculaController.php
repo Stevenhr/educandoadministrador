@@ -152,6 +152,12 @@ class MatriculaController  extends Controller {
         $cod_metricula =1;
         $matriculaDatosAdicional = null;
         $matriculaDatosAcademicosPasada = null;
+        $municipio_exp_1   =  [];
+        $municipio_exp_2  =  [];
+        $municipio_resi    =  null;
+        $municipio_naci    =  null;
+        $municipio_expul   =  null;
+        $municipio_expedi  =  null;
 
         if($cod_metricula2 && $cod_metricula2!=1){
 
