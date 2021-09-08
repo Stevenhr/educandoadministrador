@@ -37,6 +37,7 @@ class MatriculaController  extends Controller {
 
 	public function inicio($cod_metricula2)
     {
+        
         $cod_metricula =1;
         if( $cod_metricula2 && $cod_metricula2!='1'){
             $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
@@ -147,8 +148,10 @@ class MatriculaController  extends Controller {
 
     public function inicio_consulta($cod_metricula2)
     {
+        
         $cod_metricula =1;
         $matriculaDatosAdicional = null;
+        $matriculaDatosAcademicosPasada = null;
 
         if($cod_metricula2 && $cod_metricula2!=1){
 
@@ -171,6 +174,7 @@ class MatriculaController  extends Controller {
             'matriculaDatosAcademicos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAcademica($cod_metricula,['grados']):null,
             'matriculaDatosAdicional'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]):null,
             'matriculaDatosDocumentos'=>($cod_metricula>1)?$this->matriculaDatosRepository->obtenerPorMatriculaDocumentos($cod_metricula,[]):null,
+            'matriculaDatosAcademicosPasada'=>$matriculaDatosAcademicosPasada,
             'areas'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_AREAS),
             'tipoDocumentos'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_TIPO_DOCUMENTO),
             'ciudades'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_CIUDAD),
@@ -193,7 +197,7 @@ class MatriculaController  extends Controller {
             'revision'=>true,
             
         ];
-
+        
         return view('material.sections.matricula.index',$data);
     }
 

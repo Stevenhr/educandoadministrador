@@ -47,6 +47,7 @@
     
         @php
          $tituloMatricula = "MATRICULA - ".str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT);
+         //dd($matriculaDatosAdicionalPasada);
          //dd($matricula['tx_observacion']);
          $porcionesObservaciones = explode("\n", $matricula['tx_observacion']);
          //dd($porcionesObservaciones);
