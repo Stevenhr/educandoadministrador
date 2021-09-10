@@ -436,6 +436,23 @@ class MatriculaRepository implements MatriculaInterface
 			->addColumn('year', function ($row){
 				return ParametroDetalles::find($row->vc_year)->vc_parametro_detalle;
             })
+			->addColumn('estado', function ($row){
+				
+				if ($row->entrevista == null) {
+					$estado='<span class="label label-default" id="'.$row->i_pk_id.'_id_label_reg">Sin Registrar</span>';	
+				}
+				if($row->entrevista != null){
+					if($row->entrevista->i_estado === 0){
+						$estado='<span class="label label-default" id="'.$row->i_pk_id.'_id_label_re">Rechazado</span>';	
+					}else if($row->entrevista->i_estado === 1){
+						$estado ='<span class="label label-success" id="'.$row->i_pk_id.'_id_label_apro">Aprobada</span>';
+					}else if($row->entrevista->i_estado === 3){
+						$estado ='<span class="label label-default" id="'.$row->i_pk_id.'_id_label_pen">Pendiente</span>';
+					}
+				}
+			
+				return $estado;
+            })
 			->addColumn('accion', function ($row){
 				$idEntre = ($row->entrevista == null) ? 0 : $row->entrevista->i_pk_id;
 				$acciones = '
@@ -443,7 +460,7 @@ class MatriculaRepository implements MatriculaInterface
 					';
 			   	return $acciones;
             })
-			->rawColumns(['idMatricula','accion'])->make(true);
+			->rawColumns(['idMatricula','estado','accion'])->make(true);
 
     }
 

@@ -68,6 +68,7 @@
                             <th>Telefono</th>
                             <th>Codigo matrícula</th>
                             <th>Año</th>
+                            <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
                         </thead>
@@ -87,6 +88,7 @@
                             <th>Telefono</th>
                             <th>Codigo matrícula</th>
                             <th>Año</th>
+                            <th>Estado</th>
                             <th>Acciones</th>
                         </tr>
                         </tfoot>
@@ -250,6 +252,7 @@
                 {data: 'celAcuF', name: 'celAcuF'},
                 {data: 'codigo', name: 'codigo'},
                 {data: 'year', name: 'year'},
+                {data: 'estado', name: 'estado'},
                 {data: 'accion', name: 'accion'},
             ],
         });
