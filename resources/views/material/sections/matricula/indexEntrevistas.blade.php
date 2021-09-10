@@ -124,7 +124,7 @@
 
                         {!! Field::textarea('i_obser', null ,[ 'class'=>'form-control mayuscula','id' => 'i_obser','label' => 'Observaciones','data-live-search'=>'true']) !!} 
 
-                        {!! Field::select('i_estado', [0 => 'Rechazado', 1 => 'Aprobado'],['label' => 'Estado', 'id' => 'i_estado']) !!}
+                        {!! Field::select('i_estado', [0 => 'Rechazado', 1 => 'Aprobado', 3=>'Pendiente'],['label' => 'Estado', 'id' => 'i_estado']) !!}
 
                     </div>
                     <div class="modal-footer">
