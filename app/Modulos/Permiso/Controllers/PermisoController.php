@@ -91,7 +91,7 @@ class PermisoController extends Controller
 
 
     public function crear(Request $request){
-
+		
     	$asignaturas =$request['asignaturas'];
 
     	foreach ($asignaturas as $key => $asignatura) {
@@ -99,8 +99,8 @@ class PermisoController extends Controller
     		$grupousuario=DB::table('tbl_grupo_usuario')->where( 'i_fk_id_usuario', $request['estudiante'] )->where('deleted_at' , null)->first();
     		$grupo=GrupoAcademico::where('i_pk_id',$grupousuario->i_fk_id_grupo)->first();
             $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->
-            where('i_fk_id_asignatura',$asignatura)->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('deleted_at' , null)->first();
-            
+            where('i_fk_id_asignatura',$asignatura)->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('i_estado_temp', 0)->where('deleted_at' , null)->first();
+			//dd($asignaturadocentegrupo);
             if($asignaturadocentegrupo != null){
 				
 		            $permiso = new Permiso;
@@ -131,7 +131,7 @@ class PermisoController extends Controller
 				    $permiso->i_fk_id_tipo_permiso =intval($request['tipoPermiso']);
 				    $permiso->dt_fecha_permiso =$request['fecha'];
 				    $permiso->vc_descripcion =$request['descripcion'];
-		    
+					
 				    if ($permiso->save()) {
 		              $mensajes = [
 		                     'message'=>'Exito en la operacion',
