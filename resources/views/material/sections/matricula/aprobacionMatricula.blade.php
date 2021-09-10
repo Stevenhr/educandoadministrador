@@ -149,6 +149,9 @@
                                                                             @if ($registro->entrevista->i_estado == 2)
                                                                                 <span class="badge badge-danger" id="label_{{ $registro['i_pk_id'] }}">-Rechazado</span>
                                                                             @endif
+                                                                            @if ($registro->entrevista->i_estado == 3)
+                                                                                <span class="badge badge-warning" id="label_{{ $registro['i_pk_id'] }}">-Pendiente</span>
+                                                                            @endif
                                                                             @if ($registro->entrevista->i_estado == null)
                                                                                 <span class="badge badge-warning" id="label_{{ $registro['i_pk_id'] }}">-En proceso de revisión</span>
                                                                             @endif
