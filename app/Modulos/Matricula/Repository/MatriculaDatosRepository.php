@@ -183,7 +183,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 			$matricula->save();
         }
         
-        return true;
+        return $matricula;
 	
 	}
 
