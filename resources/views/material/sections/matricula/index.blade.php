@@ -336,8 +336,10 @@ jQuery(document).ready(function () {
                 processData: false,
                 contentType: false
             }).done(function (data) {
-                if (data.success)
-                swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
+                if (data.success){
+                    $('#form-datos-personales  input[name="id"]').val(data.success.i_pk_id);
+                    swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
+                }
                 else
                 swal("Error!", "Imagen no se cargo con éxito!", "error")
             }).fail(function () {
