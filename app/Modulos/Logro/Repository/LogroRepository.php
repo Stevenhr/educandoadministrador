@@ -101,7 +101,10 @@ class LogroRepository implements LogroInterface{
               }
          
               $grados =$gradosTemp->unique()->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
-          }
+          }else{
+		    $grados = ParametroDetalle::where('i_fk_id_parametro',Estado::CODIGO_GRADOS) 
+                ->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
+		    }
         }
         else{
 		    $grados = ParametroDetalle::where('i_fk_id_parametro',Estado::CODIGO_GRADOS) 
