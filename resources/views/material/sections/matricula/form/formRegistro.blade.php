@@ -45,14 +45,14 @@ $imagen_foto="";
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento:null,['class'=>'form-control selectpicker','id'=>'i_fk_departamento','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento">Departamento Expidición (*)</label>
              <span class="help-block"></span>
          </div>                                   
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_municipio',$municipio_expedi, ($matriculaDatos)?$matriculaDatos->i_fk_municipio:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','id'=>'i_fk_municipio','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_municipio',$municipio_expedi, ($matriculaDatos)?$matriculaDatos->i_fk_municipio:null,['class'=>'form-control selectpicker','data-live-search'=>'true','id'=>'i_fk_municipio','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
              <label for="i_fk_municipio">Municipio Expidición(*)</label>
              <span class="help-block"></span>
          </div>                                   
@@ -122,14 +122,14 @@ $imagen_foto="";
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento_naci',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_naci:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_naci','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento_naci',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_naci:null,['class'=>'form-control selectpicker','id'=>'i_fk_departamento_naci','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento_naci">Departamento Nacimiento (*)</label>
              <span class="help-block"></span>
          </div>                                   
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_municipio_naci',$municipio_naci, ($matriculaDatos)?$matriculaDatos->i_fk_municipio_naci:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_municipio_naci','data-live-search'=>'true','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_municipio_naci',$municipio_naci, ($matriculaDatos)?$matriculaDatos->i_fk_municipio_naci:null,['class'=>'form-control selectpicker','id'=>'i_fk_municipio_naci','data-live-search'=>'true','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
              <label for="i_fk_municipio_naci">Municipio Nacimiento(*)</label>
              <span class="help-block"></span>
          </div>                                   
@@ -156,14 +156,14 @@ $imagen_foto="";
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
         
-             {!!Form::select('i_fk_departamento_resi',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_resi:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_resi','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento_resi',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_resi:null,['class'=>'form-control selectpicker','id'=>'i_fk_departamento_resi','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento_resi">Departamento Residencia (*)</label>
              <span class="help-block"></span>
          </div>                                   
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_municipio_resi',$municipio_resi, ($matriculaDatos)?$matriculaDatos->i_fk_municipio_resi:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_municipio_resi','data-live-search'=>'true','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_municipio_resi',$municipio_resi, ($matriculaDatos) ? $matriculaDatos->i_fk_municipio_resi : null ,['class'=>'form-control selectpicker','id'=>'i_fk_municipio_resi','data-live-search'=>'true','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
              <label for="i_fk_municipio_resi">Municipio Residencia(*)</label>
              <span class="help-block"></span>
          </div>                                   
@@ -271,14 +271,14 @@ $imagen_foto="";
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_departamento_expul',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_expul:null,['class'=>'form-control selectpicker pull-right','id'=>'i_fk_departamento_expul','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_departamento_expul',$departamentos, ($matriculaDatos)?$matriculaDatos->i_fk_departamento_expul:null,['class'=>'form-control selectpicker','id'=>'i_fk_departamento_expul','data-live-search'=>'true','title'=>'Seleccione la departamento','data-size'=>'7'])!!}                                
              <label for="i_fk_departamento_expul">Departamento Expulsión</label>
              <span class="help-block"></span>
          </div>                                   
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_municipio_expul',$municipio_expul, ($matriculaDatos)?$matriculaDatos->i_fk_municipio_expul:null, ['class'=>'form-control selectpicker pull-right','id'=>'i_fk_municipio_expul','data-live-search'=>'true','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_municipio_expul',$municipio_expul, ($matriculaDatos)?$matriculaDatos->i_fk_municipio_expul:null, ['class'=>'form-control selectpicker','id'=>'i_fk_municipio_expul','data-live-search'=>'true','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
              <label for="i_fk_municipio_expul">Municipio Expulsión </label>
              <span class="help-block"></span>
          </div>                                   
@@ -322,14 +322,14 @@ $imagen_foto="";
      </div> 
      <div class="col-md-2">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_nivel_sisben',[1,2,3], ($matriculaDatos)?$matriculaDatos->i_nivel_sisben:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione Nivel SISBEN ','data-size'=>'7'])!!}                                
+             {!!Form::select('i_nivel_sisben',[1,2,3], ($matriculaDatos)?$matriculaDatos->i_nivel_sisben:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Seleccione Nivel SISBEN ','data-size'=>'7'])!!}                                
              <label for="i_nivel_sisben">Nivel SISBEN </label>
              <span class="help-block"></span>
          </div>                                   
      </div>  
      <div class="col-md-2">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_estrato',[1,2,3,5,6,7,8], ($matriculaDatos)?$matriculaDatos->i_estrato:null,['class'=>'form-control selectpicker pull-right','data-live-search'=>'true','title'=>'Seleccione estrato','data-size'=>'7'])!!}                                
+             {!!Form::select('i_estrato',[1,2,3,5,6,7,8], ($matriculaDatos)?$matriculaDatos->i_estrato:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Seleccione estrato','data-size'=>'7'])!!}                                
              <label for="i_estrato">Estrato (*) </label>
              <span class="help-block"></span>
          </div>                                   
