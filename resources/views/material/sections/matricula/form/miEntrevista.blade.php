@@ -24,7 +24,7 @@
             <td class="text-center"> {{($matricula->entrevista) ? $matricula->entrevista->d_hora_entrevista : ''}}</td>
             <td class="text-center"> {{($matricula->entrevista) ? $matricula->entrevista->tx_observacion : ''}}</td>
             <td class="text-center"> {{($matricula->entrevista) ? $matricula->entrevista->vc_form_documento_entrevista : ''}}</td>
-            <td class="text-center"> {!!Estado::estadoEntrevista(matricula->entrevista->i_estado) !!}</td>       
+            <td class="text-center"> {!!($matricula->entrevista) ? Estado::estadoEntrevista( $matricula->entrevista->i_estado) : '' !!}</td>       
         </tr>
         @endforeach
     </tbody>
