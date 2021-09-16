@@ -87,23 +87,27 @@ class LogroRepository implements LogroInterface{
 		$tipoPersona = User::with('tiposPersona')->where('id', $id)->first();
         $tipoPersona = $tipoPersona->tiposPersona->first();
         $idTipo = $tipoPersona->i_pk_id;  
-
-      	if($idTipo == Configuracion::TIPO_DOCENTE){
-      		$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id)->where('deleted_at' , null)->get();
-        $gradosTemp =collect([]);
-
-        foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
-        	$grupo =GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->with('Grado')->first();
-            $gradosTemp->push($grupo->Grado);
-
+        
+        if($id != 440){
+            if($idTipo == Configuracion::TIPO_DOCENTE){
+              
+                $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id)->where('deleted_at' , null)->get();
+              $gradosTemp =collect([]);
+  
+              foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
+                  $grupo =GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->with('Grado')->first();
+                  $gradosTemp->push($grupo->Grado);
+  
+              }
+         
+              $grados =$gradosTemp->unique()->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
+          }else{
+		    $grados = ParametroDetalle::where('i_fk_id_parametro',Estado::CODIGO_GRADOS) 
+                ->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
+		    }
         }
-       
-        $grados =$gradosTemp->unique()->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
-
-			
-		}
-		else{
-		$grados = ParametroDetalle::where('i_fk_id_parametro',Estado::CODIGO_GRADOS) 
+        else{
+		    $grados = ParametroDetalle::where('i_fk_id_parametro',Estado::CODIGO_GRADOS) 
                 ->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
 		}
 
