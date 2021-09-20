@@ -329,7 +329,7 @@ $imagen_foto="";
      </div>  
      <div class="col-md-2">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_estrato',[1,2,3,5,6,7,8], ($matriculaDatos)?$matriculaDatos->i_estrato:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Seleccione estrato','data-size'=>'7'])!!}                                
+             {!!Form::select('i_estrato',[1,2,3,4,5,6,7,8], ($matriculaDatos)?$matriculaDatos->i_estrato:null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Seleccione estrato','data-size'=>'7'])!!}                                
              <label for="i_estrato">Estrato (*) </label>
              <span class="help-block"></span>
          </div>                                   
