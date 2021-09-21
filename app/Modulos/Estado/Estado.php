@@ -167,15 +167,16 @@ class Estado
                 $estado = 'Sin entrevista';
                 $estado = '<span class="label label-default"> Sin entrevista</span>';
             break;
-            case 1:
-                $estado = '<span class="label label-warning"> En Revisión </span>';
+            
+            case 3:
+                $estado = '<span class="label label-warning"> Pendiente de Revisión </span>';
             break;
 
-            case 2:
+            case 1:
                 $estado = '<span class="label label-success"> Aprobada </span>';
             break;
 
-            case 3:
+            case 0:
                 $estado = '<span class="label label-danger"> No Aprobada </span>';
             break;
 
