@@ -462,10 +462,28 @@ class BoletinController extends Controller
                                 $SAHpromedioNota = 0;
 
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',1);
+                                
+                                
+                                $array_trabajo_evidencia = [];
                                 if(count($trabaConEvidencia)>0 ){
 
+                                    foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                        $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
 
-                                        foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                        if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                            array_push($array_trabajo_evidencia, $trabajo);
+                                        }
+                                    }
+                                }
+                                
+                                if(count($array_trabajo_evidencia)>0){
+
+                                    
+                                        foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+                                            
+                                            // if($asignatura->i_pk_id == 15 && $estudiante->id == 895)
+                                           // dd($trabajo);
+
                                             $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                             if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
@@ -878,10 +896,24 @@ class BoletinController extends Controller
                                     $SAHpromedioNota = 0;
 
                                     $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',1);
+
+                                         
+                                    $array_trabajo_evidencia = [];
                                     if(count($trabaConEvidencia)>0 ){
 
+                                        foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                            $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
 
-                                            foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                            if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                                array_push($array_trabajo_evidencia, $trabajo);
+                                            }
+                                        }
+                                    }
+                                    
+                                    if(count($array_trabajo_evidencia)>0){
+
+                              
+                                            foreach($array_trabajo_evidencia  as $key =>  $trabajo){
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
