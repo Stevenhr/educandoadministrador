@@ -474,7 +474,9 @@ class AsignaturaController extends Controller
             {
                 
                 $id =Auth::id();
-                $estudiante = User::with('grupo_estudiante.asignaturas')->find($id);
+                $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
+                    $query->wherePivot('i_estado_temp',0);
+                }])->find($id);
                 //dd($estudiante->grupo_estudiante->first()->asignaturas->pluck('i_pk_id')->toArray());
                 
                 $data = [

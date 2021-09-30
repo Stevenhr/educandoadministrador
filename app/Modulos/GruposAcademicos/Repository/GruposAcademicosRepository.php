@@ -188,8 +188,7 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             })
             ->addColumn('nombre_acudiente', function ($row) {
             	$acudiente = User::where('id',$row->i_fk_id_user)->first();
-                return isset($row->matriculaDatosAdicionales) ? $row->matriculaDatosAdicionales->name_f1 .' '.$row->matriculaDatosAdicionales->vc_primer_apellido_f1 :isset($acudiente)?$acudiente->name.' '.
-                   $acudiente->vc_primer_apellido: 'sin nombre de acudiente' ;
+                return isset($row->matriculaDatosAdicionales) ? $row->matriculaDatosAdicionales->name_f1.' '.$row->matriculaDatosAdicionales->vc_primer_apellido_f1 : isset($acudiente) ? $acudiente->name.' '.$acudiente->vc_primer_apellido : 'sin nombre de acudiente' ;
             })
             ->addColumn('n_celular', function ($row) {
             	$acudiente = User::where('id',$row->i_fk_id_user)->first();
@@ -264,7 +263,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
 	}
 
     public function obtenerGrupoAsignatura($grupo){
-        return GrupoAcademico::with('asignaturas')->find($grupo);
+        return GrupoAcademico::with(['asignaturas' => function ($query)  {
+            $query->wherePivot('i_estado_temp',0);
+        }])->find($grupo);
 	}
 
 }
