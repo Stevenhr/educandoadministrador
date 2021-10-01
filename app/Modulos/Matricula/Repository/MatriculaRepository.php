@@ -443,7 +443,7 @@ class MatriculaRepository implements MatriculaInterface
 				}
 				if($row->entrevista != null){
 					if($row->entrevista->i_estado === 0){
-						$estado='<span class="label label-default" id="'.$row->i_pk_id.'_id_label_re">No Aprobado</span>';	
+						$estado='<span class="label label-danger" id="'.$row->i_pk_id.'_id_label_re">No Aprobado</span>';	
 					}else if($row->entrevista->i_estado === 1){
 						$estado ='<span class="label label-success" id="'.$row->i_pk_id.'_id_label_apro">Aprobada</span>';
 					}else if($row->entrevista->i_estado === 3){
