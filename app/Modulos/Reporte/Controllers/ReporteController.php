@@ -1335,6 +1335,7 @@ class ReporteController extends Controller
         
         $consolidadosNotas = ConsolidadoNotas::where('i_fk_id_grupo',$request->grupo)
                                 ->where('vc_year',$request->vigencia)
+                                ->where('d_promedio','>',1)
                                 ->first();
 
         $titulos = [];
@@ -1391,21 +1392,27 @@ class ReporteController extends Controller
             if($key>1){
                 
                 $arrayNotas = json_decode($notasPeriodo->tx_notas);
-                
-                foreach ($arrayNotas as $key => $nota) {
+              
+                if(count($arrayNotas) > 0){
 
-                    
-                    if($nota != null){
-                        if($titulo['title'] == $nota->asignatura){
-                            $estdian[''.$titulo['title']] = ($nota->promedio > 3.5)
-                            ?'<a title="">'.$nota->promedio.'</a>'
-                            :'<a class="bg-red-intense bg-font-red-intense" title="">'.$nota->promedio.'</a>';
+                    foreach ($arrayNotas as $key => $nota) {
+    
+                        
+                        if($nota != null){
+                            if($titulo['title'] == $nota->asignatura){
+                                $estdian[''.$titulo['title']] = ($nota->promedio > 3.5)
+                                ?'<a title="">'.$nota->promedio.'</a>'
+                                :'<a class="bg-red-intense bg-font-red-intense" title="">'.$nota->promedio.'</a>';
+                            }
+    
+                        }else{
+                            $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense" title="">n.p</a>'; 
                         }
-
-                    }else{
-                        $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense" title="">n.p</a>'; 
+    
                     }
 
+                }else{
+                    $estdian[''.$titulo['title']]='<a href="" class="bg-red-intense bg-font-red-intense" title="">n.r</a>'; 
                 }
                 
             }
