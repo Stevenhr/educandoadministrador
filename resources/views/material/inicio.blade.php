@@ -56,7 +56,7 @@
 | @section('page-description', 'Título')
 --}}
 
-@section('page-description', 'Colegio Finlandes Juan Pablo II')
+@section('page-description', 'Colegio LICEO DIVINO SABER')
 
 {{--
 |--------------------------------------------------------------------------

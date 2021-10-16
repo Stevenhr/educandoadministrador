@@ -16,9 +16,9 @@ class CreateTableGrupoUsuario extends Migration
         Schema::create('tbl_grupo_usuario', function (Blueprint $table) {
             $table->increments('i_pk_id');
             $table->integer('i_fk_id_usuario')->unsigned()->nullable();
-            $table->foreign('i_fk_id_usuario','foreign_association_grupo_usuario')->references('id')->on('tbl_users');
-            $table->integer('i_fk_id_grupo');
-            $table->foreign('i_fk_id_grupo')->references('i_pk_id')->on('tbl_grupos');
+            $table->foreign('i_fk_id_usuario','tbl_grupo_usuario_i_fk_id_usuario_for2')->references('id')->on('tbl_users');
+            $table->integer('i_fk_id_grupo')->unsigned();
+            $table->foreign('i_fk_id_grupo','tbl_grupo_usuario_i_fk_id_grupo_for2')->references('i_pk_id')->on('tbl_grupos');
             $table->softDeletes();
             $table->timestamps();
         });
@@ -33,7 +33,9 @@ class CreateTableGrupoUsuario extends Migration
     {
         Schema::table('tbl_grupo_usuario', function(Blueprint $table)
         {
-            $table->dropForeign('foreign_association_grupo_usuario');
+            $table->dropForeign('tbl_grupo_usuario_i_fk_id_usuario_for2');
+            $table->dropForeign('tbl_grupo_usuario_i_fk_id_grupo_for2');
+
         });
         Schema::dropIfExists('tbl_grupo_usuario');
     }

@@ -201,7 +201,7 @@ use App\Modulos\Configuracion\Configuracion;
       </td>
       <td colspan="8"  rowspan="2"  class="col-9 bordered" > 
 
-          <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II</b></p>
+          <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> <b>COLEGIO LICEO DIVINO SABER</b></p>
 
       </td> 
       <td colspan="3" class="col-3 bordered" >
@@ -258,7 +258,7 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
             <tr>
               <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">INSTITUCIÓN</td>
-              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">COLEGIO FINLANDES JUAN PABLO II INSTITUCION EDUCATIVA PRIVADA</td>
+              <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">COLEGIO LICEO DIVINO SABER INSTITUCION EDUCATIVA PRIVADA</td>
             </tr>
             <tr>
               <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">DANE</td>

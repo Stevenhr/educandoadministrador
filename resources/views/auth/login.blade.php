@@ -22,7 +22,7 @@
             </div>
 
             <div class="col-md-6 login-container bs-reset mt-login-5-bsfix">
-                <div class="col-xs-12" id="logo-inicio" style="background-image:url({{ asset('assets/pages/img/login/escudo.png') }})">
+                <div class="col-xs-12" id="logo-inicio" style="background-image:url({{ asset('assets/pages/img/login/escudo.jpg') }})">
                     
                 </div>                
                 <div class="clear-fix" >
@@ -30,7 +30,7 @@
                 <div class="login-content" style="margin-top:50px;">
                     {{-- <h1>{{ $title or config('app.name') }}</h1> --}}
 
-                    <p> {{ $description or config('app.description') }} </p>
+                    <p> <b>{{ $description or config('app.description') }} </b></p>
 
                     {!! Form::open(['role' => 'form', 'id' => 'form-login', 'novalidate', 'method' => 'POST', 'url' => route('login')]) !!}
                         <div class="form-body">

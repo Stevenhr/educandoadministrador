@@ -201,7 +201,7 @@
         </td>
 
         <td colspan="2"  rowspan="1"  class="col-1 bordered"> 
-            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
+            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO LICEO DIVINO SABER<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
         </td>
 
         <td colspan="2" rowspan="1" class="col-1 text-center bordered"> 
@@ -209,7 +209,7 @@
         </td>
 
         <td colspan="2"  rowspan="1"  class="col-1 bordered"> 
-            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
+            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO  LICEO DIVINO SABER<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
         </td>
 
         <td colspan="2" rowspan="1" class="col-1 text-center bordered"> 
@@ -217,7 +217,7 @@
         </td>
 
         <td colspan="2"  rowspan="1"  class="col-1 bordered"> 
-            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
+            <p class="m-0 p-0  pull-right titulo-tabla  text-center"> <b>COLEGIO  LICEO DIVINO SABER<br>RESOLUCION SEC. EDU. CUND.<br>007643 - 009599<br>NIT 1073155116-8<br>CARRERA 6 N 12A - 55 MADRID</b></p>
         </td>
         
       </tr>

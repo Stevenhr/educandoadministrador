@@ -14,8 +14,8 @@ class AddIFkIdModuloToTblSedimo extends Migration
     public function up()
     {
         Schema::table('tbl_sedimo', function (Blueprint $table) {
-            $table->integer('i_fk_id_modulo')->unsigned()->nullable();
-            $table->foreign('i_fk_id_modulo','foreign_tbl_permisos_modulo')->references('i_pk_id')->on('tbl_parametros_detalles');
+            $table->integer('i_fk_id_modulo')->unsigned();
+            $table->foreign('i_fk_id_modulo','foreign_tbl_permisos_modulo2')->references('i_pk_id')->on('tbl_parametros_detalles');
         });
     }
 
@@ -27,7 +27,7 @@ class AddIFkIdModuloToTblSedimo extends Migration
     public function down()
     {
         Schema::table('tbl_sedimo', function (Blueprint $table) {
-            $table->dropForeign('foreign_tbl_permisos_modulo');
+            $table->dropForeign('foreign_tbl_permisos_modulo2');
             $table->dropColumn('i_fk_id_modulo'); 
         });
     }

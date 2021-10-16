@@ -25,7 +25,7 @@ return [
     | any other location as required by the application or its packages.
     */
 
-    'description' =>'COLEGIO FINLANDES JUAN PABLO II.',
+    'description' =>'COLEGIO LICEO DIVINO SABER',
 
     /*
     |--------------------------------------------------------------------------

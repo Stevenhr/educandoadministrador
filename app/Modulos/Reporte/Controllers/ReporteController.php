@@ -707,7 +707,7 @@ class ReporteController extends Controller
                                 $cell->setValue('N°');
                              }
                               if($i == 4){
-                                $cell->setValue('Colegio Finlandes Juan Pablo II');
+                                $cell->setValue('Colegio LICEO DIVINO SABER');
                              }
 
                              if($i>7){

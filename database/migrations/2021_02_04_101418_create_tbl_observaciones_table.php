@@ -16,7 +16,7 @@ class CreateTblObservacionesTable extends Migration
         Schema::create('tbl_observaciones', function (Blueprint $table) {
             $table->increments('i_pk_id');
             $table->integer('i_fk_id_grupo')->unsigned()->nullable();
-            $table->foreign('i_fk_id_grupo','foreign_tbl_asistencia_grupo')->references('i_pk_id')->on('tbl_grupos');
+            $table->foreign('i_fk_id_grupo','foreign_tbl_asistencia_grupo2')->references('i_pk_id')->on('tbl_grupos');
             $table->integer('i_fk_id_estudiante')->unsigned()->nullable();
             $table->foreign('i_fk_id_estudiante','foreign_tbl_observacion_usu_estudiante')->references('id')->on('tbl_users');
             $table->date('dt_fecha_observacion');
@@ -40,7 +40,7 @@ class CreateTblObservacionesTable extends Migration
     {
         Schema::table('tbl_observaciones', function(Blueprint $table)
         {
-            $table->dropForeign('foreign_tbl_asistencia_grupo');
+            $table->dropForeign('foreign_tbl_asistencia_grupo2');
             $table->dropForeign('foreign_tbl_observacion_usu_estudiante');
         });
         Schema::dropIfExists('tbl_observaciones');

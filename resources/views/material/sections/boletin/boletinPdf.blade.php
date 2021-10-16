@@ -229,7 +229,7 @@
             </td>
              <td colspan="8" class="col-11 bordered" > 
     
-                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II</b><br>MADRID - CUNDINAMARCA</p>
+                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> <b>COLEGIO LICEO DIVINO SABER</b><br>MADRID - CUNDINAMARCA</p>
     
              </td> 
           

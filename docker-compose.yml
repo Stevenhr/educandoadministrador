@@ -1,43 +1,43 @@
 version: "3.7"
 services:
   # servicio 1: La base de datos
-  serv-postgres:
-    image: postgres:9.6
+  serv-mysql:
+    image: mariadb:10.3
     restart: always
     environment:
-       POSTGRES_PASSWORD: postgrest
-       POSTGRES_USER: postgrest
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: root
+      MYSQL_USER: root
+      MYSQL_PASSWORD: 1234
     ports:
       # puerto externo: puerto interno
-      #- 33069:3306
-      - 5433:5432
+      - 33070:3306
     volumes:
-       - postgres:/var/lib/postgresql/data
-       - ./postgresql/conf:/etc/postgresql/
+      - ./MariaDB/schemas:/var/lib/mysql
     networks:
       laravel_prod_net:
-        ipv4_address: 173.22.101.9
+        ipv4_address: 173.22.102.9
 
   # servicio 2: La instalación de apache
-  serv-apache:
+  serv-apache2:
     build:
       # context: de donde se va a recuperar la configuración para la instalación
       context: ./
       dockerfile: dockerfile
     ports:
-      - 8300:80
+      - 8301:80
     volumes:
       - ./:/var/www/html
     networks:
       laravel_prod_net:
-        ipv4_address: 173.22.101.10
+        ipv4_address: 173.22.102.10
     # depends_on indica que se cree primero la bd (servicio 1)
     depends_on:
-      - serv-postgres
+      - serv-mysql
 
 # se confirman los volumenes
 volumes:
-  postgres:      # carpeta E:/projects/docker/databases/mysql_3.7/schemas
+  MariaDB:      # carpeta E:/projects/docker/databases/mysql_3.7/schemas
 networks:
   laravel_prod_net:
     driver: bridge
@@ -45,4 +45,4 @@ networks:
       driver: default
       config:
         - 
-          subnet: 173.22.101.0/24
+          subnet: 173.22.102.0/24
