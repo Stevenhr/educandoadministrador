@@ -3,7 +3,7 @@
 return array( 
  
   'conexion' => 'db_principal', 
-  'conexionadm' => 'pgsql', 
+  'conexionadm' => 'mysql', 
   'modulo' => '1', 
   'seccion' => 'Personas', 
   'prefijo_ruta' => 'personas', 
