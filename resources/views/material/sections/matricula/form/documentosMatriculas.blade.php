@@ -8,7 +8,7 @@
 </div>
 <div class="col-xs-12">    
     <div class="row"> 
-        
+        <!--
         <div class="col-md-12">
             <div class="form-group">
                 <label class="control-label col-md-3">1. Formulario de inscripción.</label>
@@ -55,7 +55,7 @@
         </div>
 
 
-        <!--<div class="col-md-12">
+        <div class="col-md-12">
             <div class="form-group">
                 <label class="control-label col-md-3">2. El contrato de matrícula: el cual debes, imprimir, firmar y adjuntar.</label>
                 <div class="col-md-6">
@@ -144,7 +144,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">2. Registro civil y/o tarjeta de identidad (mayores de 7 años).</label>
+                <label class="control-label col-md-3">1. Registro civil y/o tarjeta de identidad (mayores de 7 años).</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -189,7 +189,7 @@
         
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">3. Documento de afiliación vigente a una eps o sisben.</label>
+                <label class="control-label col-md-3">2. Documento de afiliación vigente a una eps o sisben.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -233,7 +233,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">4. Carnet de vacunas (estudiantes de preescolar)</label>
+                <label class="control-label col-md-3">3. Carnet de vacunas (estudiantes de preescolar)</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -278,7 +278,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">5.	Certificado médico.</label>
+                <label class="control-label col-md-3">4.	Certificado médico.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -321,7 +321,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">6.	Cedula padres de familia o acudientes.</label>
+                <label class="control-label col-md-3">5.	Cedula padres de familia o acudientes.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -365,7 +365,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">7.	Certificado laboral del padre de familia o acudiente que firme el contrato de matrícula..</label>
+                <label class="control-label col-md-3">6.	Certificado laboral del padre de familia o acudiente que firme el contrato de matrícula..</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -409,7 +409,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">8.	Recibo público del lugar de residencia.</label>
+                <label class="control-label col-md-3">7.	Recibo público del lugar de residencia.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -462,7 +462,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">9. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
+                <label class="control-label col-md-3">8. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -505,7 +505,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">10.	Boletín del año anterior del colegio de procedencia</label>
+                <label class="control-label col-md-3">9.	Boletín del año anterior del colegio de procedencia</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -549,7 +549,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">11.	Certificado retiro simat</label>
+                <label class="control-label col-md-3">10.	Certificado retiro simat</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -592,7 +592,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">12.	Certificado de conducta o fotocopia del observador</label>
+                <label class="control-label col-md-3">11.	Certificado de conducta o fotocopia del observador</label>
                 <div class="col-md-8">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
