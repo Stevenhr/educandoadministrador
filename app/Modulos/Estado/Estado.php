@@ -163,10 +163,6 @@ class Estado
     {
         $estado = '';
         switch ($idestado) {
-            case 0:
-                $estado = 'Sin entrevista';
-                $estado = '<span class="label label-default"> Sin entrevista</span>';
-            break;
             
             case 3:
                 $estado = '<span class="label label-warning"> Pendiente de Revisión </span>';
