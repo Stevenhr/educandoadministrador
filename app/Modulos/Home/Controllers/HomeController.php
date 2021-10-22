@@ -126,7 +126,7 @@ class HomeController extends Controller {
 		}
  
 		if ($_SESSION['Usuario'] == '')
-			return redirect()->away('http://finlandesjp.educandoparaunfuturo.com/');
+			return redirect()->away('http://educandoparaunfuturo.liceodivinosaber.com/');
 
 		return redirect('/inicio');
 	}

@@ -80,7 +80,7 @@ class PerfilController extends Controller
         $jpeg_quality = 90;
         $src = $request->url;
 //dd($src);
-//http://finlandesjp.educandoparaunfuturo.com/storage/assets/perfil/avatar/UAd1vpVFCmcrZOcXbBqZ2XJhnHmrGFpFxCpxF6yb.jpeg"
+//http:/http://educandoparaunfuturo.liceodivinosaber.com/storage/assets/perfil/avatar/UAd1vpVFCmcrZOcXbBqZ2XJhnHmrGFpFxCpxF6yb.jpeg"
         $array = explode('.', $src);
         $extension = end($array);
 

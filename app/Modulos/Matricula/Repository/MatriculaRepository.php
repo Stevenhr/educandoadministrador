@@ -316,7 +316,7 @@ class MatriculaRepository implements MatriculaInterface
 								$user->vc_primer_apellido = $data->matriculaDatos->vc_primer_apellido; 
 								$user->vc_segundo_apellido = $data->matriculaDatos->vc_segundo_apellido; 
 								$user->dt_fecha_nacimiento = $data->matriculaDatos->dt_fecha_nacimiento; 
-								$user->email = strtolower (substr($data->matriculaDatos->name, 0, 1)."".substr($data->matriculaDatos->vc_segundo_nombre, 0, 1).".".$data->matriculaDatos->vc_primer_apellido."@colegiofinlandes.com");
+								$user->email = strtolower (substr($data->matriculaDatos->name, 0, 1)."".substr($data->matriculaDatos->vc_segundo_nombre, 0, 1).".".$data->matriculaDatos->vc_primer_apellido."@colegioliceodivinosaber.com");
 								$user->i_fk_ciudad = $data->matriculaDatos->i_fk_municipio_naci; 
 								$user->i_fk_genero = $data->matriculaDatos->i_fk_genero; 
 								$user->i_fk_eps = $data->matriculaDatos->i_fk_id_eps; 

@@ -1,7 +1,7 @@
 
 @php
 if(!isset($_SESSION['menu'])){
-        header("Location: http://finlandesjp.educandoparaunfuturo.com");
+        header("Location: http://educandoparaunfuturo.liceodivinosaber.com");
         exit();
 }
 @endphp
