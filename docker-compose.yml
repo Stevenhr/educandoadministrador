@@ -16,7 +16,7 @@ services:
        - ./postgresql/conf:/etc/postgresql/
     networks:
       laravel_prod_net:
-        ipv4_address: 173.22.101.9
+        ipv4_address: 173.22.105.9
 
   # servicio 2: La instalación de apache
   serv-apache:
@@ -30,7 +30,7 @@ services:
       - ./:/var/www/html
     networks:
       laravel_prod_net:
-        ipv4_address: 173.22.101.10
+        ipv4_address: 173.22.105.10
     # depends_on indica que se cree primero la bd (servicio 1)
     depends_on:
       - serv-postgres
@@ -45,4 +45,4 @@ networks:
       driver: default
       config:
         - 
-          subnet: 173.22.101.0/24
+          subnet: 173.22.105.0/24

@@ -498,7 +498,7 @@ class BoletinController extends Controller
                                         }
 
                                     
-                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
                                         $SERpromedioNota = $promedioNota;                      
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
@@ -565,22 +565,25 @@ class BoletinController extends Controller
                                 
                                 
 
-                                $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
-                                $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
-                                $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
-                                $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                                
-                                
-                                
-                                $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
+                                if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
+                                    $promedioAsignatura = 'P.N';
+                                else{
+                                    $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
+                                    $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
+                                    $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+                                    $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+                                    $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
+                                }
 
                                 
                                 $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $request->val_grupo)->first(); 
                                 $ina = count($estudiante->asistencias->where('i_fk_id_asignatura',$asignatura->i_pk_id));
 
-
-                                $sumaTotalAsignatura += $promedioAsignatura;
-                                $numeroTotalAsignatura++;
+                                if(is_numeric($promedioAsignatura)){
+                                    $sumaTotalAsignatura += $promedioAsignatura;
+                                    $numeroTotalAsignatura++;
+                                }
+                                
                                 $array_promedios[] = [
                                     'id_asignatura' =>$asignatura->i_pk_id,
                                     'asignatura' =>$asignatura->vc_nombre,
@@ -928,7 +931,7 @@ class BoletinController extends Controller
                                             }
 
                                         
-                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
+                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  'P.N';                        
                                             $SERpromedioNota = $promedioNota;                      
                                             $SABpromedioNota = $promedioNota;                      
                                             $SAHpromedioNota = $promedioNota;
@@ -993,24 +996,26 @@ class BoletinController extends Controller
                                             $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
                                     }
                                     
-                                    
 
-                                    $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
-                                    $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
-                                    $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
-                                    $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                                    
-                                    
-                                    
-                                    $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
-
+                                    if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
+                                        $promedioAsignatura = 'P.N';
+                                    else{
+                                        $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
+                                        $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
+                                        $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+                                        $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+                                        $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
+                                    }
+                                        
                                     
                                     $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $grupo->i_pk_id)->first(); 
                                     $ina = count($estudiante->asistencias->where('i_fk_id_asignatura',$asignatura->i_pk_id));
 
+                                    if(is_numeric($promedioAsignatura)){
+                                        $sumaTotalAsignatura += $promedioAsignatura;
+                                        $numeroTotalAsignatura++;
+                                    }
 
-                                    $sumaTotalAsignatura += $promedioAsignatura;
-                                    $numeroTotalAsignatura++;
                                     $array_promedios[] = [
                                         'id_asignatura' =>$asignatura->i_pk_id,
                                         'asignatura' =>$asignatura->vc_nombre,

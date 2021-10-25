@@ -107,6 +107,9 @@
                         <table id="tbl_notas_periodo" class="stripe row-border order-column compact" style="width:100%">
                         </table>
                     </div>
+                    <div class="col-xs-12 col-md-12 ">
+                        <b>P.N = Pendiente Nivelación</b>
+                    </div>
                 </div>
                        
             @endcomponent  

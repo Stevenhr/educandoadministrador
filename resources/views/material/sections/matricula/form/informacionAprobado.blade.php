@@ -1,5 +1,5 @@
 <div class="col-xs-12">
-    <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b> <br> <b>GRADO {{$matricula->grados->vc_parametro_detalle}}</b> <br>   <b>ESTUDIANTE {{$matriculaDatos->vc_primer_apellido}} {{$matriculaDatos->vc_segundo_apellido}} {{$matriculaDatos->name}}</b ></h3>
+    <h3 style = "text-align: center">FORMULARIO DE MATRICULA <br> <b>M-{{ str_pad($matricula['i_pk_id'],3,"0",STR_PAD_LEFT) }} </b> <br> <b>GRADO {{$matricula->grados->vc_parametro_detalle}}</b> <br>   <b>ESTUDIANTE {{ ($matriculaDatos) ? $matriculaDatos->vc_primer_apellido : "" }} {{ ($matriculaDatos) ? $matriculaDatos->vc_segundo_apellido : ""}} {{ ($matriculaDatos) ? $matriculaDatos->name : ""}}</b ></h3>
     <h3><p>Se encuentra <b class="text-success">APROBADA</b> por parte de la institución: </b></p></h3>
     <br><br>
 </div>
