@@ -121,7 +121,7 @@
                             'id' => 'pdfEntrevista',
                             'accept'=>'.pdf', 
                             'name'=> 'pdfEntrevista',
-                            'required' => 'true',])
+                            'required' => 'false',])
                         }}
 
                         {!! Field::textarea('i_obser', null ,[ 'class'=>'form-control mayuscula','id' => 'i_obser','label' => 'Observaciones','data-live-search'=>'true']) !!} 
