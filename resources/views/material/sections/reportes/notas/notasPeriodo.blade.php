@@ -252,6 +252,10 @@
                                     scrollX: true,
                                     scrollY: 400,
                                     "order": [[ groupColumn, 'asc',  1, 'asc' ]],
+                                    dom: 'Bfrtip',
+                                    buttons: [
+                                        'copy', 'csv', 'excel', 'pdf'
+                                    ],
                                     "drawCallback": function ( settings ) {
                                         var api = this.api();
                                         var rows = api.rows( {page:'current'} ).nodes();
