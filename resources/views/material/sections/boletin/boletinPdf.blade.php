@@ -3,7 +3,7 @@
 
 <head>
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
-    <title>Reporte de articulación.</title>
+    <title>INFORME VALORATIVO.</title>
     
     <meta name="author" content="Andrés Herrera García">
     <meta name="description" content="PDF de una fotomulta">
