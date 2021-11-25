@@ -505,7 +505,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">9.	Boletín del año anterior del colegio de procedencia</label>
+                <label class="control-label col-md-3">9.	Boletín de aprobación del último año escolar.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
