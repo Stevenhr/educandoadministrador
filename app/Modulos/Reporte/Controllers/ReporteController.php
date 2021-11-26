@@ -1400,7 +1400,7 @@ class ReporteController extends Controller
                         
                         if($nota != null){
                             if($titulo['title'] == $nota->asignatura){
-                                $estdian[''.$titulo['title']] = ($nota->promedio > 3.5)
+                                $estdian[''.$titulo['title']] = ($nota->promedio >= 3.5)
                                 ?'<a title="">'.$nota->promedio.'</a>'
                                 :'<a class="bg-red-intense bg-font-red-intense" title="">'.$nota->promedio.'</a>';
                             }
