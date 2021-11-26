@@ -165,6 +165,13 @@ return [
             'visibility' => 'public',
         ],
 
+        'formularioCarnetCovid' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/formularioCarnetCovid'),
+            'url' => env('APP_URL').'/educandoadministrador/storage/formularioCarnetCovid/',
+            'visibility' => 'public',
+        ],
+
         'trabajos' => [
             'driver' => 'local',
             'root' => storage_path('app/public/assets/trabajos'),

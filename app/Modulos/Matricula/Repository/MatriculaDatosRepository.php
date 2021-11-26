@@ -641,6 +641,25 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
             $id_div="div_formulario_observador";
             $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioObservador' ]);
 	    }
+
+        if(isset($request['documento']) && $request['tipo'] === 'formulario_carnet_covid'){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20,$request['id_matricula'] ).".".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('formularioCarnetCovid')->exists($matricula->vc_form_carnet_covid);
+                //dd($oldfileexists);
+                //Delete old avatar
+                if($oldfileexists){
+                    \Storage::disk('formularioCarnetCovid')->delete( $matricula->vc_form_carnet_covid );
+                } 
+
+	        $matricula->vc_form_carnet_covid=$nombre;
+            \Storage::disk('formularioCarnetCovid')->put($nombre,  \File::get($file));
+            $mensaje = "Bien hecho!!, Documento certificado observador cargado con exito. ";
+            $respuesta=true;
+            $id_div="div_formulario_carnet_covid";
+            $ruta= route('ver_archivo', [ 'archivo' => $nombre, 'disk' => 'formularioCarnetCovid' ]);
+	    }
         
 
         $matricula->save();

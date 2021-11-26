@@ -145,7 +145,7 @@ $edit2=0;
 
     <div class="row">
         <div class="col-md-12">
-        <h5><b>3.4 Familiar 1:</b></h5><hr>
+        <h5><b>3.4 Acudiente financiero:</b></h5><hr>
         </div>                                                   
     </div>
     <div class="row">
@@ -308,7 +308,7 @@ $edit2=0;
     
     <div class="row">
         <div class="col-md-12">
-        <h5><b>3.5 Familiar 2:</b></h5><hr>
+        <h5><b>3.5 Otro familiar:</b></h5><hr>
         </div>                                                   
     </div>
     <div class="row">

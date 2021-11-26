@@ -233,7 +233,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">3. Carnet de vacunas (estudiantes de preescolar)</label>
+                <label class="control-label col-md-3">3. Carnet de vacunas </label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -451,6 +451,50 @@
         </div>
 
 
+        <div class="col-md-12">
+            <div class="form-group">
+                <label class="control-label col-md-3">8. Carnet de vacunacion contra el Covid-19.</label>
+                <div class="col-md-6">
+                  
+                    <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
+                        <div class="fileinput fileinput-new" data-provides="fileinput">
+                            <div class="input-group input-large">
+                                <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                    <i class="fa fa-file fileinput-exists"></i>&nbsp;
+                                    <span class="fileinput-filename"> </span>
+                                </div>
+                                        <span class="input-group-addon btn default btn-file">
+                                            <span class="fileinput-new"> Seleccionar archivo </span>
+                                            <span class="fileinput-exists"> Cambiar </span>
+                                            <input type="file" name="documento"  accept=".pdf"> 
+                                        </span>
+                                        <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> Eliminar </a>           
+                                        <input type="hidden" name="id_matricula" value="{{$matricula['i_pk_id']}}">
+                                        <input type="hidden" name="tipo" value="formulario_carnet_covid">                         
+                                        <button type="submit" class="btn green fileinput-exists" id="guardar_img"  value="Guardar">  Guardar </button>
+                            </div>         
+                        </div>
+
+                            @php 
+                                $var_style="display:none";
+                            @endphp
+                            @if(isset($matriculaDatosDocumentos['vc_form_carnet_covid']) )  
+                                @php 
+                                    $var_style="";
+                                @endphp
+                            @endif
+
+                          
+                            <a role="button" id="div_formulario_carnet_covid" style="{{$var_style}}" href="{{ route('ver_archivo', [ 'archivo' => (isset($matriculaDatosDocumentos['vc_form_carnet_covid']) )? $matriculaDatosDocumentos['vc_form_carnet_covid']:'', 'disk' => 'formularioCarnetCovid' ]) }}" class="btn green btn-xs" target="_blank">
+                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                            </a>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+
         
 <div class="col-xs-12">    
     <div class="row"> 
@@ -462,7 +506,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">8. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
+                <label class="control-label col-md-3">9. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -505,7 +549,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">9.	Boletín de aprobación del último año escolar.</label>
+                <label class="control-label col-md-3">10.	Boletín de aprobación del último año escolar.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -549,7 +593,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">10.	Certificado retiro simat</label>
+                <label class="control-label col-md-3">11.	Certificado retiro simat</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -592,7 +636,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">11.	Certificado de conducta o fotocopia del observador</label>
+                <label class="control-label col-md-3">12.	Certificado de conducta o fotocopia del observador</label>
                 <div class="col-md-8">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
