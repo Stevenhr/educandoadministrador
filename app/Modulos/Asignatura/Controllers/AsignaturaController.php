@@ -521,6 +521,7 @@ class AsignaturaController extends Controller
                     <th scope="col">Tipo</th>
                     <th scope="col">Tarea</th>
                     <th scope="col">Evidencia</th>
+                    <th scope="col">Nivelación</th>
                     <th scope="col">Descripción</th>
                   </tr>
                 </thead>
@@ -536,8 +537,9 @@ class AsignaturaController extends Controller
                 
                 foreach ($trabajos as $key => $value) {
                     $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
+                    $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
 
-                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
                 }
 
                 $convenhtml =$convenhtml.'</tbody></table>';
@@ -553,9 +555,12 @@ class AsignaturaController extends Controller
                     $cont=1;
                     foreach ($trabajos as $key => $trabajo) {
                         # code...
+                        
                         $titulos [] = [
                             "title"=> ''.$trabajo->i_pk_id, 
-                            "targets"=> $cont
+                            "targets"=> $cont,
+                            "js_estudiantes_nivelacion" => $trabajo->js_estudiantes_nivelacion,
+                            "i_nivelacion"=> ''.$trabajo->i_nivelacion
                         ];
 
                         $cont++;
@@ -611,14 +616,31 @@ class AsignaturaController extends Controller
                                     $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
                                 }else{
                                     
-                            $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
-                                ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
+                                    $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
+                                    ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
 
-                                :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
+                                    :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
                                 }
 
                             }else{
-                                $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
+                                
+                                if($titulo['i_nivelacion'] == 1){
+
+                                    $js_estudiantes_nivelacion = json_decode($titulo['js_estudiantes_nivelacion']);
+                                    
+                                    $array_trabajo_evidencia = [];
+                                    if($js_estudiantes_nivelacion)
+                                    if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                        array_push($array_trabajo_evidencia, $trabajo);
+                                    }
+                                    if(count($array_trabajo_evidencia)>0   )
+                                    $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
+                                    else
+                                    $estdian[''.$titulo['title']]= '<a href="" class="bg-yellow-mint bg-font-yellow-mint"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.a</a>';
+
+                                }else{
+                                    $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
+                                }
 
                             }
                             
