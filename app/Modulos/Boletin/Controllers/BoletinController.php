@@ -504,11 +504,10 @@ class BoletinController extends Controller
                                         $SAHpromedioNota = $promedioNota;
                                 }
                                 else{
-                                        foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)  as $key =>  $trabajo){
+                                        foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                             
-                                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                             
-                                                    
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
 
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
@@ -937,7 +936,7 @@ class BoletinController extends Controller
                                             $SAHpromedioNota = $promedioNota;
                                     }
                                     else{
-                                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)  as $key =>  $trabajo){
+                                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                                 
@@ -1290,7 +1289,7 @@ class BoletinController extends Controller
                                             $SAHpromedioNota = $promedioNota;
                                     }
                                     else{
-                                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)  as $key =>  $trabajo){
+                                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                                 
@@ -1643,7 +1642,7 @@ class BoletinController extends Controller
                                             $SAHpromedioNota = $promedioNota;
                                     }
                                     else{
-                                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)  as $key =>  $trabajo){
+                                            foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                                 
