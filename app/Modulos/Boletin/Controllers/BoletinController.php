@@ -202,7 +202,7 @@ class BoletinController extends Controller
             'consolidadoP3' => (count($consolidadoP3)>0) ? $consolidadoP3->first() : null,
             'notasP3' => (count($consolidadoP3)>0) ? collect(json_decode( $consolidadoP3->first()->tx_notas)) : null,
             'consolidadoP4' => (count($consolidadoP4)>0) ? $consolidadoP4->first() : null,
-            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $$consolidadoP4->first()->tx_notas)): null,
+            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
         ];
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
@@ -291,7 +291,7 @@ class BoletinController extends Controller
             'consolidadoP3' => (count($consolidadoP3)>0) ? $consolidadoP3->first() : null,
             'notasP3' => (count($consolidadoP3)>0) ? collect(json_decode( $consolidadoP3->first()->tx_notas)) : null,
             'consolidadoP4' => (count($consolidadoP4)>0) ? $consolidadoP4->first() : null,
-            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $$consolidadoP4->first()->tx_notas)): null,
+            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
         ];
        
         //dd($data);
