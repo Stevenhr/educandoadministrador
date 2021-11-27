@@ -254,6 +254,41 @@
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Nota</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Desempeño</b></td>
       </tr> 
+
+      @foreach($areasInfo  as $key =>  $area)
+
+                  <tr class="bordered">
+                      <td Colspan="12" style="text-align: left; font-weight: bold;background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
+                  </tr>
+
+                  @php                      
+                              $promedioArea = 0;
+                              $contArea = 0;
+                              $sumaArea = 0;
+                  @endphp
+                  @foreach($area  as $key =>  $asignatura)
+
+                  @php     
+                        if(array_key_exists($asignatura['i_pk_id'], $consolidadoNotas)) {
+
+                          $datosAsig = $consolidadoNotas[$asignatura['i_pk_id']] ;
+                        }
+                        else{
+                          $datosAsig['ihs']=0;
+                          $datosAsig['promedio']=0;
+
+                        }
+
+                  @endphp
+                      <tr class="bordered "  >
+                        <td Colspan="2" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br><br></td>
+                        <td Colspan="1" style="text-align: center; "> <b>{{ $datosAsig['ihs'] }}</b></td>
+                        <td Colspan="1" style="text-align: center; "> <b> {{ $datosAsig['promedio'] }}</b></td>
+                        <td Colspan="1" style="text-align: center; "> <b>Desempeño</b></td>
+                      </tr> 
+                  @endforeach
+      @endforeach
+
     </tbody>
   </table>
   <br>
