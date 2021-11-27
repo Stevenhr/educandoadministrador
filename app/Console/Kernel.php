@@ -29,8 +29,9 @@ class Kernel extends ConsoleKernel
         //$schedule->command('test:task')->everyMinute();
         //          ->hourly();
         
-        $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job' ]))->everyMinute();
+        $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P4' ]))->everyMinute();
         $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P1' ]))->everyMinute();
+        // $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P2' ]))->everyMinute();
         $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P3' ]))->everyMinute();
         //$schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job' ]))->everyMinute()->between('21:00', '2:00');
        // $schedule->call('App/Modulos/Boletin/Controllers/BoletinController@prueba_job')->everyMinute()->appendOutputTo(storage_path('logs/inspire.log'));;
