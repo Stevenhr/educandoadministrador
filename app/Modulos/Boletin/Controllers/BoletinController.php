@@ -479,6 +479,11 @@ class BoletinController extends Controller
                                         }
                                     }
                                 }
+
+                                $SERpromedioPonderado = Configuracion::SER_PONDERADO;
+                                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
+                                $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+
                                 
                                 if(count($array_trabajo_evidencia)>0){
 
@@ -552,10 +557,7 @@ class BoletinController extends Controller
 
                                         }
 
-                                        $SERpromedioPonderado = Configuracion::SER_PONDERADO;
-                                        $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
-                                        $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
-
+                                       
                                     
                                         $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
                                         $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
