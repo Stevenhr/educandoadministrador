@@ -609,7 +609,7 @@
                                       $estadoFinal = "SUPERIOR";
                                     break;
                             }
-                  @endphp
+              @endphp
         <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = {{$promedioTotalArea}}</b></td>  
         <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= {{$estadoFinal}}</b></td>  
       </tr>

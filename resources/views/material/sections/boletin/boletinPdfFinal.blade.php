@@ -232,15 +232,15 @@
   <tbody class="bordered">
     <br>
     <tr>
-      <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >   <b style="font-size: large;">*Espacio para nombre del estiduante*<b> <br><br><br></td>
+      <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >   <b style="font-size: large;">{{ $estudiante->FullApellidos }}<b> <br><br><br></td>
     </tr>
     <tr >
-      <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src=""/><br><br></td>
-    </tr>
+      <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
+    </tr> 
     <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
-      <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b></td>
-      <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b></td>
-      <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo:</b></td>
+      <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
+      <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> {{ $matricula->grados->vc_parametro_detalle }} </td>
+      <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo: </b> {{ $grupo->vc_descripcion }} </td>
       <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Sede:</b> PRINCIPAL</td>
     </tr>
   </tbody>
@@ -284,7 +284,25 @@
                         <td Colspan="2" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br><br></td>
                         <td Colspan="1" style="text-align: center; "> <b>{{ $datosAsig['ihs'] }}</b></td>
                         <td Colspan="1" style="text-align: center; "> <b> {{ $datosAsig['promedio'] }}</b></td>
-                        <td Colspan="1" style="text-align: center; "> <b>Desempeño</b></td>
+                        @php
+                            $estadoFinal = "";
+
+                            switch ($datosAsig['promedio']) {
+                                case ($datosAsig['promedio']  < 3.5):
+                                      $estadoFinal = "BAJO";
+                                    break;
+                                case ($datosAsig['promedio']  >=3.5 && $datosAsig['promedio']  <= 3.9):
+                                      $estadoFinal = "BÁSICO";
+                                    break;
+                                case ($datosAsig['promedio']  > 3.9 && $datosAsig['promedio']  <= 4.5):
+                                      $estadoFinal = "ALTO";
+                                    break;
+                                case ($datosAsig['promedio']  > 4.5 && $datosAsig['promedio'] <= 5):
+                                      $estadoFinal = "SUPERIOR";
+                                    break;
+                            }
+                        @endphp
+                        <td Colspan="1" style="text-align: center; "> <b>{{$estadoFinal}}</b></td>
                       </tr> 
                   @endforeach
       @endforeach
@@ -294,18 +312,21 @@
   <br>
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
-      <tr class="bordered "  style="background: #fcfcfc;">
-        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = </b></td>  
-        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= </b></td>
-      </tr>
-    </tbody>
-  </table>
-  <br>
-  <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
         <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Observaciones:</b></td>  
       </tr>
+      @if($observacionBoletin )
+        @foreach($observacionBoletin as $key =>  $observacion)
+
+        @php   
+        //dd($observacion);    
+        @endphp      
+          <tr class="bordered">
+            <td Colspan="12" style="text-align: left;">{{$observacion->observacion->vc_parametro_detalle}}</td>  
+          </tr>
+        
+        @endforeach
+      @endif
     </tbody>
   </table>
   <br>
@@ -325,14 +346,14 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="" class="col-1 text-center bordered"/> </b></td>  
-        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px" src="" class="col-1 text-center bordered"/> </b></td>   
-        <td Colspan="12" style="text-align: center;"><img src=""></td>
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
+        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
+        <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}"></td>
       </tr>
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b></b><br>Director de Grupo</td>  
-        <td Colspan="12" style="text-align: center;"><b></b><br>Coordinación Academica</td>   
-        <td Colspan="12" style="text-align: center;"><b></b><br>Código de Seguridad Rectoria</b></td>
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
+        <td Colspan="12" style="text-align: center;"><b>{{$coordiandora->FullApellidos}}</b><br>Coordinación Academica</td>   
+        <td Colspan="12" style="text-align: center;"><b>{{$director->FullApellidos}}</b><br>Código de Seguridad Rectoria</b></td>
       </tr>
     </tbody>
   </table>

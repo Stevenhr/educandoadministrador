@@ -223,7 +223,7 @@ class BoletinController extends Controller
 
         
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
-
+        
         $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_1)->get()->pluck('i_pk_id')->toArray();
         $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
@@ -2146,18 +2146,133 @@ class BoletinController extends Controller
        
     public function boletinPdfFinal(Request $request, $id, $periodo)
     {
-        dd('Hola');
-    }
-
-    public function boletinPdfOnlineFinal(Request $request, $id, $idperiodo)
-    {
-
         $estudiante = User::with('matriculaEstudiante')->find($id);
         $dataAcademico =[];
 
         
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
+        
+        $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_1)->get()->pluck('i_pk_id')->toArray();
+        $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
+        $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
+        $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
+        
+     
+        $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
+                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
+                        ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+                        ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
+        
+        $asignatura_nota = [];
+        
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+            
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    'i_pk_id' =>$asignatura->i_pk_id,
+                    
+                ];
+            }
+            else{
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    'i_pk_id' =>$asignatura->i_pk_id,
+                    
+                ];
+            }
+
+            $sumNotas=0;
+            $sumihs=0;
+            $cont=0;
+            foreach ($consolidado as $key => $consol_periodo ) {
+                # code...
+                $notasp = collect(json_decode($consol_periodo->first()->tx_notas));
+                
+                foreach ($notasp as $key => $notap) {
+                    
+                    if($notap->id_asignatura == $asignatura->i_pk_id){
+                        
+                        $sumNotas=$sumNotas+$notap->promedio;
+                        $cont++;
+                        $sumihs= $sumihs+$notap->ihs;
+                    }
+                    
+                    # code...
+                  
+                }
+            }
+
+            if($cont>0)
+            $asignatura_nota[$asignatura->i_pk_id]=[
+                'promedio' =>$sumNotas/$cont,
+                'ihs' => $sumihs ,
+            ];
+            
+        }
+
+        
+
+        $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
+        
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
+
+        $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
+        $consolidadoP2 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_2);
+        $consolidadoP3 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_3);
+        $consolidadoP4 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_4);
+        
+        $data = [
+            'estudiante' =>$estudiante,
+            'matricula' =>$estudiante->matriculaEstudiante,
+            'grupo' =>$estudiante->grupo_estudiante->first(),
+            'areasInfo'=>$dataAcademico,
+            'periodo'=>$periodo,
+            'inasistencia'=>$estudiante->asistencias,
+            'observacionBoletin'=>$observacionBoletin,
+            'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento3' => round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento4' => round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1),
+            'coordiandora' => User::find(Configuracion::COORDINADOR_USER),
+            'director' => User::find(Configuracion::RECTOR_USER),
+            'consolidadoP1' => (count($consolidadoP1)>0) ? $consolidadoP1->first() : null,
+            'notasP1' => (count($consolidadoP1)>0) ?  collect(json_decode( $consolidadoP1->first()->tx_notas)): null,
+            'consolidadoP2' => (count($consolidadoP2)>0) ? $consolidadoP2->first() : null,
+            'notasP2' =>  (count($consolidadoP2)>0) ? collect(json_decode( $consolidadoP2->first()->tx_notas)): null,
+            'consolidadoP3' => (count($consolidadoP3)>0) ? $consolidadoP3->first() : null,
+            'notasP3' => (count($consolidadoP3)>0) ? collect(json_decode( $consolidadoP3->first()->tx_notas)) : null,
+            'consolidadoP4' => (count($consolidadoP4)>0) ? $consolidadoP4->first() : null,
+            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
+            'consolidadoNotas' => $asignatura_nota,
+        ];
+       
+        
+        $view =  view('material.sections.boletin.boletinPdfFinal', $data);
+        //return $view;
+        //exit();
+        $pdf = PDF::loadHTML($view);
+        return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
+    }
+
+    public function boletinPdfOnlineFinal(Request $request, $id, $idperiodo)
+    {
+        
+        $estudiante = User::with('matriculaEstudiante')->find($id);
+        $dataAcademico =[];
+
+        
+        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
+        
         $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_1)->get()->pluck('i_pk_id')->toArray();
         $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
