@@ -503,6 +503,7 @@
                                         "columnDefs": data.titulos,
                                         "data": data.datos,
                                         "scrollX": true,
+                                        "scrollY": 400,
                                         "paging": false ,
                                          dom: 'Bfrtip',
                                         buttons: [
