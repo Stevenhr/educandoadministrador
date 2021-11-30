@@ -2149,6 +2149,7 @@ class BoletinController extends Controller
     public function boletinPdfFinal(Request $request, $id, $periodo)
     {
         $estudiante = User::with('matriculaEstudiante')->find($id);
+        dd($estudiante);
         $dataAcademico =[];
 
         
@@ -2300,6 +2301,7 @@ class BoletinController extends Controller
                     'i_pk_id' =>$asignatura->i_pk_id,
                     
                 ];
+                
             }
             else{
                 $dataAcademico[] = [
@@ -2316,9 +2318,9 @@ class BoletinController extends Controller
             $sumihs=0;
             $cont=0;
             foreach ($consolidado as $key => $consol_periodo ) {
-                # code...
-                $notasp = collect(json_decode($consol_periodo->first()->tx_notas));
-                
+                #dd($consol_periodo->tx_notas);
+                $notasp = collect(json_decode($consol_periodo->tx_notas));
+                #dd($notasp);
                 foreach ($notasp as $key => $notap) {
                     
                     if($notap->id_asignatura == $asignatura->i_pk_id){
@@ -2327,15 +2329,14 @@ class BoletinController extends Controller
                         $cont++;
                         $sumihs= $sumihs+$notap->ihs;
                     }
-                    
-                    # code...
                   
                 }
+                
             }
-
+            #dd($sumNotas);
             if($cont>0)
             $asignatura_nota[$asignatura->i_pk_id]=[
-                'promedio' =>$sumNotas/$cont,
+                'promedio' =>round($sumNotas/$cont,1),
                 'ihs' => $sumihs ,
             ];
             
@@ -2379,7 +2380,7 @@ class BoletinController extends Controller
             'consolidadoNotas' => $asignatura_nota,
         ];
        
-        
+        #dd($data);
         $view =  view('material.sections.boletin.boletinPdfFinal', $data);
         return $view;
         exit();
