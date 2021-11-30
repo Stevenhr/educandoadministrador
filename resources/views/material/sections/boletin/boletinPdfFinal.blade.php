@@ -197,7 +197,7 @@
           <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> <b>COLEGIO FINLANDES JUAN PABLO II<br>MADRID - CUNDINAMARCA</b></p>
 
       </td> 
-      <td colspan="3" class="col-3 bordered" >
+      <td colspan="3" class="col-3 bordered">
 
           <p class="m-0 p-0 pull-right"><b>INFORME FINAL</b></p>
 
@@ -208,7 +208,7 @@
       
       <td colspan="3" class="col-3 bordered" > 
 
-          <p class="m-0 p-0  pull-right texto-tabla-8">Fecha:</p>
+          <p class="m-0 p-0  pull-right texto-tabla-8">Fecha: <b>03/12/2021</b></p>
 
       </td>      
     </tr>  
