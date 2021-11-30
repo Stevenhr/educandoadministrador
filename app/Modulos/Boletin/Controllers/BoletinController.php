@@ -2342,14 +2342,21 @@ class BoletinController extends Controller
             
         }
 
-        
-
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
 
+        $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
+        #dd($promedioComportamiento/4);
+        $arrayComportamiento = [
+            'promedio' => $promedioComportamiento/4,
+            'ihs' => 0
+        ];
+        
+        array_push($asignatura_nota, $arrayComportamiento);
+        
         $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
         $consolidadoP2 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_2);
         $consolidadoP3 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_3);

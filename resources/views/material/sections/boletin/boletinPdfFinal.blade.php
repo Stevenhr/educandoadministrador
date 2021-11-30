@@ -254,7 +254,9 @@
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Nota</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Desempeño</b></td>
       </tr> 
-
+      @php
+        #dd($areasInfo);  
+      @endphp
       @foreach($areasInfo  as $key =>  $area)
 
                   <tr class="bordered">
@@ -267,15 +269,18 @@
                               $sumaArea = 0;
                   @endphp
                   @foreach($area  as $key =>  $asignatura)
-
-                  @php     
+                  
+                  @php
                         if(array_key_exists($asignatura['i_pk_id'], $consolidadoNotas)) {
 
                           $datosAsig = $consolidadoNotas[$asignatura['i_pk_id']] ;
+                          
                         }
                         else{
-                          $datosAsig['ihs']=0;
-                          $datosAsig['promedio']=0;
+                          $comportamiento = end($consolidadoNotas);
+                          
+                          $datosAsig['ihs']=round($comportamiento['ihs'],1);
+                          $datosAsig['promedio']=round($comportamiento['promedio'],1);;
 
                         }
 
@@ -348,7 +353,6 @@
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
         <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
-        <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}"></td>
       </tr>
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
