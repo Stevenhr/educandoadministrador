@@ -504,7 +504,7 @@ class BoletinController extends Controller
                                         }
 
                                     
-                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : '3.3';                      
                                         $SERpromedioNota = $promedioNota;                      
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
@@ -934,7 +934,7 @@ class BoletinController extends Controller
                                             }
 
                                         
-                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  'P.N';                        
+                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  '3.3';                        
                                             $SERpromedioNota = $promedioNota;                      
                                             $SABpromedioNota = $promedioNota;                      
                                             $SAHpromedioNota = $promedioNota;
@@ -1290,7 +1290,7 @@ class BoletinController extends Controller
                                             }
 
                                         
-                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  'P.N';                        
+                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  '3.3';                        
                                             $SERpromedioNota = $promedioNota;                      
                                             $SABpromedioNota = $promedioNota;                      
                                             $SAHpromedioNota = $promedioNota;
@@ -1643,7 +1643,7 @@ class BoletinController extends Controller
                                             }
 
                                         
-                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  'P.N';                        
+                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  '3.3';                        
                                             $SERpromedioNota = $promedioNota;                      
                                             $SABpromedioNota = $promedioNota;                      
                                             $SAHpromedioNota = $promedioNota;
@@ -1996,7 +1996,7 @@ class BoletinController extends Controller
                                             }
 
                                         
-                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  'P.N';                        
+                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  '3.3';                        
                                             $SERpromedioNota = $promedioNota;                      
                                             $SABpromedioNota = $promedioNota;                      
                                             $SAHpromedioNota = $promedioNota;
