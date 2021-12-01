@@ -2288,15 +2288,15 @@ class BoletinController extends Controller
         
         if ($contadorNota === 0) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Felicitaciones ha sido promovido"; 
+                $mensaje = "Felicitaciones ha sido promovido(a)"; 
             }else{
-                $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+                $mensaje = "Felicitaciones fue promovido(a) a grado ".$gradoPro;
             }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido(a) con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
             }else{
-                $mensaje = "Fue promovido a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido(a) a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
