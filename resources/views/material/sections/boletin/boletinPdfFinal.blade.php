@@ -10,195 +10,204 @@
     <meta name="keywords" content="fotomulta, comparendo">
 </head>
 <style type="text/css">
-    @media print {
-        @page {
-            size: folio;
-            margin: 5px;
-        }
-    }
+  @media print {
+      @page {
+          size: folio;
+          margin: 5px;
+      }
+  }
 
-    * {
-        font-family: Helvetica, Arial, sans-serif;
-        font-size: 9pt;
-    }
+  * {
+      font-family: Helvetica, Arial, sans-serif;
+      font-size: 9pt;
+  }
+
+  caption {
+      background-color: #F7F7F7;
+      border-color: #959594;
+      border-style: solid;
+      border-width: 1px;
+  }
+
+  .bordered td {
+      border-color: #959594;
+      border-style: solid ;
+      border-width: 1px;
+  }
+  p {
+      margin: 1pt;
+  }
+
+  table {
+      border-collapse: collapse;
+      border-spacing: 0; 
+      
+      }
+
+    td,
+    th {
+      padding: 0; }  
+    table {
+      background-color: transparent; }
 
     caption {
-        background-color: #F7F7F7;
-        border-color: #959594;
-        border-style: solid;
-        border-width: 1px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      color: #777777;
+      text-align: left; }
+
+    th {
+      text-align: left; }
+
+  
+
+  body{
+      /*font-family: Arial ,sans-serif;*/
+      font: oblique 120% sans-serif bold;
     }
 
-    .bordered td {
-        border-color: #959594;
-        border-style: solid ;
-        border-width: 1px;
-    }
-    p {
-        margin: 1pt;
-    }
-
-    table {
-        border-collapse: collapse;
-        border-spacing: 0; }
-
-      td,
-      th {
-        padding: 0; }  
-      table {
-        background-color: transparent; }
-
-      caption {
-        padding-top: 8px;
-        padding-bottom: 8px;
-        color: #777777;
-        text-align: left; }
-
-      th {
-        text-align: left; }
-
-    
-
-    body{
-        /*font-family: Arial ,sans-serif;*/
-        font-family: DejaVu Sans;   
-      }
-
-    .bg-idartes{
-        background: {{ env('BG-HEADER') }};
-      } 
-    .bg-tabla-head-a{
-    background-color: {{env('BG-TABLA-HEAD-A')}};
-    }
-    .bg-tabla-content-a{
-    background-color: {{env('BG-TABLA-CONTENT-A')}};
+  .bg-idartes{
+      background: {{ env('BG-HEADER') }};
     } 
+  .bg-tabla-head-a{
+  background-color: {{env('BG-TABLA-HEAD-A')}};
+  }
+  .bg-tabla-content-a{
+  background-color: {{env('BG-TABLA-CONTENT-A')}};
+  } 
 
-    .titulo-seccion, .subtitulo-paso, td > span.bold{
-        font-size: 12pt;
-        font-weight: bold;
+  .titulo-seccion, .subtitulo-paso, td > span.bold{
+      font-size: 12pt;
+      font-weight: bold;
+    }
+    .titulo-paso{
+      font-size: 13pt;
+      font-weight: bold;
+    }
+    .titulo-campo, td > label{
+      font-size: 10pt;
+      font-weight: bold;
+    }  
+    .texto-campo, td > p{
+      font-size: 9pt;
+      margin: 3px;
+    } 
+    .titulo-tabla{
+      font-size: 8pt;
+      font-weight: bold;
+      text-align: center;       
+    }
+    .texto-tabla-8{
+      font-size: 8pt;
+    }
+
+    .texto-tabla-12{
+      font-size: 14pt;
+      font-weight: bold;
+    } 
+    .texto-tabla-7{
+      font-size: 7pt;
+    }        
+    .texto-cifras-tabla-6{
+      font-size: 6pt;
+    }
+    .texto-cifras-tabla-5{
+      font-size: 5pt;
+    }  
+    .texto-blanco{
+      color: {{env('TABLA-BORDER-BLANCO')}};
+    } 
+    .bold{
+      font-weight: bold;           
+    }
+    .text-left {
+      text-align: left; }
+
+    .text-right {
+      text-align: right; }
+
+    .text-center {
+      text-align: center; }
+
+    .text-justify {
+      text-align: justify; }
+
+    .text-nowrap {
+      white-space: nowrap; }
+
+    .text-lowercase {
+      text-transform: lowercase; }
+
+    .text-uppercase, .initialism, .uppercase {
+      text-transform: uppercase; }
+
+    .text-capitalize, .capitalize {
+      text-transform: capitalize; }    
+  
+
+  .table {
+      width: 100%;
+      max-width: 100%;
+      margin-bottom: 20px; }
+      .table > thead > tr > th,
+      .table > thead > tr > td,
+      .table > tbody > tr > th,
+      .table > tbody > tr > td,
+      .table > tfoot > tr > th,
+      .table > tfoot > tr > td {
+        padding: 2px;
+        line-height: 1.42857;
+        vertical-align: top;
+        border-top: 1px solid {{env('TABLA-BORDER')}}; }
+      .table > thead > tr > th {
+        vertical-align: bottom;
+        border-bottom: 2px solid {{env('TABLA-BORDER')}}; }
+      .table > caption + thead > tr:first-child > th,
+      .table > caption + thead > tr:first-child > td,
+      .table > colgroup + thead > tr:first-child > th,
+      .table > colgroup + thead > tr:first-child > td,
+      .table > thead:first-child > tr:first-child > th,
+      .table > thead:first-child > tr:first-child > td {
+        border-top: 0; }
+      .table > tbody + tbody {
+        border-top: 1px solid {{env('TABLA-BORDER')}}; }
+      .table .table {
+        background-color: #fff; }
+
+      .table-bordered > thead.head-principal > tr > th,
+      .table-bordered > thead.head-principal > tr > td{
+        border: 1px solid{{ env('BG-HEADER') }}; 
       }
-      .titulo-paso{
-        font-size: 13pt;
-        font-weight: bold;
-      }
-      .titulo-campo, td > label{
-        font-size: 10pt;
-        font-weight: bold;
-      }  
-      .texto-campo, td > p{
-        font-size: 9pt;
-        margin: 3px;
-      } 
-      .titulo-tabla{
-        font-size: 9pt;
-        font-weight: bold;        
-      }
-      .texto-tabla-8{
-        font-size: 8pt;
-      } 
-      .texto-tabla-7{
-        font-size: 7pt;
-      }        
-      .texto-cifras-tabla-6{
-        font-size: 6pt;
-      }  
-      .texto-cifras-tabla-5{
-        font-size: 5pt;
-      }  
-      .texto-blanco{
-        color: {{env('TABLA-BORDER-BLANCO')}};
-      } 
-      .bold{
-        font-weight: bold;           
-      }
-      .text-left {
-        text-align: left; }
 
-      .text-right {
-        text-align: right; }
+      footer {
+              position: fixed; 
+              bottom: -25px; 
+              left: 0px; 
+              right: 0px;
+              height: 50px; 
+              text-align: center;
+              line-height: 35px;
+          }
 
-      .text-center {
-        text-align: center; }
 
-      .text-justify {
-        text-align: justify; }
+          #watermark {
+              position: fixed;
 
-      .text-nowrap {
-        white-space: nowrap; }
+              /** 
+                  Establece una posición en la página para tu imagen
+                  Esto debería centrarlo verticalmente
+              **/
+              bottom:   8cm;
+              left:     30%;
 
-      .text-lowercase {
-        text-transform: lowercase; }
+              /** Cambiar las dimensiones de la imagen **/
+              width:    8cm;
+              height:   8cm;
 
-      .text-uppercase, .initialism, .uppercase {
-        text-transform: uppercase; }
-
-      .text-capitalize, .capitalize {
-        text-transform: capitalize; }    
-    
-
-    .table {
-        width: 100%;
-        max-width: 100%;
-        margin-bottom: 20px; }
-        .table > thead > tr > th,
-        .table > thead > tr > td,
-        .table > tbody > tr > th,
-        .table > tbody > tr > td,
-        .table > tfoot > tr > th,
-        .table > tfoot > tr > td {
-          padding: 2px;
-          line-height: 1.42857;
-          vertical-align: top;
-          border-top: 1px solid {{env('TABLA-BORDER')}}; }
-        .table > thead > tr > th {
-          vertical-align: bottom;
-          border-bottom: 2px solid {{env('TABLA-BORDER')}}; }
-        .table > caption + thead > tr:first-child > th,
-        .table > caption + thead > tr:first-child > td,
-        .table > colgroup + thead > tr:first-child > th,
-        .table > colgroup + thead > tr:first-child > td,
-        .table > thead:first-child > tr:first-child > th,
-        .table > thead:first-child > tr:first-child > td {
-          border-top: 0; }
-        .table > tbody + tbody {
-          border-top: 1px solid {{env('TABLA-BORDER')}}; }
-        .table .table {
-          background-color: #fff; }
-
-        .table-bordered > thead.head-principal > tr > th,
-        .table-bordered > thead.head-principal > tr > td{
-          border: 1px solid{{ env('BG-HEADER') }}; 
-        }
-
-        footer {
-                position: fixed; 
-                bottom: -25px; 
-                left: 0px; 
-                right: 0px;
-                height: 50px; 
-                text-align: center;
-                line-height: 35px;
-            }
-        
-        #watermark {
-            position: fixed;
-
-            /** 
-                Establece una posición en la página para tu imagen
-                Esto debería centrarlo verticalmente
-            **/
-            bottom:   8cm;
-            left:     30%;
-
-            /** Cambiar las dimensiones de la imagen **/
-            width:    8cm;
-            height:   8cm;
-
-            /** Tu marca de agua debe estar detrás de cada contenido **/
-            z-index:  -1300;
-            opacity: 0.3;
-        }
+              /** Tu marca de agua debe estar detrás de cada contenido **/
+              z-index:  -1300;
+              opacity: 0.3;
+          }
 </style>
 <body>
   <div id="watermark">
