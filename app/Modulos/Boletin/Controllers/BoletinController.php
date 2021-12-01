@@ -2288,7 +2288,7 @@ class BoletinController extends Controller
         
         if ($contadorNota === 0) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Felicitaciones ha sido promovido(a)"; 
+                $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
             }else{
                 $mensaje = "Felicitaciones fue promovido(a) a grado ".$gradoPro;
             }
