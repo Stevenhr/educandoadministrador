@@ -5,18 +5,24 @@
 </div>
 
 
-<div class="col-md-4 text-center">
-    <H3> CONTRATO DE MATRICULA 2022</H3>
+<div class="col-md-3 text-center">
+    <H3> CONTRATO DE MATRICULA 2022 PREESCOLAR 1,2,3</H3>
+    <br><br>
+</div> 
+
+<div class="col-md-3 text-center">
+    <H3> CONTRATO DE MATRICULA 2022 4 Y 5</H3>
     <br><br>
 </div> 
 
 
-<div class="col-md-4 text-center">
+
+<div class="col-md-3 text-center">
     <H3>VISUALIZAR POLÍTICA USO DE DATOS PERSONALES Y ADMIN BASES DE DATOS</H3>
     <br><br>
 </div> 
 
-<div class="col-md-4 text-center">
+<div class="col-md-3 text-center">
     <H3>VISUALIZAR MANUAL DE CONVIVENCIA AÑO 2022</H3>
     <br><br>
 </div> 
@@ -85,8 +91,8 @@
 <div class="col-xs-12" style = "text-align: center">
     <br><br>
     <h3 style = "text-align: center"><b>¡RECUERDE PARA FINALIZAR PROCESO! </b><br> </h3>
-    <h4 style = "text-align: center">Recuerde que debe descargar e imprimir los archivos que se generan de los 2 botones de color verde y hacer llegar estos documentos firmados a la oficina de secretaria ubicada en la Cra 6 Nº 16-10 Barrio Los Angeles.. </h4>
-    <img src="{{asset('assets/global/img/proceso.jpeg')}}"  with="80%" alt="">
+    <h4 style = "text-align: center">Recuerde que debe descargar e imprimir los archivos que se generan de los 2 botones de color verde y hacer llegar estos documentos firmados a la oficina de la institución.. </h4>
+    
     <h2 style = "text-align: center"><b>MUCHAS GRACIAS!! </b><br> </h2>
     <br><br>
 </div>
