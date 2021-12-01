@@ -2236,7 +2236,7 @@ class BoletinController extends Controller
 
         $contadorNota = 0;
         foreach ($asignatura_nota as $key => $asignaturaNota) {
-            if ($asignaturaNota < 3.5) {
+            if ($asignaturaNota["promedio"] < 3.5) {
                 $contadorNota++;
             }
         }
@@ -2388,6 +2388,7 @@ class BoletinController extends Controller
             $sumNotas=0;
             $sumihs=0;
             $cont=0;
+            $contadorNota=0;
             foreach ($consolidado as $key => $consol_periodo ) {
                 #dd($consol_periodo->tx_notas);
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
@@ -2427,10 +2428,9 @@ class BoletinController extends Controller
         ];
         
         array_push($asignatura_nota, $arrayComportamiento);
-
-        $contadorNota = 0;
+        //dd($asignatura_nota);
         foreach ($asignatura_nota as $key => $asignaturaNota) {
-            if ($asignaturaNota < 3.5) {
+            if ($asignaturaNota["promedio"] < 3.5) {
                 $contadorNota++;
             }
         }
