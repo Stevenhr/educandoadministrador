@@ -249,7 +249,7 @@ use App\Modulos\Configuracion\Configuracion;
   </thead>
   <tbody class="bordered" style=" font-size:14">
             <tr  >
-              <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> <b>HOJA DE MATRICULA {{$data->i_pk_id}}</b> <br> AÑO ELECTIVO 2021</td>
+              <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> <b>HOJA DE MATRICULA {{$data->i_pk_id}}</b> <br> AÑO ELECTIVO 2022</td>
             </tr>
             <tr  >
               <td  Colspan="5" style="width: 20%; height: 15pt; text-align: center"></td>
@@ -269,7 +269,7 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">COMPLETA</td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2021:</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2022:</td>
               <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">{{$data->grados->vc_parametro_detalle}}</td>
             </tr>
             
@@ -627,7 +627,7 @@ use App\Modulos\Configuracion\Configuracion;
               
                 ACEPTAMOS CUMPLIR CON EL PROYECTO EDUCATIVO INSTITUCIONAL (PEI), EL MANUAL DE CONVIVENCIA Y DEMÁS DISPOSICIONES.
 
-                Con la firma de esta matrícula acepto y me comprometo a cumplir con el Manual de Convivencia y demás normas y disposiciones del Colegio Finlandés Juan Pablo II.
+                Con la firma de esta matrícula acepto y me comprometo a cumplir con el Manual de Convivencia y demás normas y disposiciones del Colegio Liceo Divino Saber.
 
                 También he leído al respaldo de esta página los deberes de los estudiantes y los padres consagrados en el Manual de Convivencia. 
 
