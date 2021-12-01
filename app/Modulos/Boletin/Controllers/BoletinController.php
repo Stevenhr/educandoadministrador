@@ -2281,14 +2281,29 @@ class BoletinController extends Controller
             case ("DECIMO"):
                 $gradoPro = "ONCE";
                 break;
+            case ("ONCE"):
+                $gradoPro = "UNI";
+                break;
         }
         
         if ($contadorNota === 0) {
-            $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+            if ($gradoPro == "UNI") {
+                $mensaje = "Felicitaciones ha sido promovido"; 
+            }else{
+                $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+            }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
-            $mensaje = "Fue promovido a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+            if ($gradoPro == "UNI") {
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+            }else{
+                $mensaje = "Fue promovido a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+            } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
-            $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+            if ($gradoPro == "UNI") {
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+            }else{
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+            }  
         }
         
         $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
@@ -2460,14 +2475,29 @@ class BoletinController extends Controller
             case ("DECIMO"):
                 $gradoPro = "ONCE";
                 break;
+            case ("ONCE"):
+                $gradoPro = "UNI";
+                break;
         }
-        
+
         if ($contadorNota === 0) {
-            $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+            if ($gradoPro == "UNI") {
+                $mensaje = "Felicitaciones ha sido promovido"; 
+            }else{
+                $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+            }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
-            $mensaje = "Fue promovido a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+            if ($gradoPro == "UNI") {
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+            }else{
+                $mensaje = "Fue promovido a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+            } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
-            $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+            if ($gradoPro == "UNI") {
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+            }else{
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+            }  
         }
         
         $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
