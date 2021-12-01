@@ -317,6 +317,28 @@
     </table>
     <br>
     <table style="width: 100%;">
+      <tbody  >
+  
+        <tr>
+          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >   <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br><br><br></td>
+        </tr> 
+              
+        <tr >
+          <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
+        </tr> 
+  
+        
+  
+        <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
+          <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
+          <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> {{ $matricula->grados->vc_parametro_detalle }} </td>
+          <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo: </b> {{ $grupo->vc_descripcion }} </td>
+          <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Sede:</b> PRINCIPAL</td>
+        </tr>
+      </tbody>
+    </table>
+    <br>
+    <table style="width: 100%;">
       <tbody class="bordered" style=" font-size:14">
         <tr class="bordered "  style="background: #e6e6e6;">
           <td Colspan="2" style="text-align: center; font-weight: bold;"><br> <b>AREAS / ASIGNATURAS</b><br><br></td>
