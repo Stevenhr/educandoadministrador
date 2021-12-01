@@ -320,17 +320,10 @@
       <tr class="bordered">
         <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Observaciones:</b></td>  
       </tr>
-      @if($observacionBoletin )
-        @foreach($observacionBoletin as $key =>  $observacion)
-
-        @php   
-        //dd($observacion);    
-        @endphp      
+      @if($mensaje)
           <tr class="bordered">
-            <td Colspan="12" style="text-align: left;">{{$observacion->observacion->vc_parametro_detalle}}</td>  
+            <td Colspan="12" style="text-align: left;">{{$mensaje}}</td>  
           </tr>
-        
-        @endforeach
       @endif
     </tbody>
   </table>
@@ -352,7 +345,8 @@
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
+        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
+        <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}   "></td>
       </tr>
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
