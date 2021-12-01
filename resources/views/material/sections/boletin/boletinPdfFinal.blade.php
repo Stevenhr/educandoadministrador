@@ -341,10 +341,10 @@
     <table style="width: 100%;">
       <tbody class="bordered" style=" font-size:14">
         <tr class="bordered "  style="background: #e6e6e6;">
-          <td Colspan="2" style="text-align: center; font-weight: bold;"><br> <b>AREAS / ASIGNATURAS</b><br><br></td>
-          <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Fallas</b></td>
-          <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Nota</b></td>
-          <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>Desempeño</b></td>
+          <td Colspan="3" style="text-align: center; font-weight: bold;"><br> <b>AREAS / ASIGNATURAS</b><br><br></td>
+          <td Colspan="3" style="text-align: center; font-weight: bold;"> <b>Fallas</b></td>
+          <td Colspan="3" style="text-align: center; font-weight: bold;"> <b>Nota</b></td>
+          <td Colspan="3" style="text-align: center; font-weight: bold;"> <b>Desempeño</b></td>
         </tr> 
         @php
           #dd($areasInfo);  
