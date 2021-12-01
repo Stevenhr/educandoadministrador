@@ -378,9 +378,9 @@
 
                     @endphp
                         <tr class="bordered "  >
-                          <td Colspan="2" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br><br></td>
-                          <td Colspan="1" style="text-align: center; "> <b>{{ $datosAsig['ihs'] }}</b></td>
-                          <td Colspan="1" style="text-align: center; "> <b> {{ $datosAsig['promedio'] }}</b></td>
+                          <td Colspan="3" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br><br></td>
+                          <td Colspan="3" style="text-align: center; "> <b>{{ $datosAsig['ihs'] }}</b></td>
+                          <td Colspan="3" style="text-align: center; "> <b> {{ $datosAsig['promedio'] }}</b></td>
                           @php
                               $estadoFinal = "";
 
@@ -399,7 +399,7 @@
                                       break;
                               }
                           @endphp
-                          <td Colspan="1" style="text-align: center; "> <b>{{$estadoFinal}}</b></td>
+                          <td Colspan="3" style="text-align: center; "> <b>{{$estadoFinal}}</b></td>
                         </tr> 
                     @endforeach
         @endforeach
