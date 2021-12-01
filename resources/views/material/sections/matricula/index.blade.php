@@ -774,9 +774,14 @@ jQuery(document).ready(function () {
                 );
         });
 
-        $('#doc_contrato').submit(function(e) {
+        $('#doc_contrato_1').submit(function(e) {
             e.preventDefault();
-            $('#modal-visualizador-doc').modal('show');
+            $('#modal-visualizador-doc-1').modal('show');
+        });
+
+        $('#doc_contrato_2').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-doc-2').modal('show');
         });
 
         $('#doc_pagare').submit(function(e) {
