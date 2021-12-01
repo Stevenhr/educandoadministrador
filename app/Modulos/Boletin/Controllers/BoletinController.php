@@ -2146,7 +2146,7 @@ class BoletinController extends Controller
 
 
        
-    public function boletinPdfFinal(Request $request, $id, $periodo)
+    public function boletinPdfFinal(Request $request, $id, $idperiodo)
     {
        
         $estudiante = User::with('matriculaEstudiante')->find($id);
