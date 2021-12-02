@@ -2290,13 +2290,13 @@ class BoletinController extends Controller
             if ($gradoPro == "UNI") {
                 $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
             }else{
-                $mensaje = "Felicitaciones fue promovido(a) a grado ".$gradoPro;
+                $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
             }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Fue promovido(a) con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
             }else{
-                $mensaje = "Fue promovido(a) a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
@@ -2490,7 +2490,7 @@ class BoletinController extends Controller
             if ($gradoPro == "UNI") {
                 $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
             }else{
-                $mensaje = "Fue promovido a".$gradoPro."con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
