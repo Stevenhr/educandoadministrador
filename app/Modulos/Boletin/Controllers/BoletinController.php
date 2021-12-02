@@ -504,7 +504,7 @@ class BoletinController extends Controller
                                         }
 
                                     
-                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : '3.3';                      
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
                                         $SERpromedioNota = $promedioNota;                      
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
@@ -568,7 +568,7 @@ class BoletinController extends Controller
                                 
 
                                 if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
-                                    $promedioAsignatura = 'P.N';
+                                    $promedioAsignatura = 3.3;
                                 else{
                                     $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
                                     $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
