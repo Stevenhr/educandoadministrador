@@ -201,8 +201,8 @@
               left:     30%;
 
               /** Cambiar las dimensiones de la imagen **/
-              width:    8cm;
-              height:   8cm;
+              width:    14cm;
+              height:   14cm;
 
               /** Tu marca de agua debe estar detrás de cada contenido **/
               z-index:  -1300;
