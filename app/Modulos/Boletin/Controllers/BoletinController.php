@@ -2162,9 +2162,14 @@ class BoletinController extends Controller
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
                         ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+                        ->when($estudiante->id == 1692, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
+                        })
+                        ->when($estudiante->id == 1680, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
+                        })
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
-        
         $asignatura_nota = [];
         
         foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
@@ -2360,6 +2365,12 @@ class BoletinController extends Controller
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
                         ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+                        ->when($estudiante->id == 1692, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
+                        })
+                        ->when($estudiante->id == 1680, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
+                        })
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
         $asignatura_nota = [];
@@ -2389,8 +2400,9 @@ class BoletinController extends Controller
             $sumihs=0;
             $cont=0;
             $contadorNota=0;
+           
             foreach ($consolidado as $key => $consol_periodo ) {
-                #dd($consol_periodo->tx_notas);
+                #dd(json_decode($consol_periodo->tx_notas));
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
                 #dd($notasp);
                 foreach ($notasp as $key => $notap) {
@@ -2531,7 +2543,6 @@ class BoletinController extends Controller
             'mensaje' => $mensaje,
         ];
        
-        #dd($data);
         $view =  view('material.sections.boletin.boletinPdfFinal', $data);
         return $view;
         exit();
