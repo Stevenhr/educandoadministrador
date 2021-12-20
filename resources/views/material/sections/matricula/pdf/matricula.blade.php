@@ -628,7 +628,7 @@ use App\Modulos\Configuracion\Configuracion;
               
                 ACEPTAMOS CUMPLIR CON EL PROYECTO EDUCATIVO INSTITUCIONAL (PEI), EL MANUAL DE CONVIVENCIA Y DEMÁS DISPOSICIONES.
 
-                Con la firma de esta matrícula acepto y me comprometo a cumplir con el Manual de Convivencia y demás normas y disposiciones del Colegio Finlandés Juan Pablo II.
+                Con la firma de esta matrícula acepto y me comprometo a cumplir con el Manual de Convivencia y demás normas y disposiciones del Colegio Liceo Divino Saber.
 
                 También he leído al respaldo de esta página los deberes de los estudiantes y los padres consagrados en el Manual de Convivencia. 
 
