@@ -452,13 +452,7 @@
 
 
         
-<div class="col-xs-12">    
-    <div class="row"> 
-        <div class="col-md-12">  
-        <h5><b>Si es estudiante nuevo:</b></h5><br>
-        </div>
-    </div>
-</div>
+
 
         <div class="col-md-12">
             <div class="form-group">
@@ -502,6 +496,13 @@
             </div>
         </div>
 
+<div class="col-xs-12">    
+<div class="row"> 
+    <div class="col-md-12">  
+    <h5><b>Si es estudiante nuevo:</b></h5><br>
+    </div>
+</div>
+</div>       
 
         <div class="col-md-12">
             <div class="form-group">

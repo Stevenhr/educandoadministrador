@@ -22,7 +22,7 @@
             </div>
 
             <div class="col-md-6 login-container bs-reset mt-login-5-bsfix">
-                <div class="col-xs-12" id="logo-inicio" style="background-image:url({{ asset('assets/pages/img/login/escudo.jpg') }})">
+                <div class="col-xs-12" id="logo-inicio" style="background-image:url({{ asset('assets/pages/img/login/liceo.png') }})">
                     
                 </div>                
                 <div class="clear-fix" >
