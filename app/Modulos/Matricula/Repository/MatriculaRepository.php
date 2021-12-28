@@ -292,17 +292,20 @@ class MatriculaRepository implements MatriculaInterface
 		
         foreach ($ids as $id) {
             
-			$data = Matricula::with('matriculaDatos')->find($id);
+			$data = Matricula::with('matriculaDatos','matriculaDatosAdicionales','matriculaDatosDocumentos')->find($id);
 			
 				if(in_array($request['i_estado_aprobacion_registrar'], [3,4]))  //Devuelto y cancelado
 				{
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
 					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
-				} else{
 
+					$data->save();
+
+				}elseif (!is_null($data->matriculaDatos) && !is_null($data->matriculaDatosAdicionales) && !is_null($data->matriculaDatosDocumentos)){
+					
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
 					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
-
+					
 					if($request['i_estado_aprobacion_registrar']==5  && empty($data->i_fk_user_estudiante)){
 						
 						try {
@@ -337,12 +340,11 @@ class MatriculaRepository implements MatriculaInterface
 						
 						}
 						
-					}
-
+						}
+					$data->save();
+				}else {
+					$data = null;
 				}
-				
-			$data->save();
-
         }
         return $data;
 	}
