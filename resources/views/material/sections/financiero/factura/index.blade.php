@@ -439,7 +439,8 @@ jQuery(document).ready(function () {
                 var id_matricula = $("#id_matricula").val();
                 var html;
                 valorGlobal=0;
-                
+                document.getElementById('form-crear-facturacion').reset();
+
                 $.post(
                 vURL+'/datosFacturas',
                 {id_matricula},
@@ -454,7 +455,7 @@ jQuery(document).ready(function () {
                                 $.each(data.dataConceptosContantes, function(index, dato) {
                                     var disabl ='';
                                     if(dato.estado!=''){
-                                        disabl ='disabled';
+                                        disabl ='';
                                     }
 
                                     html += '<option '+disabl+'  value="' + dato.i_pk_id + '"  fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
