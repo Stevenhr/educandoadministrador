@@ -574,25 +574,9 @@ jQuery(document).ready(function () {
                     processData: false,
                     contentType: false
                 }).done(function (data) {
-
+                    
                     if (data){
-                        tabla_p.clear().draw();
-                        $.each(data, function(i, registro) {
-                                
-                                tabla_arm = '<tr id="' + registro.id + '">' +
-                                                '<td><b>' + registro.id + '</b></td>' +
-                                                '<td>' + registro.full_name + '</td>' +
-                                                '<td>' + registro.i_cedula + '</td>' +
-                                                '<td><b>' + registro.codigo + '<b></td>' +
-                                                '<td>' +registro.grado + '</td>' +
-                                                '<td>' +registro.doc_estudiante + '</td>' +
-                                                '<td>' +registro.estudiante + '</td>' +
-                                                '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-estudiante="' + registro.estudiante  + '"  data-identificacionest="' + registro.doc_estudiante + '"  data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
-                                            '</tr>';
-
-                                var tr = $(tabla_arm);
-                                tabla_p.row.add(tr).draw(false);
-                            });
+                 
                             actualizarTablas(id_matricula,id_grado_fact,i_vigencia_fact);
 
                             swal("Buen trabajo!", "Factura generada con exito!", "success")
