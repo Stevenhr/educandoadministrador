@@ -479,14 +479,15 @@ class FacturaController extends Controller {
     public function pdfFactura(Request $request, $id)
     {
         $data = [
-            'factura'=>  $this->facturaRepository->obtener($id,['conceptofacturaPivot','matricula.grados','matricula.matriculaDatosAdicionales'])
+            'factura'=>  $this->facturaRepository->obtener($id,['conceptofacturaPivot','matricula.grados','matricula.matriculaDatosAdicionales.tipo_documento1','matricula.matriculaDatosAdicionales.usuariof2'])
         ];
+        // dd($data);
         // $view =  view('material.sections.financiero.facturaPdf',$data);
         $view =  view('material.sections.financiero.facturaPdf_2022',$data);
 
-        //return $view;
+        // return $view;
 
-       $pdf = PDF::loadHTML($view);
+        $pdf = PDF::loadHTML($view);
 
         return $pdf->setPaper('folio', 'portrait')->download("Factura_".$id.".pdf"); 
     }
