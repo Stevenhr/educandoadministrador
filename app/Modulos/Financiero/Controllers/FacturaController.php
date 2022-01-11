@@ -160,7 +160,7 @@ class FacturaController extends Controller {
             foreach ($usuarios as $key => $estudiante) {
                 # code...
              
-                $matriculas = $this->matriculaRepository->obtenerMisMatriculas($estudiante->id, $request->i_vigencia );
+                $matriculas = $this->matriculaRepository->obtenerMisMatriculasVigencia($estudiante->id, $request->i_vigencia );
 
                 
                 foreach ($matriculas as $key => $matricula) {

@@ -60,11 +60,24 @@ class MatriculaRepository implements MatriculaInterface
 		return $modulo;
 	}
 	
-	public function obtenerMisMatriculas($id, $vigencia , $relaciones = [])
+	public function obtenerMisMatriculasVigencia($id, $vigencia , $relaciones = [])
 	{
 		$matriculas = Matricula::with('grados','entrevista')
 					  ->where('i_fk_id_user_acud_financiero',$id)
 					  ->where('vc_year',$vigencia)
+					  ->orderBy('i_pk_id', 'DESC')
+					  ->get();
+
+		if (count($relaciones))
+            $matriculas->load($relaciones);
+
+		return $matriculas;
+	}
+
+	public function obtenerMisMatriculas($id, $relaciones = [])
+	{
+		$matriculas = Matricula::with('grados','entrevista')
+					  ->where('i_fk_id_user',$id)
 					  ->orderBy('i_pk_id', 'DESC')
 					  ->get();
 
