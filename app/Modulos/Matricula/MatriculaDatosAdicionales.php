@@ -97,5 +97,9 @@ class MatriculaDatosAdicionales extends Model
     {
         return trim($this->vc_primer_apellido_f1). ' ' . trim($this->vc_segundo_apellido_f1). ' ' . trim($this->name_f1) . ' ' . trim($this->vc_segundo_nombre_f1);
     }
+    public function usuariof2()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'vc_num_documento_f2', 'i_cedula');
+    }
 
 }
