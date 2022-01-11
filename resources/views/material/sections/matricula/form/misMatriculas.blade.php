@@ -1,3 +1,6 @@
+@php
+    use App\Modulos\Estado\Estado;
+@endphp
 <div class="col-xs-12">
 
             <ul class="feeds">
@@ -28,7 +31,7 @@
                                     @endif
 
                                     @if($matricula['i_entrevista']== 1)
-                                    <span class="label label-sm bg-purple-wisteria bg-font-purple-wisteria"> <i class="fa fa-eye"></i> Requiere Entrevista </span>&nbsp;&nbsp;&nbsp;&nbsp;
+                                       Entrevista: {!!($matricula->entrevista) ? Estado::estadoEntrevista( $matricula->entrevista->i_estado) : '' !!}
                                     @endif
 
                                     </div>

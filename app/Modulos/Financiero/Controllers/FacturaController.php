@@ -43,7 +43,8 @@ class FacturaController extends Controller {
 	public function index()
 	{
         $data = [
-            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
         ];
 	    return view('material.sections.financiero.factura.index',$data);
 	}
