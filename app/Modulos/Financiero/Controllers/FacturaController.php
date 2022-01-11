@@ -126,8 +126,9 @@ class FacturaController extends Controller {
         $usuarios = $this->usuarioRepository->obtenerUsuarioPorNombre(strtoupper($request->vc_nombre_acudiente));
         
         if(isset($request->i_num_estudiante) && !empty($request->i_num_estudiante)){
-            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante,['matricula']);
-            $idAcudiente = $estudiante->matricula->usuario->i_cedula;
+            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante, $request->i_vigencia,['matricula']);
+            
+            $idAcudiente = $estudiante->matricula->usuario_financiero->i_cedula;
             $usuarios = [$this->usuarioRepository->obtenerUsuarioPorCedula($idAcudiente)];
         }
 
@@ -154,12 +155,16 @@ class FacturaController extends Controller {
         
         $data = [];
         if($usuarios){
+            
             foreach ($usuarios as $key => $estudiante) {
                 # code...
+             
+                $matriculas = $this->matriculaRepository->obtenerMisMatriculas($estudiante->id, $request->i_vigencia );
+
                 
-                $matriculas = $this->matriculaRepository->obtenerMisMatriculas($estudiante->id);
                 foreach ($matriculas as $key => $matricula) {
                     # code...
+                    
                     $data [] = [
                         'id'=>$estudiante->id,
                         'full_name'=>$estudiante->name." ".$estudiante->vc_segundo_nombre." ".$estudiante->vc_primer_apellido." ".$estudiante->vc_segundo_apellido,

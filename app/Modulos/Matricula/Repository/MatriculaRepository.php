@@ -4,6 +4,7 @@ namespace App\Modulos\Matricula\Repository;
 
 use educando\usuario\ParametroDetalles;
 use App\Modulos\Matricula\Matricula;
+use App\Modulos\Matricula\MatriculaDatos;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
@@ -59,10 +60,11 @@ class MatriculaRepository implements MatriculaInterface
 		return $modulo;
 	}
 	
-	public function obtenerMisMatriculas($id, $relaciones = [])
+	public function obtenerMisMatriculas($id, $vigencia , $relaciones = [])
 	{
 		$matriculas = Matricula::with('grados','entrevista')
-					  ->where('i_fk_id_user',$id)
+					  ->where('i_fk_id_user_acud_financiero',$id)
+					  ->where('vc_year',$vigencia)
 					  ->orderBy('i_pk_id', 'DESC')
 					  ->get();
 
