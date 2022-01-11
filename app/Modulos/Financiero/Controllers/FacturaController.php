@@ -45,6 +45,7 @@ class FacturaController extends Controller {
         $data = [
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+            'select_activo'=>( in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ? true : false )
         ];
 	    return view('material.sections.financiero.factura.index',$data);
 	}
@@ -170,7 +171,7 @@ class FacturaController extends Controller {
                         'full_name'=>$estudiante->name." ".$estudiante->vc_segundo_nombre." ".$estudiante->vc_primer_apellido." ".$estudiante->vc_segundo_apellido,
                         'i_cedula'=>$estudiante->i_cedula,
                         'codigo'=>$matricula->vc_codigo_matricula,
-                        'estudiante'=>($matricula->matriculaDatos)? $matricula->matriculaDatos->name." ".$matricula->matriculaDatos->vc_segundo_nombre." ".$matricula->matriculaDatos->vc_primer_apellido : "N.R",
+                        'estudiante'=>($matricula->matriculaDatos)? $matricula->matriculaDatos->name." ".$matricula->matriculaDatos->vc_segundo_nombre." ".$matricula->matriculaDatos->vc_primer_apellido." ".$matricula->matriculaDatos->vc_segundo_apellido : "N.R",
                         'grado'=>$matricula->grados->vc_parametro_detalle,
                         'i_grado'=>$matricula->vc_grado,
                         'doc_estudiante'=> ($matricula->matriculaDatos)? $matricula->matriculaDatos->vc_num_documento  : "N.R",
@@ -240,8 +241,8 @@ class FacturaController extends Controller {
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
                 "conceptospagos"=> $dataConceptosPagos,
-                "estado"=> ($factura->i_estado == 1) ? Estado::toStringEstadoFactura($factura->i_estado)  : ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
-                Pendiente</a>',
+                "estado"=> ($factura->i_estado == 0  &&  in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ) ? ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
+                Pendiente</a>'   :  Estado::toStringEstadoFactura($factura->i_estado) ,
                 "btonDescarga"=> ' <a href="'.$ruta.'" class="btn btn-xs uppercase green-turquoise"><i class="fa fa-file-pdf-o"></i>
                                     </a>',
                 "btonEliminar"=> ($permisos) ? ' <a href="'.$ruta.'" class="btn btn-xs uppercase red-flamingo"  data-funcion="eliminar" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" ><i class="fa fa-remove"></i>

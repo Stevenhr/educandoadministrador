@@ -113,10 +113,12 @@
             <span class="help-block"></span>  
             <div class="input-group">
                 <div class="icheck-inline">
+                    @if($select_activo)
+                    <label><input type="radio" name="i_estado"  class="icheck" data-radio="iradio_square-blue" value="1"> APROBADO </label>
+                    @endif
+
                     <label>
-                        <input type="radio" name="i_estado" checked class="icheck" data-radio="iradio_square-blue" value="1"> APROBADO </label>
-                    <label>
-                        <input type="radio" name="i_estado"  class="icheck" data-radio="iradio_square-blue" value="0"> PENDIENTE </label>
+                        <input type="radio" name="i_estado"  checked class="icheck" data-radio="iradio_square-blue" value="0"> PENDIENTE </label>
                 </div>
             </div>
 
