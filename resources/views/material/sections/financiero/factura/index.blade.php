@@ -124,10 +124,7 @@ jQuery(document).ready(function () {
         
         
         let tabla_p =   $('#tbl_busqueda').DataTable({
-            dom: 'Bfrtip',
-            scrollX: true,
-            scrollY: 500,
-            scrollCollapse: true,
+            
             "destroy": true,
             buttons: [
                 'copy', 'csv', 'excel', 'pdf'
