@@ -444,15 +444,15 @@ class FacturaController extends Controller {
             })
             ->addColumn('estudiante', function ($row) {
                 
-                return $row->matricula->estudiante->full_name;
+                return ($row->matricula->estudiante) ? $row->matricula->estudiante->full_name : 'N/R';
                 
             })->addColumn('tdocumentoe', function ($row) {
                 
-                return $row->matricula->estudiante->tipoDocumento->vc_parametro_detalle;
+                return ($row->matricula->estudiante) ?  $row->matricula->estudiante->tipoDocumento->vc_parametro_detalle: 'N/R';
                   
             })->addColumn('ndocumentoe', function ($row) {
                 
-                return $row->matricula->estudiante->i_cedula;
+                return ($row->matricula->estudiante) ?   $row->matricula->estudiante->i_cedula: 'N/R';
 
             })->addColumn('matricula', function ($row) {
                 
