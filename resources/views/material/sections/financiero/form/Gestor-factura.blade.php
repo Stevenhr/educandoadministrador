@@ -49,10 +49,9 @@
             <th >Concepto</th>
             <th class="text-center">Valor</th>
             <th class="text-center">Valor <BR>con descuento</th>
-            <th class="text-center">Valor <BR>aplicado</th>
             <th class="text-center">Dias Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
-            <th class="text-center">Estado</th>
+
         
         </tr>
         </thead>
@@ -65,14 +64,59 @@
             <th >Concepto</th>
             <th class="text-center">Valor</th>
             <th class="text-center">Valor <BR>con descuento</th>
-            <th class="text-center">Valor <BR>aplicado</th>
             <th class="text-center">Dias Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
-            <th class="text-center">Estado</th>
+
             
         </tr>
         </tfoot>
     </table>
+
+
+</div>
+
+<div class="col-xs-6">
+    <table id="tbl_facturas_estudiante" class="table table-striped table-bordered" style="width:100%">
+        <thead>
+        <tr>
+            <th class="text-center">id</th>
+            <th class="text-center">N° Factura</th>
+            <th class="text-center">Fecha</th>
+            <th class="text-center">valor</th>
+            <th class="text-center">Tipo <BR> Pago</th>
+            <th class="text-center">Estado</th>
+            <th class="text-center">Recibo</th>
+            <th class="text-center">Eliminar</th>
+            
+        
+        </tr>
+        </thead>
+        <tbody class="text-center">
+
+        </tbody>
+        <tfoot>
+        <tr>
+            <th class="text-center">id</th>
+            <th class="text-center">N° Factura</th>
+            <th class="text-center">Fecha</th>
+            <th class="text-center">valor</th>
+            <th class="text-center">Tipo <BR>Pago</th>
+            <th class="text-center">Estado</th>
+            <th class="text-center">Recibo</th>
+            <th class="text-center">Eliminar</th>
+        </tr>
+        </tfoot>
+    </table>
+    <button type="button" data-dismiss="modal" class="btn btn-outline bg-green-steel bg-font-green-steel ver_facturacion">Crear Factura</button>  
+</div>
+
+
+<div class="col-xs-12">
+    <br>
+    <hr class="border-red-pink">
+</div>
+
+<div class="col-xs-6">
 
 
     <table id="tbl_conceptos_estudiante_otros" class="table table-striped table-bordered" style="width:100%">
@@ -107,41 +151,6 @@
         </tr>
         </tfoot>
     </table>
-</div>
-
-<div class="col-xs-6">
-    <table id="tbl_facturas_estudiante" class="table table-striped table-bordered" style="width:100%">
-        <thead>
-        <tr>
-            <th class="text-center">id</th>
-            <th class="text-center">N° Factura</th>
-            <th class="text-center">Fecha</th>
-            <th class="text-center">valor</th>
-            <th class="text-center">Tipo Pago</th>
-            <th class="text-center">Estado</th>
-            <th class="text-center">Recibo</th>
-            <th class="text-center">Eliminar</th>
-            
-        
-        </tr>
-        </thead>
-        <tbody class="text-center">
-
-        </tbody>
-        <tfoot>
-        <tr>
-            <th class="text-center">id</th>
-            <th class="text-center">N° Factura</th>
-            <th class="text-center">Fecha</th>
-            <th class="text-center">valor</th>
-            <th class="text-center">Tipo Pago</th>
-            <th class="text-center">Estado</th>
-            <th class="text-center">Recibo</th>
-            <th class="text-center">Eliminar</th>
-        </tr>
-        </tfoot>
-    </table>
-    <button type="button" data-dismiss="modal" class="btn btn-outline bg-green-steel bg-font-green-steel ver_facturacion">Crear Factura</button>  
 </div>
 
 <div class="col-xs-12">

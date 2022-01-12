@@ -124,8 +124,14 @@ jQuery(document).ready(function () {
         
         
         let tabla_p =   $('#tbl_busqueda').DataTable({
-            responsive: false,
+            dom: 'Bfrtip',
+            scrollX: true,
+            scrollY: 500,
+            scrollCollapse: true,
             "destroy": true,
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf'
+            ],
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -230,9 +236,16 @@ jQuery(document).ready(function () {
 
 
         let tbl_conceptos_estudiante =   $('#tbl_conceptos_estudiante').DataTable({
-            responsive: false,
+            dom: 'Bfrtip',
+            scrollX: true,
+            scrollY: 500,
+            scrollCollapse: true,
             "destroy": true,
             "paging": false,
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf'
+            ],
+            
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -270,9 +283,9 @@ jQuery(document).ready(function () {
                             i : 0;
                     };
 
-
+                    
                     total2 = api
-                        .column(4)
+                        .column(2)
                         .data()
                         .reduce(function(a, b) {
 
@@ -283,13 +296,36 @@ jQuery(document).ready(function () {
 
 
                     pageTotal2 = api
-                        .column(4, { filter: 'applied' })
+                        .column(2, { filter: 'applied' })
                         .data()
                         .reduce(function(a, b) {
                             return intVal(a) + intVal(b);
                         }, 0);
 
-                    $(api.column(4).footer()).html(
+                    $(api.column(2).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+
+
+                    total2 = api
+                        .column(3)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(3, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(3).footer()).html(
                        '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
                     );
                 }
@@ -366,8 +402,15 @@ jQuery(document).ready(function () {
 
 
         let tbl_facturas_estudiante =   $('#tbl_facturas_estudiante').DataTable({
-            responsive: false,
+            dom: 'Bfrtip',
+            scrollX: true,
+            scrollY: 500,
+            scrollCollapse: true,
             "destroy": true,
+            "paging": false,
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf'
+            ],
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -636,10 +679,10 @@ jQuery(document).ready(function () {
                                                     '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
                                                     '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                     '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                    '<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
+                                                    //'<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
                                                     '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
-                                                    '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
-                                                    '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><div  class="campoArea">' + dataConcepto.id_factura + '</div></td>' +
+                                                    //'<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);

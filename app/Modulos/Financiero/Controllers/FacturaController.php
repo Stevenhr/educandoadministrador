@@ -260,6 +260,7 @@ class FacturaController extends Controller {
             
             # code...
             $posicion = array_search($concepto->i_pk_id, $listaidConceptosPagos);
+
             $estado = "";
             if(in_array($concepto->i_pk_id, $listaidConceptosPagos)){
                 if($listaidFacturasEstado[$posicion]==1)
@@ -270,6 +271,20 @@ class FacturaController extends Controller {
             }else{
                 $estado = '<span class="label label-default"> No Registra </span>';
             }
+
+            $posiciones = array_keys( $listaidConceptosPagos, $concepto->i_pk_id);
+    
+
+            $listadoIdFactura ='';
+            foreach ($posiciones as $key => $posi) {
+                # code...
+                if($listadoIdFactura =='')
+                $listadoIdFactura = $listaidFacturasPagos[$posi];
+                else
+                $listadoIdFactura = $listadoIdFactura.' , '.$listaidFacturasPagos[$posi];
+            }
+     
+
             $dataConceptosContantes [] = [
                 "i_pk_id" => $concepto->i_pk_id,
                 "vc_concepto" => $concepto->vc_concepto,
@@ -281,7 +296,7 @@ class FacturaController extends Controller {
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,
                 "estado_pago" => $estado,
-                "id_factura" => (is_numeric($posicion))? $listaidFacturasPagos[$posicion] : '' ,
+                "id_factura" => $listadoIdFactura ,
                 "valor_aplicado" => (is_numeric($posicion))? $listaValoPagoConcepto[$posicion] : '' ,
                 
             ];
