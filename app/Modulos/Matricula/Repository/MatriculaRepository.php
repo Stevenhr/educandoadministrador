@@ -309,7 +309,7 @@ class MatriculaRepository implements MatriculaInterface
             
 			$data = Matricula::with('matriculaDatos','matriculaDatosAdicionales','matriculaDatosDocumentos')->find($id);
 			
-				if(in_array($request['i_estado_aprobacion_registrar'], [3,4]))  //Devuelto y cancelado
+				if(in_array($request['i_estado_aprobacion_registrar'], [3,2,4]))  //Devuelto y cancelado
 				{
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
 					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
