@@ -722,6 +722,7 @@ jQuery(document).ready(function () {
                                                     '<td class="text-center">' + dataFactura.estado + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonDescarga + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonEliminar + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.user + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);

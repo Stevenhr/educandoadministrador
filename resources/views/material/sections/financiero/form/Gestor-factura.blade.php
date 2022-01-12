@@ -87,6 +87,7 @@
             <th class="text-center">Estado</th>
             <th class="text-center">Recibo</th>
             <th class="text-center">Eliminar</th>
+            <th class="text-center">Usuario</th>
             
         
         </tr>
@@ -104,6 +105,7 @@
             <th class="text-center">Estado</th>
             <th class="text-center">Recibo</th>
             <th class="text-center">Eliminar</th>
+            <th class="text-center">Usuario</th>
         </tr>
         </tfoot>
     </table>

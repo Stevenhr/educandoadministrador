@@ -240,6 +240,7 @@ class FacturaController extends Controller {
                 "tt_fecha_registro" => $factura->tt_fecha_registro,
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
+                "user" => $factura->usuarioAccion->full_name,
                 "conceptospagos"=> $dataConceptosPagos,
                 "estado"=> ($factura->i_estado == 0  &&  in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ) ? ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
                 Pendiente</a>'   :  Estado::toStringEstadoFactura($factura->i_estado) ,
