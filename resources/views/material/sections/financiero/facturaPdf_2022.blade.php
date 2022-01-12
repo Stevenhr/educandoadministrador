@@ -302,12 +302,12 @@
         <td>ID ACUDIENTE</td>
         <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
         <td>CORREO</td>
-        <td>{{ $factura->matricula->matriculaDatosAdicionales->usuariof2->email }}</td>
+        <td>{{ isset($factura->matricula->matriculaDatosAdicionales->usuariof2->email) ? $factura->matricula->matriculaDatosAdicionales->usuariof2->email : 'No registra' }}</td>
 
         <td>ID ACUDIENTE</td>
         <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
         <td>CORREO</td>
-        <td>{{ $factura->matricula->matriculaDatosAdicionales->usuariof2->email }}</td>
+        <td>{{ isset($factura->matricula->matriculaDatosAdicionales->usuariof2->email) ? $factura->matricula->matriculaDatosAdicionales->usuariof2->email : 'No registra' }}</td>
     </tr>
     <tr class="bordered">
         <td>TELEFONO</td>
@@ -334,6 +334,63 @@
           <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">REFERENCIA</td>
           <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">VALOR</td>
       </tr>
+      @php
+          //dd($factura);
+      @endphp
+      @if($factura)
+      @foreach($factura->conceptofacturaPivot as $concepto)
+        
+        <tr class="bordered">
+          <td>{{ $concepto->i_pk_id }}</td>
+          <td>{{ $concepto->vc_concepto }}</td>
+          <td>{{ is_null($factura->tx_referencia) ? 'No registra' : $factura->tx_referencia }}</td>
+          <td>{{ number_format($concepto->pivot->i_valor_aplicado) }}</td>
+
+          <td>{{ $concepto->i_pk_id }}</td>
+          <td>{{ $concepto->vc_concepto }}</td>
+          <td>{{ is_null($factura->tx_referencia) ? 'No registra' : $factura->tx_referencia }}</td>
+          <td>{{ number_format($concepto->pivot->i_valor_aplicado) }}</td>
+
+        </tr>
+      @endforeach
+    @endif
+
+    <tr class="bordered">
+           
+      <td>PAGUE HASTA</td>
+      <td>{{ $factura->tt_fecha }}</td>
+      <td>TOTAL A PAGAR</td>
+      <td>{{ number_format($factura->i_valor) }}</td>
+
+      <td>PAGUE HASTA</td>
+      <td>{{ $factura->tt_fecha }}</td>
+      <td>TOTAL A PAGAR</td>
+      <td>{{ number_format($factura->i_valor) }}</td>
+    </tr>
+    <tr class="bordered"></tr>
+    <tr class="bordered"></tr>
+    <tr class="bordered">
+      <td colspan="2">SELLO DEL BANCO O COLEGIO</td>
+      <td colspan="2">PUNTOS DE PAGO</td>
+
+      <td colspan="2">SELLO DEL BANCO O COLEGIO</td>
+      <td colspan="2">PUNTOS DE PAGO</td>
+    </tr>
+    <tr class="bordered">
+      <td colspan="2"></td>
+      <td colspan="2">
+        <li>PSE Pago seguro en linea</li>
+        <li>Banco Av Villas</li>
+        <li>Inmobiliaria Talentos S.A.S</li>
+      </td>
+
+      <td colspan="2"></td>
+      <td colspan="2">
+        <li>PSE Pago seguro en linea</li>
+        <li>Banco Av Villas</li>
+        <li>Inmobiliaria Talentos S.A.S</li>
+      </td>
+    </tr>
       
   </tbody>
 

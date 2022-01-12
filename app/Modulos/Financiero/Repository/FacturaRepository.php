@@ -96,7 +96,7 @@ class FacturaRepository implements FacturaInterface
             $factura->i_fk_id_tipo=  $request['i_tipo_pago'];
             $factura->i_estado=  isset($request['i_estado']) ? $request['i_estado'] : '0';
             $factura->save();
-
+            
             foreach ($request['i_conceptos'] as $key => $concepto) {
                 # code...
                 $json =json_decode($request['i_valor_agregado']);
