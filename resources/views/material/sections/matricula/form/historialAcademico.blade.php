@@ -4,7 +4,7 @@
 @if(!$matriculaDatosAcademicosBandera)
 
     @php 
-        $matricula_pasada= ($matriculaDatosAcademicosPasada) ? $matriculaDatosAcademicosPasada[0]->i_fk_id_matricula : 0 ;
+        $matricula_pasada= (count($matriculaDatosAcademicosPasada)>0) ? $matriculaDatosAcademicosPasada[0]->i_fk_id_matricula : 0 ;
         @endphp
 @endif
 
