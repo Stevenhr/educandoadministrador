@@ -247,7 +247,7 @@
             <h1>Recibo a acudiente:</h1>
         </td>
         <td>
-            <b>{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</b>
+            <b>{{ isset($factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->name_f2)?$factura->matricula->matriculaDatosAdicionales->name_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2:' ' }}</b>
         </td>
         <td style="background-color: #d99594">
             <p>CUENTA CORRIENTE AV-VILLAS</p>
@@ -259,7 +259,7 @@
             <h1>Recibo a acudiente:</h1>
         </td>
         <td>
-            <b>{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</b>
+            <b>{{ isset($factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->name_f2)?$factura->matricula->matriculaDatosAdicionales->name_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2:' ' }}</b>
         </td>
         <td style="background-color: #d99594;">
             <p style="background-color: #d99594">CUENTA CORRIENTE AV-VILLAS</p>
