@@ -502,11 +502,11 @@ class FacturaController extends Controller {
         //  $view =  view('material.sections.financiero.facturaPdf',$data);
         $view =  view('material.sections.financiero.facturaPdf_2022',$data);
 
-        return $view;
+        //return $view;
 
         $pdf = PDF::loadHTML($view);
     //    portrait
-        // return $pdf->setPaper('folio', 'landscape')->download("Factura_".$id.".pdf"); 
+        return $pdf->setPaper('folio', 'landscape')->download("Factura_".$id.".pdf"); 
     }
 
     public function cambiarEstadoFacturacion(Request $request, $id)
