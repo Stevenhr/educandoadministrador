@@ -29,186 +29,200 @@
 @section('page-title', 'Informe presupuestal educativo')
 
 @section('content')
+
 <div class="col-xs-12">
-<div class="portlet light " id="main" data-url="{{URL::to('/')}}">
-     <div class="portlet-title">
-        <div class="caption font-red-sunglo">
-            <span class="caption-subject bold uppercase"> Informe presupuestal</span>
-        </div>
-    </div>
-     <div class="portlet-body form"> 
-       @if($matriculas->count())
-       @foreach($matriculas as $matricula)
+        <div class="portlet light " id="main" data-url="{{URL::to('/')}}">
+            <div class="portlet-title">
+                <div class="caption font-red-sunglo">
+                    <span class="caption-subject bold uppercase"> Informe presupuestal</span>
+                </div>
+            </div>
+            <div class="portlet-body form"> 
+            @if($matriculas->count())
+            @foreach($matriculas as $matricula)
+            <div class="row">
+                <div class="col-xs-12">
 
-
-        <ul class="nav nav-tabs">
-                  
-                    <li >
-                        <a href="{{$matricula->i_pk_id}}" data-toggle="tab" style="background: lightgray;"> <b> {{isset($matricula->vc_nombre_estudiante) ? 'Matricula # '.$matricula->i_pk_id.' asignada a estudiante : '.$matricula->vc_nombre_estudiante : 'Matricula # '.$matricula->i_pk_id.' sin estudiante asignado'  }}</b></a>
-                    </li>
+                    <ul class="nav nav-tabs">
+                        <li >
+                            <a href="{{$matricula->i_pk_id}}" data-toggle="tab" style="background: lightgray;"> <b> {{isset($matricula->vc_nombre_estudiante) ? 'Matricula # '.$matricula->i_pk_id.' asignada a estudiante : '.$matricula->vc_nombre_estudiante : 'Matricula # '.$matricula->i_pk_id.' sin estudiante asignado'  }} - {{$matricula->vigencia->vc_parametro_detalle}}</b></a>
+                        </li>
+                    </ul>
+                </div>
                 
-                   
-        </ul>
+                <div class="col-xs-6">
+                    <div class="tab-pane" id="portlet_tab2">
+                        <div class="portlet light">
+                            <div class="portlet-title">
+                                <div class="caption font-green">
+                                    <i class="icon-settings font-green"></i>
+                                    <span class="caption-subject bold uppercase"> Costos educativos</span>
+                                </div>
+                            </div>
+                            <div class="portlet-body form">  
+                                <table id="tbl_conceptos{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            <th>Id</th>
+                                            <th>Concepto</th>
+                                            <th>Valor</th>
+                                            <th>Valor con descuento</th>
+                                            <th>N Factura</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php
+                                
+                                        @endphp
+                                        @if($matricula->conceptofactura->count())
+                                        @foreach($matricula->conceptofactura->sortBy('vc_concepto') as $concepto)
 
-            <div class="tab-pane" id="portlet_tab2">
-            <div class="portlet light">
-                <div class="portlet-title">
-                    <div class="caption font-green">
-                        <i class="icon-settings font-green"></i>
-                        <span class="caption-subject bold uppercase"> Costos educativos</span>
+
+                                        <tr>
+                                            <td>{{$concepto->i_pk_id}}</td>
+                                            <td>{{$concepto->vc_concepto}}</td>
+                                            <td>$ {{number_format($concepto->i_valor)}}</td>
+                                            <td> 
+                                                $ {{number_format($concepto->i_valor_descuento)}}
+                                            </td>
+                                            <td>
+
+                                            @php 
+                                                    $listadoIdFactura ='';
+                                                    foreach ($concepto->conceptofactura as $key => $fact) {
+                                                        # code...
+                                                        if($listadoIdFactura =='')
+                                                        $listadoIdFactura = $fact->i_fk_id_factura;
+                                                        else
+                                                        $listadoIdFactura = $listadoIdFactura.' , '.$fact->i_fk_id_factura;;
+                                                    }
+                                            @endphp
+
+                                            {{$listadoIdFactura}}
+                                            </td>
+                                    
+                                    
+                                        </tr>
+
+                                        @endforeach
+                                        @else
+                                        <tr>
+                                            <td colspan="8">No existen registros.</td>
+                                        </tr>
+                                        @endif
+
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                        <th>Id</th>
+                                        <th>Concepto</th>
+                                            <th>Valor</th>
+                                            <th>Estado</th>
+                                            <th>N Factura</th>
+                                        </tr>
+                                    </tfoot>
+                                </table>  
+                            </div>
+                            <div align = "center">
+                            <h6><big><strong>Valor Total : ${{isset($matricula->valor_total) ? number_format($matricula->valor_total) : '0' }}</strong></big></h6>
+                        <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  number_format($matricula->valor_Pagado) : '0'}}</strong></big></h6>
+                        <h6><big><strong>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  number_format($matricula->valor_Pendiente) : '0'}}</strong></big></h6>   
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="portlet-body form">  
-                    <table id="tbl_conceptos{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
-                        <thead>
-                            <tr>
-                                <th>Id</th>
-                                <th>Concepto</th>
-                                <th>Valor</th>
-                                <th>Estado</th>
-                                <th>N Factura</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                       
-                            @endphp
-                            @if($matricula->conceptofactura->count())
-                            @foreach($matricula->conceptofactura->sortBy('vc_concepto') as $concepto)
+                <div class="col-xs-6">
+                    <div class="tab-pane" id="portlet_tab2">
+                        <div class="portlet light">
+                            <div class="portlet-title">
+                                <div class="caption font-green">
+                                    <i class="icon-settings font-green"></i>
+                                    <span class="caption-subject bold uppercase"> Historial pagos</span>
+                                </div>
+                            </div>
+                            <div class="portlet-body form">  
+                                <table id="tbl_facturas{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
+                                    <thead>
+                                        <tr>
+                                            
+                                            <th>N Factura</th>
+                                            <th>Valor</th>
+                                            <th>Fecha</th>
+                                            <th>Tipo Pago</th>
+                                            <th>Observación</th>
+                                            <th>Estado</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @php
+                                        
+                                        @endphp
+                                        @if($matricula->facturas->count())
+                                        @foreach($matricula->facturas as $factura)
 
 
-                            <tr>
-                                <td>{{$concepto->i_pk_id}}</td>
-                                <td>{{$concepto->vc_concepto}}</td>
-                                <td>$ {{number_format($concepto->i_valor_descuento)}}</td>
-                                <td> 
-                                    @if($concepto->i_estado === 'Pagado')
-                                     <span class="label label-success">Pagado</span>
-                                
-                                @else
-                                <span class="label label-danger">Pendiente</span>
-                                @endif
-                                 </td>
-                                <td>{{--{{isset($concepto->conceptofactura)? $concepto->conceptofactura->first()->i_fk_id_factura : 'Sin factura'}}--}}{{$concepto->i_fk_id_factura}}
-                                </td>
-                           
-                          
-                            </tr>
+                                        <tr>
+                                            <td>{{$factura->i_pk_id}}</td>
+                                            <td>${{number_format($factura->i_valor)}}</td>
+                                            <td>{{$factura->tt_fecha}}</td>
+                                            <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
+                                            <td>{{$factura->tx_observacion}}</td>
+                                            <td>
+                                                @if($factura->i_estado === 1)
+                                                <span class="label label-success">Ok</span>
+                                                @else
+                                                <span class="label label-danger">No Aprobado</span>
+                                                @endif
+                                            </td>
+                                            {{--<td>
+                                                @include('material.sections.perfiles.form.borrar')
+                                            </td>--}}
+                                    
+                                        </tr>
 
-                            @endforeach
-                            @else
-                            <tr>
-                                <td colspan="8">No existen registros.</td>
-                            </tr>
-                            @endif
+                                        @endforeach
+                                        @else
+                                        <tr>
+                                            <td colspan="8">No existen registros.</td>
+                                        </tr>
+                                        @endif
 
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                               <th>Id</th>
-                               <th>Concepto</th>
-                                <th>Valor</th>
-                                <th>Estado</th>
-                                <th>N Factura</th>
-                            </tr>
-                        </tfoot>
-                    </table>  
-                </div>
-                <div align = "center">
-                  <h6><big><strong>Valor Total : ${{isset($matricula->valor_total) ? number_format($matricula->valor_total) : '0' }}</strong></big></h6>
-               <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  number_format($matricula->valor_Pagado) : '0'}}</strong></big></h6>
-               <h6><big><strong>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  number_format($matricula->valor_Pendiente) : '0'}}</strong></big></h6>   
-                </div>
-                 
-            </div>
-        </div>
-          <div class="tab-pane" id="portlet_tab2">
-            <div class="portlet light">
-                <div class="portlet-title">
-                    <div class="caption font-green">
-                        <i class="icon-settings font-green"></i>
-                        <span class="caption-subject bold uppercase"> Historial pagos</span>
-                    </div>
-                </div>
-                <div class="portlet-body form">  
-                    <table id="tbl_facturas{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
-                        <thead>
-                            <tr>
-                                
-                                <th>N Factura</th>
-                                <th>Valor</th>
-                                <th>Fecha</th>
-                                <th>Tipo Pago</th>
-                                <th>Estado</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @php
-                            
-                            @endphp
-                            @if($matricula->facturas->count())
-                            @foreach($matricula->facturas as $factura)
+                                    </tbody>
+                                    <tfoot>
+                                        <tr>
+                                        <th>N Factura</th>
+                                            <th>Valor</th>
+                                            <th>Fecha</th>
+                                            <th>Tipo Pago</th>
+                                            <th>Estado</th>
 
-
-                            <tr>
-                                <td>{{$factura->i_pk_id}}</td>
-                                <td>${{number_format($factura->i_valor)}}</td>
-                                <td>{{$factura->tt_fecha}}</td>
-                                <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
-
-                                <td>
-                                @if($factura->i_estado === 1)
-                                <span class="label label-success">Ok</span>
-                                @else
-                                <span class="label label-danger">No Aprobado</span>
-                                @endif
-                               </td>
-                                {{--<td>
-                                    @include('material.sections.perfiles.form.borrar')
-                                 </td>--}}
+                                        </tr>
+                                    </tfoot>
+                                </table>  
+                            </div>
+                            <div align="center">
+                                <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_total_factura) ?number_format($matricula->valor_total_factura) : '0'}} 
+                            </strong></big> </h6> 
+                            </div>
                         
-                            </tr>
-
-                            @endforeach
-                            @else
-                            <tr>
-                                <td colspan="8">No existen registros.</td>
-                            </tr>
-                            @endif
-
-                        </tbody>
-                        <tfoot>
-                            <tr>
-                               <th>N Factura</th>
-                                <th>Valor</th>
-                                <th>Fecha</th>
-                                <th>Tipo Pago</th>
-                                <th>Estado</th>
-
-                            </tr>
-                        </tfoot>
-                    </table>  
+                        </div>
+                    </div>
                 </div>
-                <div align="center">
-                    <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_total_factura) ?number_format($matricula->valor_total_factura) : '0'}} 
-                   </strong></big> </h6> 
-                </div>
-               
             </div>
-        </div>
-       @endforeach
+            @endforeach
 
-      
+            
 
-       @else
-       <h6>Lo sentimos no exiten informes para este usuario puesto que no cuenta con matriculas</h6>
-       @endif()
+            @else
+            <h6>Lo sentimos no exiten informes para este usuario puesto que no cuenta con matriculas</h6>
+            @endif()
+                
         
-  
 
-     </div>
+            </div>
 
-</div>
+        </div>
+
 </div>
 
         
