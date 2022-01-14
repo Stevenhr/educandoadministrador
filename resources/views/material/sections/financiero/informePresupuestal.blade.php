@@ -98,7 +98,7 @@
                                                     }
                                             @endphp
 
-                                            {{$listadoIdFactura}}
+                                            <div  class="campoArea"> {{$listadoIdFactura}} </div>
                                             </td>
                                     
                                     
@@ -282,12 +282,18 @@ $(document).ready(function() {
       @if($matricula->conceptofactura->count())
        $('#tbl_conceptos'+ {{$matricula->i_pk_id}}).DataTable({
         paging: false,
+        scrollY: 500,
+        scrollX: false,
+        
         "order": [[ 0, "asc" ]]
         }); 
 
        @endif
        @if($matricula->facturas->count())
-       $('#tbl_facturas'+ {{$matricula->i_pk_id}}).DataTable(); 
+       $('#tbl_facturas'+ {{$matricula->i_pk_id}}).DataTable({
+            scrollY: 500,
+            scrollX: false,
+       }); 
        @endif
 
       @endforeach
