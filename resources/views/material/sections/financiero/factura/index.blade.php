@@ -124,8 +124,11 @@ jQuery(document).ready(function () {
         
         
         let tabla_p =   $('#tbl_busqueda').DataTable({
-            responsive: false,
+            
             "destroy": true,
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf'
+            ],
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -230,9 +233,16 @@ jQuery(document).ready(function () {
 
 
         let tbl_conceptos_estudiante =   $('#tbl_conceptos_estudiante').DataTable({
-            responsive: false,
+            dom: 'Bfrtip',
+            scrollX: true,
+            scrollY: 500,
+            scrollCollapse: true,
             "destroy": true,
             "paging": false,
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf'
+            ],
+            
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -270,9 +280,9 @@ jQuery(document).ready(function () {
                             i : 0;
                     };
 
-
+                    
                     total2 = api
-                        .column(4)
+                        .column(2)
                         .data()
                         .reduce(function(a, b) {
 
@@ -283,13 +293,36 @@ jQuery(document).ready(function () {
 
 
                     pageTotal2 = api
-                        .column(4, { filter: 'applied' })
+                        .column(2, { filter: 'applied' })
                         .data()
                         .reduce(function(a, b) {
                             return intVal(a) + intVal(b);
                         }, 0);
 
-                    $(api.column(4).footer()).html(
+                    $(api.column(2).footer()).html(
+                       '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
+                    );
+
+
+                    total2 = api
+                        .column(3)
+                        .data()
+                        .reduce(function(a, b) {
+
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    // Total over this page
+
+
+                    pageTotal2 = api
+                        .column(3, { filter: 'applied' })
+                        .data()
+                        .reduce(function(a, b) {
+                            return intVal(a) + intVal(b);
+                        }, 0);
+
+                    $(api.column(3).footer()).html(
                        '<b>TOTAL: <br>$' + number_format(total2) + '</b>'
                     );
                 }
@@ -366,8 +399,15 @@ jQuery(document).ready(function () {
 
 
         let tbl_facturas_estudiante =   $('#tbl_facturas_estudiante').DataTable({
-            responsive: false,
+            dom: 'Bfrtip',
+            scrollX: true,
+            scrollY: 500,
+            scrollCollapse: true,
             "destroy": true,
+            "paging": false,
+            buttons: [
+                'copy', 'csv', 'excel', 'pdf'
+            ],
             language: {
                     "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
                     "sLengthMenu": "Mostrar _MENU_ registros",
@@ -439,7 +479,8 @@ jQuery(document).ready(function () {
                 var id_matricula = $("#id_matricula").val();
                 var html;
                 valorGlobal=0;
-                
+                document.getElementById('form-crear-facturacion').reset();
+
                 $.post(
                 vURL+'/datosFacturas',
                 {id_matricula},
@@ -454,7 +495,7 @@ jQuery(document).ready(function () {
                                 $.each(data.dataConceptosContantes, function(index, dato) {
                                     var disabl ='';
                                     if(dato.estado!=''){
-                                        disabl ='disabled';
+                                        disabl ='';
                                     }
 
                                     html += '<option '+disabl+'  value="' + dato.i_pk_id + '"  fechaCobro="' + dato.d_fecha_cobro + '"  valor="' + dato.i_valor + '" valordes="' + dato.i_valor_descuento + '" diasdes="' + dato.i_dias_descuento + '">' + dato.vc_concepto + '</option>';
@@ -573,25 +614,9 @@ jQuery(document).ready(function () {
                     processData: false,
                     contentType: false
                 }).done(function (data) {
-
+                    
                     if (data){
-                        tabla_p.clear().draw();
-                        $.each(data, function(i, registro) {
-                                
-                                tabla_arm = '<tr id="' + registro.id + '">' +
-                                                '<td><b>' + registro.id + '</b></td>' +
-                                                '<td>' + registro.full_name + '</td>' +
-                                                '<td>' + registro.i_cedula + '</td>' +
-                                                '<td><b>' + registro.codigo + '<b></td>' +
-                                                '<td>' +registro.grado + '</td>' +
-                                                '<td>' +registro.doc_estudiante + '</td>' +
-                                                '<td>' +registro.estudiante + '</td>' +
-                                                '<td><a href="#" class="btn btn-xs purple"  style="width: 100%;    margin-top: 5px;" data-rel="' + registro.id + '"  data-nombre="' + registro.full_name + '" data-identificacion="' + registro.i_cedula + '" data-estudiante="' + registro.estudiante  + '"  data-identificacionest="' + registro.doc_estudiante + '"  data-i_grado="' + registro.i_grado + '" data-grado="' + registro.grado + '"data-codigo="' + registro.codigo + '" data-id_matricula="' + registro.id_matricula + '" data-vigencia="' + registro.vigencia + '"data-funcion="Seleccionar"><span class="glyphicon glyphicon-check" aria-hidden="true" ></span> Seleccionar</a></td>'+
-                                            '</tr>';
-
-                                var tr = $(tabla_arm);
-                                tabla_p.row.add(tr).draw(false);
-                            });
+                 
                             actualizarTablas(id_matricula,id_grado_fact,i_vigencia_fact);
 
                             swal("Buen trabajo!", "Factura generada con exito!", "success")
@@ -651,10 +676,10 @@ jQuery(document).ready(function () {
                                                     '<td><div  class="campoArea"><b>' + dataConcepto.vc_concepto + '</b></div></td>' +
                                                     '<td class="text-center">' + number_format(dataConcepto.i_valor) + '</td>' +
                                                     '<td class="text-center">' + number_format(dataConcepto.i_valor_descuento) + '</td>' +
-                                                    '<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
+                                                    //'<td class="text-center"> ' + number_format(dataConcepto.valor_aplicado) + '</td>' +
                                                     '<td class="text-center">' + dataConcepto.i_dias_descuento + '</td>' +
-                                                    '<td class="text-center font-purple-studio"><b>' + dataConcepto.id_factura + '</b></td>' +
-                                                    '<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
+                                                    '<td class="text-center font-purple-studio"><div  class="campoArea">' + dataConcepto.id_factura + '</div></td>' +
+                                                    //'<td class="text-center">' + dataConcepto.estado_pago + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);
@@ -694,6 +719,7 @@ jQuery(document).ready(function () {
                                                     '<td class="text-center">' + dataFactura.estado + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonDescarga + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonEliminar + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.user + '</td>' +
                                                 '</tr>';
 
                                     var tr = $(tabla_arm);

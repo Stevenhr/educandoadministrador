@@ -4,6 +4,7 @@ namespace App\Modulos\Matricula\Repository;
 
 use educando\usuario\ParametroDetalles;
 use App\Modulos\Matricula\Matricula;
+use App\Modulos\Matricula\MatriculaDatos;
 use App\Modulos\Matricula\Repository\MatriculaInterface;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
@@ -59,6 +60,20 @@ class MatriculaRepository implements MatriculaInterface
 		return $modulo;
 	}
 	
+	public function obtenerMisMatriculasVigencia($id, $vigencia , $relaciones = [])
+	{
+		$matriculas = Matricula::with('grados','entrevista')
+					  ->where('i_fk_id_user_acud_financiero',$id)
+					  ->where('vc_year',$vigencia)
+					  ->orderBy('i_pk_id', 'DESC')
+					  ->get();
+
+		if (count($relaciones))
+            $matriculas->load($relaciones);
+
+		return $matriculas;
+	}
+
 	public function obtenerMisMatriculas($id, $relaciones = [])
 	{
 		$matriculas = Matricula::with('grados','entrevista')
@@ -292,57 +307,64 @@ class MatriculaRepository implements MatriculaInterface
 		
         foreach ($ids as $id) {
             
-			$data = Matricula::with('matriculaDatos')->find($id);
+			$data = Matricula::with('matriculaDatos','matriculaDatosAdicionales','matriculaDatosDocumentos')->find($id);
 			
-				if(in_array($request['i_estado_aprobacion_registrar'], [3,4]))  //Devuelto y cancelado
+				if(in_array($request['i_estado_aprobacion_registrar'], [3,2,4]))  //Devuelto y cancelado
 				{
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
 					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
-				} else{
 
+					$data->save();
+
+				}elseif (!is_null($data->matriculaDatos) && !is_null($data->matriculaDatosAdicionales) && !is_null($data->matriculaDatosDocumentos)){
+					
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
 					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
-
+					
 					if($request['i_estado_aprobacion_registrar']==5  && empty($data->i_fk_user_estudiante)){
 						
 						try {
 						
-							$user = new User;
 				
-								$user->i_fk_tipo_documento = $data->matriculaDatos->i_fk_tipo_documento; 
-								$user->i_cedula = $data->matriculaDatos->vc_num_documento; 
-								$user->name = $data->matriculaDatos->name; 
-								$user->vc_segundo_nombre = $data->matriculaDatos->vc_segundo_nombre; 
-								$user->vc_primer_apellido = $data->matriculaDatos->vc_primer_apellido; 
-								$user->vc_segundo_apellido = $data->matriculaDatos->vc_segundo_apellido; 
-								$user->dt_fecha_nacimiento = $data->matriculaDatos->dt_fecha_nacimiento; 
-								$user->email = strtolower (substr($data->matriculaDatos->name, 0, 1)."".substr($data->matriculaDatos->vc_segundo_nombre, 0, 1).".".$data->matriculaDatos->vc_primer_apellido."@colegiofinlandes.com");
-								$user->i_fk_ciudad = $data->matriculaDatos->i_fk_municipio_naci; 
-								$user->i_fk_genero = $data->matriculaDatos->i_fk_genero; 
-								$user->i_fk_eps = $data->matriculaDatos->i_fk_id_eps; 
-								$user->i_fk_area = Configuracion::AREA_ESTUDIANTE; 
-								$user->vc_telefono = $data->matriculaDatos->vc_telefono; 
-								$user->vc_celular = $data->matriculaDatos->vc_telefono; 
-								$user->vc_direccion = $data->matriculaDatos->vc_direccion; 
-								$user->password = bcrypt($data->matriculaDatos->vc_num_documento); 
-								$user->vc_estado = 1;
-								$user->vc_perfil_pic =  $data->matriculaDatos->vc_imagen_foto;
-
-							$user->save();
-
-							$user->tiposPersona()->attach(Configuracion::TIPO_ESTUDIANTE,['i_estado' => 1]);
-							$data->i_fk_user_estudiante = $user->id;
+							$valida = User::where('i_cedula',$data->matriculaDatos->vc_num_documento)->first();
+								
+									if($valida){
+										$user = $valida;
+									}else{
+										$user = new User;
+											$user->i_fk_tipo_documento = $data->matriculaDatos->i_fk_tipo_documento; 
+											$user->i_cedula = $data->matriculaDatos->vc_num_documento; 
+											$user->name = $data->matriculaDatos->name; 
+											$user->vc_segundo_nombre = $data->matriculaDatos->vc_segundo_nombre; 
+											$user->vc_primer_apellido = $data->matriculaDatos->vc_primer_apellido; 
+											$user->vc_segundo_apellido = $data->matriculaDatos->vc_segundo_apellido; 
+											$user->dt_fecha_nacimiento = $data->matriculaDatos->dt_fecha_nacimiento; 
+											$user->email = strtolower (substr($data->matriculaDatos->name, 0, 1)."".substr($data->matriculaDatos->vc_segundo_nombre, 0, 1).".".$data->matriculaDatos->vc_primer_apellido."@colegiofinlandes.com");
+											$user->i_fk_ciudad = $data->matriculaDatos->i_fk_municipio_naci; 
+											$user->i_fk_genero = $data->matriculaDatos->i_fk_genero; 
+											$user->i_fk_eps = $data->matriculaDatos->i_fk_id_eps; 
+											$user->i_fk_area = Configuracion::AREA_ESTUDIANTE; 
+											$user->vc_telefono = $data->matriculaDatos->vc_telefono; 
+											$user->vc_celular = $data->matriculaDatos->vc_telefono; 
+											$user->vc_direccion = $data->matriculaDatos->vc_direccion; 
+											$user->password = bcrypt($data->matriculaDatos->vc_num_documento); 
+											$user->vc_estado = 1;
+											$user->vc_perfil_pic =  $data->matriculaDatos->vc_imagen_foto;
+											$user->save();
+										}
+										
+								$user->tiposPersona()->attach(Configuracion::TIPO_ESTUDIANTE,['i_estado' => 1]);								
+								$data->i_fk_user_estudiante = $user->id;
 
 						} catch (Throwable $e) {
 						
 						}
 						
-					}
-
+						}
+					$data->save();
+				}else {
+					$data = null;
 				}
-				
-			$data->save();
-
         }
         return $data;
 	}

@@ -185,20 +185,17 @@ jQuery(document).ready(function() {
         $.post(
             URL_techo + '/service/registrarAprobacion', { paas: num_check, tx_observacion_estado_aprobacion: observacion, i_estado_aprobacion_registrar: estado, i_tipo_persona: i_tipo_persona, i_vigencia_busc, i_grado_busc },
             function(data) {
-
-
-
+                
                 if (data) {
-
-                    //console.log(data);
-                    if (data.proceso.mensaje) {
+                    
+                    if (data.proceso == null) {
 
                         swal({
                             title: "Error",
-                            text: data.proceso.mensaje,
+                            text: "La matrícula no cuenta con la documentaciòn completa",
                             buttonsStyling: false,
                             confirmButtonClass: "btn btn-warning",
-                            type: "warning",
+                            type: "error",
                         });
                         botonEnviar.value = 'Enviar';
                         botonEnviar.disabled = false;

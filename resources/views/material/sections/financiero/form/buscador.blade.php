@@ -73,10 +73,9 @@
 
                 <div class="input-group">
                     <div class="icheck-inline">
+                      
                         <label>
-                            <input type="radio" name="i_vigencia" checked class="icheck" data-radio="iradio_square-blue" value="2470"> 2021 </label>
-                        <label>
-                            <input type="radio" name="i_vigencia"  class="icheck" data-radio="iradio_square-blue" value="2471"> 2022 </label>
+                            <input type="radio" name="i_vigencia" checked class="icheck" data-radio="iradio_square-blue" value="2471"> 2022 </label>
                         <label>
                             <input type="radio" name="i_vigencia" class="icheck" data-radio="iradio_square-blue" value="2023"> 2023 </label>
                     </div>

@@ -70,9 +70,13 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 		return $modulo;
     }
     
-    public function obtenerEstudiantePorDocumento($id, $relaciones = [])
+    public function obtenerEstudiantePorDocumento($id, $vigencia, $relaciones = [])
 	{
-        $modulo = MatriculaDatos::where('vc_num_documento',$id)->first();
+        $modulo = MatriculaDatos::where('vc_num_documento',$id)->whereHas('matricula', function($q) use ($vigencia)
+        {
+            $q->where('vc_year', $vigencia);
+        
+        })->first();
 
 		if (count($relaciones))
             $modulo->load($relaciones);

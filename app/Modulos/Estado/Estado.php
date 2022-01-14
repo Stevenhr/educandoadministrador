@@ -39,7 +39,11 @@ class Estado
     const ROL_ADMIN = 1;
     const ROL_ACUDIENTE = 5;
 
-    
+    const USUARIOS_FACTRURA_APROBDAS = [
+        7,
+        1380,
+        3
+    ];  
 
     const TIPO_ASISTENCIAS = [
         self::CODIGO_META_CUANTITATIVA_ACTIVIDAD,

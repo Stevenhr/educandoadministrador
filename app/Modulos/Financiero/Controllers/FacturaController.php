@@ -43,7 +43,9 @@ class FacturaController extends Controller {
 	public function index()
 	{
         $data = [
-            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+            'select_activo'=>( in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ? true : false )
         ];
 	    return view('material.sections.financiero.factura.index',$data);
 	}
@@ -125,8 +127,9 @@ class FacturaController extends Controller {
         $usuarios = $this->usuarioRepository->obtenerUsuarioPorNombre(strtoupper($request->vc_nombre_acudiente));
         
         if(isset($request->i_num_estudiante) && !empty($request->i_num_estudiante)){
-            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante,['matricula']);
-            $idAcudiente = $estudiante->matricula->usuario->i_cedula;
+            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante, $request->i_vigencia,['matricula']);
+            
+            $idAcudiente = $estudiante->matricula->usuario_financiero->i_cedula;
             $usuarios = [$this->usuarioRepository->obtenerUsuarioPorCedula($idAcudiente)];
         }
 
@@ -153,18 +156,22 @@ class FacturaController extends Controller {
         
         $data = [];
         if($usuarios){
+            
             foreach ($usuarios as $key => $estudiante) {
                 # code...
+             
+                $matriculas = $this->matriculaRepository->obtenerMisMatriculasVigencia($estudiante->id, $request->i_vigencia );
+
                 
-                $matriculas = $this->matriculaRepository->obtenerMisMatriculas($estudiante->id);
                 foreach ($matriculas as $key => $matricula) {
                     # code...
+                    
                     $data [] = [
                         'id'=>$estudiante->id,
                         'full_name'=>$estudiante->name." ".$estudiante->vc_segundo_nombre." ".$estudiante->vc_primer_apellido." ".$estudiante->vc_segundo_apellido,
                         'i_cedula'=>$estudiante->i_cedula,
                         'codigo'=>$matricula->vc_codigo_matricula,
-                        'estudiante'=>($matricula->matriculaDatos)? $matricula->matriculaDatos->name." ".$matricula->matriculaDatos->vc_segundo_nombre." ".$matricula->matriculaDatos->vc_primer_apellido : "N.R",
+                        'estudiante'=>($matricula->matriculaDatos)? $matricula->matriculaDatos->name." ".$matricula->matriculaDatos->vc_segundo_nombre." ".$matricula->matriculaDatos->vc_primer_apellido." ".$matricula->matriculaDatos->vc_segundo_apellido : "N.R",
                         'grado'=>$matricula->grados->vc_parametro_detalle,
                         'i_grado'=>$matricula->vc_grado,
                         'doc_estudiante'=> ($matricula->matriculaDatos)? $matricula->matriculaDatos->vc_num_documento  : "N.R",
@@ -233,9 +240,10 @@ class FacturaController extends Controller {
                 "tt_fecha_registro" => $factura->tt_fecha_registro,
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
+                "user" => $factura->usuarioAccion->full_name,
                 "conceptospagos"=> $dataConceptosPagos,
-                "estado"=> ($factura->i_estado == 1) ? Estado::toStringEstadoFactura($factura->i_estado)  : ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
-                Pendiente</a>',
+                "estado"=> ($factura->i_estado == 0  &&  in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ) ? ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
+                Pendiente</a>'   :  Estado::toStringEstadoFactura($factura->i_estado) ,
                 "btonDescarga"=> ' <a href="'.$ruta.'" class="btn btn-xs uppercase green-turquoise"><i class="fa fa-file-pdf-o"></i>
                                     </a>',
                 "btonEliminar"=> ($permisos) ? ' <a href="'.$ruta.'" class="btn btn-xs uppercase red-flamingo"  data-funcion="eliminar" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" ><i class="fa fa-remove"></i>
@@ -253,6 +261,7 @@ class FacturaController extends Controller {
             
             # code...
             $posicion = array_search($concepto->i_pk_id, $listaidConceptosPagos);
+
             $estado = "";
             if(in_array($concepto->i_pk_id, $listaidConceptosPagos)){
                 if($listaidFacturasEstado[$posicion]==1)
@@ -263,6 +272,20 @@ class FacturaController extends Controller {
             }else{
                 $estado = '<span class="label label-default"> No Registra </span>';
             }
+
+            $posiciones = array_keys( $listaidConceptosPagos, $concepto->i_pk_id);
+    
+
+            $listadoIdFactura ='';
+            foreach ($posiciones as $key => $posi) {
+                # code...
+                if($listadoIdFactura =='')
+                $listadoIdFactura = $listaidFacturasPagos[$posi];
+                else
+                $listadoIdFactura = $listadoIdFactura.' , '.$listaidFacturasPagos[$posi];
+            }
+     
+
             $dataConceptosContantes [] = [
                 "i_pk_id" => $concepto->i_pk_id,
                 "vc_concepto" => $concepto->vc_concepto,
@@ -274,7 +297,7 @@ class FacturaController extends Controller {
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,
                 "estado_pago" => $estado,
-                "id_factura" => (is_numeric($posicion))? $listaidFacturasPagos[$posicion] : '' ,
+                "id_factura" => $listadoIdFactura ,
                 "valor_aplicado" => (is_numeric($posicion))? $listaValoPagoConcepto[$posicion] : '' ,
                 
             ];
@@ -421,15 +444,15 @@ class FacturaController extends Controller {
             })
             ->addColumn('estudiante', function ($row) {
                 
-                return $row->matricula->estudiante->full_name;
+                return ($row->matricula->estudiante) ? $row->matricula->estudiante->full_name : 'N/R';
                 
             })->addColumn('tdocumentoe', function ($row) {
                 
-                return $row->matricula->estudiante->tipoDocumento->vc_parametro_detalle;
+                return ($row->matricula->estudiante) ?  $row->matricula->estudiante->tipoDocumento->vc_parametro_detalle: 'N/R';
                   
             })->addColumn('ndocumentoe', function ($row) {
                 
-                return $row->matricula->estudiante->i_cedula;
+                return ($row->matricula->estudiante) ?   $row->matricula->estudiante->i_cedula: 'N/R';
 
             })->addColumn('matricula', function ($row) {
                 
@@ -473,14 +496,16 @@ class FacturaController extends Controller {
     public function pdfFactura(Request $request, $id)
     {
         $data = [
-            'factura'=>  $this->facturaRepository->obtener($id,['conceptofacturaPivot','matricula.grados','matricula.matriculaDatosAdicionales'])
+            'factura'=>  $this->facturaRepository->obtener($id,['conceptofacturaPivot','matricula.grados','matricula.matriculaDatosAdicionales.tipo_documento1','matricula.matriculaDatosAdicionales.usuariof2'])
         ];
-        $view =  view('material.sections.financiero.facturaPdf',$data);
+        // dd($data);
+        //  $view =  view('material.sections.financiero.facturaPdf',$data);
+        $view =  view('material.sections.financiero.facturaPdf_2022',$data);
 
         //return $view;
 
-       $pdf = PDF::loadHTML($view);
-
+        $pdf = PDF::loadHTML($view);
+    //    portrait
         return $pdf->setPaper('folio', 'landscape')->download("Factura_".$id.".pdf"); 
     }
 

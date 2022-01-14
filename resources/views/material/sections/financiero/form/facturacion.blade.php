@@ -2,7 +2,6 @@
     <input type="hidden" class="form-control" name="id_matricula" id="id_matricula" >
     <input type="hidden" class="form-control" name="id_grado_fact" id="id_grado_fact" >
     <input type="hidden" class="form-control" name="i_vigencia_fact" id="i_vigencia_fact" >
-    <input type="hidden" class="form-control" name="i_valor" id="i_valor" >
     <input type="hidden" class="form-control" name="i_valor_agregado" id="i_valor_agregado" >
     <input type="hidden" class="form-control" name="flag_user_log" id="flag_user_log" >
 </div> 
@@ -52,9 +51,16 @@
 <div class="col-md-3">
     <div class="form-group form-md-line-input has-info">
         <div class="input-icon">
-            <label for="i_fk_years">Valor</label>
+            <br>
+            {!!Form::text('i_valor', null, 
+            [
+                'class'=>'form-control',
+                'id' => 'i_valor',
+                'required'=>'required',
+                'title'=>'Valor'
+            ])!!}         
+            <label for="dt_fecha">3. Valor de la factura</label>
             <span class="help-block"></span> 
-            <h4><b>$<label id="valorGlobal">0</label></h4></b>
         </div>
     </div>
 </div>
@@ -67,7 +73,7 @@
         <div class="form-group form-md-line-input has-info">
             <div class="input-icon">
                 {!!Form::select('i_tipo_pago', 
-                $grados, 
+                $tipo_pago, 
                 [ 'required'],
                 [
                     'id' => 'i_tipo_pago',
@@ -107,10 +113,12 @@
             <span class="help-block"></span>  
             <div class="input-group">
                 <div class="icheck-inline">
+                    @if($select_activo)
+                    <label><input type="radio" name="i_estado"  class="icheck" data-radio="iradio_square-blue" value="1"> APROBADO </label>
+                    @endif
+
                     <label>
-                        <input type="radio" name="i_estado" checked class="icheck" data-radio="iradio_square-blue" value="1"> APROBADO </label>
-                    <label>
-                        <input type="radio" name="i_estado"  class="icheck" data-radio="iradio_square-blue" value="0"> PENDIENTE </label>
+                        <input type="radio" name="i_estado"  checked class="icheck" data-radio="iradio_square-blue" value="0"> PENDIENTE </label>
                 </div>
             </div>
 

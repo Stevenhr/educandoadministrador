@@ -90,11 +90,13 @@ class FacturaRepository implements FacturaInterface
             $factura->tt_fecha = isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now();
             $factura->tt_fecha_registro= now();
             $factura->i_valor=  $request['i_valor'];
+            $factura->tx_observacion  =  $request['tx_observaciones'];
+            $factura->tx_referencia=  $request['dt_referencia'];
             $factura->i_usuario=  Auth::id();
             $factura->i_fk_id_tipo=  $request['i_tipo_pago'];
             $factura->i_estado=  isset($request['i_estado']) ? $request['i_estado'] : '0';
             $factura->save();
-
+            
             foreach ($request['i_conceptos'] as $key => $concepto) {
                 # code...
                 $json =json_decode($request['i_valor_agregado']);
