@@ -91,10 +91,15 @@
                                                     $listadoIdFactura ='';
                                                     foreach ($concepto->conceptofactura as $key => $fact) {
                                                         # code...
-                                                        if($listadoIdFactura =='')
-                                                        $listadoIdFactura = $fact->i_fk_id_factura;
-                                                        else
-                                                        $listadoIdFactura = $listadoIdFactura.' , '.$fact->i_fk_id_factura;;
+                                                        if($fact->factura)
+                                                        if($fact->factura->i_fk_id_matricula==$matricula->i_pk_id){
+
+                                                            if($listadoIdFactura =='')
+                                                            $listadoIdFactura = $fact->i_fk_id_factura;
+                                                            else
+                                                            $listadoIdFactura = $listadoIdFactura.' , '.$fact->i_fk_id_factura;
+
+                                                        }
                                                     }
                                             @endphp
 
