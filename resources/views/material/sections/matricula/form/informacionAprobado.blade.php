@@ -84,7 +84,7 @@
     {!! Form::close() !!}
 </div> 
 <div class="col-md-3 text-center">
-    <a href="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA.pdf')}}" download="{{asset('assets/documentos/CONTRATOpdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA 2022.pdf')}}" download="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA 2022.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 <div class="col-md-3 text-center">
     <a href="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2022 PARA RADICAR.pdf')}}" download="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
