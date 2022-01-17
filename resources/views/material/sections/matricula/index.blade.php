@@ -99,8 +99,9 @@
                 $matriculaDatosBandera = true;
             @endphp
             
-        @elseif($matriculaDatosPasada)
+        @elseif(isset($matriculaDatosPasada))
             @php
+                if($matriculaDatosPasada)
                 $matriculaDatos = $matriculaDatosPasada;
             @endphp
         @endif
