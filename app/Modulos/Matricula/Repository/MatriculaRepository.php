@@ -90,7 +90,7 @@ class MatriculaRepository implements MatriculaInterface
 	public function obtenerMisMatriculaCodigo($id, $relaciones = [])
 	{
 		$matriculas = Matricula::where('vc_codigo_matricula',$id)->first();
-
+		
 		if (count($relaciones))
             $matriculas->load($relaciones);
 

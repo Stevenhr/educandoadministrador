@@ -39,8 +39,9 @@ class MatriculaController  extends Controller {
     {
         
         $cod_metricula =1;
-        if( $cod_metricula2 && $cod_metricula2!='1'){
+        if( $cod_metricula2 &&  is_string($cod_metricula2)){
             $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
+           
         }
         $matricula = ($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null;
         
@@ -160,8 +161,9 @@ class MatriculaController  extends Controller {
         $municipio_expul   =  null;
         $municipio_expedi  =  null;
 
-        if($cod_metricula2 && $cod_metricula2!=1){
+        
 
+        if($cod_metricula2 && is_string($cod_metricula2) ){
             $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
             $matriculaDatosAdicional  = $this->matriculaDatosRepository->obtenerPorMatriculaAdicional($cod_metricula,[]);
         }

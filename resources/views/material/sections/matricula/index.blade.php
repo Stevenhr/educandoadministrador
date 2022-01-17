@@ -40,8 +40,7 @@
         @endcomponent
     </div>
 
-       
-   
+
     @if($matricula)
         <div class="col-xs-12">
     
@@ -127,7 +126,6 @@
 
 
         
-        
         @php
             $matriculaDatosAdicionalBandera = false;
         @endphp
@@ -138,8 +136,9 @@
                 $matriculaDatosAdicionalBandera = true;
             @endphp
             
-        @elseif($matriculaDatosAdicionalPasada)
+        @elseif(isset($matriculaDatosAdicionalPasada))
             @php
+                if($matriculaDatosAdicionalPasada)
                 $matriculaDatosAdicional = $matriculaDatosAdicionalPasada;
             @endphp
         @endif
