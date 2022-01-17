@@ -22,6 +22,9 @@
 --}}
 @push('styles')
     <link href="{{-- asset('assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.css') --}}" rel="stylesheet" type="text/css" />
+    <!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
 @endpush
 
 <?php use Illuminate\Support\Facades\Crypt;
@@ -66,17 +69,102 @@
 | Inyecta el contenido HTML que se usará en la página
 |
 | @section('content')
-|
+
 | @endsection
 --}}
+
+
 @section('content')
-    <div class="col-md-12">
-        {{-- BEGIN HTML SAMPLE --}}
+    <div class="col-xs-12">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'INFORMATIVO'])
+            <div class="row">
+                <div class="col-md-12">
+                    {{-- BEGIN HTML SAMPLE --}}
+
+                        <div class="col-md-2 col-md-offset-1 text-center">
+                            <H3> NORMA UNICA DEL CUADERNO</H3>
+                            <br><br>
+                        </div> 
+
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES PREESCOLAR</H3>
+                            <br><br>
+                        </div> 
                         
-                      
-        {{-- END HTML SAMPLE --}}
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES PRIMARIA</H3>
+                            <br><br>
+                        </div> 
+                                    
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES SECUNDARIA</H3>
+                            <br><br>
+                        </div> 
+
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES MEDIA</H3>
+                            <br><br>
+                        </div> 
+
+                        <div class="col-md-12"><br><br>
+                        </div> 
+
+                        <div class="col-md-2 col-md-offset-1 text-center">
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'doc_manual']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                            {!! Form::close() !!}
+                        </div> 
+
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES PREESCOLAR</H3>
+                            <br><br>
+                        </div> 
+                        
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES PRIMARIA</H3>
+                            <br><br>
+                        </div> 
+                                    
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES SECUNDARIA</H3>
+                            <br><br>
+                        </div> 
+
+                        <div class="col-md-2 text-center">
+                            <H3>LISTA DE UTILES MEDIA</H3>
+                            <br><br>
+                        </div> 
+
+
+                                
+                    {{-- END HTML SAMPLE --}}
+                </div>
+            </div>
+        @endcomponent
     </div>
+
+    @component('themes.bootstrap.components.modal-large', 
+        [
+            'id' => 'modal-visualizador-manual',
+            'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
+            'class'=>'modalParametro',
+            'icon'=>'icon-settings font-green-haze'
+        ])
+        @slot('body')  
+        
+                
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vSYgC2bIVsB00vBewMJy6Zv3a6-iEsJeOZjH3ByhrPKG7sZFpvFVvIOnXHozRHtxQ/pub?embedded=true"  frameborder="0"></iframe>
+            
+        @endslot 
+        @slot('footer')
+
+        @endslot 
+    @endcomponent
+
+
 @endsection
+
+
 
 {{--
 |--------------------------------------------------------------------------
@@ -98,6 +186,18 @@
 
 @push('functions')
     <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+    <!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+    
+    <script  type="text/javascript">
+      $('#doc_manual').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-manual').modal('show');
+        });
+    </script>
+
+
      <!-- easy pie chart -->
     
 @endpush
