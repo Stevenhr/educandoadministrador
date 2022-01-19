@@ -76,7 +76,7 @@
 
 @section('content')
     <div class="col-xs-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'INFORMATIVO'])
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'RECUERDA VISUALIZAR LAS LISTA DE UTILES Y LA NORMA UNICA PARA CUADERNOS'])
             <div class="row">
                 <div class="col-md-12">
                     {{-- BEGIN HTML SAMPLE --}}
@@ -106,37 +106,38 @@
                             <br><br>
                         </div> 
 
-                        <div class="col-md-12"><br><br>
+                        <div class="col-md-12">
                         </div> 
 
                         <div class="col-md-2 col-md-offset-1 text-center">
-                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'doc_manual']) !!}
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'nuc']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn purple']) }}
+                            {!! Form::close() !!}
+                        </div> 
+
+                        <div class="col-md-2 col-md text-center">
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
                                 {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
                             {!! Form::close() !!}
                         </div> 
 
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES PREESCOLAR</H3>
-                            <br><br>
-                        </div> 
-                        
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES PRIMARIA</H3>
-                            <br><br>
-                        </div> 
-                                    
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES SECUNDARIA</H3>
-                            <br><br>
+                        <div class="col-md-2 col-md text-center">
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn purple']) }}
+                            {!! Form::close() !!}
                         </div> 
 
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES MEDIA</H3>
-                            <br><br>
+                        <div class="col-md-2 col-md text-center">
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                            {!! Form::close() !!}
                         </div> 
 
-
-                                
+                        <div class="col-md-2 col-md text-center">
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn purple']) }}
+                            {!! Form::close() !!}
+                        </div> 
                     {{-- END HTML SAMPLE --}}
                 </div>
             </div>
@@ -145,15 +146,15 @@
 
     @component('themes.bootstrap.components.modal-large', 
         [
-            'id' => 'modal-visualizador-manual',
-            'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
+            'id' => 'modal-visualizador-nuc',
+            'title' => 'NORMA UNICA DEL CUADERNO',
             'class'=>'modalParametro',
             'icon'=>'icon-settings font-green-haze'
         ])
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vSYgC2bIVsB00vBewMJy6Zv3a6-iEsJeOZjH3ByhrPKG7sZFpvFVvIOnXHozRHtxQ/pub?embedded=true"  frameborder="0"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vTMjPPryYpX4-e9aO0k1CoGiUI9-okhb1eZPA6XK4LPLW3yRtJac2vn73i2iOTYBg/pub?embedded=true"></iframe>
             
         @endslot 
         @slot('footer')
@@ -161,6 +162,77 @@
         @endslot 
     @endcomponent
 
+    @component('themes.bootstrap.components.modal-large', 
+        [
+            'id' => 'modal-visualizador-preescolar',
+            'title' => 'LISTA DE UTILES PREESCOLAR',
+            'class'=>'modalParametro',
+            'icon'=>'icon-settings font-green-haze'
+        ])
+        @slot('body')  
+        
+                
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vSNL9LYhnbmXBasjHIkircKl1eSZ0nO9nB4-i9__1zLYLF5aV4_Bl0xXqy1In4tPx5KsU3ksI9tyAEV/pub?embedded=true"></iframe>
+            
+        @endslot 
+        @slot('footer')
+
+        @endslot 
+    @endcomponent
+
+    @component('themes.bootstrap.components.modal-large', 
+        [
+            'id' => 'modal-visualizador-primaria',
+            'title' => 'LISTA DE UTILES PRIMARIA',
+            'class'=>'modalParametro',
+            'icon'=>'icon-settings font-green-haze'
+        ])
+        @slot('body')  
+        
+                
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vRRNXsdOa1Xl-8hG4962L6vN9SqaZaRsfppU3-2SrVSNQsRKNOZ-1RADhFciG9XP_GH1UkKM-h9t1WT/pub?embedded=true"></iframe>
+            
+        @endslot 
+        @slot('footer')
+
+        @endslot 
+    @endcomponent
+
+    @component('themes.bootstrap.components.modal-large', 
+        [
+            'id' => 'modal-visualizador-secundaria',
+            'title' => 'LISTA DE UTILES SECUNDARIA',
+            'class'=>'modalParametro',
+            'icon'=>'icon-settings font-green-haze'
+        ])
+        @slot('body')  
+        
+                
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vTF0wdN3-CR11SbMHSEJopvTVKWfx6erqsVDzw5_brRnzfdMyjKKSII8ZFy6tGorhBL3_nAZ-aHb0vX/pub?embedded=true"></iframe>
+            
+        @endslot 
+        @slot('footer')
+
+        @endslot 
+    @endcomponent
+
+    @component('themes.bootstrap.components.modal-large', 
+    [
+        'id' => 'modal-visualizador-media',
+        'title' => 'LISTA DE UTILES MEDIA',
+        'class'=>'modalParametro',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+    
+            
+            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQYK4jY3muWZzXEhfW1ytehHgwlkZA0rJT15sC5_uGmVphqOu9jna9bbycwkovPzJ9dRepb-N0nrElw/pub?embedded=true"></iframe>
+        
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+@endcomponent
 
 @endsection
 
@@ -191,15 +263,73 @@
     <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
     
     <script  type="text/javascript">
-      $('#doc_manual').submit(function(e) {
+      $('#nuc').submit(function(e) {
             e.preventDefault();
-            $('#modal-visualizador-manual').modal('show');
+            $('#modal-visualizador-nuc').modal('show');
         });
     </script>
-
-
      <!-- easy pie chart -->
     
+@endpush
+
+@push('functions')
+
+    <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+    <!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+
+    <script  type="text/javascript">
+    $('#preescolar').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-preescolar').modal('show');
+        });
+    </script>
+@endpush
+
+@push('functions')
+
+    <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+    <!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+
+    <script  type="text/javascript">
+    $('#primaria').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-primaria').modal('show');
+        });
+    </script>
+@endpush
+
+@push('functions')
+
+    <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+    <!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+
+    <script  type="text/javascript">
+    $('#secundaria').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-secundaria').modal('show');
+        });
+    </script>
+@endpush
+
+@push('functions')
+
+    <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+    <!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+
+    <script  type="text/javascript">
+    $('#media').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-media').modal('show');
+        });
+    </script>
 @endpush
 
 {{--
