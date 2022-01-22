@@ -99,12 +99,13 @@ class AsignaturaRepository implements AsignaturaInterface{
 
 
     public function obtenerTablaAsignaturas($request){
-
     	//dd($request->idGrado);
     	//$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
     	$asignaturas=Asignatura::where('i_pk_id', '!=', Configuracion::ID_DESCANSO)
                                  ->where('i_pk_id', '!=', Configuracion::ID_NA)
+                                 ->where('i_estado', 1)
                                  ->get();
+        // dd($asignaturas);
     	// $coleccion=collect([]);
         // $listado = collect([]);
     	foreach ($asignaturas as $key => $asignatura) {
@@ -356,7 +357,7 @@ class AsignaturaRepository implements AsignaturaInterface{
 
     	//dd($request->idGrado);
     	//$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
-        $asignaturas=Asignatura::with('areas')->where("i_vigencia","<>",2470)->get();
+        $asignaturas=Asignatura::with('areas')->where('i_estado',1)->where("i_vigencia","<>",2470)->get();
     	// $coleccion=collect([]);
         // $listado = collect([]);
         // dd($asignaturas);
