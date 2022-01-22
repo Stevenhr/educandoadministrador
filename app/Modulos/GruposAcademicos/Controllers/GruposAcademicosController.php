@@ -196,6 +196,10 @@ class GruposAcademicosController extends Controller
             return response()->json(GrupoAcademico::where('i_fk_grado',$idGrado)->where('deleted_at', null)->get());
         }
 
+        public function obtener_grupos_por_grado_vigencia($idGrado, $vigencia){
+            return response()->json(GrupoAcademico::where('i_fk_grado',$idGrado)->where('vc_year',$vigencia)->where('deleted_at', null)->get());
+        }
+
         public function obtener_tabla(Request $request) {
         //dd($request->all());
         return $this->gruposAcademicosRepository->obtenerTabla($request);

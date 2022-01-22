@@ -282,9 +282,10 @@ $(document).ready(function() {
    
     $('#grado').change(function(e) {
         var idGrado=$("#grado").val();
+        var vigencia=$("#vigencia").val();
         e.preventDefault();
       $.get(
-            "{{ url('obtener-grupos') }}" +'/'+ idGrado
+            "{{ url('obtener-grupos-vigencia') }}" +'/'+ idGrado +'/'+ vigencia
                 ).done(function (data) {
                    console.log(data);
 

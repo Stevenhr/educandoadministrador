@@ -51,6 +51,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'obtener_grupos'
     ]);
 
+    Route::get('/obtener-grupos-vigencia/{id}/{vigencia}', [
+        'uses' => $controller.'GruposAcademicosController@obtener_grupos_por_grado_vigencia',
+        'as' => 'obtener_grupos_vigencia'
+    ]);
+
     Route::post('/obtener-tabla', [
         'uses' => $controller.'GruposAcademicosController@obtener_tabla',
         'as' => 'obtener_tabla_listar_grupo'
