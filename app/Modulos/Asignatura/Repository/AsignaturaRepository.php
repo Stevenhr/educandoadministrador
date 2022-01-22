@@ -356,9 +356,10 @@ class AsignaturaRepository implements AsignaturaInterface{
 
     	//dd($request->idGrado);
     	//$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
-        $asignaturas=Asignatura::with('areas')->get();
+        $asignaturas=Asignatura::with('areas')->where("i_vigencia","<>",2470)->get();
     	// $coleccion=collect([]);
         // $listado = collect([]);
+        // dd($asignaturas);
          return Datatables::of($asignaturas->sortBy('i_pk_id'))
                 ->addColumn('i_pk_id', function ($row) {
                     return $row->i_pk_id;
@@ -382,8 +383,8 @@ class AsignaturaRepository implements AsignaturaInterface{
                 })
                 ->addColumn('vigencia', function ($row) {
                     $vigencia='';
-                    if($row->i_vigencia === 2470){
-                        $vigencia= '2021';
+                    if($row->i_vigencia === 2471){
+                        $vigencia= '2022';
                     }else{
                         $vigencia='N/A'; 
                     }
