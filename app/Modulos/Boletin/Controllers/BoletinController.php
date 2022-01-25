@@ -232,7 +232,7 @@ class BoletinController extends Controller
      
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
-                        ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+                        ->where('vc_year',2470)
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
         
@@ -848,16 +848,6 @@ class BoletinController extends Controller
             
             $grupo = GrupoAcademico::find($var);
     
-            $prueb = new ObservacionBoletin;
-            $prueb->i_fk_id_estudiante = 1043;
-            $prueb->i_fk_id_grado = 2459;
-            $prueb->i_fk_id_grupo = 11;
-            $prueb->vc_year= 2470;
-            $prueb->tx_observacion= $date." - ".$grupo->i_fk_grado;
-            $prueb->i_observacion = 2607;
-            $prueb->save();
-            echo "¡Usuario creado correctamente!" ; 
-
             $idVigencia = $grupo->vc_year;
             $idGrado = $grupo->i_fk_grado;
 
