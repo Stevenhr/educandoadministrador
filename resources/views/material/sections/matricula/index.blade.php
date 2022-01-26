@@ -306,7 +306,7 @@
     <script src="{{ asset('assets/global/plugins/bootstrap-datepicker/locales/bootstrap-datepicker.es.min.js') }}" type="text/javascript"></script>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/bootstrap-select.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.13.14/dist/js/i18n/defaults-*.min.js"></script>
+    
     
 @endpush
 
@@ -315,7 +315,7 @@
 <script>
 jQuery(document).ready(function () {
         vURL = $('#main').data('url');
-        $('.datepicker').datepicker();
+        $('.datepicker').datepicker({format: 'yyyy-mm-dd'});
 
         $(".datepickerY").datepicker({
             format: "yyyy",
