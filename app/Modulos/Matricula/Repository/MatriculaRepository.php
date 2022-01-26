@@ -381,28 +381,28 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function obtenerEstudianteMatricula($vigencia, $grado, $relaciones = [])
 	{
-		//dd($grado);
-		
-
+		// dd($vigencia);
 		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
 		$data = Matricula::where('vc_grado',$grado)
 				->where('vc_year',$vigencia)
 				->where('i_estado', $aprobacionMatricula)
 				->with('matriculaDatos')->get();
 		
-		$vigenciaLit = ParametroDetalles::find($vigencia)->vc_parametro_detalle;
+		// $vigenciaLit = ParametroDetalles::find($vigencia)->vc_parametro_detalle;
 
 		if (count($relaciones))
             $data->load($relaciones);
 		$select =[];
+	
 		foreach ($data as $key => $matricula) {
 
 			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
+			
 			if($student!=null){
 				$grupousuarios=DB::table('tbl_grupo_usuario')
 							   ->where('i_fk_id_usuario' , $student->id)
 							   ->where('deleted_at', null)
-							   ->whereYear('created_at', '=', $vigenciaLit)  
+							   ->where('i_vigengia', $vigencia)  
 							   ->first();
 							   
 					if(  $grupousuarios === null){
@@ -410,7 +410,7 @@ class MatriculaRepository implements MatriculaInterface
 						$select[] = [
 
 							'id'   =>  $student['id'],
-							'name' =>  $student['full_name'],
+							'name' =>  $student['FullApellidos'],
 							'grupo'=>  $student['i_fk_grupo']
 
 			        	];
@@ -419,7 +419,6 @@ class MatriculaRepository implements MatriculaInterface
 			
 
 		}
-		
 		return $select;
 	}
 
