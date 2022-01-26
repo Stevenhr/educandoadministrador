@@ -195,14 +195,15 @@
                                                             </div>
                                                         </td>
                                                         <td>
-
-                                                            <div   id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
-                                                                @php
-                                                                $porcionesObservaciones = explode("\n", $registro->tx_observacion);
-                                                                @endphp
-                                                                @foreach($porcionesObservaciones as $observacion)
-                                                                <li> {!!$observacion!!}</li>
-                                                                @endforeach
+                                                            <div  class="campoAreaLargo">
+                                                                <div   id = "mjs_estado_1_{{ $registro['i_pk_id'] }}">
+                                                                    @php
+                                                                    $porcionesObservaciones = explode("\n", $registro->tx_observacion);
+                                                                    @endphp
+                                                                    @foreach($porcionesObservaciones as $observacion)
+                                                                    <li> {!!$observacion!!}</li>
+                                                                    @endforeach
+                                                                </div>
                                                             </div>
                                                         </td> 
                                                         <td class="text-center">

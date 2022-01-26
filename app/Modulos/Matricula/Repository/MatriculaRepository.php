@@ -389,7 +389,8 @@ class MatriculaRepository implements MatriculaInterface
 				->where('vc_year',$vigencia)
 				->where('i_estado', $aprobacionMatricula)
 				->with('matriculaDatos')->get();
-		//dd($data);
+		
+		$vigenciaLit = ParametroDetalles::find($vigencia)->vc_parametro_detalle;
 
 		if (count($relaciones))
             $data->load($relaciones);
@@ -398,16 +399,21 @@ class MatriculaRepository implements MatriculaInterface
 
 			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
 			if($student!=null){
-				$grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $student->id)->where('deleted_at', null)->first();
-
+				$grupousuarios=DB::table('tbl_grupo_usuario')
+							   ->where('i_fk_id_usuario' , $student->id)
+							   ->where('deleted_at', null)
+							   ->whereYear('created_at', '=', $vigenciaLit)  
+							   ->first();
+							   
 					if(  $grupousuarios === null){
+						
 						$select[] = [
 
-			            'id'   =>  $student['id'],
-			            'name' =>  $student['full_name'],
-			            'grupo'=>  $student['i_fk_grupo']
+							'id'   =>  $student['id'],
+							'name' =>  $student['full_name'],
+							'grupo'=>  $student['i_fk_grupo']
 
-			        ];
+			        	];
 					}
 			}
 			
