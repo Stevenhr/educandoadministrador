@@ -80,7 +80,12 @@
         @if($estudiantes!=null)
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-forumbee', 'title' => 'Resultados búsqueda'])
                <div class="row">
-       
+                   <div class="col-xs-6 col-md-6 text-center">
+                        <h3>{{($vigenciaSelec) ? $vigenciaSelec :''}}</h3>
+                   </div>
+                   <div class="col-xs-6 col-md-6 text-center">
+                        <h3>{{($gradoSelec) ?  $gradoSelec :''}}</h3>
+                   </div>
                    <div class="col-xs-12 col-md-12">
                        <table class="display responsive no-wrap table table-min" cellspacing="0" id='TablaTipoActividad'>
                           <thead>

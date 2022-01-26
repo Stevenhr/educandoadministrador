@@ -55,21 +55,24 @@ class GruposAcademicosController extends Controller
     public function store(Request $request){}
 
     public function show(Request $request){
-        //dd($request->all());
         $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])
-                                ->where('vc_year',$request['i_year'])
-                                ->where('deleted_at', null)
-                                ->pluck('vc_grupo','i_pk_id');
-
+        ->where('vc_year',$request['i_year'])
+        ->where('deleted_at', null)
+        ->pluck('vc_grupo','i_pk_id');
+      
         $estudiantes = $this->matriculaRepository->obtenerEstudianteMatricula($request['i_year'],$request['i_grados'], ['matriculaDatos']);
         
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'estudiantes'=>$estudiantes,
             'grupos'=>$grupos->toArray(),
+            'vigenciaSelec'=>  ParametroDetalles::find($request['i_year'])->vc_parametro_detalle,
+            'gradoSelec'=>  ParametroDetalles::find($request['i_grados'])->vc_parametro_detalle,
         ];
-      
+
+
         return view('material.sections.grupos-academicos.indexVinculacionGrupos',$data);
 
     }
