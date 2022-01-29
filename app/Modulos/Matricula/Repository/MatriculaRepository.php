@@ -287,6 +287,7 @@ class MatriculaRepository implements MatriculaInterface
 		
 		$data = Matricula::whereIn('vc_grado',$grado)
 		->where('vc_year',$vigencia)
+		->where('i_estado','<>', Configuracion::APROBADOMATRICULA)
 		->get();
 
 		if (count($relaciones))
