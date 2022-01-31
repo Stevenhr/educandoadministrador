@@ -268,6 +268,7 @@
                         <input type="hidden" name="paas" id="paas" value="">
                         <input type="hidden" name="i_grado_busc" id="i_grado_busc" value="{{  json_encode($id_grado) }}">
                         <input type="hidden" name="i_vigencia_busc" id="i_vigencia_busc" value="{{ $id_vigencia }}">
+                        <input type="hidden" name="i_estado_busc" id="i_estado_busc" value="{{ $id_estado }}">
                         <input type="hidden" name="i_tipo_persona" id="i_tipo_persona" value="{{ json_encode($tipo_persona) }}">
                 </div>
                 <div class="col-md-4"></div>

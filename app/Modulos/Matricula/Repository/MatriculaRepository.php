@@ -282,12 +282,12 @@ class MatriculaRepository implements MatriculaInterface
 		return Datatables::of($table)->addIndexColumn()->rawColumns(['link'])->make(true);
 	}
 
-	public function obtenerMatriculasAprobacion($grado, $vigencia, $relaciones = [])
+	public function obtenerMatriculasAprobacion($grado, $vigencia, $estado, $relaciones = [])
 	{
 		
-		$data = Matricula::whereIn('vc_grado',$grado)
-		->where('vc_year',$vigencia)
-		->where('i_estado','<>', Configuracion::APROBADOMATRICULA)
+		$data = Matricula::whereIn('vc_grado', $grado)
+		->where('vc_year', $vigencia)
+		->where('i_estado', $estado)
 		->get();
 
 		if (count($relaciones))

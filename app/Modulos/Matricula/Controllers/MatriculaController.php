@@ -300,6 +300,7 @@ class MatriculaController  extends Controller {
             'tipo_persona' =>$tipo_Persona,
             'id_grado' =>null,
             'id_vigencia' =>null,
+            'id_estado' =>null
         ];
        
         return view('material.sections.matricula.aprobacionMatricula',$data);
@@ -323,12 +324,12 @@ class MatriculaController  extends Controller {
 
     public function aprobarMatricula(Request $request)
     {
-
+        // dd($request->all());
         $id = auth()->user()->id;
         $dataUser = User::with('tiposPersona')->find($id);
         $tipo_Persona = $dataUser->tiposPersona->where('i_fk_id_modulo',Configuracion::MODULO_ADMINISTRADOR)->pluck('vc_tipo', 'i_pk_id')->toArray();
 
-        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion($request['i_fk_grado'],$request['i_fk_years'],['usuario','grados','vigencia','usuarioAccion','matriculaDatos','matriculaDatosAcademicos','matriculaDatosAdicionales','matriculaDatosDocumentos','entrevista']);
+        $registros  =  $this->matriculaRepository->obtenerMatriculasAprobacion($request['i_fk_grado'],$request['i_fk_years'],$request['i_fk_estado'],['usuario','grados','vigencia','usuarioAccion','matriculaDatos','matriculaDatosAcademicos','matriculaDatosAdicionales','matriculaDatosDocumentos','entrevista']);
        
         $data=[  
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
@@ -336,7 +337,8 @@ class MatriculaController  extends Controller {
             'registros' => $registros,
             'tipo_persona' =>$tipo_Persona,
             'id_grado' =>$request['i_fk_grado'],
-            'id_vigencia' =>$request['i_fk_years'],    
+            'id_vigencia' =>$request['i_fk_years'],
+            'id_estado' =>$request['i_fk_estado']
                 
         ];
         return view('material.sections.matricula.aprobacionMatricula',$data);
@@ -364,6 +366,7 @@ class MatriculaController  extends Controller {
             'tipo_persona' =>$tipo_Persona,
             'id_grado'     =>$request['i_fk_grado'],
             'id_vigencia'  =>$request['i_fk_years'],
+            'id_estado' =>$request['i_fk_estado'],
             'proceso'      => $proceso,
             'mensaje_aprobacion' =>$obser,   
                 
