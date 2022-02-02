@@ -23,9 +23,7 @@ class Sedimo extends Model
         'tx_observacion_acudiente',
         'i_confirmacion',
         'i_fk_id_modulo',
-        'i_vigencia'
-
-
+        'i_vigengia'
     ];
     public $timestamps = true;
 

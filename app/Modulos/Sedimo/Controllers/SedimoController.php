@@ -24,9 +24,11 @@ class SedimoController extends Controller
 
     public function inicio_sedimo_director()
     {
+
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         $id_director=auth()->user()->id;
 
-        $gruposDirector=GrupoAcademico::where('i_fk_id_user_director', $id_director)->where('deleted_at' , null)->get();
+        $gruposDirector=GrupoAcademico::where('i_fk_id_user_director', $id_director)->where('i_vigengia', $vigenciaActual)->where('deleted_at' , null)->get();
         
         $data = [
             'grupos'=>$gruposDirector->unique()->pluck('vc_grupo' , 'i_pk_id')->toArray(),
@@ -70,14 +72,16 @@ class SedimoController extends Controller
 
     public function obtener_tabla_sedimo_director(Request $request) {
             
+            $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         	$director=auth()->user()->id;
 			$estudiantes = DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request['idGrupo'])->where('deleted_at',null)->get();
 			foreach ($estudiantes as $key => $estudiante) {
 			 $estudiante->usuario=User::where('id' , $estudiante->i_fk_id_usuario)->first();
 			 $estudiante->fecha =$request->fecha;
-			 $estudiante->sedimo =Sedimo::where('dt_fecha',$request->fecha)
+			 $estudiante->sedimo = Sedimo::where('dt_fecha',$request->fecha)
                                             ->where('i_fk_id_estudiante' ,$estudiante->i_fk_id_usuario )
                                             ->where('i_fk_id_grupo' , $request->idGrupo)
+                                            ->where('i_vigengia', $vigenciaActual)
                                             ->where('deleted_at', null)
                                             ->first();
 			}
@@ -144,11 +148,17 @@ class SedimoController extends Controller
 
 
     public function obtener_tabla_sedimo_acudiente(Request $request) {
+
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         	    $acudiente=auth()->user()->id;
                // $sedimos=Sedimo::where('i_fk_id_estudiante' ,$request['estudiante'] )->where('deleted_at', null)->get();
-                $sedimos=Sedimo::where('i_fk_id_estudiante' ,$request['estudiante'] )->where('deleted_at', null)->orderBy('dt_fecha', 'DESC')
+                $sedimos=Sedimo::where('i_fk_id_estudiante' ,$request['estudiante'] )
+                                        ->where('deleted_at', null)
+                                        ->where('i_vigengia', $vigenciaActual)
+                                        ->orderBy('dt_fecha', 'DESC')
             ->take(30)
             ->get();
+            // dd($sedimos);
                 foreach ($sedimos as $key => $sedimo) {
                     $sedimo->usuario=User::where('id' , $request['estudiante'])->first();
                 }
@@ -384,6 +394,7 @@ class SedimoController extends Controller
 
     public function guardar_calificaciones_estudiantes(Request $request){
         
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         $id_modulo = $this->parametrosRepository->obtenerModulo($request['fecha_calificacion']);
         
         if($id_modulo === null){
@@ -447,6 +458,7 @@ class SedimoController extends Controller
         		$sedimos= Sedimo::where('dt_fecha' , $request['fecha_calificacion'])
                                     ->where('i_fk_id_estudiante' , $id)
                                     ->where('i_fk_id_grupo',$request['idGrupo'])
+                                    ->where('i_vigengia', $vigenciaActual)
                                     ->where('deleted_at', null)
                                     ->first();
                 
@@ -460,6 +472,7 @@ class SedimoController extends Controller
                     $sedimo->d_nota=$calificacionEnd;
                     $sedimo->tx_observacion_docente=$observacionEnviar;
                     $sedimo->i_fk_id_modulo = $id_modulo;
+                    $sedimo->i_vigengia = $vigenciaActual;
                     $sedimo->save();
         		}else{
                     $sedimos->i_fk_id_user_accion = auth()->user()->id;
@@ -470,6 +483,7 @@ class SedimoController extends Controller
                     $sedimos->d_nota=$calificacionEnd;
                     $sedimos->tx_observacion_docente=$observacionEnviar;
                     $sedimos->i_fk_id_modulo = $id_modulo;
+                    $sedimos->i_vigengia = $vigenciaActual;
                     $sedimos->save();
         		}
         	   
@@ -558,10 +572,12 @@ class SedimoController extends Controller
             
             foreach ($estudiantes as $key => $estudiante) {
                 
+                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
                 $estudiante->grupo=$request->idGrupo;
                 $sedimos=Sedimo::where('i_fk_id_estudiante', $estudiante->id)
                                  ->where('i_fk_id_grupo',$estudiante->grupo)
                                  ->where('i_fk_id_modulo',$request->idModulo)
+                                 ->where('i_vigengia', $vigenciaActual)
                                  ->where('deleted_at', null)
                                  ->get();
                 
@@ -600,7 +616,8 @@ class SedimoController extends Controller
 
 
     public function obtener_tabla_sedimos_informe(Request $request) {
-            
+
+            $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
             $estudiante =User::where('id', $request['idEstudiante'])->first();
             $grupo=GrupoAcademico::where('i_pk_id',$request['idGrupo'])->where('deleted_at',null)->first();
             $director=User::where('id', $grupo->i_fk_id_user_director)->first();
@@ -609,6 +626,7 @@ class SedimoController extends Controller
             $sedimos=Sedimo::where('i_fk_id_estudiante', $request['idEstudiante'])
                              ->where('i_fk_id_grupo',$request['idGrupo'])
                              ->where('i_fk_id_modulo',$request['idModulo'])
+                             ->where('i_vigengia', $vigenciaActual)
                              ->where('deleted_at', null)
                              ->get();
             foreach ($sedimos as $key => $sedimo) {
@@ -645,8 +663,8 @@ class SedimoController extends Controller
 
     public function obtener_tabla_sedimo_estudiante(Request $request) {
            
-
-            $sedimosEstudiante=Sedimo::where('i_fk_id_estudiante' ,auth()->user()->id )->where('deleted_at', null)->orderBy('dt_fecha', 'DESC')
+            $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+            $sedimosEstudiante=Sedimo::where('i_fk_id_estudiante' ,auth()->user()->id )->where('i_vigengia', $vigenciaActual)->where('deleted_at', null)->orderBy('dt_fecha', 'DESC')
             ->take(30)
             ->get();
    
