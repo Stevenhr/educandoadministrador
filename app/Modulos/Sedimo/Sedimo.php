@@ -22,7 +22,8 @@ class Sedimo extends Model
         'tx_observacion_docente',
         'tx_observacion_acudiente',
         'i_confirmacion',
-        'i_fk_id_modulo'
+        'i_fk_id_modulo',
+        'i_vigencia'
 
 
     ];
