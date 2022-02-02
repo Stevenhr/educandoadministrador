@@ -28,7 +28,7 @@ class SedimoController extends Controller
         $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         $id_director=auth()->user()->id;
 
-        $gruposDirector=GrupoAcademico::where('i_fk_id_user_director', $id_director)->where('i_vigengia', $vigenciaActual)->where('deleted_at' , null)->get();
+        $gruposDirector=GrupoAcademico::where('i_fk_id_user_director', $id_director)->where('vc_year', $vigenciaActual)->where('deleted_at' , null)->get();
         
         $data = [
             'grupos'=>$gruposDirector->unique()->pluck('vc_grupo' , 'i_pk_id')->toArray(),
