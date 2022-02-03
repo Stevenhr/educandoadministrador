@@ -38,7 +38,18 @@
 
    <div class="row">
       <div class="col-xs-12 col-md-12 ">
-        <h1 class="text-center"><b>{{($estudiante)?$estudiante->grupo_estudiante[0]->vc_grupo:$grupo->vc_grupo}}<b></h1>
+        @if ($estudiante)
+            @if($estudiante->grupo_estudiante->isEmpty() === false)
+                <h1 class="text-center"><b>{{$estudiante->grupo_estudiante[0]->vc_grupo}}<b></h1>
+            @else
+                @if (isset($grupo))
+                    <h1 class="text-center"><b>{{$grupo->vc_grupo}}<b></h1>
+                @else
+                    <h1 class="text-center"><b>Aún no estas asignado a ningún grupo.<b></h1>       
+                @endif
+            @endif
+        @endif
+        {{--  <h1 class="text-center"><b>{{($estudiante)?$estudiante->grupo_estudiante[0]->vc_grupo:$grupo->vc_grupo}}<b></h1>  --}}
           <br>
           <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
               <thead>

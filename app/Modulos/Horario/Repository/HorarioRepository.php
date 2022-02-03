@@ -136,36 +136,35 @@ class HorarioRepository implements HorarioInterface
         
         $id_usuario = auth()->user()->id;
 		$estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
-        $horarios = Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante[0]->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
-		
-		return Datatables::of($horarios->sortBy('i_pk_id'))
-            ->addColumn('i_fk_id_horaIni', function ($row) {
-                return $row->horaIni->vc_parametro_detalle;
-            })
-            ->addColumn('i_fk_id_horaFin', function ($row) {
-                return $row->horaFin->vc_parametro_detalle;
-            })
-            ->addColumn('i_fk_id_asiLunes', function ($row) {
-                $lunes ='<span style="color:'.$row->asiglunes->vc_color.'">'. $row->asiglunes->vc_nombre.'</span>';
-                return $lunes;
-            })
-            ->addColumn('i_fk_id_asiMartes', function ($row) {
-                $martes ='<span style="color:'.$row->asigmart->vc_color.'">'. $row->asigmart->vc_nombre.'</span>';
-                return $martes;
-            })
-            ->addColumn('i_fk_id_asiMierco', function ($row) {
-                $miercoles = '<span style="color:'.$row->asigmier->vc_color.'">'. $row->asigmier->vc_nombre.'</span>';
-                return $miercoles;
-            })
-            ->addColumn('i_fk_id_asiJueves', function ($row) {
-                $jueves = '<span style="color:'.$row->asigjuev->vc_color.'">'. $row->asigjuev->vc_nombre.'</span>';
-                return $jueves;   
-            })
-            ->addColumn('i_fk_id_asiViernes', function ($row) {
-                $viernes = '<span style="color:'.$row->asigvier->vc_color.'">'. $row->asigvier->vc_nombre.'</span>';
-                return $viernes;
-            })->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes'])->make(true);
+        $horarios = ($estudiante->grupo_estudiante->isEmpty() ? $horarios = collect([]) : Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante[0]->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get());
 
+        return Datatables::of($horarios->sortBy('i_pk_id'))
+                ->addColumn('i_fk_id_horaIni', function ($row) {
+                    return $row->horaIni->vc_parametro_detalle;
+                })
+                ->addColumn('i_fk_id_horaFin', function ($row) {
+                    return $row->horaFin->vc_parametro_detalle;
+                })
+                ->addColumn('i_fk_id_asiLunes', function ($row) {
+                    $lunes ='<span style="color:'.$row->asiglunes->vc_color.'">'. $row->asiglunes->vc_nombre.'</span>';
+                    return $lunes;
+                })
+                ->addColumn('i_fk_id_asiMartes', function ($row) {
+                    $martes ='<span style="color:'.$row->asigmart->vc_color.'">'. $row->asigmart->vc_nombre.'</span>';
+                    return $martes;
+                })
+                ->addColumn('i_fk_id_asiMierco', function ($row) {
+                    $miercoles = '<span style="color:'.$row->asigmier->vc_color.'">'. $row->asigmier->vc_nombre.'</span>';
+                    return $miercoles;
+                })
+                ->addColumn('i_fk_id_asiJueves', function ($row) {
+                    $jueves = '<span style="color:'.$row->asigjuev->vc_color.'">'. $row->asigjuev->vc_nombre.'</span>';
+                    return $jueves;   
+                })
+                ->addColumn('i_fk_id_asiViernes', function ($row) {
+                    $viernes = '<span style="color:'.$row->asigvier->vc_color.'">'. $row->asigvier->vc_nombre.'</span>';
+                    return $viernes;
+                })->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes'])->make(true);
 	}
 
 

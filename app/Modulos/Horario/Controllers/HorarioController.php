@@ -148,7 +148,7 @@ class HorarioController  extends Controller {
 
         $id_usuario = auth()->user()->id;
         $estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
-        //dd($estudiante);
+        // dd($estudiante);
         $data = [
             'estudiante'=>$estudiante,
             'usuario'=>$id_usuario,
