@@ -96,26 +96,26 @@ class BoletinController extends Controller
     
             return $row->FullApellidos;
 
-        })->addColumn('primer', function ($row) {
+        })->addColumn('primer', function ($row) use ($request) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  1]).'"  class="btn btn-icon-only red glyphicon glyphicon-download-alt
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  1, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only red glyphicon glyphicon-download-alt
             "  target="blank" title="primer" ></a>
-            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  1]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  1, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
-        })->addColumn('segundo', function ($row) {
+        })->addColumn('segundo', function ($row)use ($request) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="segundo" target="blank" ></a>
-            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  2]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  2, 'vigencia'=>  $request->idvigencia]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="segundo" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  2, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
-        })->addColumn('tercero', function ($row) {
+        })->addColumn('tercero', function ($row) use ($request){
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="tercero" target="blank" ></a>
-            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  3]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  3, 'vigencia'=>  $request->idvigencia]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="tercero" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  3, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
-        })->addColumn('cuarto', function ($row) {
+        })->addColumn('cuarto', function ($row) use ($request){
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="cuarto" target="blank"></a>
-            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  4]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4, 'vigencia'=>  $request->idvigencia]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="cuarto" target="blank"></a>
+            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  4, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })->addColumn('final', function ($row) use ($request){
             $acciones = '
@@ -128,7 +128,7 @@ class BoletinController extends Controller
     }
 
 
-    public function boletinPdf(Request $request, $id, $periodo)
+    public function boletinPdf(Request $request, $id, $periodo, $vigencia)
     {
         $estudiante = User::with('matriculaEstudiante')->find($id);
         $dataAcademico =[];
@@ -149,7 +149,7 @@ class BoletinController extends Controller
 
         
 
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
@@ -216,7 +216,7 @@ class BoletinController extends Controller
     }
 
 
-    public function boletinPdfOnline(Request $request, $id, $idperiodo)
+    public function boletinPdfOnline(Request $request, $id, $idperiodo, $vigencia)
     {
         $estudiante = User::with('matriculaEstudiante')->find($id);
         $dataAcademico =[];
@@ -237,7 +237,7 @@ class BoletinController extends Controller
 
         
 
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
@@ -2136,7 +2136,7 @@ class BoletinController extends Controller
 
 
        
-    public function boletinPdfFinal(Request $request, $id, $idperiodo)
+    public function boletinPdfFinal(Request $request, $id, $idperiodo, $vigencia)
     {
        
         $estudiante = User::with('matriculaEstudiante')->find($id);
@@ -2162,7 +2162,7 @@ class BoletinController extends Controller
 
         $asignatura_nota = [];
         
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [

@@ -14,12 +14,12 @@
             'as' => 'obtener_tabla_boletin'
         ]);
 
-        Route::get('/generar-boletin/{id}/{periodo}', [
+        Route::get('/generar-boletin/{id}/{periodo}/{vigencia}', [
             'uses' => $controller.'BoletinController@boletinPdf',
             'as' => 'generar_boletin'
         ]);
 
-        Route::get('/generar-boletin-online/{id}/{periodo}', [
+        Route::get('/generar-boletin-online/{id}/{periodo}/{vigencia}', [
             'uses' => $controller.'BoletinController@boletinPdfOnline',
             'as' => 'generar_boletin_online'
         ]);
