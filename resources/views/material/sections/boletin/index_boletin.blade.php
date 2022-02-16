@@ -200,12 +200,14 @@
     $('#buscar').on('submit', function (e) {
                 e.preventDefault();
                   var idGrupo = $("#grupo").val();
+                  var idvigencia = $("#vigencia").val();
                     $('#tabla').show(1000);
-                    actualizarTabla(idGrupo);
+                    actualizarTabla(idGrupo,idvigencia);
     });
 
-        function actualizarTabla(grupo) {
+        function actualizarTabla(grupo,vigencia) {
           var idGrupo = grupo;  
+          var idvigencia = vigencia;  
           var ruta = '{!! url('/generar-boletin') !!}';
                 $('#tbl_gestor').DataTable({
                     processing: true,
@@ -240,7 +242,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_boletin') }}',
                         "type": 'GET',
-                        "data": {'idGrupo': idGrupo, 'ruta': ruta}
+                        "data": {'idGrupo': idGrupo,  'idvigencia': idvigencia, 'ruta': ruta}
                     },
                     columns: [
                         {data: 'estudiantes', name: 'estudiantes'},
@@ -253,11 +255,7 @@
                 });
         }
 
-            $('#grupo').change(function(e) {
-                 var idGrupo=$("#grupo").val();
-                 actualizarTabla(idGrupo);
 
-            });
 
             $(document).on("change", "#grado", function(event) {
 

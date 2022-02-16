@@ -83,7 +83,7 @@ class BoletinController extends Controller
         
         $estudiantes =collect([]);
 
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('deleted_at', null)->get();
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('i_vigencia' , $request->idvigencia)->where('deleted_at', null)->get();
         
         foreach ($grupousuarios as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
@@ -117,10 +117,10 @@ class BoletinController extends Controller
             <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  4]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="cuarto" target="blank"></a>
             <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  4]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
-        })->addColumn('final', function ($row) {
+        })->addColumn('final', function ($row) use ($request){
             $acciones = '
-            <a role="button" href="'.route('generar_boletin_final', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
-            <a role="button" href="'.route('generar_boletin_online_final', ['id' =>  $row->id, 'periodo' =>  5]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  $request->idvigencia]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin_online_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })
         ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
@@ -2339,7 +2339,7 @@ class BoletinController extends Controller
         return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
     }
 
-    public function boletinPdfOnlineFinal(Request $request, $id, $idperiodo)
+    public function boletinPdfOnlineFinal(Request $request, $id, $idperiodo, $vigencia)
     {
         
         $estudiante = User::with('matriculaEstudiante')->find($id);
@@ -2365,7 +2365,7 @@ class BoletinController extends Controller
 
         $asignatura_nota = [];
         
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
