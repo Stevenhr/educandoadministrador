@@ -200,8 +200,7 @@
         'icon'=>'icon-settings font-green-haze'
     ])
     @slot('body')  
-       
-            <iframe  width="100%" height="100%" src="https://docs.google.com/document/d/e/2PACX-1vQFnB6H9QjigvuOyVmf2buoCx_WePdJCNr-8woKpMiqq0ebQJOKSphVUXHqEGGR5w/pub?embedded=true" frameborder="0"></iframe>
+            <iframe  width="100%" height="100%" src="https://docs.google.com/document/d/e/2PACX-1vSa1ob2SHNbIL2xvyBD9iOSwQYa5AGxrrFfiyB14ibbpAQEqNkMGhO-q3jnFbenBpMewQEIxfgAVmWx/pub?embedded=true" frameborder="0"></iframe>
     @endslot 
     @slot('footer')
 
