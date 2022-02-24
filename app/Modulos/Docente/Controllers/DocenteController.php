@@ -48,7 +48,7 @@ class DocenteController  extends Controller {
                 'grupo' => function($query) use ($id) {
                     $query->whereHas('docentes', function ($query)  use ($id){ 
                         $query->with('asignaturas')->where('i_fk_id_docente', $id);
-                    })->where('i_pk_id' ,'>' , 0)->where('vc_year' ,'>' , 2470);
+                    })->where('i_pk_id' ,'>' , 0)->where('vc_year' , 2471);
                 }
                 /*'grupo.docentes' => function($query) use ($id) {
                     $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
