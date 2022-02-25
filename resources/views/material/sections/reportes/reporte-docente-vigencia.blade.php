@@ -116,14 +116,13 @@
                             @if($docente->asignaturas->count())
                             @foreach($docente->asignaturas as $asignatura)
 
-
-                            <tr>
-                                <td>{{$asignatura->grupo->grado->vc_parametro_detalle}}</td>
-                                <td>{{$asignatura->grupo->vc_grupo}}</td>
-                                <td>{{$asignatura->Datos->vc_nombre}}</td>
-
-                            </tr>
-
+                                @if(in_array($asignatura->grupo->i_pk_id, $grupoVigencia))
+                                    <tr>
+                                        <td>{{$asignatura->grupo->grado->vc_parametro_detalle}}</td>
+                                        <td>{{$asignatura->grupo->vc_grupo}}</td>
+                                        <td>{{$asignatura->Datos->vc_nombre}}</td>
+                                    </tr>
+                                @endif
                             @endforeach
                             @else
                             <tr>

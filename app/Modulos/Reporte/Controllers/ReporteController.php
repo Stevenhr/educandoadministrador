@@ -120,6 +120,9 @@ class ReporteController extends Controller
     public function retornar_docentes_vigencia(Request $request){
         $asignaturas =collect([]);
         $grupos_with_docente =GrupoAcademico::where('vc_year' , $request['vigencia'])->with('docentes')->get();
+        
+        $arrayGruposVigencia = $grupos_with_docente->pluck('i_fk_grado')->toArray();
+
         foreach ($grupos_with_docente as $key => $grupo) {
            $asignaturasTemP =DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo' , $grupo->i_pk_id)->where('deleted_at' , null)->get();
            foreach ($asignaturasTemP as $key => $asignaturaTemp) {
@@ -164,6 +167,7 @@ class ReporteController extends Controller
         $data = [
             'years'    =>  $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'docentes' => $listadocentes->sortBy('vc_primer_apellido'),
+            'grupoVigencia' => $arrayGruposVigencia,
         ]; 
         return view('material.sections.reportes.reporte-docente-vigencia', $data);
 
