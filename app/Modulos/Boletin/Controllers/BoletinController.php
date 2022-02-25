@@ -83,9 +83,9 @@ class BoletinController extends Controller
         
         $estudiantes =collect([]);
 
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('i_vigengia' , $request->idvigencia)->where('deleted_at', null)->get();
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('i_vigengia' , $request->idvigencia)->get();
         
-        foreach ($grupousuarios as $key => $value) {
+        foreach ($grupousuarios->unique('i_fk_id_usuario') as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
             $estudiantes->push($estudiante);
         
