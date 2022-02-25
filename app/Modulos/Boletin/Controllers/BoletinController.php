@@ -2342,7 +2342,9 @@ class BoletinController extends Controller
     public function boletinPdfOnlineFinal(Request $request, $id, $idperiodo, $vigencia)
     {
         
-        $estudiante = User::with('matriculaEstudiante')->find($id);
+        $estudiante = User::with(['matriculaEstudiante' => function($consulta) use ($vigencia) {
+            $consulta->where('vc_year', $vigencia);
+          }])->find($id);
         $dataAcademico =[];
 
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
