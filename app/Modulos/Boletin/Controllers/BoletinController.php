@@ -2139,7 +2139,10 @@ class BoletinController extends Controller
     public function boletinPdfFinal(Request $request, $id, $idperiodo, $vigencia)
     {
        
-        $estudiante = User::with('matriculaEstudiante')->find($id);
+        // $estudiante = User::with('matriculaEstudiante')->find($id);
+        $estudiante = User::with(['matriculaEstudiante' => function($consulta) use ($vigencia) {
+            $consulta->where('vc_year', $vigencia);
+          }])->find($id);
         $dataAcademico =[];
 
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
@@ -2150,15 +2153,15 @@ class BoletinController extends Controller
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
-                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
-                        ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
-                        ->when($estudiante->id == 1692, function ($query) {
-                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
-                        })
-                        ->when($estudiante->id == 1680, function ($query) {
-                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
-                        })
-                        ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
+            ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+            ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+            ->when($estudiante->id == 1692, function ($query) {
+                return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
+            })
+            ->when($estudiante->id == 1680, function ($query) {
+                return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
+            })
+            ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
         $asignatura_nota = [];
         
@@ -2309,7 +2312,7 @@ class BoletinController extends Controller
         $data = [
             'estudiante' =>$estudiante,
             'matricula' =>$estudiante->matriculaEstudiante,
-            'grupo' =>$estudiante->grupo_estudiante->first(),
+            'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
             'inasistencia'=>$estudiante->asistencias,
