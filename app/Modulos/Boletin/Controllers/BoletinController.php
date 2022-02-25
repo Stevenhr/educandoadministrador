@@ -2353,7 +2353,7 @@ class BoletinController extends Controller
         $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
-        dd($estudiante->matriculaEstudiante);
+        dd($estudiante->grupo_estudiante->first());
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
                         ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
