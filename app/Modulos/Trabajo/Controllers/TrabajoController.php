@@ -201,8 +201,9 @@ class TrabajoController  extends Controller {
 
     public function grupos_adicionales(Request $request )
     {
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         $grupo = GrupoAcademico::find($request['grupo']);
-        $grupoCompletos = GrupoAcademico::where('i_fk_grado',$grupo->i_fk_grado)->where('i_pk_id','<>',$grupo->i_pk_id)->get();
+        $grupoCompletos = GrupoAcademico::where('i_fk_grado',$grupo->i_fk_grado)->where('i_pk_id','<>',$grupo->i_pk_id)->where('vc_year',$vigenciaActual)->get();
 
         return $grupoCompletos->pluck('vc_grupo','i_pk_id')->toArray();
 
