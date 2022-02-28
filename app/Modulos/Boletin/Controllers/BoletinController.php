@@ -2358,7 +2358,7 @@ class BoletinController extends Controller
         
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
-                        ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+                        ->where('vc_year',$vigencia)
                         ->when($estudiante->id == 1692, function ($query) {
                             return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
                         })
