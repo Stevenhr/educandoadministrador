@@ -2199,6 +2199,10 @@ class BoletinController extends Controller
                     
                     if($notap->id_asignatura == $asignatura->i_pk_id){
                         
+                        if(!is_numeric($notap->promedio) ){
+                            $notap->promedio=2; // Nota pendiente
+                        }
+                        
                         $sumNotas=$sumNotas+$notap->promedio;
                         $cont++;
                         $sumihs= $sumihs+$notap->ina;
@@ -2398,14 +2402,16 @@ class BoletinController extends Controller
             foreach ($consolidado as $key => $consol_periodo ) {
                 #dd(json_decode($consol_periodo->tx_notas));
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
-                #dd($notasp);
                 foreach ($notasp as $key => $notap) {
                     
                     if($notap->id_asignatura == $asignatura->i_pk_id){
-                        
-                        $sumNotas=$sumNotas+$notap->promedio;
-                        $cont++;
-                        $sumihs= $sumihs+$notap->ina;
+                       
+                        if(!is_numeric($notap->promedio) ){
+                            $notap->promedio=2; // Nota pendiente
+                        }
+                            $sumNotas=$sumNotas+$notap->promedio;
+                            $cont++;
+                            $sumihs= $sumihs+$notap->ina;
                     }
                   
                 }
