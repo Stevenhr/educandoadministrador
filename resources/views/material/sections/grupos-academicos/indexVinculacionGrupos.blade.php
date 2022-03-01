@@ -292,7 +292,7 @@
                     processData: false,
                     dataType: "json",
                     success: function (data) {
-                        console.log(data.message);
+                        //console.log(data.message);
                       //  toastr.info(data.mensaje);
            
                           swal({

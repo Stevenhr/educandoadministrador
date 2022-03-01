@@ -145,8 +145,10 @@ class GruposAcademicosController extends Controller
     }
     public function asignar_grupo(Request $request)
     {
-         $now = new \DateTime();
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $now = new \DateTime();
         $usuarios_id = explode(",", $request['id_usuario']);
+        
         if($request['id_usuario'] === null){
             $mensajes = [
                 'message'=>'No se puede realizar la operacion',
@@ -156,27 +158,33 @@ class GruposAcademicosController extends Controller
             return $mensajes;
             //return response()->json(["mensaje" => "No selecciono ningun usuario para asignar grupo"], 200);
         }else{
-        foreach ($usuarios_id as $key => $id) {
+            foreach ($usuarios_id as $key => $id) {
 
-               $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->where('deleted_at' , null)->first();
-                if($grupousuarios != null){
-                   DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->update(["deleted_at" => $now]); 
+                $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->where('deleted_at' , null)->first();
+
+                if($grupousuarios != null)
+                {
+                    DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->update(["deleted_at" => $now]); 
                 }
-               
                 
-                 DB::table('tbl_grupo_usuario')->insert([
-                        'i_fk_id_usuario' => intval($id),
-                        'i_fk_id_grupo'=>intval($request['i_fk_grupo']),
-                        'created_at'=>$now,
-                        'updated_at'=>$now
-                    ]);
+                
+                DB::table('tbl_grupo_usuario')->insert([
 
-         }
-         $mensajes = [
+                    'i_fk_id_usuario' => intval($id),
+                    'i_fk_id_grupo'=>intval($request['i_fk_grupo']),
+                    'created_at'=>$now,
+                    'updated_at'=>$now,
+                    'i_vigengia'=>intval($vigenciaActual)
+
+                ]);
+
+            }
+
+            $mensajes = [
                 'message'=>'Exito en la operacion',
                 'title'=>'Grupo asignado correctamente',
                 'type'=>'success'
-                     ];
+            ];
 
             return $mensajes;
          //return response()->json(["mensaje" => "Grupo asignado correctamente"], 200); 
