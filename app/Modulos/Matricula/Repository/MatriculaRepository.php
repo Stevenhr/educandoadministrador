@@ -317,8 +317,8 @@ class MatriculaRepository implements MatriculaInterface
 
 					$data->save();
 
-				}elseif (!is_null($data->matriculaDatos) && !is_null($data->matriculaDatosAdicionales) && !is_null($data->matriculaDatosDocumentos)){
-					
+				}else{
+					// elseif (!is_null($data->matriculaDatos) && !is_null($data->matriculaDatosAdicionales) && !is_null($data->matriculaDatosDocumentos))
 					$data->i_estado  = $request['i_estado_aprobacion_registrar'];
 					$data->tx_observacion = $data->tx_observacion."\n".$request['tx_observacion_estado_aprobacion'];
 					
@@ -363,9 +363,9 @@ class MatriculaRepository implements MatriculaInterface
 						
 						}
 					$data->save();
-				}else {
-					$data = null;
-				}
+				}//else {
+				// 	$data = null;
+				// }
         }
         return $data;
 	}
