@@ -88,7 +88,6 @@ class BoletinController extends Controller
         foreach ($grupousuarios->unique('i_fk_id_usuario') as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
             $estudiantes->push($estudiante);
-        
         }
         
      return Datatables::of($estudiantes->sortBy('id'))
@@ -143,8 +142,8 @@ class BoletinController extends Controller
         
      
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
-                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
-                        ->where('vc_year',$estudiante->matriculaEstudiante->vc_year)
+                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('vc_year',$vigencia)
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
         
@@ -220,7 +219,6 @@ class BoletinController extends Controller
     {
         $estudiante = User::with('matriculaEstudiante')->find($id);
         $dataAcademico =[];
-
         
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
         
@@ -229,10 +227,10 @@ class BoletinController extends Controller
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
-     
+        //dd($estudiante->grupo_estudiante);
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
-                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->first()->i_pk_id)
-                        ->where('vc_year',2470)
+                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('vc_year',$vigencia)
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
         
@@ -2351,6 +2349,7 @@ class BoletinController extends Controller
         $estudiante = User::with(['matriculaEstudiante' => function($consulta) use ($vigencia) {
             $consulta->where('vc_year', $vigencia);
           }])->find($id);
+          
         $dataAcademico =[];
 
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
