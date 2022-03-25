@@ -9,7 +9,7 @@ class ParametroDetalles extends ParametroDetallesM
 {
     public function asignaturas()
     {
-        return $this->belongsToMany(config('modelos.asignatura'), 'tbl_grados_asignatura', 'i_fk_id_grado','i_fk_id_asignatura')->withPivot('deleted_at','created_at');
+        return $this->belongsToMany(config('modelos.asignatura'), 'tbl_grados_asignatura', 'i_fk_id_grado','i_fk_id_asignatura')->whereNull('tbl_grados_asignatura.deleted_at')->withPivot('deleted_at','created_at');
         
     }
 

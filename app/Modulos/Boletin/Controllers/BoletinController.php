@@ -2159,7 +2159,7 @@ class BoletinController extends Controller
                     return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
                 })
                 ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
-
+        
         $asignatura_nota = [];
         
         foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
@@ -2335,7 +2335,7 @@ class BoletinController extends Controller
             'consolidadoNotas' => $asignatura_nota,
             'mensaje' => $mensaje,
         ];
-
+        // dd($data);
         $view =  view('material.sections.boletin.boletinPdfFinal', $data);
         //return $view;
         //exit();
@@ -2349,7 +2349,7 @@ class BoletinController extends Controller
         $estudiante = User::with(['matriculaEstudiante' => function($consulta) use ($vigencia) {
             $consulta->where('vc_year', $vigencia);
           }])->find($id);
-          
+        
         $dataAcademico =[];
 
         $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
@@ -2369,12 +2369,13 @@ class BoletinController extends Controller
                             return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
                         })
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
-
+        
         $asignatura_nota = [];
         
         foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+        
                 $dataAcademico[] = [
                     'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
@@ -2382,6 +2383,7 @@ class BoletinController extends Controller
                     'asignatura' =>$asignatura,
                     'i_pk_id' =>$asignatura->i_pk_id,  
                 ];
+                
             }
             else{
                 $dataAcademico[] = [
@@ -2424,15 +2426,15 @@ class BoletinController extends Controller
             ];
             
         }
-
+        
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
-        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
-
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
+        
         $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
-        #dd($promedioComportamiento/4);
+        
         $arrayComportamiento = [
             'promedio' => $promedioComportamiento/4,
             'ihs' => 0
@@ -2541,7 +2543,7 @@ class BoletinController extends Controller
             'consolidadoNotas' => $asignatura_nota,
             'mensaje' => $mensaje,
         ];
-       
+    //    dd($data);
         $view =  view('material.sections.boletin.boletinPdfFinal', $data);
         return $view;
         exit();
