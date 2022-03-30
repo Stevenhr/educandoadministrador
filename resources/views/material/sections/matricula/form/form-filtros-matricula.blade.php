@@ -41,7 +41,7 @@
     <div class="col-md-4">
         <div class="form-group form-md-line-input @if ($errors->has('i_fk_estado')) has-error @else has-info @endif">
             <br>
-            {!!Form::select('i_fk_estado',[1 => 'Pendiente de revisión', 2 => 'En revisión', 3=>'Devuelto', 4=>'Cancelado', 5=>'Aprobado'], null,['class'=>'form-control selectpicker  pull-right','data-live-search'=>'true','data-container'=>'body','title'=>'Seleccione Estado'])!!}         
+            {!!Form::select('i_fk_estado',[1 => 'Pendiente de revisión', 2 => 'En revisión', 3=>'Devuelto', 4=>'Cancelado', 5=>'Aprobado', 6=>'Todos'], null,['class'=>'form-control selectpicker  pull-right','data-live-search'=>'true','data-container'=>'body','title'=>'Seleccione Estado'])!!}         
             <label for="i_fk_estado">Estado(*)</label>
             <span class="help-block"></span>         
         </div> 

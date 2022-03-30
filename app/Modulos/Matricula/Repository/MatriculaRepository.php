@@ -285,10 +285,17 @@ class MatriculaRepository implements MatriculaInterface
 	public function obtenerMatriculasAprobacion($grado, $vigencia, $estado, $relaciones = [])
 	{
 		
-		$data = Matricula::whereIn('vc_grado', $grado)
-		->where('vc_year', $vigencia)
-		->where('i_estado', $estado)
-		->get();
+		if($estado != 6){
+			$data = Matricula::whereIn('vc_grado', $grado)
+				->where('vc_year', $vigencia)
+				->where('i_estado', $estado)
+				->get();
+		}else{
+			$data = Matricula::whereIn('vc_grado', $grado)
+				->where('vc_year', $vigencia)
+				->get();
+		}
+		
 
 		if (count($relaciones))
             $data->load($relaciones);
