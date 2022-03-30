@@ -26,10 +26,11 @@
             <a href="#tab_0" data-toggle="tab"> <b>Mis asignaturas </b></a>
         </li>
         @php
-        //dd($grupo->asignaturas->where('i_vigencia',2022));
+        //dd($grupo->asignaturas->where('i_vigencia',2471));
+        use App\Modulos\Configuracion\Configuracion;
         @endphp
 
-        @foreach($grupo->asignaturas->where('i_vigencia',2471) as $key => $asignatura)
+        @foreach($grupo->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL) as $key => $asignatura)
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>

@@ -303,7 +303,7 @@ class AsignaturaController extends Controller
         $id_usuario=auth()->user()->id;
         $estudiante = User::where('id' ,$id_usuario )->first(['id','vc_primer_apellido','vc_segundo_apellido','name']);
             
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->first(['i_fk_id_grupo']);
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->where('i_vigengia' , Configuracion::VIGENCIA_ACTUAL)->first(['i_fk_id_grupo']);
         $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',$numperiodo)->get()->pluck('i_pk_id')->toArray();
         
         $elementos =0;
@@ -312,20 +312,18 @@ class AsignaturaController extends Controller
              $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_estado_temp',0)->where('deleted_at' , null)->get();
             
              foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
-                    $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);
-                   
-                    $asignaturagrupo->docente =User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
+
+                    $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);  
+                    $asignaturagrupo->docente    = User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
 
                     if($asignaturagrupo->asignatura != null){
                         $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->whereIn('i_fk_id_modulo',$periodo1Mod);
                         
-                    
-                            
                                 $idPendeintes = '0';
-        
                                 $contNotas=0;
                                 $idModulo = '0';
                                 $contNivela = 0;
+
                                 if(count($asignaturagrupo->trabajos)>0){
                                     
                                     foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
