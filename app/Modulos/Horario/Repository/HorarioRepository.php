@@ -135,16 +135,18 @@ class HorarioRepository implements HorarioInterface
 	public function obtenerTablaMiHorario(){
         
         $id_usuario = auth()->user()->id;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
 		$estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
-        $horarios = ($estudiante->grupo_estudiante->isEmpty() ? $horarios = collect([]) : Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante[0]->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get());
+        
+        $horarios = ($estudiante->grupo_estudiante->isEmpty() ? $horarios = collect([]) : Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first()->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->get());
 
         return Datatables::of($horarios->sortBy('i_pk_id'))
-                ->addColumn('i_fk_id_horaIni', function ($row) {
-                    return $row->horaIni->vc_parametro_detalle;
-                })
-                ->addColumn('i_fk_id_horaFin', function ($row) {
-                    return $row->horaFin->vc_parametro_detalle;
-                })
+                // ->addColumn('i_fk_id_horaIni', function ($row) {
+                //     return $row->horaIni->vc_parametro_detalle;
+                // })
+                // ->addColumn('i_fk_id_horaFin', function ($row) {
+                //     return $row->horaFin->vc_parametro_detalle;
+                // })
                 ->addColumn('i_fk_id_asiLunes', function ($row) {
                     $lunes ='<span style="color:'.$row->asiglunes->vc_color.'">'. $row->asiglunes->vc_nombre.'</span>';
                     return $lunes;

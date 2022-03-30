@@ -148,11 +148,13 @@ class HorarioController  extends Controller {
     public function miHorario(){
 
         $id_usuario = auth()->user()->id;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         $estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
-        // dd($estudiante);
+        // dd($estudiante->grupo_estudiante->where('vc_year', $vigenciaActual));
         $data = [
             'estudiante'=>$estudiante,
             'usuario'=>$id_usuario,
+            'grupo'=> $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first(),
         ]; 
 
         return view('material.sections.horario.form.misHorarios', $data);
@@ -161,7 +163,6 @@ class HorarioController  extends Controller {
 
     //funcion para mostrar Horario a estudiantes
     public function miHorarioGrupo($id){
-
         $grupo = GrupoAcademico::with('usuarios')->find($id);
         //dd($estudiante);
         $data = [

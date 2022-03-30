@@ -40,7 +40,7 @@
       <div class="col-xs-12 col-md-12 ">
         @if ($estudiante)
             @if($estudiante->grupo_estudiante->isEmpty() === false)
-                <h1 class="text-center"><b>{{$estudiante->grupo_estudiante[0]->vc_grupo}}<b></h1>
+                <h1 class="text-center"><b>{{$grupo->vc_grupo}}<b></h1>
             @else
                 @if (isset($grupo))
                     <h1 class="text-center"><b>{{$grupo->vc_grupo}}<b></h1>
@@ -54,8 +54,8 @@
           <table id="tbl_gestor" class="table table-striped table-bordered" style="width:100%">
               <thead>
               <tr>
-                  <th class="text-center">Hora Inicio</th>
-                  <th class="text-center">Hora Fin</th>
+                  {{-- <th class="text-center">Hora Inicio</th>
+                  <th class="text-center">Hora Fin</th> --}}
                   <th class="text-center">Lunes</th>
                   <th class="text-center">Martes</th>
                   <th class="text-center">Miercoles</th>
@@ -68,8 +68,8 @@
               </tbody>
               <tfoot>
               <tr>
-                  <th class="text-center">Hora Inicio</th>
-                  <th class="text-center">Hora Fin</th>
+                  {{-- <th class="text-center">Hora Inicio</th>
+                  <th class="text-center">Hora Fin</th> --}}
                   <th class="text-center">Lunes</th>
                   <th class="text-center">Martes</th>
                   <th class="text-center">Miercoles</th>
@@ -164,8 +164,8 @@
                         "data": {'idGrupo': '{{ ($estudiante)?0:$grupo->i_pk_id}}'  }
                     },
                     columns: [
-                        {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
-                        {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
+                        // {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
+                        // {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
                         {data: 'i_fk_id_asiLunes', name: 'i_fk_id_asiLunes'}, 
                         {data: 'i_fk_id_asiMartes', name: 'i_fk_id_asiMartes'},
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},
