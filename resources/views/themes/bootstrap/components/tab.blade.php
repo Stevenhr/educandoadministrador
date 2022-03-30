@@ -26,10 +26,10 @@
             <a href="#tab_0" data-toggle="tab"> <b>Mis asignaturas </b></a>
         </li>
         @php
-       // dd($grupo);
+        //dd($grupo->asignaturas->where('i_vigencia',2022));
         @endphp
 
-        @foreach($grupo->asignaturas as $key => $asignatura)
+        @foreach($grupo->asignaturas->where('i_vigencia',2022) as $key => $asignatura)
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>
