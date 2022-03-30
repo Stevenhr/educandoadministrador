@@ -56,8 +56,8 @@ class HorarioRepository implements HorarioInterface
 		$horario->i_fk_id_asignatura_mier= $request['i_fk_id_asiMierco'];
 		$horario->i_fk_id_asignatura_jue= $request['i_fk_id_asiJueves'];
 		$horario->i_fk_id_asignatura_vie= $request['i_fk_id_asiViernes'];
-		$horario->i_fk_id_hora_ini= $request['i_fk_id_horaIni'];
-		$horario->i_fk_id_hora_fin= $request['i_fk_id_horaFin'];
+		$horario->i_fk_id_hora_ini= null; //$request['i_fk_id_horaIni'];
+		$horario->i_fk_id_hora_fin= null; //$request['i_fk_id_horaFin'];
 		$horario->i_vigencia = $request['id_vigencia'];
         if (isset($request['i_estado'])) {
             $horario->i_estado = 1;
@@ -89,7 +89,7 @@ class HorarioRepository implements HorarioInterface
 
 	public function obtenerTabla($request){
 		
-		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier','horaIni','horaFin'])->get();
+		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->get();
 		
 		return Datatables::of($horarios->sortBy('i_pk_id'))
 			/*->addColumn('i_pk_id', function ($row) {
@@ -98,12 +98,12 @@ class HorarioRepository implements HorarioInterface
             ->addColumn('grupo', function ($row) {
                 return $row->grupo[0]->vc_grupo;
             })
-            ->addColumn('i_fk_id_horaIni', function ($row) {
-                return $row->horaIni->vc_parametro_detalle;
-            })
-            ->addColumn('i_fk_id_horaFin', function ($row) {
-                return $row->horaFin->vc_parametro_detalle;
-            })
+            // ->addColumn('i_fk_id_horaIni', function ($row) {
+            //     return $row->horaIni->vc_parametro_detalle;
+            // })
+            // ->addColumn('i_fk_id_horaFin', function ($row) {
+            //     return $row->horaFin->vc_parametro_detalle;
+            // })
             ->addColumn('i_fk_id_asiLunes', function ($row) {
                 return $row->asiglunes->vc_nombre;
             })

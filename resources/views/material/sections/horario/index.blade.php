@@ -129,7 +129,7 @@
 
                     {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
                     
-                    <div class="col-md-3">
+                    {{-- <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Hora de Inicio</label>
         
@@ -141,9 +141,9 @@
                                 'required'=>'true',
                                 'placeholder'=>'Seleccione Hora de Inicio'])!!}
                         </div>
-                    </div>
+                    </div> --}}
 
-                    <div class="col-md-3">
+                    {{-- <div class="col-md-3">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Hora Final</label>
         
@@ -155,9 +155,9 @@
                                 'required'=>'true',
                                 'placeholder'=>'Seleccione Hora de Finalización'])!!}
                         </div>
-                    </div>
+                    </div> --}}
         
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Lunes</label>
         
@@ -171,7 +171,7 @@
                         </div>
                     </div>
         
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Martes</label>
         
@@ -185,7 +185,7 @@
                         </div>
                     </div>
         
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Miercoles</label>
         
@@ -199,7 +199,7 @@
                         </div>
                     </div>
         
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Jueves</label>
         
@@ -213,7 +213,7 @@
                         </div>
                     </div>
         
-                    <div class="col-md-3">
+                    <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Viernes</label>
         
@@ -283,8 +283,8 @@
                         <thead>
                         <tr>
                             <th class="text-center">Grupo</th>
-                            <th class="text-center">Hora Inicio</th>
-                            <th class="text-center">Hora Finalización</th>
+                            {{-- <th class="text-center">Hora Inicio</th>
+                            <th class="text-center">Hora Finalización</th> --}}
                             <th class="text-center">Lunes</th>
                             <th class="text-center">Martes</th>
                             <th class="text-center">Miercoles</th>
@@ -300,8 +300,8 @@
                         <tfoot>
                         <tr>
                             <th class="text-center">Grupo</th>
-                            <th class="text-center">Hora Inicio</th>
-                            <th class="text-center">Hora Finalización</th>
+                            {{-- <th class="text-center">Hora Inicio</th>
+                            <th class="text-center">Hora Finalización</th> --}}
                             <th class="text-center">Lunes</th>
                             <th class="text-center">Martes</th>
                             <th class="text-center">Miercoles</th>
@@ -427,8 +427,8 @@
                     columns: [
                         //{data: 'i_pk_id', name: 'i_pk_id'},
                         {data: 'grupo', name: 'grupo'},
-                        {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
-                        {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
+                        // {data: 'i_fk_id_horaIni', name: 'i_fk_id_horaIni'},
+                        // {data: 'i_fk_id_horaFin', name: 'i_fk_id_horaFin'},
                         {data: 'i_fk_id_asiLunes', name: 'i_fk_id_asiLunes'}, 
                         {data: 'i_fk_id_asiMartes', name: 'i_fk_id_asiMartes'},
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},

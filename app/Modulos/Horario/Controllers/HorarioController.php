@@ -38,7 +38,8 @@ class HorarioController  extends Controller {
     {
 
         $id_usuario=auth()->user()->id;
-        $asignaturas = Asignatura::where('deleted_at' , null)->pluck('vc_nombre', 'i_pk_id')->toArray();
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $asignaturas = Asignatura::where('deleted_at' , null)->where('i_vigencia', $vigenciaActual)->pluck('vc_nombre', 'i_pk_id')->toArray();
         $horarios = Horario::where('deleted_at',null)->get();
        
         $data = [
@@ -58,8 +59,8 @@ class HorarioController  extends Controller {
     public function store(Request $request){
         
         $messages = [
-		    'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
-		    'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
+		    // 'i_fk_id_horaIni.required'      => 'El campo :attribute se encuentra vacio.',
+		    // 'i_fk_id_horaFin.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_asiLunes.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_asiMartes.required'      => 'El campo :attribute se encuentra vacio.',
 		    'i_fk_id_asiMierco.required'      => 'El campo :attribute se encuentra vacio.',
@@ -69,8 +70,8 @@ class HorarioController  extends Controller {
 
 		$validator = Validator::make($request->all(),
 		    [
-                'i_fk_id_horaIni' => 'required',
-                'i_fk_id_horaFin' => 'required',
+                // 'i_fk_id_horaIni' => 'required',
+                // 'i_fk_id_horaFin' => 'required',
                 'i_fk_id_asiLunes' => 'required',
                 'i_fk_id_asiMartes' => 'required',
                 'i_fk_id_asiMierco' => 'required',
