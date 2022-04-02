@@ -61,12 +61,12 @@ class LogroController extends Controller
     	$idUser = auth()->user()->id;  
      	$grados =$this->logroRepository->getGradosUsuario($idUser);
        
-        $data =[
+        $data = [
                  'grados'=>$grados,
                  'modulos'=>$this->parametrosRepository->obtenerParametro(Estado::MODULOS),
                  'vigencias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
                  'tipos'=>['Inclusión' ,'No inclusión']
-                     ];
+                ];
 
         return view("material.sections.logro.gestion_logros", $data);
     }

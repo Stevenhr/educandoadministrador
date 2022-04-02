@@ -333,6 +333,7 @@ class BoletinController extends Controller
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion','periodos')
                                 ->where('i_fk_id_grupo' , $request['idGrupo'])
                                 ->where('i_fk_id_periodo' , $request['idPeriodo'])
+                                ->where('vc_year' , $request['idVigecnia'])
                                 ->where('deleted_at' , null)
                                 ->get();
         
