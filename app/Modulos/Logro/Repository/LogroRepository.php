@@ -88,19 +88,19 @@ class LogroRepository implements LogroInterface{
         $tipoPersona = $tipoPersona->tiposPersona->first();
         $idTipo = $tipoPersona->i_pk_id;  
         
-        if($id != 440){
+        if($id != 440 && $id != 1660){
             if($idTipo == Configuracion::TIPO_DOCENTE){
               
                 $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id)->where('deleted_at' , null)->get();
-              $gradosTemp =collect([]);
+                $gradosTemp =collect([]);
   
-              foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
-                  $grupo =GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->with('Grado')->first();
-                  $gradosTemp->push($grupo->Grado);
-  
-              }
+                foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
+                    $grupo =GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->with('Grado')->first();
+                    $gradosTemp->push($grupo->Grado);
+    
+                }
          
-              $grados =$gradosTemp->unique()->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
+                $grados =$gradosTemp->unique()->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
           }else{
 		    $grados = ParametroDetalle::where('i_fk_id_parametro',Estado::CODIGO_GRADOS) 
                 ->where('i_estado',1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();	
@@ -119,7 +119,7 @@ class LogroRepository implements LogroInterface{
 	public function obtenerAsignaturas($idGrado , $idVigencia){
 
 		$asignaturasGrado=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado',$idGrado)->where('deleted_at' , null)->get();
-    	 $asignaturas = collect([]);
+    	$asignaturas = collect([]);
     	foreach ($asignaturasGrado as $key => $asignaturaGrado) {
     		$asignaturas->push(Asignatura::where('i_pk_id' ,$asignaturaGrado->i_fk_id_asignatura )->where('i_vigencia',$idVigencia)->first());
     	}
