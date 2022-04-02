@@ -118,6 +118,11 @@
                                             </div>
                                         </div>
 
+                                        <div class="col-md-12">
+                                            {!!Form::textarea('tx_observaciones',"" ,['class'=>'form-control','id'=>'tx_observaciones','disabled'=>'true', 'placeholder'=>'Observaciones enfermeria: ','rows'=>2])!!}  
+                                            <br>
+                                        </div>
+
                                     <div class="row">
                                         
                                         <div class="col-md-12 form-group form-md-line-input has-success">
@@ -157,6 +162,7 @@
                             <th class="text-center">Fecha de Observación</th>
                             <th class="text-center">Observación</th>
                             <th class="text-center">Periodo</th>
+                            <th class="text-center">Tipo</th>
                             <th class="text-center">Editar</th>
                             <th class="text-center">Eliminar</th>
                         </tr>
@@ -173,6 +179,7 @@
                             <th class="text-center">Fecha de Observación</th>
                             <th class="text-center">Observación</th>
                             <th class="text-center">Periodo</th>
+                            <th class="text-center">Tipo</th>
                             <th class="text-center">Editar</th>
                             <th class="text-center">Eliminar</th>
                         </tr>
@@ -265,6 +272,21 @@
             );        
     });*/
 
+    $(document).on("change", "#observacion", function(event) {
+        var option = $(this).val();
+
+        if(option==2655){
+            $('#tx_observaciones').prop('disabled', false);
+            $('#tx_observaciones').val('');
+        }
+        else{
+            $('#tx_observaciones').prop('disabled', true);
+            $('#tx_observaciones').val('');
+        }
+
+    });
+
+
     $(document).on("change", "#grupo", function(event) {
         var idGrupo = $("#grupo").val();
         var periodo = $("#periodo").val();
@@ -306,6 +328,7 @@
         var observacion = $("#observacion").val();
         var vigencia = $("#vigencia").val();
         var periodo = $("#periodo").val();
+        var tx_observaciones = $("#tx_observaciones").val();
         
                     $.ajax({
                         url: '{{ route('create_observacion_boletin') }}',
@@ -316,6 +339,7 @@
                             'estudiante':estudiante,
                             'observacion':observacion,
                             'periodo':periodo,
+                            'tx_observaciones':tx_observaciones,
                         },
                         dataType: "json",
                         success: function (data) {
@@ -385,6 +409,7 @@
                         {data: 'fecha', name: 'fecha'},
                         {data: 'observacion', name: 'observacion'},
                         {data: 'periodo', name: 'periodo'},
+                        {data: 'tipo', name: 'tipo'},
                         {data: 'editar', name: 'editar', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
                     ],

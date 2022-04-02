@@ -30,7 +30,12 @@ class BoletinRepository implements BoletinInterface{
     public function dataTable($relaciones = []){}
 
     public function procesar($boletinObservacion, $data){
+
+		$tipo = ($data['tx_observaciones']) ? 2 : 1 ;
 		
+		$observaciones =collect([]);
+
+		if($tipo==1)
 		$observaciones = ObservacionBoletin::whereIn('i_fk_id_estudiante',$data['estudiante'])
 												->where('i_observacion', $data['observacion'])
 												->where('i_fk_id_periodo', $data['periodo'])
@@ -54,14 +59,14 @@ class BoletinRepository implements BoletinInterface{
 				foreach ($data['estudiante'] as $key => $estudiante) {
 
 					$boletinObservacion = new ObservacionBoletin;
-					
-					$boletinObservacion->i_fk_id_estudiante = $estudiante;
-					$boletinObservacion->i_fk_id_grado = $grado->grado->i_pk_id;
-					$boletinObservacion->i_fk_id_grupo = $data['grupo'];
-					$boletinObservacion->vc_year = $data['vigencia'];
-					$boletinObservacion->tx_observacion = NULL;
-					$boletinObservacion->i_observacion = $data['observacion'];
-					$boletinObservacion->i_fk_id_periodo = $data['periodo'];
+						$boletinObservacion->i_fk_id_estudiante = $estudiante;
+						$boletinObservacion->i_fk_id_grado = $grado->grado->i_pk_id;
+						$boletinObservacion->i_fk_id_grupo = $data['grupo'];
+						$boletinObservacion->vc_year = $data['vigencia'];
+						$boletinObservacion->tx_observacion = $data['tx_observaciones'];
+						$boletinObservacion->i_tipo = ($data['tx_observaciones']) ? 2 : 1 ;
+						$boletinObservacion->i_observacion = $data['observacion'];
+						$boletinObservacion->i_fk_id_periodo = $data['periodo'];
 					$boletinObservacion->save();
 					
 				}

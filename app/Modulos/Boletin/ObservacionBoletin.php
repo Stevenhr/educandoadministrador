@@ -19,6 +19,7 @@ class ObservacionBoletin extends Model
         'tx_observacion',
         'i_observacion',
         'i_fk_id_periodo',
+        'i_tipo',
     ];
     public $timestamps = true;
 

@@ -349,9 +349,11 @@ class BoletinController extends Controller
         })->addColumn('fecha', function ($row) {
             return $row->created_at;
         })->addColumn('observacion', function ($row) {
-            return $row->observacion->vc_parametro_detalle;
+            return ($row->i_tipo==1) ? $row->observacion->vc_parametro_detalle : $row->tx_observacion;
         })->addColumn('periodo', function ($row) {
             return $row->periodos->vc_parametro_detalle;
+        })->addColumn('tipo', function ($row) {
+            return ($row->i_tipo==1) ? 'Observador' : 'Enfermeria' ;
         })->addColumn('editar', function ($row) {
             $acciones = '
             <a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
