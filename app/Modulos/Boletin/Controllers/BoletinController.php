@@ -329,11 +329,11 @@ class BoletinController extends Controller
     }
 
     public function tableObservacionBoletin(Request $request){
-        
+
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion','periodos')
                                 ->where('i_fk_id_grupo' , $request['idGrupo'])
                                 ->where('i_fk_id_periodo' , $request['idPeriodo'])
-                                ->where('vc_year' , $request['idVigecnia'])
+                                ->where('vc_year' , $request['idVigencia'])
                                 ->where('deleted_at' , null)
                                 ->get();
         
