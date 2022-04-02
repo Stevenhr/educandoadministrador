@@ -28,12 +28,12 @@
 
 @endpush
 
-@section('page-title', 'Observaciones para boletines')
+@section('page-title', 'Observaciones para boletines Y ENFERMERIA')
 
 @section('content')
     <div class="col-md-12">
 
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestor Observaciones para Boletín', 'color' => 'purple'])
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestor Observaciones para Boletín y enfermeria ', 'color' => 'purple'])
 
 
             <div class="row">
