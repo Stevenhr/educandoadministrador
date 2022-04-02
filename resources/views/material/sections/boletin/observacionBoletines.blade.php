@@ -292,9 +292,8 @@
     $(document).on("change", "#periodo", function(event) {
         var idGrupo = $("#grupo").val();
         var periodo = $("#periodo").val();
-        var vigencia = $("#vigencia").val();
-        console.log(vigencia);
-        actualizarTablaObser(idGrupo, periodo, vigencia);
+        
+        actualizarTablaObser(idGrupo, periodo);
 
     });
 
@@ -331,17 +330,16 @@
                             }else{
                                 swal("Buen trabajo!", "Observación registrada con éxito!", "success")
                                 $('#tablaObservacion').show(1000);
-                                actualizarTablaObser(grupo, periodo, vigencia);
+                                actualizarTablaObser(grupo, periodo);
                             }
                         }
                     });
     });
 
-    function actualizarTablaObser(grupo, periodo, vigencia) {
+    function actualizarTablaObser(grupo, periodo) {
         
         var idGrupo=grupo;
         var idPeriodo=periodo;
-        var idVigencia=vigencia;
 
                 $('#tbl_observaciones').DataTable({
                     processing: true,
@@ -375,7 +373,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_observaciones_bole') }}',
                         "type": 'POST',
-                        "data": {'idGrupo': idGrupo, 'idPeriodo': idPeriodo, 'idVigencia':vigencia}
+                        "data": {'idGrupo': idGrupo, 'idPeriodo': idPeriodo}
                     },
                     columns: [
                         {data: 'estudiante', name: 'estudiante'},

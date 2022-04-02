@@ -83,14 +83,12 @@ class BoletinController extends Controller
         
         $estudiantes =collect([]);
 
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('i_vigengia' , $request->idvigencia)->where('deleted_at' , null)->get();
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_grupo' , $request->idGrupo)->where('i_vigengia' , $request->idvigencia)->get();
         
         foreach ($grupousuarios->unique('i_fk_id_usuario') as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first();
             $estudiantes->push($estudiante);
         }
-
-       
         
      return Datatables::of($estudiantes->sortBy('id'))
         ->addColumn('estudiantes', function ($row) {
@@ -237,8 +235,8 @@ class BoletinController extends Controller
 
         
 
-                      
         foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
+            
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
                     'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
@@ -294,7 +292,7 @@ class BoletinController extends Controller
             'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
         ];
        
-        
+        //dd($data);
         $view =  view('material.sections.boletin.boletinPdf',$data);
         return $view;
         exit();
@@ -335,7 +333,6 @@ class BoletinController extends Controller
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia','observacion','periodos')
                                 ->where('i_fk_id_grupo' , $request['idGrupo'])
                                 ->where('i_fk_id_periodo' , $request['idPeriodo'])
-                                ->where('vc_year' , $request['idVigecnia'])
                                 ->where('deleted_at' , null)
                                 ->get();
         
@@ -2203,7 +2200,7 @@ class BoletinController extends Controller
                         if(!is_numeric($notap->promedio) ){
                             $notap->promedio=2; // Nota pendiente
                         }
-
+                        
                         $sumNotas=$sumNotas+$notap->promedio;
                         $cont++;
                         $sumihs= $sumihs+$notap->ina;
@@ -2361,8 +2358,6 @@ class BoletinController extends Controller
         $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
-        
-
         
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)

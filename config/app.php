@@ -234,7 +234,7 @@ return [
         App\Modulos\Boletin\Providers\BoletinServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
-       //SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+       SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
 
 
         /*
@@ -300,7 +300,7 @@ return [
         'Html' => Collective\Html\HtmlFacade::class,
         'Avatar'    => Laravolt\Avatar\Facade::class,
         'PDF' => Barryvdh\DomPDF\Facade::class,
-        //'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class
+        'QrCode' => SimpleSoftwareIO\QrCode\Facades\QrCode::class
     ],
 
 ];
