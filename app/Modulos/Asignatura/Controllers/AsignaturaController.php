@@ -313,7 +313,7 @@ class AsignaturaController extends Controller
             
              foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
 
-                    $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre']);  
+                    $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre', 'vc_color']);
                     $asignaturagrupo->docente    = User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
 
                     if($asignaturagrupo->asignatura != null){
@@ -370,7 +370,7 @@ class AsignaturaController extends Controller
             'periodos' => ParametroDetalles::with('modulos')->find($numperiodo),
         ];
         
-        //dd($asignaturadocentegrupo);
+        // dd($asignaturadocentegrupo);
     
        
         return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
