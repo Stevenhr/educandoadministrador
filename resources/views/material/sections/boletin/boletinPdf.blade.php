@@ -276,7 +276,7 @@
       </tr> 
             
       <tr >
-        <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
+        
       </tr> 
 
       
