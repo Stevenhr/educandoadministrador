@@ -320,11 +320,11 @@
       <tbody  >
   
         <tr>
-          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >   <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br><br><br></td>
+          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >  <br><br>  <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br><br><br></td>
         </tr> 
               
         <tr >
-          <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
+          <td  colspan="12" class="col-1 text-center bordered" ><br><br></td>
         </tr> 
   
         

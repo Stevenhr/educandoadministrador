@@ -43,7 +43,7 @@ class Configuracion
     const MODULO_ADMINISTRADOR  = 1;
     // Tipo
     const DIRECTOR_USER = 6;
-    const COORDINADOR_USER = 1659;
+    const COORDINADOR_USER = 1660;
     const RECTOR_USER = 7;
 
     //IDS
