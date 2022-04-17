@@ -183,15 +183,15 @@ class ReporteController extends Controller
         $datos=$this->obtener_datos_reporte($request);
 
         if($datos != null){
-            Excel::create('Planilla Grupo '.$datos[0]["grupo"], function($file) use ($datos) {
+            Excel::create('Planilla Grupo '.$datos[0]["grupo"], function($file) use ($datos, $request) {
           
                foreach ($datos as $key => $data) {
 
                  
-                  $file->sheet($data["asignatura"], function ($sheet) use ($data) {
+                  $file->sheet($data["asignatura"], function ($sheet) use ($data,$request) {
 
                     $this->diseño_plantilla_calificaciones($sheet , $data);
-                    $this->llenar_planilla($sheet, $data);
+                    $this->llenar_planilla($sheet, $data, $request['vigencia'] );
 
 
                    });
@@ -222,11 +222,11 @@ class ReporteController extends Controller
 
 
     public function obtener_datos_reporte($request){
-
+        
         $grupo = $this->gruposAcademicosRepository->obtenerGrupoAsignatura($request['grupo']);
         $datos_reporte = [];
-       if($grupo->asignaturas->count()){
-        foreach ($grupo->asignaturas as $key => $asignatura) {
+       if($grupo->asignaturas->where('i_vigencia',$request['vigencia'])->count()){
+        foreach ($grupo->asignaturas->where('i_vigencia',$request['vigencia'])  as $key => $asignatura) {
             $datos_reporte[] = [
                 'grupo'=>$grupo->vc_grupo,
                 'idgrupo'=>$grupo->i_pk_id,
@@ -266,10 +266,10 @@ class ReporteController extends Controller
             return $modulos->sortBy('i_pk_id') ;
      }
 
-     public function obtenerModulosPeriodo(Request $request)
+     public function obtenerModulosPeriodo(Request $request, $id)
     {
 
-      $modulos =ParametroDetalles::where('i_fk_id_padre',$request['periodo'])->get(['i_pk_id' ,
+      $modulos =ParametroDetalles::where('i_fk_id_padre',$id)->get(['i_pk_id' ,
        'vc_parametro_detalle']);
         return response()->json([
             'modulos' => $modulos
@@ -278,7 +278,7 @@ class ReporteController extends Controller
 
 
 
-     public function llenar_planilla($sheet, $data){
+     public function llenar_planilla($sheet, $data, $vigencia){
              $sheet->cell('I4', function($cell) use ($data){
               $cell->setValue($data["periodo"]->vc_parametro_detalle);                
              });
@@ -300,7 +300,7 @@ class ReporteController extends Controller
              });
 
 
-            $estudiantesGrupo =GrupoAcademico::with(
+            $estudiantesGrupo =GrupoAcademico::where('vc_year',$vigencia)->with(
                 [
                     'usuarios' => function($query) {
                         $query->select('id', 'name', 'vc_segundo_nombre' , 'vc_primer_apellido', 'vc_segundo_apellido');

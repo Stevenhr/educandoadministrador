@@ -255,9 +255,11 @@
                     'periodo' : $("#periodo").val(),
                 };
 
+                var url = '{{ route("obtener-modulos", ":id") }}';
+                url = url.replace(':id', $("#periodo").val());
+
                 $.get(
-                        '/reporte/obtener-modulos',
-                        datos,
+                        url,
                         function(data)
                         {  
 
