@@ -187,7 +187,11 @@ class ReporteController extends Controller
           
                foreach ($datos as $key => $data) {
 
-                 
+                    if(strlen($data["asignatura"]) > 30){
+                        // Entonces corta la cadena y ponle el sufijo
+                        $data["asignatura"]  = substr($data["asignatura"], 0, 20);
+                    }
+
                   $file->sheet($data["asignatura"], function ($sheet) use ($data,$request) {
 
                     $this->diseño_plantilla_calificaciones($sheet , $data);
