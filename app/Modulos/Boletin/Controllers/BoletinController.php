@@ -448,7 +448,7 @@ class BoletinController extends Controller
             if(isset($estudiante->matriculaEstudiante->grados)){ 
                 
                 foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
-                    if($asignatura->vc_nombre !="Comportamiento"){
+                    //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
                                 $numeroNota = 0;                      
@@ -602,7 +602,7 @@ class BoletinController extends Controller
                                     'ina' =>$ina,
                                 ];
 
-                    }
+                    //}
 
                 }
                 $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
@@ -877,7 +877,7 @@ class BoletinController extends Controller
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
                     foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
-                        if($asignatura->vc_nombre !="Comportamiento"){
+                        //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
                                     $numeroNota = 0;                      
@@ -1025,7 +1025,7 @@ class BoletinController extends Controller
                                         'ina' =>$ina,
                                     ];
 
-                        }
+                        //}
 
                     }
 
@@ -1234,7 +1234,7 @@ class BoletinController extends Controller
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
                     foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
-                        if($asignatura->vc_nombre !="Comportamiento"){
+                        //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
                                     $numeroNota = 0;                      
@@ -1381,7 +1381,7 @@ class BoletinController extends Controller
                                         'ina' =>$ina,
                                     ];
 
-                        }
+                        //}
 
                     }
 
@@ -1587,7 +1587,7 @@ class BoletinController extends Controller
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
                     foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
-                        if($asignatura->vc_nombre !="Comportamiento"){
+                        //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
                                     $numeroNota = 0;                      
@@ -1734,7 +1734,7 @@ class BoletinController extends Controller
                                         'ina' =>$ina,
                                     ];
 
-                        }
+                        //}
 
                     }
 
@@ -1940,7 +1940,7 @@ class BoletinController extends Controller
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
                     foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
-                        if($asignatura->vc_nombre !="Comportamiento"){
+                        //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
                                     $numeroNota = 0;                      
@@ -2087,7 +2087,7 @@ class BoletinController extends Controller
                                         'ina' =>$ina,
                                     ];
 
-                        }
+                        //}
 
                     }
 
