@@ -470,16 +470,15 @@ class AsignaturaController extends Controller
 
             public function asignatura_nota_estudiante(Request $request)
             {
-                
+                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
                 $id =Auth::id();
                 $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
                     $query->wherePivot('i_estado_temp',0);
                 }])->find($id);
                 
-                
-                
                 $data = [
-                    'grupo'=>$estudiante->grupo_estudiante->last(),
+                    //'grupo'=>$estudiante->grupo_estudiante->last(),
+                    'grupo'=>$estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first(),
                     'docente'=>'',
                     'estudiante'=>$id,
                     'datosestudiante'=>$estudiante,
