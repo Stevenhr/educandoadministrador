@@ -445,9 +445,11 @@ class BoletinController extends Controller
                 $numeroTotalAsignatura = 0;                      
                 $promedioTotalAsignatura = 0; 
             
-            if(isset($estudiante->matriculaEstudiante->where('vc_year', $request->val_vigencia)->grados)){ 
-               #dd($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1));
-                foreach($estudiante->matriculaEstudiante->where('vc_year', $request->val_vigencia)->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
+            $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->val_vigencia)->first();
+            
+            if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
+
+                foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
