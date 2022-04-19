@@ -446,7 +446,8 @@ class BoletinController extends Controller
                 $promedioTotalAsignatura = 0; 
             
             if(isset($estudiante->matriculaEstudiante->grados)){ 
-                foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+                
+                foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
@@ -586,6 +587,9 @@ class BoletinController extends Controller
                                     $sumaTotalAsignatura += $promedioAsignatura;
                                     $numeroTotalAsignatura++;
                                 }
+
+                                //if(!isset($ihs->pivot))
+                                //dd($asignatura);
                                 
                                 $array_promedios[] = [
                                     'id_asignatura' =>$asignatura->i_pk_id,
@@ -872,7 +876,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
                         if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
@@ -1229,7 +1233,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
                         if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
@@ -1582,7 +1586,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
                         if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
@@ -1935,7 +1939,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
                         if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
