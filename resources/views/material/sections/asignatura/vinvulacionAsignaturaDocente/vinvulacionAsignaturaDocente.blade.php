@@ -299,14 +299,16 @@
 
     $('#buscar').on('submit', function (e) {
                 e.preventDefault();
-                  var idGrupo=$("#grupo").val();
+                    var idGrupo=$("#grupo").val();
+                    var idvigencia=$("#vigencia").val();
+
                     $('#tabla').show(1000);
                     $('#asignacion').show(1000);
-                    actualizarTabla(idGrupo);    
+                    actualizarTabla(idGrupo,idvigencia );    
                 
     });
 
-       function actualizarTabla(grupo) {
+       function actualizarTabla(grupo, idvigencia) {
           var idGrupo=grupo;   
 
                 $('#tbl_asignaturas_docente_grupo').DataTable({
@@ -341,7 +343,7 @@
                     "ajax": {
                         "url": '{{ route('obtener_tabla_asignaturas_grupo') }}',
                         "type": 'GET',
-                        "data": {'idGrupo': idGrupo }
+                        "data": {'idGrupo': idGrupo, 'idvigencia': idvigencia }
                     },
                     columns: [
                         {data: 'check', name: 'check', orderable: false, searchable: false},

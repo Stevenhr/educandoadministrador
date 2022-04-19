@@ -103,6 +103,7 @@ class AsignaturaRepository implements AsignaturaInterface{
     	//$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
     	$asignaturas=Asignatura::where('i_pk_id', '!=', Configuracion::ID_DESCANSO)
                                  ->where('i_pk_id', '!=', Configuracion::ID_NA)
+                                 ->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL)
                                  ->where('i_estado', 1)
                                  ->get();
         // dd($asignaturas);
@@ -162,10 +163,10 @@ class AsignaturaRepository implements AsignaturaInterface{
             })->addColumn('estado', function ($row) {
             	if($row->estado === 0){
 
-                 $estado='<span class="label label-success" id="'.$row->i_pk_id.'_id_label_ok">Sin asignar </span>';
+                 $estado='<span class="label label-danger" id="'.$row->i_pk_id.'_id_label_ok">Sin asignar </span>';
          
             	}else if($row->estado === 1){
-            	 $estado ='<span class="label label-default" id="'.$row->i_pk_id.'_id_label_dele">Asignada</span>';
+            	 $estado ='<span class="label label-success" id="'.$row->i_pk_id.'_id_label_dele">Asignada</span>';
             	}
 
                 return $estado;
@@ -176,11 +177,12 @@ class AsignaturaRepository implements AsignaturaInterface{
 
     public function obtenerTablaAsignaturasGrupoDocente($request){
 
-    	//dd($request->idGrado);
+    	
         //$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
-        $grupo = GrupoAcademico::with('grado.asignaturas')->find($request->idGrupo);
-        if ($grupo->count()){
-            $data = $grupo->grado->asignaturas->filter(function ($value, $key) {
+        $grupo = GrupoAcademico::with('grado.asignaturas')->where('vc_year',$request->idvigencia)->find($request->idGrupo);
+        
+        if ($grupo){
+            $data = $grupo->grado->asignaturas->where('i_vigencia',$request->idvigencia)->filter(function ($value, $key) {
             return $value->pivot->deleted_at === null;
         });
         }else{
