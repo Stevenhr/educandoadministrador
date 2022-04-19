@@ -591,7 +591,7 @@ class BoletinController extends Controller
                                     dd($asignatura);
                                 }
                                 //if(!isset($ihs->pivot))
-                                dd($asignatura);
+                               ### dd($asignatura);
                                 
                                 $array_promedios[] = [
                                     'id_asignatura' =>$asignatura->i_pk_id,
