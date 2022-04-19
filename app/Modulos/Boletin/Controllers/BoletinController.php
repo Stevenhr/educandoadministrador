@@ -445,9 +445,9 @@ class BoletinController extends Controller
                 $numeroTotalAsignatura = 0;                      
                 $promedioTotalAsignatura = 0; 
             
-            if(isset($estudiante->matriculaEstudiante->grados)){ 
+            if(isset($estudiante->matriculaEstudiante->where('vc_year', $request->val_vigencia)->grados)){ 
                #dd($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1));
-                foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
+                foreach($estudiante->matriculaEstudiante->where('vc_year', $request->val_vigencia)->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
@@ -586,9 +586,6 @@ class BoletinController extends Controller
                                 if(is_numeric($promedioAsignatura)){
                                     $sumaTotalAsignatura += $promedioAsignatura;
                                     $numeroTotalAsignatura++;
-                                }else{
-
-                                    dd($asignatura);
                                 }
                                 //if(!isset($ihs->pivot))
                                ### dd($asignatura);
@@ -607,9 +604,9 @@ class BoletinController extends Controller
                     //}
 
                 }
-                if($numeroTotalAsignatura==0){
-                    dd($estudiante->matriculaEstudiante->grados);
-                }
+                #if($numeroTotalAsignatura==0){
+                 #   dd($estudiante->matriculaEstudiante->grados);
+                #}
                 $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
             }
 
