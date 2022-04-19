@@ -608,7 +608,7 @@ class BoletinController extends Controller
 
                 }
                 if($numeroTotalAsignatura==0){
-                    dd($estudiante);
+                    dd($estudiante->matriculaEstudiante->grados);
                 }
                 $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
             }
