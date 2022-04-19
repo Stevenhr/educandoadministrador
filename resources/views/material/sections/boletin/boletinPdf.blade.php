@@ -360,7 +360,7 @@
                               }
 
 
-                              if($asignatura['nom_asignatura']=="Comportamiento"){
+                              if($asignatura['nom_asignatura']=="--Comportamiento"){
                                 
                                     
                                     switch ($periodo->vc_codigo_interno) {
@@ -413,19 +413,19 @@
                           <tr class="bordered" style = "background: aliceblue; " >
                             <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            @if($asignatura['nom_asignatura']=="--Comportamiento")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($periodo->vc_codigo_interno >=1 ) ? $notaComportamiento1   : '' }}</b></td>
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP1 && $periodo->vc_codigo_interno >=1 ) ? $promedioAsignaturaP1->promedio : '' }}</b></td>
                             @endif
 
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            @if($asignatura['nom_asignatura']=="--Comportamiento")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=2 ) ?  $notaComportamiento2 : '' }} </b></td>
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP2 && $periodo->vc_codigo_interno >=2 ) ? $promedioAsignaturaP2->promedio : '' }}</b></td>
                             @endif
 
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            @if($asignatura['nom_asignatura']=="--Comportamiento")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=3) ? $notaComportamiento3 : '' }}</b></td>
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP3 && $periodo->vc_codigo_interno >=3) ? $promedioAsignaturaP3->promedio : '' }}</b></td>
@@ -439,7 +439,7 @@
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saberh : '' }}</b></td>
                             
 
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            @if($asignatura['nom_asignatura']=="--Comportamiento")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{$notaComportamiento}} </b></td>
                                 @php
                                   $contAreaTotal++;
