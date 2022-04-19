@@ -446,7 +446,7 @@ class BoletinController extends Controller
                 $promedioTotalAsignatura = 0; 
             
             if(isset($estudiante->matriculaEstudiante->grados)){ 
-               dd($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1));
+               #dd($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1));
                 foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
@@ -587,7 +587,7 @@ class BoletinController extends Controller
                                     $sumaTotalAsignatura += $promedioAsignatura;
                                     $numeroTotalAsignatura++;
                                 }
-
+                                dd($promedioAsignatura);
                                 //if(!isset($ihs->pivot))
                                 //dd($asignatura);
                                 
