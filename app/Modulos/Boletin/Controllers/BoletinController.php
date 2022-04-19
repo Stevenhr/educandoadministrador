@@ -586,8 +586,10 @@ class BoletinController extends Controller
                                 if(is_numeric($promedioAsignatura)){
                                     $sumaTotalAsignatura += $promedioAsignatura;
                                     $numeroTotalAsignatura++;
+                                }else{
+
+                                    dd($asignatura);
                                 }
-                                dd($promedioAsignatura);
                                 //if(!isset($ihs->pivot))
                                 //dd($asignatura);
                                 
