@@ -292,10 +292,11 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered "  style="background: #e6e6e6;">
-        <td Colspan="2" style="text-align: center; font-weight: bold;"><br> <b>AREAS / ASIGNATURAS</b><br><br></td>
+        <td Colspan="1" style="text-align: center; font-weight: bold;"><br> <b>AREAS / ASIGNATURAS</b><br><br></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>P1</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>P2</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>P3</b></td>
+        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>P4</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>INA</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>IHS</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>SSER (30%)</b></td>
@@ -411,7 +412,7 @@
                       
 
                           <tr class="bordered" style = "background: aliceblue; " >
-                            <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
+                            <td Colspan="1" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
                             @if($asignatura['nom_asignatura']=="--Comportamiento")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($periodo->vc_codigo_interno >=1 ) ? $notaComportamiento1   : '' }}</b></td>
@@ -429,6 +430,12 @@
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=3) ? $notaComportamiento3 : '' }}</b></td>
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP3 && $periodo->vc_codigo_interno >=3) ? $promedioAsignaturaP3->promedio : '' }}</b></td>
+                            @endif
+
+                            @if($asignatura['nom_asignatura']=="--Comportamiento")
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=4) ? $notaComportamiento4 : '' }}</b></td>
+                            @else
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP4 && $periodo->vc_codigo_interno >=4) ? $promedioAsignaturaP4->promedio : '' }}</b></td>
                             @endif
 
 
