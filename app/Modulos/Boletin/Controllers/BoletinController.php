@@ -1091,107 +1091,93 @@ class BoletinController extends Controller
 
         switch ($date) {
             case '22:00:00':
-                $var = 3;
+                $var = 36;
                 break;
             case '22:30:00':
-                $var = 3;
+                $var = 37;
                 break;
             case '22:40:00':
-                $var = 4;
+                $var = 38;
                 break;
             case '22:50:00':
-                $var = 5;
+                $var = 39;
                 break;
             case '22:55:00':
-                $var = 6;
+                $var = 42;
                 break;
             case '23:00:00':
-                $var = 7;
+                $var = 43;
                 break;
             case '23:15:00':
-                $var = 8;
+                $var = 44;
                 break;
             case '23:25:00':
-                $var = 9;
+                $var = 45;
                 break;
             case '23:35:00':
-                $var = 10;
+                $var = 46;
                 break;
             case '23:45:00':
-                $var = 11;
+                $var = 47;
                 break;
             case '23:55:00':
-                $var = 12;
+                $var = 48;
                 break;
             case '23:55:00':
-                $var = 13;
+                $var = 49;
                 break;
             case '00:50:00':
-                $var = 14;
+                $var = 50;
                 break;
             case '00:15:00':
-                $var = 15;
+                $var = 51;
                 break;
             case '00:25:00':
-                $var = 16;
+                $var = 52;
                 break;
             case '00:35:00':
-                $var = 17;
+                $var = 53;
                 break;
             case '00:45:00':
-                $var = 18;
+                $var = 54;
                 break;
             case '00:55:00':
-                $var = 19;
+                $var = 55;
                 break;
             case '01:05:00':
-                $var = 20;
+                $var = 56;
                 break;
             case '01:15:00':
-                $var = 21;
+                $var = 57;
                 break;
             case '01:25:00':
-                $var = 22;
+                $var = 58;
                 break;
             case '01:35:00':
-                $var = 23;
+                $var = 59;
                 break;
             case '01:45:00':
-                $var = 24;
+                $var = 60;
                 break;
             case '01:55:00':
-                $var = 25;
+                $var = 61;
                 break;
             case '02:05:00':
-                $var = 26;
+                $var = 62;
                 break;
             case '02:15:00':
-                $var = 27;
+                $var = 63;
                 break;
             case '02:25:00':
-                $var = 28;
+                $var = 64;
                 break;
             case '02:35:00':
-                $var = 29;
+                $var = 65;
                 break;
             case '02:45:00':
-                $var = 30;
+                $var = 66;
                 break;
-            case '02:55:00':
-                $var = 31;
-                break;
-            case '03:05:00':
-                $var = 32;
-                break;
-            case '03:15:00':
-                $var = 33;
-                break;
-            case '03:25:00':
-                $var = 34;
-                break;
-            case '03:35:00':
-                $var = 35;
-                break;
+           
         
 
             default:
@@ -1212,7 +1198,7 @@ class BoletinController extends Controller
             $prueb->tx_observacion= $date." - ".$grupo->i_fk_grado;
             $prueb->i_observacion = 2607;
             $prueb->save();
-            echo "¡Usuario creado correctamente!" ; 
+            
 
             $idVigencia = $grupo->vc_year;
             $idGrado = $grupo->i_fk_grado;
@@ -1236,8 +1222,13 @@ class BoletinController extends Controller
                     $promedioTotalAsignatura = 0; 
 
                 
-                if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
+                $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL)->first();
+            
+                if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
+        
+                    foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
+
+
                         //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
