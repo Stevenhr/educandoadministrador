@@ -324,6 +324,9 @@
                               $promedioArea = 0;
                               $contArea = 0;
                               $sumaArea = 0;
+
+                              $comportamiento = 0;
+                              
                   @endphp
                   @foreach($area  as $key =>  $asignatura)
 
@@ -414,26 +417,38 @@
                           <tr class="bordered" style = "background: aliceblue; " >
                             <td Colspan="1" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
-                            @if($asignatura['nom_asignatura']=="--Comportamiento")
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($periodo->vc_codigo_interno >=1 ) ? $notaComportamiento1   : '' }}</b></td>
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                              @php
+                                if($promedioAsignaturaP1 && $periodo->vc_codigo_interno >=1 )
+                                $comportamiento = $comportamiento + $promedioAsignaturaP1->promedio;
+                              @endphp
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP1 && $periodo->vc_codigo_interno >=1 ) ? $promedioAsignaturaP1->promedio : '' }}</b></td>
                             @endif
 
-                            @if($asignatura['nom_asignatura']=="--Comportamiento")
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=2 ) ?  $notaComportamiento2 : '' }} </b></td>
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                              @php
+                                if($promedioAsignaturaP2 && $periodo->vc_codigo_interno >=2 )
+                                $comportamiento = $comportamiento + $promedioAsignaturaP2->promedio;
+                              @endphp
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP2 && $periodo->vc_codigo_interno >=2 ) ? $promedioAsignaturaP2->promedio : '' }}</b></td>
                             @endif
 
-                            @if($asignatura['nom_asignatura']=="--Comportamiento")
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=3) ? $notaComportamiento3 : '' }}</b></td>
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                              @php
+                                if($promedioAsignaturaP3 && $periodo->vc_codigo_interno >=3)
+                                $comportamiento = $comportamiento + $promedioAsignaturaP3->promedio;
+                              @endphp
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP3 && $periodo->vc_codigo_interno >=3) ? $promedioAsignaturaP3->promedio : '' }}</b></td>
                             @endif
 
                             @if($asignatura['nom_asignatura']=="--Comportamiento")
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ( $periodo->vc_codigo_interno >=4) ? $notaComportamiento4 : '' }}</b></td>
+                              @php
+                                if($promedioAsignaturaP4 && $periodo->vc_codigo_interno >=4)
+                                $comportamiento = $comportamiento + $promedioAsignaturaP4->promedio;
+                              @endphp 
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP4 && $periodo->vc_codigo_interno >=4) ? $promedioAsignaturaP4->promedio : '' }}</b></td>
                             @endif
@@ -617,8 +632,9 @@
                                     break;
                             }
               @endphp
-        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = {{$promedioTotalArea}}</b></td>  
-        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= {{$estadoFinal}}</b></td>  
+        <td Colspan="4" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = {{$promedioTotalArea}}</b></td>  
+        <td Colspan="4" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= {{$estadoFinal}}</b></td>  
+        <td Colspan="4" style="text-align: center; font-weight: bold;"> <b>COMPORTAMIENTO = {{ $comportamiento }}</b></td>  
       </tr>
     </tbody>
   </table>
@@ -628,7 +644,9 @@
   <table style="width: 100%;">
     <tbody class="bordered" style=" font-size:14">
       <tr class="bordered">
-        <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Observaciones</b></td>  
+        <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Observaciones</b>
+        <br><br><br>
+      </td>  
       </tr>
       
       @if($observacionBoletin )
