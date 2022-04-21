@@ -13,13 +13,13 @@
     @media print {
         @page {
             size: folio;
-            margin: 5px;
+            margin: 2px;
         }
     }
 
     * {
         font-family: Helvetica, Arial, sans-serif;
-        font-size: 9pt;
+        font-size: 8pt;
     }
 
     caption {
@@ -102,7 +102,7 @@
       }
 
       .texto-tabla-12{
-        font-size: 14pt;
+        font-size: 12pt;
         font-weight: bold;
       } 
       .texto-tabla-7{
@@ -275,7 +275,7 @@
 
       
 
-      <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
+      <tr class="bordered" style=" font-size:12; background: lightgoldenrodyellow; ">
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grado:</b> {{ $matricula->grados->vc_parametro_detalle }} </td>
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Grupo: </b> {{ $grupo->vc_descripcion }} </td>
@@ -291,7 +291,7 @@
 
 
   <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
+    <tbody class="bordered" style=" font-size:12">
       <tr class="bordered "  style="background: #e6e6e6;">
         <td Colspan="1" style="text-align: center; font-weight: bold;"><br> <b>AREAS / ASIGNATURAS</b><br><br></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>P1</b></td>
@@ -563,8 +563,8 @@
                       <tr class="bordered">
                         <td Colspan="10" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b>NOTA ÁREA:</b></td>
                         
-                        <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
-                        <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 12px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
+                        <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 11px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
+                        <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 11px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
                       </tr>
                       
                     @endif
@@ -584,7 +584,7 @@
   <br>
   <br>
   <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
+    <tbody class="bordered" style=" font-size:12">
       <tr>
             @php                
                         //  dd($contAreaTotal." - ".$sumaTotalArea);
@@ -615,7 +615,7 @@
   </table>
   <br>
   <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
+    <tbody class="bordered" style=" font-size:12">
       <tr class="bordered">
         <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Observaciones</b>
         <br><br><br>
@@ -641,7 +641,7 @@
   </table>
   <br>
   <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
+    <tbody class="bordered" style=" font-size:12">
       <tr class="bordered">
         <td Colspan="12" style="text-align: left; font-weight: bold;"> <b>Escala de desempeño nacional</b></td>  
         <td Colspan="12" style="text-align: center;">Bajo: 1.0 a 3.4</td>  
@@ -654,10 +654,10 @@
   <br>
   <br>
   <table style="width: 100%;">
-    <tbody class="bordered" style=" font-size:14">
+    <tbody class="bordered" style=" font-size:12">
       <tr class="bordered">
-        <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="90px" height="70px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
+        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="90px" height="70px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
         <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}   "></td>
       </tr>
       <tr class="bordered">
