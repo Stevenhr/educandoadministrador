@@ -417,7 +417,7 @@
                       
 
                           <tr class="bordered" style = "background: aliceblue; " >
-                            <td Colspan="1" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
+                            <td Colspan="1" style="text-align: left; font-weight: bold; "> <b> {{ ($asignatura['nom_asignatura'] != "COMPORTAMIENTO") ? "ASIGNATURA: ". $asignatura['nom_asignatura'] : $asignatura['nom_asignatura']}}</b></td>
                             
                            
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP1 && $periodo->vc_codigo_interno >=1 ) ? $promedioAsignaturaP1->promedio : '' }}</b></td>
