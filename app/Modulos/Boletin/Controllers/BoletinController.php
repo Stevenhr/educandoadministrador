@@ -270,7 +270,7 @@ class BoletinController extends Controller
         
         $data = [
             'estudiante' =>$estudiante,
-            'matricula' =>$estudiante->matriculaEstudiante,
+            'matricula' =>$estudiante->matriculaEstudiante()->where('vc_year',$vigencia)->first(),
             'grupo' =>$estudiante->grupo_estudiante->first(),
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
