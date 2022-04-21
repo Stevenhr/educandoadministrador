@@ -417,9 +417,9 @@
                           <tr class="bordered" style = "background: aliceblue; " >
                             <td Colspan="1" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
-                            @if($asignatura['nom_asignatura']=="Comportamiento")
+                            @if($asignatura['nom_asignatura']=="COMPORTAMIENTO")
                               @php
-                                if($promedioAsignaturaP1 && $periodo->vc_codigo_interno >=1 )
+                                if($periodo->vc_codigo_interno >=1 )
                                 $comportamiento = $comportamiento + $promedioAsignaturaP1->promedio;
                               @endphp
                             @else
@@ -428,7 +428,7 @@
 
                             @if($asignatura['nom_asignatura']=="Comportamiento")
                               @php
-                                if($promedioAsignaturaP2 && $periodo->vc_codigo_interno >=2 )
+                                if($periodo->vc_codigo_interno >=2 )
                                 $comportamiento = $comportamiento + $promedioAsignaturaP2->promedio;
                               @endphp
                             @else
@@ -437,16 +437,16 @@
 
                             @if($asignatura['nom_asignatura']=="Comportamiento")
                               @php
-                                if($promedioAsignaturaP3 && $periodo->vc_codigo_interno >=3)
+                                if($periodo->vc_codigo_interno >=3)
                                 $comportamiento = $comportamiento + $promedioAsignaturaP3->promedio;
                               @endphp
                             @else
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignaturaP3 && $periodo->vc_codigo_interno >=3) ? $promedioAsignaturaP3->promedio : '' }}</b></td>
                             @endif
 
-                            @if($asignatura['nom_asignatura']=="--Comportamiento")
+                            @if($asignatura['nom_asignatura']=="Comportamiento")
                               @php
-                                if($promedioAsignaturaP4 && $periodo->vc_codigo_interno >=4)
+                                if( $periodo->vc_codigo_interno >=4)
                                 $comportamiento = $comportamiento + $promedioAsignaturaP4->promedio;
                               @endphp 
                             @else
