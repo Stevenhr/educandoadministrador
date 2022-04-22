@@ -22,6 +22,11 @@ class User extends UserM
     {
         return $this->hasOne('App\Modulos\Matricula\Matricula', 'i_fk_user_estudiante', 'id');
     }
+
+    public function matriculasEstudiante()
+    {
+        return $this->hasMany('App\Modulos\Matricula\Matricula', 'i_fk_user_estudiante', 'id');
+    }
     
     public function grupos()
     {
