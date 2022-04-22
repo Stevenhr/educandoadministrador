@@ -657,7 +657,7 @@
     <tbody class="bordered" style=" font-size:12">
       <tr class="bordered">
         <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="90px" height="70px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="70px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
+        <td Colspan="12" style="text-align: center;"><br><br><b> <img width="130px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>   
         <td Colspan="12" style="text-align: center;"></td>
       </tr>
       <tr class="bordered">
