@@ -149,9 +149,12 @@ class BoletinController extends Controller
         
 
         //foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
-        foreach($estudiante->matriculasEstudiante->where('vc_year', $vigencia)->first()->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){
-            
-            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+
+        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL)->first();
+
+        foreach($matriculaVigencia->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){    
+            if($matriculaVigencia->grados->vc_codigo_interno == 'inicial'){
+        
                 $dataAcademico[] = [
                     'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
@@ -237,8 +240,11 @@ class BoletinController extends Controller
         
 
         //foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
-        foreach($estudiante->matriculasEstudiante->where('vc_year', $vigencia)->first()->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){    
-            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+
+        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL)->first();
+
+        foreach($matriculaVigencia->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){    
+            if($matriculaVigencia->grados->vc_codigo_interno == 'inicial'){
                 $dataAcademico[] = [
                     'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
