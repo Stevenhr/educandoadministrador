@@ -176,7 +176,7 @@ class BoletinController extends Controller
 
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('vc_year',$vigencia)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
 
         $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
@@ -270,7 +270,7 @@ class BoletinController extends Controller
 
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('vc_year',$vigencia)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
 
@@ -2233,7 +2233,7 @@ class BoletinController extends Controller
 
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
 
@@ -2442,7 +2442,7 @@ class BoletinController extends Controller
         
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
         
-        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
         
