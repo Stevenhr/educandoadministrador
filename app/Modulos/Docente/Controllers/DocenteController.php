@@ -23,6 +23,7 @@ use  App\Modulos\Trabajo\Trabajo;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Nota\Nota;
 use Illuminate\Support\Facades\Storage;
+use App\Modulos\Docente\Desarrollo;
 
 class DocenteController  extends Controller {
 
@@ -55,7 +56,7 @@ class DocenteController  extends Controller {
                 },'grupo.asignaturas'*/
             
             ])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
-        
+
         $data = [];
     
         
@@ -401,6 +402,60 @@ class DocenteController  extends Controller {
 
     }
 
+    public function desarrolloAcademico()
+    {
 
+        $idDocente=auth()->user()->id;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        
+        $docenteGrupos = User::with(['grupos' => function($query) use ($vigenciaActual) {
+            $query->where('vc_year', $vigenciaActual);
+        }])->where('id', $idDocente)->where('deleted_at', null)->first();
+
+        $grupos = [];
+        foreach ($docenteGrupos->grupos->unique() as $key => $grupo) {
+            $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
+
+        }
+
+        $data = [
+
+            'docente'=>$idDocente,
+            'grupos'=>$grupos
+        
+        ]; 
+
+        return view('material.sections.docente.indexDesarrolloAcademico', $data);
+    }
+
+    public function createDesarrolloAcademico(Request $request)
+    {
+        $desarrollo = new Desarrollo();
+
+        if ($request->hasFile('evidencia')) {
+
+            $url = Storage::disk('desarrolloActividades')->put('/desarrolloActividades', $request->file('evidencia'));
+            
+            $desarrollo->dt_fecha = $request->fecha;
+            $desarrollo->i_fk_id_grupo = $request->grupo;
+            $desarrollo->vc_descripcion = $request->descripcion;
+            $desarrollo->vc_evidencia = $url;
+            $desarrollo->i_fk_id_docente = $request->id_docente;
+            $desarrollo->save();
+
+            return ($desarrollo);
+            
+        }else{
+
+            $mensajes = [
+				'message'=>'Error',
+				'title'=>'No se ha podido crear el registro',
+				'type'=>'error'
+			];
+	
+			return $mensajes;
+        }
+        
+    }
 
 }

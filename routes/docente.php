@@ -38,4 +38,14 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'guardar_observacion_sin_evidencia'
     ]);
 
+    Route::get('/desarrolloAcademico', [
+        'uses' => 'DocenteController@desarrolloAcademico',
+        'as' => 'desarrolloAcademico'
+    ]);
+
+    Route::post('/desarrolloAcademico/create', [
+        'uses' => 'DocenteController@createDesarrolloAcademico',
+        'as' => 'create_desarrollo'
+    ]);
+
 });
