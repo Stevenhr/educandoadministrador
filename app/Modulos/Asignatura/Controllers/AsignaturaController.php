@@ -28,6 +28,7 @@ use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
 use  App\Modulos\Trabajo\Trabajo;
+use  App\Modulos\Contenido\Contenido;
 
 class AsignaturaController extends Controller
 {
@@ -663,6 +664,49 @@ class AsignaturaController extends Controller
 //dd($data);
                 return response()->json($data) ;
             }
+
+            public function mis_contenidos(Request $request)
+            {
+                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+                $id =Auth::id();
+
+                $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
+                    $query->wherePivot('i_estado_temp',0);
+                }])->find($id);
+
+                $grupo = $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first();
+                
+                $data = [
+                    'grupo'=> $grupo,
+                ];
+                
+                return view("material.sections.contenido.index_contenido", $data );
+            }
+
+            public function data_contenidos(Request $request)
+            {
+
+                $contenidos = Contenido::where('i_fk_id_grupo', $request->id_grupo)->get();
+
+
+                return Datatables::of($contenidos->sortByDesc('i_pk_id'))
+                ->addColumn('id', function ($row) {
+                    return $row->i_pk_id;
+                })->addColumn('fecha', function ($row) {
+                    return $row->dt_contenido;
+                })->addColumn('descripcion', function ($row) {
+                    return $row->tx_descripcion_contenido;
+                })->addColumn('usuario', function ($row) {
+                    return $row->usuario->full_name;
+                })->addColumn('contenido', function ($row) {
+                    $contenido = '
+                    <a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
+                    return $contenido;
+                })
+                ->rawColumns(['contenido'])->make(true);
+            }
+
+          
 
 
 }
