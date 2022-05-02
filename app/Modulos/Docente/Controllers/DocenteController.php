@@ -434,7 +434,7 @@ class DocenteController  extends Controller {
 
         if ($request->hasFile('evidencia')) {
 
-            $url = Storage::disk('desarrolloActividades')->put('/desarrolloActividades', $request->file('evidencia'));
+            $url = Storage::disk('')->put('/desarrolloActividades', $request->file('evidencia'));
             
             $desarrollo->dt_fecha = $request->fecha;
             $desarrollo->i_fk_id_grupo = $request->grupo;
