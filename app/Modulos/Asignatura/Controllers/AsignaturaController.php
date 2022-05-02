@@ -28,7 +28,7 @@ use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
 use  App\Modulos\Trabajo\Trabajo;
-use  App\Modulos\Contenido\Contenido;
+use  App\Modulos\Docente\Desarrollo;
 
 class AsignaturaController extends Controller
 {
@@ -686,22 +686,25 @@ class AsignaturaController extends Controller
             public function data_contenidos(Request $request)
             {
 
-                $contenidos = Contenido::where('i_fk_id_grupo', $request->id_grupo)->get();
-
+                $contenidos = Desarrollo::where('i_fk_id_grupo', $request->id_grupo)->get();
 
                 return Datatables::of($contenidos->sortByDesc('i_pk_id'))
                 ->addColumn('id', function ($row) {
                     return $row->i_pk_id;
                 })->addColumn('fecha', function ($row) {
-                    return $row->dt_contenido;
+                    return $row->dt_fecha;
                 })->addColumn('descripcion', function ($row) {
-                    return $row->tx_descripcion_contenido;
+                    return $row->vc_descripcion;
                 })->addColumn('usuario', function ($row) {
                     return $row->usuario->full_name;
                 })->addColumn('contenido', function ($row) {
-                    $contenido = '
-                    <a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
-                    return $contenido;
+                    $contenido = '<a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
+
+                    $url = "http://finlandesjp.educandoparaunfuturo.com/storage/assets/desarrolloActividades/".$row->vc_evidencia;
+
+                    return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($row->vc_evidencia)?$row->vc_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs " target="_blank">
+                    <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  ';
+
                 })
                 ->rawColumns(['contenido'])->make(true);
             }

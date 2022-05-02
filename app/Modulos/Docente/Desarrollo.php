@@ -20,4 +20,13 @@ class Desarrollo extends Model
     ];
     public $timestamps = true;
     
+    public function grupo()
+    {
+        return $this->hasMany(config('modelos.gruposAcademicos'), 'i_pk_id', 'i_fk_id_grupo');   
+    }
+
+    public function usuario()
+    {
+         return $this->belongsTo(config('usuarios.modelo_user'), 'i_fk_id_docente', 'id');
+    }
 }
