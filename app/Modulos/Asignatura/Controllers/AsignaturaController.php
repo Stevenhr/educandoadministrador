@@ -702,7 +702,7 @@ class AsignaturaController extends Controller
 
                     $url = "http://finlandesjp.educandoparaunfuturo.com/storage/assets/desarrolloActividades/".$row->vc_evidencia;
 
-                    return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($row->vc_evidencia)?$row->vc_evidencia:'', 'disk' => 'evidencia' ]) .'" class="btn blue btn-xs " target="_blank">
+                    return  ' <a role="button" href="'. route('ver_archivo', [ 'archivo' => isset($row->vc_evidencia)?$row->vc_evidencia:'', 'disk' => 'desarrolloActividades' ]) .'" class="btn blue btn-xs " target="_blank">
                     <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  ';
 
                 })
