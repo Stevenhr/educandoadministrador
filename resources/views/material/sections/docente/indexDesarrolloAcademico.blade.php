@@ -42,7 +42,7 @@
                     {{ Form::open(['class' => 'horizontal-form', 'id' => 'id_form_desarrollo', 'method' => 'POST', 'enctype'=>'multipart/form-data']) }}
                             <div class="form-body">
 
-                                <input type="hidden" name="id_docente" value="{{ $docente }}">
+                                <input type="hidden" id="id_docente" name="id_docente" value="{{ $docente }}">
 
                                     <div class="row">
 
@@ -127,10 +127,48 @@
                         
                     </form>
                 </div>
-            </div>
-
-                
+            </div> 
         @endcomponent
+
+        <div id="tablaLista">
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Registros', 'color' => 'green'])    
+
+           <div class="row">
+                                  
+              <div class="col-xs-12 col-md-12 ">
+
+                  <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_lista_registros'>
+                    <thead>
+                        <tr>
+                            <th class="text-center">Id</th>
+                            <th class="text-center">Fecha</th>
+                            <th class="text-center">Descripción</th>
+                            <th class="text-center">Docente</th>
+                            <th class="text-center">Contenido</th>
+                            <th class="text-center">Editar</th>
+                            <th class="text-center">Eliminar</th>
+                        </tr>
+                        </thead>
+                        <tbody >
+                    
+                        </tbody>
+                        <tfoot>
+                        <tr>
+                            <th class="text-center">Id</th>
+                            <th class="text-center">Fecha</th>
+                            <th class="text-center">Descripción</th>
+                            <th class="text-center">Docente</th>
+                            <th class="text-center">Contenido</th>
+                            <th class="text-center">Editar</th>
+                            <th class="text-center">Eliminar</th>
+                        </tr>
+                        </tfoot>
+                   </table>
+              </div>
+          </div>
+          @endcomponent  
+        </div>
+
 @endsection
 
 
@@ -180,6 +218,10 @@
             type: "{{ session('type') }}",
         });
     @endif  
+    let usuario = $("#id_docente").val();
+    
+    $('#tablaLista').show(1000);
+    actualizarTablaLista(usuario);
     
     $('#id_form_desarrollo').on('submit', function (e) {
 
@@ -220,7 +262,129 @@
         $("#evidencia").val(' ');
     });
 
-           
+    function actualizarTablaLista(usuario) {
+
+        var idUser = usuario;
+
+        $('#tbl_lista_registros').DataTable({
+            processing: true,
+            serverSide: true,
+            responsive: false,
+            "destroy": true,
+            language: {
+                "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                "sLengthMenu": "Mostrar _MENU_ registros",
+                "sZeroRecords": "No se encontraron resultados",
+                "sEmptyTable": "Ningún dato disponible en esta tabla",
+                "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                "sInfoPostFix": "",
+                "sSearch": "Buscar:",
+                "sUrl": "",
+                "sInfoThousands": ",",
+                "sLoadingRecords": "Cargando...",
+                "oPaginate": {
+                    "sFirst": "Primero",
+                    "sLast": "Último",
+                    "sNext": "Siguiente",
+                    "sPrevious": "Anterior"
+                },
+                "oAria": {
+                    "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                    "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                }
+            },
+            "ajax": {
+                "url": '{{ route('obtener_tabla_registros') }}',
+                "type": 'POST',
+                "data": {'idUser': idUser}
+            },
+            columns: [
+                {data: 'id', name: 'id', orderable: false}, 
+                {data: 'fecha', name: 'fecha'},
+                {data: 'descripcion', name: 'descripcion'},
+                {data: 'usuario', name: 'usuario'},
+                {data: 'contenido', name: 'contenido'},
+                {data: 'editar', name: 'editar', orderable: false, searchable: false},
+                {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
+            ],
+        });
+
+    }
+
+    $('#tbl_lista_registros').delegate('a[data-target="#eliminar_registro"]', 'click', function (e) {
+
+        let idRegistro = $(this).data('gram');
+        let idUsuario = $(this).data('user');
+
+        swal({
+            title: "¿Seguro de eliminar esta Observación?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#E11414",
+            confirmButtonCancel: "#2AE114",
+            cancelButtonText: "Cancelar",
+            confirmButtonText: "Eliminar"
+        }, function (isConfirm) {
+            if (isConfirm) {
+                $.get(
+                    "{{ url('/eliminarRegistro') }}"+'/' + idRegistro
+                ).done(function (data) {
+                    swal({
+                    title:  data.title,
+                    text: data.message ,
+                    buttonsStyling: false,
+                    confirmButtonClass: "btn btn-success",
+                    type: data.type,
+                    });
+
+                    actualizarTablaLista(idUsuario);
+
+                });
+            }
+        });
+
+    });
+
+    $('#tbl_lista_registros').delegate('a[data-target="#editar_registro"]', 'click', function (e) {
+
+        e.preventDefault();
+
+        let idRegistro = $(this).data('gram');
+        let idUsuario = $(this).data('user');
+                
+                swal({
+                    title: "¿Seguro de editar esta observación?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Editar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/editarRegistro') }}"+'/' + idRegistro
+                        ).done(function (data) {
+                            
+                            $('#i_pk_id').val(data.i_pk_id);
+
+                            $('#vigencia').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.vc_year).trigger('change');
+
+                            $('#grupo').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_grupo).trigger('change');
+
+                            $('#periodo').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_periodo).trigger('change');
+
+                            $('#estudiante').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_fk_id_estudiante).trigger('change');
+
+                            $('#observacion').select({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val(data.i_observacion).trigger('change');
+
+                        });
+                    }
+                });
+
+    });
 
 });
 </script>

@@ -48,4 +48,19 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'create_desarrollo'
     ]);
 
+    Route::post('/obtenerTablaRegistros', [
+        'uses' => 'DocenteController@obtenerRegistros',
+        'as' => 'obtener_tabla_registros'
+    ]);
+
+    Route::get('/editarRegistro/{idRegistro}', [
+        'uses' => 'DocenteController@eliminarRegistros',
+        'as' => 'eliminarRegistros'
+    ]);
+
+    Route::get('/editarObservacionBol/{idRegistro}', [
+        'uses' => 'DocenteController@editarRegistros',
+        'as' => 'editarRegistros'
+    ]);
+
 });
