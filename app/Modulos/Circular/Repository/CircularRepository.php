@@ -50,10 +50,11 @@ class CircularRepository implements CircularInterface{
 	public function uploadCircular($request)
 	{
 		
-		$path = $request->file('circular');
-		$type = pathinfo($path, PATHINFO_EXTENSION);
-		$datImg = file_get_contents($path);
-		$base64 = 'data:image/' . $type . ';base64,' . base64_encode($datImg);
+		
+		$file = $request['circular'];
+    	$nombre = $this->generateRandomString(20, Auth::id()).".".$file->clientExtension();
+			
+		\Storage::disk('circularesEvidencias')->put($nombre,  \File::get($file));
 	
 		$circular = new Circular;
 	
@@ -61,7 +62,7 @@ class CircularRepository implements CircularInterface{
 		$circular['vc_descripcion'] = $request['vc_descripcion'];
 		$circular['i_fk_id_user_action'] = Auth::id();
 		$circular['i_vista'] = $request['rad_todos'];
-		$circular['vc_form_circular'] = $base64;
+		$circular['vc_form_circular'] = $nombre;
 		
 		$circular->save();
         
@@ -153,5 +154,9 @@ class CircularRepository implements CircularInterface{
         return true;
 
 	}
+
+	public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    }
     
 }

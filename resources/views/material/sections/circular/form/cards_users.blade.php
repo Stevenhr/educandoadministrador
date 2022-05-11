@@ -50,16 +50,19 @@
                             <div class="card-deck">
                                 <div class="col-lg-3 col-md-3 col-sm-4 col-xs-6">
                                     <div class="mt-card-item">
-                                        <div class="mt-card-avatar mt-overlay-1">
-                                            <img class="card-img-top img-fluid imagen" width="100px"  height="100px" src="{{$circular['vc_form_circular']}}" alt="Card image cap" />
-                
+                                        
+                                            <a role="button" id="div_formulario_vacunas" href="{{ route('ver_archivo', [ 'archivo' => (isset($circular['vc_form_circular']) )? $circular['vc_form_circular']:'', 'disk' => 'circularesEvidencias' ]) }}" class="btn green btn-xs" target="_blank">
+                                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                                            </a>
+                                    <div class="mt-card-avatar mt-overlay-1">
+                                            
                                             <div class="mt-overlay">
                                                 <ul class="mt-info">
                                                     <li>
                                                         <button class="btn default btn-outline zoom_imagen" data-img="{{$circular['vc_form_circular']}}"> 
                                                             <i class="icon-magnifier"></i>
                                                         </button>
-                                                    </li>
+                                                    </li>                                               
                                                 </ul>
                                             </div>
                                         </div>
