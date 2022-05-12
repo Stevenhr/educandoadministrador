@@ -22,6 +22,7 @@ class Asignatura extends Model
         'i_estado',
         'vc_color'
     ];
+    
     public $timestamps = true;
 
     public function grados()
