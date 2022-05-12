@@ -213,6 +213,12 @@ return [
             'url' => env('APP_URL').'/storage/assets/entrevistasDocumentos/',
             'visibility' => 'public',
         ],
+        'circularesEvidencias' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/circularesEvidencias'),
+            'url' => env('APP_URL').'/storage/assets/circularesEvidencias/',
+            'visibility' => 'public',
+        ],
 
         'desarrolloActividades' => [
             'driver' => 'local',
