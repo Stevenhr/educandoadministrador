@@ -53,12 +53,12 @@ class AsistenciaController extends Controller
     {
         $id_estudiante=auth()->user()->id;
 		$vigenci = Configuracion::VIGENCIA_ACTUAL;
-        $inasistencias= Asistencia::with(['grupo'=>function($query) use($vigenci){
+        $inasistencias= Asistencia::wherehas('grupo',function($query) use($vigenci){
             $query->where('vc_year',$vigenci);
-        }])->where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
+        })->where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
 
 				dd($inasistencias);
-				
+
         if($inasistencias->count()>0){
 
             foreach ($inasistencias as $key => $inasistencia) {
