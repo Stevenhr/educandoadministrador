@@ -38,10 +38,7 @@
         @foreach($inasistencias as $inasistencia)
         
         
-        @php
-             dd($inasistencia);   
-            @endphp
-        
+
             @if($inasistencia)
            
             <div class="mt-element-card ">

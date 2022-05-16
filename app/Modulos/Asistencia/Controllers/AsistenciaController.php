@@ -52,7 +52,12 @@ class AsistenciaController extends Controller
     public function inicio_inasistencias_estudiante()
     {
         $id_estudiante=auth()->user()->id;
-        $inasistencias= Asistencia::where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
+		$vigenci = Configuracion::VIGENCIA_ACTUAL;
+        $inasistencias= Asistencia::with(['grupo'=>function($query) use($vigenci){
+            $query->where('vc_year',$vigenci);
+        }])->where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
+
+
         if($inasistencias->count()>0){
 
             foreach ($inasistencias as $key => $inasistencia) {
