@@ -57,7 +57,6 @@ class AsistenciaController extends Controller
             $query->where('vc_year',$vigenci);
         })->where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
 
-				dd($inasistencias);
 
         if($inasistencias->count()>0){
 
