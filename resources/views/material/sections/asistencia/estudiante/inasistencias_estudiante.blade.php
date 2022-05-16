@@ -36,41 +36,40 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Listado de inasistencias de el estudiante', 'color' => 'purple'])
        @if($inasistencias->count() != 0)
         @foreach($inasistencias as $inasistencia)
-            @php
-             //dd($inasistencia);   
-            @endphp
+
+            @if($inasistencia)
+           
             <div class="mt-element-card ">
-    <div class="mt-card-item">
-  <div class="mt-card-header" id="headingTwo">
-      <h5 >
-        <button class="btn btn-info  collapsed" data-toggle="collapse" data-target="#collapseTwo{{$inasistencia->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$inasistencia->i_pk_id}}">
-          Inasistencia del : {{$inasistencia->fecha}} en la asignatura {{$inasistencia->asignatura->vc_nombre}} es {{ $inasistencia->tx_observacion != NULL ? 'JUSTIFICADA' : 'INJUSTIFICADA' }}
+                <div class="mt-card-item">
+                <div class="mt-card-header" id="headingTwo">
+                    <h5 >
+                        <button class="btn btn-info  collapsed" data-toggle="collapse" data-target="#collapseTwo{{$inasistencia->i_pk_id}}" aria-expanded="false" aria-controls="collapseTwo{{$inasistencia->i_pk_id}}">
+                        Inasistencia del : {{$inasistencia->fecha}} en la asignatura {{$inasistencia->asignatura->vc_nombre}} es {{ $inasistencia->tx_observacion != NULL ? 'JUSTIFICADA' : 'INJUSTIFICADA' }}
 
-        </button>
-      </h5>
-    </div>  
+                        </button>
+                    </h5>
+                    </div>  
 
-    <div id="collapseTwo{{$inasistencia->i_pk_id}}" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
-        <hr>
-        <div><h5><strong>&nbsp &nbsp &nbsp &nbsp&nbsp&nbspObservacion :</strong></h5></div>
-       
-       <div align="center">
-         <div class="mt-card-item" style="width: 100rem; height:13rem">
-            <div align="left">
-                <p>{{$inasistencia->tx_observacion}}</p>   
+                    <div id="collapseTwo{{$inasistencia->i_pk_id}}" class="collapse" aria-labelledby="headingTwo" data-parent="#accordion">
+                        <hr>
+                        <div><h5><strong>&nbsp &nbsp &nbsp &nbsp&nbsp&nbspObservacion :</strong></h5></div>
+                    
+                    <div align="center">
+                        <div class="mt-card-item" style="width: 100rem; height:13rem">
+                            <div align="left">
+                                <p>{{$inasistencia->tx_observacion}}</p>   
+                            </div>
+                            
+                    </div>  
+                        
+                    </div>
+                </div>
+                    
             </div>
-             
-       </div>  
-        
-      </div>
-</div>
-    
 
-
-
-
-</div>
+            @endif
         @endforeach
+
         @else
         <h5>El estudiante no cuenta con inasistencias registradas</h5>
         @endif
