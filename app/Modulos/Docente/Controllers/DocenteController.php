@@ -500,7 +500,7 @@ class DocenteController  extends Controller {
            {
                 $mensajes = [
                 'message'=>'Exito en la operacion',
-                    'title'=>'Observación eliminada  del estudiante',
+                    'title'=>'Registro eliminado correctamente',
                     'type'=>'success'
                 ];
 
@@ -508,7 +508,7 @@ class DocenteController  extends Controller {
 
            }else{
             $mensajes = [
-                'message'=>'Ocurrio un problema al eliminar la observación del estudiante',
+                'message'=>'Ocurrio un problema al eliminar el registro',
                 'title'=>'Lo sentimos',
                 'type'=>'error'
             ];
@@ -518,7 +518,7 @@ class DocenteController  extends Controller {
            }
         }else{
             $mensajes = [
-                'message'=>'No se puede eliminar la observación del estudiante.',
+                'message'=>'No se puede eliminar el registro.',
                 'title'=>'Lo sentimos',
                 'type'=>'error'
             ];
