@@ -8,13 +8,15 @@ use App\Modulos\Matricula\Matricula;
 use App\Modulos\Financiero\ConceptosFacturas;
 use App\Modulos\Financiero\ConceptosGasto;
 use App\Modulos\Financiero\Facturas;
+use App\Modulos\Configuracion\Configuracion;
+
 class InformePresupuestalController extends Controller
 {
     public function inicio()
     {
     	$id_usuario=auth()->user()->id;
 
-    	$matriculas =Matricula::where('i_fk_id_user',$id_usuario)->get();
+    	$matriculas =Matricula::where('vc_year',Configuracion::VIGENCIA_ACTUAL)->where('i_fk_id_user',$id_usuario)->get();
 
 
         foreach ($matriculas as $key => $matricula) {
