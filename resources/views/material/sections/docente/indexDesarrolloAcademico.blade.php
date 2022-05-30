@@ -317,9 +317,9 @@
 
         let idRegistro = $(this).data('gram');
         let idUsuario = $(this).data('user');
-
+        
         swal({
-            title: "¿Seguro de eliminar esta Observación?",
+            title: "¿Seguro de eliminar este registro?",
             type: "warning",
             showCancelButton: true,
             confirmButtonColor: "#E11414",
@@ -329,7 +329,7 @@
         }, function (isConfirm) {
             if (isConfirm) {
                 $.get(
-                    "{{ url('/eliminarRegistro') }}"+'/' + idRegistro
+                    "{{ url('/docente/eliminarRegistro') }}"+'/' + idRegistro
                 ).done(function (data) {
                     swal({
                     title:  data.title,

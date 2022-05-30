@@ -53,12 +53,12 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'obtener_tabla_registros'
     ]);
 
-    Route::get('/editarRegistro/{idRegistro}', [
+    Route::get('/eliminarRegistro/{idRegistro}', [
         'uses' => 'DocenteController@eliminarRegistros',
         'as' => 'eliminarRegistros'
     ]);
 
-    Route::get('/editarObservacionBol/{idRegistro}', [
+    Route::get('/editarRegistro/{idRegistro}', [
         'uses' => 'DocenteController@editarRegistros',
         'as' => 'editarRegistros'
     ]);
