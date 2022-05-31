@@ -11,7 +11,16 @@ class Observador extends Model
     protected $table = 'tbl_observaciones';
     protected $primaryKey= 'i_pk_id';
     protected $fillable = [
-        'i_fk_id_grupo','i_fk_id_estudiante','dt_fecha_observacion','vc_observacion','vc_acciones','vc_seguimiento','vc_resultado','vc_descargos','vc_compromisos',
+        'i_fk_id_grupo',
+        'i_fk_id_estudiante',
+        'dt_fecha_observacion',
+        'vc_observacion',
+        'vc_acciones',
+        'vc_seguimiento',
+        'vc_resultado',
+        'vc_descargos',
+        'vc_compromisos',
+        'vc_evidencia'
     ];
     public $timestamps = true;
 

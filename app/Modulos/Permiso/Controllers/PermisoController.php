@@ -76,10 +76,12 @@ class PermisoController extends Controller
 
     	$date_act=date('l', strtotime($request->fecha));
 		$listado = $this->busqueda_por_dia($date_act ,  $grupo->i_pk_id , $asignaturas);*/
+		$vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
 
 		$listado = Asignatura::where('i_pk_id','!=',Configuracion::ID_DESCANSO)
 								->where('i_pk_id', '!=', Configuracion::ID_NA)
 								->where('deleted_at' , null)
+								->where('i_vigencia', $vigenciaActual)
 								->get();
 
         return response()->json([
@@ -131,6 +133,7 @@ class PermisoController extends Controller
 				    $permiso->i_fk_id_tipo_permiso =intval($request['tipoPermiso']);
 				    $permiso->dt_fecha_permiso =$request['fecha'];
 				    $permiso->vc_descripcion =$request['descripcion'];
+					$permiso->i_vigencia = Configuracion::VIGENCIA_ACTUAL;
 					
 				    if ($permiso->save()) {
 		              $mensajes = [
@@ -182,6 +185,7 @@ class PermisoController extends Controller
 
 		$solicitudesPermiso = Permiso::where('deleted_at', null)
 								->where('i_aprobado', null)
+								->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL)
 								->orderBy('dt_fecha_permiso', 'DESC')
 								->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')
 								->get();
@@ -250,9 +254,12 @@ class PermisoController extends Controller
 
     public function obtener_tabla_permisos_solicitados(Request $request) {
 
-           
-
-         $solicitudesPermiso=Permiso::where('i_fk_id_docente' ,auth()->user()->id )->where('deleted_at', null)->where('i_aprobado', 1)->orderBy('dt_fecha_permiso', 'DESC')->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')->get();
+        $solicitudesPermiso=Permiso::where('i_fk_id_docente' ,auth()->user()->id )
+		 							->where('deleted_at', null)
+									->where('i_aprobado', 1)
+									->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL)
+									->orderBy('dt_fecha_permiso', 'DESC')
+									->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')->get();
 
         // dd($solicitudesPermiso);
    

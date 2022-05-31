@@ -23,7 +23,8 @@ class Permiso extends Model
         'vc_descripcion',
         'vc_evidencia',
         'i_aprobado',
-        'tx_observacion'
+        'tx_observacion',
+        'i_vigencia'
 
     ];
     public $timestamps = true;

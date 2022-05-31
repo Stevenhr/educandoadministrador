@@ -227,6 +227,17 @@ return [
             'visibility' => 'public',
         ],
 
+        'observador' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/observador'),
+            'url' => env('APP_URL').'/storage/assets/observador/',
+            'visibility' => 'public',
+        ],
+
+    ],
+    'links' => [
+        public_path('storage') => storage_path('app/public'),
+        public_path('observador') => storage_path('app/public/assets/observador'),
     ],
 
 ];

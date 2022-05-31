@@ -93,7 +93,7 @@
                 
                   <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success">
-                        <label for="form_control_1">Descripcion del permiso(*)</label> 
+                        <label for="form_control_1">Detalle(*)</label> 
                           <input type="text" class="form-control" name="descripcion" id="descripcion" required>
                         
               

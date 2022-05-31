@@ -16,6 +16,7 @@ use educando\usuario\Repository\UsuarioInterface;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use App\Modulos\Observador\Observador;
 use App\Modulos\Estado\Estado;
+use App\Modulos\Configuracion\Configuracion;
 
 class ObservadorController  extends Controller {
    
@@ -35,14 +36,18 @@ class ObservadorController  extends Controller {
 
 	public function index(){
 
+
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
         $id_docente=auth()->user()->id;
-        $docenteGrupos = User::with('grupos')->where('id', $id_docente)->where('deleted_at', null)->first();
+        $docenteGrupos = User::with(['grupos'=> function ($q) use ($vigenciaActual){
+            return $q->where('vc_year', $vigenciaActual);
+        }])->where('id', $id_docente)->where('deleted_at', null)->first();
        
         $grupos = [];
         foreach ($docenteGrupos->grupos->unique() as $key => $grupo) {
             $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
-
         }
+
         $data = [
             'docente'=>$id_docente,
             'grupos'=>$grupos,
@@ -51,6 +56,7 @@ class ObservadorController  extends Controller {
     }
 
     public function store(Request $request){
+        
         $messages = [
 		    'fecha.required'      => 'El campo :attribute se encuentra vacio.',
 		    'observacion.required'      => 'El campo :attribute se encuentra vacio.',
@@ -74,9 +80,9 @@ class ObservadorController  extends Controller {
 
         
         if($request['i_pk_id']==0){
-            return $this->observadorRepository->crear($request->all());
+            return $this->observadorRepository->crear($request);
         }else{
-            return $this->observadorRepository->actualizarObservacion($request->all());
+            return $this->observadorRepository->actualizarObservacion($request);
         }
         
                
@@ -175,6 +181,10 @@ class ObservadorController  extends Controller {
 
     public function dataICoor(Request $request){
         return $this->observadorRepository->obtenerTablaInasistenciasCoor($request);
+    }
+
+    public function ver_archivo_observacion($archivo,$disk){
+        return $this->observadorRepository->ver_archivo_observacion($archivo,$disk);
     }
  
 }
