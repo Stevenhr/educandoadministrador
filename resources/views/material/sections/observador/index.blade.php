@@ -26,6 +26,8 @@
 
     <link href="{{ asset('assets/global/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet" type="text/css">
 
+    <link href="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.css') }}" rel="stylesheet" type="text/css" />
+
 @endpush
 
 @section('page-title', 'Observador Estudiantil Digital')
@@ -105,8 +107,9 @@
                                 <th class="text-center">Grupo</th>
                                 <th class="text-center">Estudiante</th>
                                 <th class="text-center">Fecha de Observación</th>
-                                <th class="text-center">Observación</th>
+                                <th class="text-center">Tipo</th>
                                 <th class="text-center">Acciones Pedagógicas</th>
+                                <th class="text-center">Visualizar Anexo</th>
                                 <th class="text-center">Seguimiento</th>
                                 <th class="text-center">Resultado Obtenido</th>
                                 <th class="text-center">Descargos del Estudiante</th>
@@ -123,8 +126,9 @@
                                 <th class="text-center">Grupo</th>
                                 <th class="text-center">Estudiante</th>
                                 <th class="text-center">Fecha de Observación</th>
-                                <th class="text-center">Observación</th>
+                                <th class="text-center">Tipo</th>
                                 <th class="text-center">Acciones Pedagógicas</th>
+                                <th class="text-center">Visualizar Anexo</th>
                                 <th class="text-center">Seguimiento</th>
                                 <th class="text-center">Resultado Obtenido</th>
                                 <th class="text-center">Descargos del Estudiante</th>
@@ -162,7 +166,7 @@
                             <div class="col-md-12"></div>
                             <div class="col-md-6">
                                 <div class="form-group form-md-line-input has-success"> 
-                                    <label for="form_control_1">Observación</label>
+                                    <label for="form_control_1">Tipo</label>
                                     {!!Form::textarea('observacion',null,
                                     [
                                         'class'=>'form-control',
@@ -185,6 +189,33 @@
                                         'row'=>'2',
                                         'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',         
                                     ])!!}
+                                </div>
+                            </div>
+
+                            <div class="col-md-12 well">
+                                "Tenga en cuenta que el archivo a cargar debe estar en fomato PDF, PNG O JPG."
+                            </div>
+
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label col-md-3">Cargar archivo</label>
+                                    <div class="col-md-3">
+                                        <div class="fileinput fileinput-new" data-provides="fileinput">
+                                            <div class="input-group input-large">
+                                                <div class="form-control uneditable-input input-fixed input-medium" data-trigger="fileinput">
+                                                    <i class="fa fa-file fileinput-exists"></i>
+                                                    <span class="fileinput-filename"> </span>
+                                                </div>
+                                                <span class="input-group-addon btn default btn-file">
+                                                    <span class="fileinput-new"> Seleccione el archivo </span>
+                                                    <span class="fileinput-exists"> Cambiar </span>
+                                                    <input type="file" name="archivo" id="archivo" accept=".pdf,.jpg,.jpeg,.png"> </span>
+                                                <a href="javascript:;" class="input-group-addon btn red fileinput-exists" data-dismiss="fileinput"> <Em>Eliminar</Em> </a>
+                                            </div>
+                                            <br>
+                                            <br>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                             
@@ -296,6 +327,8 @@
 <!-- Select picker -->
     <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
+
+    <script src="{{ asset('assets/global/plugins/bootstrap-fileinput/bootstrap-fileinput.js') }}" type="text/javascript"></script>
 @endpush
 
 
@@ -355,7 +388,7 @@
                 $('#tbl_gestor').DataTable({
                     processing: true,
                     serverSide: true,
-                    responsive: true,
+                    responsive: false,
                     "destroy": true,
                     language: {
                         "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
@@ -392,6 +425,7 @@
                         {data: 'fecha', name: 'fecha'}, 
                         {data: 'observacion', name: 'observacion'}, 
                         {data: 'acciones', name: 'acciones'},
+                        {data: 'evidencia', name: 'evidencia', orderable: false, searchable: false},
                         {data: 'seguimiento', name: 'seguimiento'},
                         {data: 'resultado', name: 'resultado'},
                         {data: 'descargos', name: 'descargos'},

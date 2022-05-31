@@ -365,7 +365,7 @@
                 }, function (isConfirm) {
                     if (isConfirm) {
                         $.get(
-                            "{{ url('/editarRegistro') }}"+'/' + idRegistro
+                            "{{ url('/docente/editarRegistro') }}"+'/' + idRegistro
                         ).done(function (data) {
                             
                             $('#i_pk_id').val(data.i_pk_id);

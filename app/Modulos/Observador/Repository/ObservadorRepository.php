@@ -12,6 +12,8 @@ use Illuminate\Support\Facades\DB;
 use App\Modulos\Usuario\User;
 use Illuminate\Support\Carbon;
 use App\Modulos\Asistencia\Asistencia;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ObservadorRepository implements ObservadorInterface
 {
@@ -42,7 +44,15 @@ class ObservadorRepository implements ObservadorInterface
 
 	public function obtenerTodo( $relaciones = []){}
 
-	private function procesar($observacion, $request){
+	private function procesar($observacion, Request $request){
+		// dd($request->all());
+		if ($request->hasFile('archivo')) {
+			$nombre = $this->generateRandomString(20,$request['id_estudiante'] ).".".$request->file('archivo')->clientExtension();
+			\Storage::disk('observador')->put($nombre,\File::get($request->file('archivo')));
+			$observacion->vc_evidencia = $nombre;
+		}else {
+			$observacion->vc_evidencia = null;
+		}
 		
 		$observacion->i_fk_id_grupo = $request['id_grupo'];
 		$observacion->i_fk_id_estudiante = $request['id_estudiante'];
@@ -99,6 +109,12 @@ class ObservadorRepository implements ObservadorInterface
 			->addColumn('acciones', function ($row) {
 				return $row->vc_acciones;
 			})
+			->addColumn('evidencia', function ($row) {
+				$ruta = route('ver_archivo_observacion',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: null , 'disk' => 'observador']);
+				$acciones = '
+                <a role="button" id="evidencia" href="'.$ruta.'" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="evidencia btn purple fa fa-eye" target="_blank" data-url="'. $ruta .'" title="Eliminar"></a>';
+                return $acciones;
+			})
 			->addColumn('seguimiento', function ($row) {
 				return $row->vc_seguimiento;
 			})
@@ -121,7 +137,7 @@ class ObservadorRepository implements ObservadorInterface
                 <a role="button" href="" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_observacion" ></a>';
                 return $acciones;
             })
-			->rawColumns(['editar','eliminar'])->make(true);
+			->rawColumns(['editar','eliminar','evidencia'])->make(true);
 
 	}
 
@@ -198,6 +214,25 @@ class ObservadorRepository implements ObservadorInterface
 			->rawColumns([])->make(true);
 
 	}
+
+	public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
+
+	public function ver_archivo_observacion($archivo,$disk){
+
+        $exists = \Storage::disk($disk)->exists($archivo);
+        
+
+        //verificamos si el archivo existe y lo retornamos
+        if ($exists)
+        {
+            return \Storage::disk($disk)->url($archivo);
+			//return $this->assertFileExists(Storage::disk($disk)->getPath().$archivo);
+        }
+        abort(404);
+
+    }
 	
 
 }

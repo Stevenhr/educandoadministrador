@@ -59,4 +59,9 @@ Route::group(['prefix' => 'observador', 'middleware' => 'auth'], function(){
         'as' => 'obtener_tabla_inasistencia_coor'
     ]);
 
+    Route::get('/ver/{archivo}/{disk}',[
+        'uses' => $controller.'ObservadorController@ver_archivo_observacion',
+        'as' => 'ver_archivo_observacion'
+    ]);
+
 }); 

@@ -56,6 +56,7 @@ class ObservadorController  extends Controller {
     }
 
     public function store(Request $request){
+        
         $messages = [
 		    'fecha.required'      => 'El campo :attribute se encuentra vacio.',
 		    'observacion.required'      => 'El campo :attribute se encuentra vacio.',
@@ -79,9 +80,9 @@ class ObservadorController  extends Controller {
 
         
         if($request['i_pk_id']==0){
-            return $this->observadorRepository->crear($request->all());
+            return $this->observadorRepository->crear($request);
         }else{
-            return $this->observadorRepository->actualizarObservacion($request->all());
+            return $this->observadorRepository->actualizarObservacion($request);
         }
         
                
@@ -180,6 +181,10 @@ class ObservadorController  extends Controller {
 
     public function dataICoor(Request $request){
         return $this->observadorRepository->obtenerTablaInasistenciasCoor($request);
+    }
+
+    public function ver_archivo_observacion($archivo,$disk){
+        return $this->observadorRepository->ver_archivo_observacion($archivo,$disk);
     }
  
 }
