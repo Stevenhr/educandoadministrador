@@ -185,6 +185,7 @@ class PermisoController extends Controller
 
 		$solicitudesPermiso = Permiso::where('deleted_at', null)
 								->where('i_aprobado', null)
+								->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL)
 								->orderBy('dt_fecha_permiso', 'DESC')
 								->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')
 								->get();
