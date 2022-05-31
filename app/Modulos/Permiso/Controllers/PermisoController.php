@@ -76,10 +76,12 @@ class PermisoController extends Controller
 
     	$date_act=date('l', strtotime($request->fecha));
 		$listado = $this->busqueda_por_dia($date_act ,  $grupo->i_pk_id , $asignaturas);*/
+		$vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
 
 		$listado = Asignatura::where('i_pk_id','!=',Configuracion::ID_DESCANSO)
 								->where('i_pk_id', '!=', Configuracion::ID_NA)
 								->where('deleted_at' , null)
+								->where('i_vigencia', $vigenciaActual)
 								->get();
 
         return response()->json([

@@ -229,7 +229,7 @@
             $('#tipoPermiso').change(function(e) {
 
               var opcionSeleccionada =$("#tipoPermiso option:selected").text();
-              if(opcionSeleccionada == "CITA MÉDICA" || opcionSeleccionada == "VIAJE" ){
+              if(opcionSeleccionada == "CITA MÉDICA" || opcionSeleccionada == "VIAJE" || opcionSeleccionada == "ENFERMEDAD" || opcionSeleccionada == "INCAPACIDAD MÉDICA"){
                 $("#archivo").prop('required',true);
               }else{
                 $("#archivo").prop('required',false);

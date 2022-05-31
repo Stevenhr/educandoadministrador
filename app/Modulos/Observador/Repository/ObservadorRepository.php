@@ -115,9 +115,6 @@ class ObservadorRepository implements ObservadorInterface
 				return  '<a role="button" id="evidencia"  href="'.$ruta.'" class="btn purple" target="_blank">
                                 <i class="fa fa-eye"></i> 
                             </a>';
-				// $acciones = '
-                // <a role="button" id="evidencia" href="'.$ruta.'" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="evidencia btn purple fa fa-eye" target="_blank" data-url="'. $ruta .'" title="Eliminar"></a>';
-                // return $acciones;
 			})
 			->addColumn('seguimiento', function ($row) {
 				return $row->vc_seguimiento;
