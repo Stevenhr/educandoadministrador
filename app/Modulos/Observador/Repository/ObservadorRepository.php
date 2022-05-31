@@ -110,10 +110,14 @@ class ObservadorRepository implements ObservadorInterface
 				return $row->vc_acciones;
 			})
 			->addColumn('evidencia', function ($row) {
-				$ruta = route('ver_archivo_observacion',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: null , 'disk' => 'observador']);
-				$acciones = '
-                <a role="button" id="evidencia" href="'.$ruta.'" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="evidencia btn purple fa fa-eye" target="_blank" data-url="'. $ruta .'" title="Eliminar"></a>';
-                return $acciones;
+				$ruta = route('ver_archivo_observacion',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'observador']);
+
+				return  '<a role="button" id="evidencia"  href="'.$ruta.'" class="btn purple" target="_blank">
+                                <i class="fa fa-eye"></i> 
+                            </a>';
+				// $acciones = '
+                // <a role="button" id="evidencia" href="'.$ruta.'" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="evidencia btn purple fa fa-eye" target="_blank" data-url="'. $ruta .'" title="Eliminar"></a>';
+                // return $acciones;
 			})
 			->addColumn('seguimiento', function ($row) {
 				return $row->vc_seguimiento;
@@ -227,8 +231,7 @@ class ObservadorRepository implements ObservadorInterface
         //verificamos si el archivo existe y lo retornamos
         if ($exists)
         {
-            return \Storage::disk($disk)->url($archivo);
-			//return $this->assertFileExists(Storage::disk($disk)->getPath().$archivo);
+            return \Storage::disk($disk)->download($archivo);
         }
         abort(404);
 
