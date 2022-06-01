@@ -478,9 +478,10 @@ class DocenteController  extends Controller {
         })->addColumn('contenido', function ($row) {
             $contenido = '<a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
 
-            $url = "http://finlandesjp.educandoparaunfuturo.com/storage/".$row->vc_evidencia;
+            //$url = "http://finlandesjp.educandoparaunfuturo.com/storage/".$row->vc_evidencia;
+            $ruta = route('ver_archivo',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'desarrolloActividades']);
 
-            return  ' <a role="button" href="'. $url .'" class="btn blue btn-xs " target="_blank">
+            return  ' <a role="button" href="'. $ruta .'" class="btn blue btn-xs " target="_blank">
             <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  ';
 
         })->addColumn('editar', function ($row) {
