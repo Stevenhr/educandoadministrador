@@ -430,16 +430,20 @@ class DocenteController  extends Controller {
 
     public function createDesarrolloAcademico(Request $request)
     {
+        
         $desarrollo = new Desarrollo();
 
         if ($request->hasFile('evidencia')) {
 
-            $url = Storage::disk('public')->put('/desarrolloActividades',$request->file('evidencia'));
+            $nombre = $this->generateRandomString(20,$request['grupo'] ).".".$request->file('evidencia')->clientExtension();
+			\Storage::disk('desarrolloActividades')->put($nombre, \File::get($request->file('evidencia')));
+
+            // $url = Storage::disk('public')->put('/desarrolloActividades',$request->file('evidencia'));
             
             $desarrollo->dt_fecha = $request->fecha;
             $desarrollo->i_fk_id_grupo = $request->grupo;
             $desarrollo->vc_descripcion = $request->descripcion;
-            $desarrollo->vc_evidencia = $url;
+            $desarrollo->vc_evidencia = $nombre;
             $desarrollo->i_fk_id_docente = $request->id_docente;
             $desarrollo->save();
 
@@ -534,5 +538,9 @@ class DocenteController  extends Controller {
 		return $contenidos;
         
     }
+
+    public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
 
 }
