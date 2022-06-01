@@ -476,13 +476,20 @@ class DocenteController  extends Controller {
         })->addColumn('usuario', function ($row) {
             return $row->usuario->full_name;
         })->addColumn('contenido', function ($row) {
-            $contenido = '<a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
+            // $contenido = '<a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
 
-            //$url = "http://finlandesjp.educandoparaunfuturo.com/storage/".$row->vc_evidencia;
-            $ruta = route('ver_archivo',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'desarrolloActividades']);
+            // //$url = "http://finlandesjp.educandoparaunfuturo.com/storage/".$row->vc_evidencia;
+            // $ruta = route('ver_archivo',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'desarrolloActividades']);
 
-            return  ' <a role="button" href="'. $ruta .'" class="btn blue btn-xs " target="_blank">
-            <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  ';
+            // return  ' <a role="button" href="'. $ruta .'" class="btn blue btn-xs " target="_blank">
+            // <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  ';
+
+            $evidencia =$row->vc_evidencia;
+            $path = url('storage/assets/desarrolloActividades/'.$evidencia);
+
+            $acciones=' <a role="button" href="'.$path.'" data-boton="' .$path . '" id="evidencia" class = "btn blue btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" target="_blank" ><i class="glyphicon glyphicon-circle-arrow-down"></i></a>';
+
+            return $evidencia == null ? 'Sin evidencia' : $acciones;
 
         })->addColumn('editar', function ($row) {
             $acciones = '

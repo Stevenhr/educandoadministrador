@@ -110,11 +110,19 @@ class ObservadorRepository implements ObservadorInterface
 				return $row->vc_acciones;
 			})
 			->addColumn('evidencia', function ($row) {
-				$ruta = route('ver_archivo_observacion',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'observador']);
 
-				return  '<a role="button" id="evidencia"  href="'.$ruta.'" class="btn purple" target="_blank">
-                                <i class="fa fa-eye"></i> 
-                            </a>';
+			   $evidencia =$row->vc_evidencia;
+               $path = url('storage/assets/observador/'.$evidencia);
+
+               $acciones=' <a role="button" href="'.$path.'" data-boton="' .$path . '" id="evidencia" class = "btn purple btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" target="_blank" ><i class="fa fa-eye"></i>Ver</a>';
+
+               return $evidencia == null ? 'Sin evidencia' : $acciones;
+
+				// $ruta = route('ver_archivo_observacion',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'observador']);
+
+				// return  '<a role="button" id="evidencia"  href="'.$ruta.'" class="btn purple" target="_blank">
+                //                 <i class="fa fa-eye"></i> 
+                //             </a>';
 			})
 			->addColumn('seguimiento', function ($row) {
 				return $row->vc_seguimiento;
