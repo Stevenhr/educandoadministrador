@@ -3,8 +3,8 @@
     <div class="page-header-inner">
         {{-- BEGIN LOGO --}}
         <div class="page-logo" id="page-logo">
-            <a href="javascript:;"> 
-                <img style="border: solid 0px rgba(115, 119, 115, 0.35);width: 131px;position: relative;top: -22px;" src="{{ asset('images/default_logo.png') }}" alt="Logo" class="logo-default" />
+            <a href="http://finlandesjp.educandoparaunfuturo.com/inicio"> 
+                <img style="border: solid 0px rgba(115, 115, 119, 0.35);width: 131px;position: relative;top: -22px;"  src="{{ asset('images/default_logo.png') }}" alt="Logo" class="logo-default" />
             </a>         
             <div class="menu-toggler sidebar-toggler">
                 {{-- DOC: Remove the above "hide" to enable the sidebar toggler button on header --}}
