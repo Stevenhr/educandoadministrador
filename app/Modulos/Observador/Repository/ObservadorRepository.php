@@ -65,7 +65,7 @@ class ObservadorRepository implements ObservadorInterface
 		$observacion->vc_compromisos = isset($request['compromisos']) ? $request['compromisos'] : NULL;
 
 		$observacion->save();
-
+		
 		if($observacion->i_pk_id != 0){
 
 			$mensajes = [
@@ -75,6 +75,7 @@ class ObservadorRepository implements ObservadorInterface
 			];
 			return $mensajes;
 		}else{
+			dd('entro aca');
 			$mensajes = [
 				'message'=>'No se puede realizar la operacion',
 				'title'=>'No se ha realizado el registro de la Observación',
@@ -124,18 +125,18 @@ class ObservadorRepository implements ObservadorInterface
                 //                 <i class="fa fa-eye"></i> 
                 //             </a>';
 			})
-			->addColumn('seguimiento', function ($row) {
-				return $row->vc_seguimiento;
-			})
-			->addColumn('resultado', function ($row) {    
-				return $row->vc_resultado;
-			})
-			->addColumn('descargos', function ($row) {    
-				return isset($row->vc_descargos) ? $row->vc_descargos : 'Sin Registrar';
-			})
-			->addColumn('compromisos', function ($row) {    
-				return isset($row->vc_compromisos) ? $row->vc_compromisos : 'Sin Registrar';
-			})
+			// ->addColumn('seguimiento', function ($row) {
+			// 	return $row->vc_seguimiento;
+			// })
+			// ->addColumn('resultado', function ($row) {    
+			// 	return $row->vc_resultado;
+			// })
+			// ->addColumn('descargos', function ($row) {    
+			// 	return isset($row->vc_descargos) ? $row->vc_descargos : 'Sin Registrar';
+			// })
+			// ->addColumn('compromisos', function ($row) {    
+			// 	return isset($row->vc_compromisos) ? $row->vc_compromisos : 'Sin Registrar';
+			// })
 			->addColumn('editar', function ($row) {
                 $acciones ='
                 <a role="button" href="" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id . '"data-fecha="' . $row->dt_fecha_observacion .  '"data-acciones="' . $row->vc_acciones . '"data-observacion="' . $row->vc_observacion . '"data-seguimiento="' . $row->vc_seguimiento . '"data-resultado="' . $row->vc_resultado . '"data-compromisos="' . $row->vc_compromisos . '"data-descargos="' . $row->vc_descargos . '" class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion" ></a>';

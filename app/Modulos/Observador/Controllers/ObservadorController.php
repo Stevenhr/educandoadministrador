@@ -61,8 +61,8 @@ class ObservadorController  extends Controller {
 		    'fecha.required'      => 'El campo :attribute se encuentra vacio.',
 		    'observacion.required'      => 'El campo :attribute se encuentra vacio.',
 		    'acciones.required'      => 'El campo :attribute se encuentra vacio.',
-		    'seguimiento.required'      => 'El campo :attribute se encuentra vacio.',
-		    'obtenido.required'      => 'El campo :attribute se encuentra vacio.',
+		    //'seguimiento.required'      => 'El campo :attribute se encuentra vacio.',
+		    //'obtenido.required'      => 'El campo :attribute se encuentra vacio.',
         ];
 
 		$validator = Validator::make($request->all(),
@@ -70,8 +70,8 @@ class ObservadorController  extends Controller {
                 'fecha' => 'required',
                 'observacion' => 'required',
                 'acciones' => 'required',
-                'seguimiento' => 'required',
-                'obtenido' => 'required',
+                //'seguimiento' => 'required',
+                //'obtenido' => 'required',
         ],$messages);
         
 

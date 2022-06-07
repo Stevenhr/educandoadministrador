@@ -110,10 +110,10 @@
                                 <th class="text-center">Tipo</th>
                                 <th class="text-center">Acciones Pedagógicas</th>
                                 <th class="text-center">Visualizar Anexo</th>
-                                <th class="text-center">Seguimiento</th>
+                                {{-- <th class="text-center">Seguimiento</th>
                                 <th class="text-center">Resultado Obtenido</th>
                                 <th class="text-center">Descargos del Estudiante</th>
-                                <th class="text-center">Compromisos del Estudiante</th>
+                                <th class="text-center">Compromisos del Estudiante</th> --}}
                                 <th class="text-center">Editar</th>
                                 <th class="text-center">Eliminar</th>
                             </tr>
@@ -129,10 +129,10 @@
                                 <th class="text-center">Tipo</th>
                                 <th class="text-center">Acciones Pedagógicas</th>
                                 <th class="text-center">Visualizar Anexo</th>
-                                <th class="text-center">Seguimiento</th>
+                                {{-- <th class="text-center">Seguimiento</th>
                                 <th class="text-center">Resultado Obtenido</th>
                                 <th class="text-center">Descargos del Estudiante</th>
-                                <th class="text-center">Compromisos del Estudiante</th>
+                                <th class="text-center">Compromisos del Estudiante</th> --}}
                                 <th class="text-center">Editar</th>
                                 <th class="text-center">Eliminar</th>
                             </tr>
@@ -219,7 +219,7 @@
                                 </div>
                             </div>
                             
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <div class="form-group form-md-line-input has-success"> 
                                     <label for="form_control_1">Seguimiento</label>
                                     {!!Form::textarea('seguimiento',null,
@@ -273,7 +273,7 @@
                                         'disabled' => 'disabled',
                                     ])!!}
                                 </div>
-                            </div>                
+                            </div>                 --}}
                                     <div class="form-body">
                                         <input type="hidden" name="id_estudiante" id="id_estudiante" value="0">
                                         <input type="hidden" name="id_grupo" id="id_grupo" value="0">  
@@ -426,10 +426,10 @@
                         {data: 'observacion', name: 'observacion'}, 
                         {data: 'acciones', name: 'acciones'},
                         {data: 'evidencia', name: 'evidencia', orderable: false, searchable: false},
-                        {data: 'seguimiento', name: 'seguimiento'},
-                        {data: 'resultado', name: 'resultado'},
-                        {data: 'descargos', name: 'descargos'},
-                        {data: 'compromisos', name: 'compromisos'},
+                        // {data: 'seguimiento', name: 'seguimiento'},
+                        // {data: 'resultado', name: 'resultado'},
+                        // {data: 'descargos', name: 'descargos'},
+                        // {data: 'compromisos', name: 'compromisos'},
                         {data: 'editar', name: 'editar', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false}
                     ],
