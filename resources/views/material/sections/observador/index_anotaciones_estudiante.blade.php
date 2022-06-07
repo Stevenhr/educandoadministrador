@@ -26,9 +26,6 @@
 
     <link href="http://fonts.googleapis.com/css?family=Open+Sans:400,300,600,700&subset=all" rel="stylesheet" type="text/css" />
 
-
-
-
 @endpush
 
 @section('page-title', 'Observador Estudiantil Digital')
@@ -96,8 +93,19 @@
                                 ])!!}
                             </div>
                         </div>
+                        <div>
+                            
+                        </div>
+                        <div class="col-md-4"></div>
+                        <div class="row col-md-4 note note-info center" style="text-align: center;">
+                            @php
+                                $evidencia =$anotacion->vc_evidencia;
+                                $path = url('storage/assets/observador/'.$evidencia);   
+                            @endphp
+                            <a role="button" href="{{$path}}" data-boton="" id="evidencia" class = "btn purple btn-outline" data-target="#visualizacion_acudiente" title="Visualizado" target="_blank" ><i class="fa fa-eye"></i>Ver Documento Adjunto</a>
+                        </div>
                         
-                        <div class="col-md-6">
+                        {{-- <div class="col-md-6">
                             <div class="form-group form-md-line-input has-success"> 
                                 <label for="form_control_1">Seguimiento</label>
                                 {!!Form::textarea('seguimiento',$anotacion->vc_seguimiento,
@@ -151,18 +159,18 @@
                                     'required'=>'true',
                                 ])!!}
                             </div>
-                        </div>                
+                        </div>                 --}}
                                 <div class="form-body">
                                     <input type="hidden" id="i_pk_id" name="i_pk_id" value={{$anotacion->i_pk_id}}>
                                 </div>                                
 
-                                <div class="row">
+                                {{-- <div class="row">
                                     <div class="col-md-12 form-group form-md-line-input has-success">
                                         <div class="form-actions noborder text-center">
                                             {{ Form::submit('Guardar Cambios', ['class' => 'btn green', 'id' =>$anotacion->i_pk_id.'boton' ]) }}
                                         </div>
                                     </div>
-                                </div>
+                                </div> --}}
 
                         </div>
                     </div>                              
