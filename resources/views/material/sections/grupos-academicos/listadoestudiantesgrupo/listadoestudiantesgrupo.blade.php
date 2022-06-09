@@ -94,6 +94,8 @@
                                             <th>Nombre de acudiente</th>
                                             <th>N celular</th>
                                             <th>Email</th>
+                                            <th>Usuario Estudiante</th>
+                                            <th>Documento Estudiante</th>
                                             <th>Grado</th>
                                             <th>Grupo</th>
                                             <th>Acciones</th>
@@ -102,13 +104,15 @@
                                         <tfoot>
                                             <tr>
                                             
-                                             <th>Nombre del estudiante</th>
+                                            <th>Nombre del estudiante</th>
                                             <th>Tipo de documento</th>
                                             <th>Codigo de matricula</th>
                                             <th>Foto</th>
                                             <th>Nombre de acudiente</th>
                                             <th>N celular</th>
                                             <th>Email</th>
+                                            <th>Usuario Estudiante</th>
+                                            <th>Documento Estudiante</th>
                                             <th>Grado</th>
                                             <th>Grupo</th>
                                             <th>Acciones</th>
@@ -270,6 +274,8 @@ $(document).ready(function() {
                         {data: 'nombre_acudiente', name: 'nombre_acudiente'},
                         {data: 'n_celular', name: 'n_celular'},
                         {data: 'email', name: 'email'},
+                        {data: 'estudiante', name: 'estudiante'},
+                        {data: 'documento', name: 'documento'},
                         {data: 'grado', name: 'grado'},
                         {data: 'grupo', name: 'grupo'},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},

@@ -199,6 +199,12 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
             	$acudiente = User::where('id',$row->i_fk_id_user)->first();
                 return isset($acudiente)?$acudiente->email:'sin email';
             })
+            ->addColumn('estudiante', function ($row) {
+                return '<b>'.$row->estudiante->email.'</b>';
+            })
+            ->addColumn('documento', function ($row) {
+            	return '<b>'.$row->estudiante->i_cedula.'</b>';
+            })
             ->addColumn('grado', function ($row) {
                 return isset($row->grado) ?$row->grado->vc_parametro_detalle :'sin nombre de grado';
             })
@@ -213,12 +219,14 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                 if($id_usuario!=1420){//catnet
                     $datos=[ $row->grado->i_pk_id  ,$row->grupo->i_pk_id , intval($row->vc_year) , $row->estudiante->id];
                     $datos_string = implode(",", $datos);
+                    $url = url('/usuarios/'.$row->estudiante->id.'/edit');
                     $acciones = '
-                    <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>';
+                    <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>
+                    <a class="btn blue fa fa-pencil" href="'.$url.'" target="blank"></a>';
                 }
             	
                 return $acciones;
-            })->rawColumns(['eliminar','foto_estudiante'])->make(true);
+            })->rawColumns(['eliminar','foto_estudiante','estudiante','documento'])->make(true);
     }
     
     public function descargarImg($id){  
