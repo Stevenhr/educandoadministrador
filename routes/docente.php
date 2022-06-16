@@ -38,4 +38,29 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'guardar_observacion_sin_evidencia'
     ]);
 
+    Route::get('/desarrolloAcademico', [
+        'uses' => 'DocenteController@desarrolloAcademico',
+        'as' => 'desarrolloAcademico'
+    ]);
+
+    Route::post('/desarrolloAcademico/create', [
+        'uses' => 'DocenteController@createDesarrolloAcademico',
+        'as' => 'create_desarrollo'
+    ]);
+
+    Route::post('/obtenerTablaRegistros', [
+        'uses' => 'DocenteController@obtenerRegistros',
+        'as' => 'obtener_tabla_registros'
+    ]);
+
+    Route::get('/eliminarRegistro/{idRegistro}', [
+        'uses' => 'DocenteController@eliminarRegistros',
+        'as' => 'eliminarRegistros'
+    ]);
+
+    Route::get('/editarRegistro/{idRegistro}', [
+        'uses' => 'DocenteController@editarRegistros',
+        'as' => 'editarRegistros'
+    ]);
+
 });

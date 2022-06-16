@@ -213,6 +213,20 @@ return [
             'visibility' => 'public',
         ],
 
+        'desarrolloActividades' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/desarrolloActividades'),
+            'url' => env('APP_URL').'/storage/assets/desarrolloActividades/',
+            'visibility' => 'public',
+        ],
+
+        'observador' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/observador'),
+            'url' => env('APP_URL').'/storage/assets/observador/',
+            'visibility' => 'public',
+        ],
+
     ],
 
 ];

@@ -28,6 +28,7 @@ use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
 use  App\Modulos\Trabajo\Trabajo;
+use  App\Modulos\Docente\Desarrollo;
 
 class AsignaturaController extends Controller
 {
@@ -642,6 +643,50 @@ class AsignaturaController extends Controller
               
 //dd($data);
                 return response()->json($data) ;
+            }
+
+            public function mis_contenidos(Request $request)
+            {
+                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+                $id =Auth::id();
+
+                $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
+                    $query->wherePivot('i_estado_temp',0);
+                }])->find($id);
+
+                $grupo = $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first();
+                
+                $data = [
+                    'grupo'=> $grupo,
+                ];
+                
+                return view("material.sections.contenido.index_contenido", $data );
+            }
+
+            public function data_contenidos(Request $request)
+            {
+
+                $contenidos = Desarrollo::where('i_fk_id_grupo', $request->id_grupo)->get();
+
+                return Datatables::of($contenidos->sortByDesc('i_pk_id'))
+                ->addColumn('id', function ($row) {
+                    return $row->i_pk_id;
+                })->addColumn('fecha', function ($row) {
+                    return $row->dt_fecha;
+                })->addColumn('descripcion', function ($row) {
+                    return $row->vc_descripcion;
+                })->addColumn('usuario', function ($row) {
+                    return $row->usuario->full_name;
+                })->addColumn('contenido', function ($row) {
+                    
+                    $url = route('ver_archivo', [ 'archivo' => (isset($row->vc_evidencia) )? $row->vc_evidencia:'', 'disk' => 'desarrolloActividades' ]);
+
+                    return  '<a role="button" id="div_formulario_recibo"  href="'.$url.'" class="btn green btn-xs" target="_blank">
+                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
+                            </a>';
+
+                })
+                ->rawColumns(['contenido'])->make(true);
             }
 
 

@@ -23,6 +23,7 @@ use  App\Modulos\Trabajo\Trabajo;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Nota\Nota;
 use Illuminate\Support\Facades\Storage;
+use App\Modulos\Docente\Desarrollo;
 
 class DocenteController  extends Controller {
 
@@ -400,6 +401,156 @@ class DocenteController  extends Controller {
             return $nota;
 
     }
+
+
+    public function desarrolloAcademico()
+    {
+
+        $idDocente=auth()->user()->id;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        
+        $docenteGrupos = User::with(['grupos' => function($query) use ($vigenciaActual) {
+            $query->where('vc_year', $vigenciaActual);
+        }])->where('id', $idDocente)->where('deleted_at', null)->first();
+
+        $grupos = [];
+        foreach ($docenteGrupos->grupos->unique() as $key => $grupo) {
+            $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
+
+        }
+
+        $data = [
+
+            'docente'=>$idDocente,
+            'grupos'=>$grupos
+        
+        ]; 
+
+        return view('material.sections.docente.indexDesarrolloAcademico', $data);
+    }
+
+    public function createDesarrolloAcademico(Request $request)
+    {
+        
+        $desarrollo = new Desarrollo();
+
+        if ($request->hasFile('evidencia')) {
+
+            $nombre = $this->generateRandomString(20,$request['grupo'] ).".".$request->file('evidencia')->clientExtension();
+			\Storage::disk('desarrolloActividades')->put($nombre, \File::get($request->file('evidencia')));
+
+            // $url = Storage::disk('public')->put('/desarrolloActividades',$request->file('evidencia'));
+            
+            $desarrollo->dt_fecha = $request->fecha;
+            $desarrollo->i_fk_id_grupo = $request->grupo;
+            $desarrollo->vc_descripcion = $request->descripcion;
+            $desarrollo->vc_evidencia = $nombre;
+            $desarrollo->i_fk_id_docente = $request->id_docente;
+            $desarrollo->save();
+
+            return ($desarrollo);
+            
+        }else{
+
+            $mensajes = [
+				'message'=>'Error',
+				'title'=>'No se ha podido crear el registro',
+				'type'=>'error'
+			];
+	
+			return $mensajes;
+        }
+        
+    }
+
+    public function obtenerRegistros(Request $request){
+
+        $contenidos = Desarrollo::where('i_fk_id_docente', $request->idUser)->get();
+        
+        return Datatables::of($contenidos->sortByDesc('i_pk_id'))
+        ->addColumn('id', function ($row) {
+            return $row->i_pk_id;
+        })->addColumn('fecha', function ($row) {
+            return $row->dt_fecha;
+        })->addColumn('descripcion', function ($row) {
+            return $row->vc_descripcion;
+        })->addColumn('usuario', function ($row) {
+            return $row->usuario->full_name;
+        })->addColumn('contenido', function ($row) {
+            // $contenido = '<a role="button" href="" data-gram="' . $row->i_pk_id . '"  class="edit-modal btn btn-danger btn-xs fa fa-file"  title="Editar" data-toggle="modal" data-target="#editar_observacion_bol" ></a>';
+
+            // //$url = "http://finlandesjp.educandoparaunfuturo.com/storage/".$row->vc_evidencia;
+            // $ruta = route('ver_archivo',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'desarrolloActividades']);
+
+            // return  ' <a role="button" href="'. $ruta .'" class="btn blue btn-xs " target="_blank">
+            // <i class="glyphicon glyphicon-circle-arrow-down"></i> </a>  ';
+
+            $evidencia =$row->vc_evidencia;
+            $path = url('storage/assets/desarrolloActividades/'.$evidencia);
+
+            $acciones=' <a role="button" href="'.$path.'" data-boton="' .$path . '" id="evidencia" class = "btn blue btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" target="_blank" ><i class="glyphicon glyphicon-circle-arrow-down"></i></a>';
+
+            return $evidencia == null ? 'Sin evidencia' : $acciones;
+
+        })->addColumn('editar', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" data-user="' . $row->usuario->id . '"  class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_registro" ></a>';
+            return $acciones;
+        })->addColumn('eliminar', function ($row) {
+            $acciones = '
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" data-user="' . $row->usuario->id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_registro" ></a>';
+            return $acciones;
+        })
+        ->rawColumns(['contenido','editar','eliminar'])->make(true);
+    }
+
+    public function eliminarRegistros($idRegistro){
+
+        $contenidos = Desarrollo::find($idRegistro);
+
+        if($contenidos != null){
+           if($contenidos->delete())
+           {
+                $mensajes = [
+                'message'=>'Exito en la operacion',
+                    'title'=>'Registro eliminado correctamente',
+                    'type'=>'success'
+                ];
+
+                return $mensajes;
+
+           }else{
+            $mensajes = [
+                'message'=>'Ocurrio un problema al eliminar el registro',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+            
+            return $mensajes;
+
+           }
+        }else{
+            $mensajes = [
+                'message'=>'No se puede eliminar el registro.',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+                
+            return $mensajes;
+        }
+
+    }
+
+    public function editarRegistros($idRegistro){
+
+        $contenidos = Desarrollo::find($idRegistro);
+		return $contenidos;
+        
+    }
+
+    public function generateRandomString($length = 10, $id) { 
+	    return $id."_".substr(str_shuffle("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"), 0, $length); 
+    } 
 
 
 
