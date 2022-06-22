@@ -1095,7 +1095,7 @@ class BoletinController extends Controller
     public function actualizar_notas_puesto_job_P1(Request $request){
         $date = date("H:i:00");
 
-        $periodo_conf = Configuracion::PERIODO_1;
+        $periodo_conf = Configuracion::PERIODO_2;
 
         $var = 0;
         
