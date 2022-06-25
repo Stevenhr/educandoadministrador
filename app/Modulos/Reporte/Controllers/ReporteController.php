@@ -1344,6 +1344,7 @@ class ReporteController extends Controller
         $consolidadosNotas = ConsolidadoNotas::where('i_fk_id_grupo',$request->grupo)
                                 ->where('vc_year',$request->vigencia)
                                 ->where('d_promedio','>',1)
+                                ->orderBy('i_pk_id', 'DESC')
                                 ->first();
 
         $titulos = [];
