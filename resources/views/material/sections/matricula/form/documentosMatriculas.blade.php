@@ -677,7 +677,7 @@
         </div>
         
         <div class="col-md-12">
-            <h1><b>Nota:</b> El Contrato de matricula y el pagare se activará, cuando el área de admisiones halla generado la  aprobación de toda la documentación adjuntada en el sistema.  </h1>
+            <h1><b>Nota:</b> El Contrato de matricula y el pagare se activará, cuando el área de admisiones haya generado la  aprobación de toda la documentación adjuntada en el sistema.  </h1>
         </div>
        
         
