@@ -702,10 +702,10 @@ class BoletinController extends Controller
         })->addColumn('estado', function ($row) {
             $estadoFinal = "";
             switch ($row->d_promedio) {
-                case ($row->d_promedio < 3.5):
+                case ($row->d_promedio < 2.9):
                       $estadoFinal = "BAJO";
                     break;
-                case ($row->d_promedio >=3.5 && $row->d_promedio <= 3.9):
+                case ($row->d_promedio >=3.0 && $row->d_promedio <= 3.9):
                       $estadoFinal = "BÁSICO";
                     break;
                 case ($row->d_promedio > 3.9 && $row->d_promedio <= 4.5):
