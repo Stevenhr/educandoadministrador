@@ -162,7 +162,7 @@ class BoletinController extends Controller
             }
             else{
                 $dataAcademico[] = [
-                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
                     'nom_asignatura' =>$asignatura->vc_nombre,
                     'asignatura' =>$asignatura,
