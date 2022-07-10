@@ -63,7 +63,7 @@ class LogroController extends Controller
        
         $data = [
                  'grados'=>$grados,
-                 'modulos'=>$this->parametrosRepository->obtenerParametro(Estado::MODULOS),
+                 'modulos'=>$this->parametrosRepository->obtenerParametroSinEstado(Estado::MODULOS),
                  'vigencias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
                  'tipos'=>['Inclusión' ,'No inclusión']
                 ];
