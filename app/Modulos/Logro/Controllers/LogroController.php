@@ -5,6 +5,7 @@ namespace App\Modulos\Logro\Controllers;
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Parametro\Repository\ParametroRepository;
 use App\Modulos\Estado\Estado;
 use App\Modulos\Logro\Interfaces\LogroInterface;
 use App\Modulos\Usuario\User;
@@ -14,8 +15,11 @@ class LogroController extends Controller
 {
 
 	protected $logroRepository;
-	public function __construct(ParametroDetalleRepository $configuracion, LogroInterface $logroRepository){
+	protected $parametrosRepository;
+	protected $parametrosRepository2;
+	public function __construct(ParametroRepository $configuracion2, ParametroDetalleRepository $configuracion, LogroInterface $logroRepository){
         $this->parametrosRepository=$configuracion;
+        $this->parametrosRepository2=$configuracion2;
         $this->logroRepository = $logroRepository;
 
     }
@@ -63,7 +67,7 @@ class LogroController extends Controller
        
         $data = [
                  'grados'=>$grados,
-                 'modulos'=>$this->parametrosRepository->obtenerParametroSinEstado(Estado::MODULOS),
+                 'modulos'=>$this->parametrosRepository2->obtenerParametroSinEstado(Estado::MODULOS),
                  'vigencias'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
                  'tipos'=>['Inclusión' ,'No inclusión']
                 ];
