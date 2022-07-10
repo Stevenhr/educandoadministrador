@@ -222,7 +222,9 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
                     $url = url('/usuarios/'.$row->estudiante->id.'/edit');
                     $acciones = '
                     <a role="button" href="" data-gram="' . $datos_string. '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_estudiante" ></a>
-                    <a class="btn blue fa fa-pencil" href="'.$url.'" target="blank"></a>';
+                    <a class="btn blue fa fa-pencil" href="'.$url.'" target="blank"></a>
+                    <button class="btn green reset-password fa fa-key" data-id="'.$row->estudiante->id.'" data-toggle="tooltip" title="Resetear Contraseña"></button> 
+                    ';
                 }
             	
                 return $acciones;

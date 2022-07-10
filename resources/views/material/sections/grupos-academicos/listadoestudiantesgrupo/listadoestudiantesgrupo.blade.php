@@ -199,6 +199,9 @@
 @push('functions')
 <script> 
 $(document).ready(function() {
+
+    vURL = $('#main').data('url');
+
         @if (session('message')) 
         swal({
             title: "{{ session('title') }}",
@@ -305,6 +308,41 @@ $(document).ready(function() {
                 $('#grupo').val(null).empty().change();
                 $('#grupo').append('<option value="">Seleccione un grupo </option>');
                 $(".selectpicker").selectpicker('refresh');
+    });
+
+    $("#tbl_listado").on('click', ' .reset-password', function(e) {
+        var id = $(this).data('id');
+        swal({
+                title: "¿Desea Resetear la contraseña del usuario?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#E11414",
+                confirmButtonCancel: "#2AE114",
+                cancelButtonText: "NO",
+                confirmButtonText: "SI"
+        }, function (isConfirm) {
+
+            //if (result.dismiss != "cancel") {
+            if (isConfirm) {
+                var datos = {
+                    'id': id
+                };
+                $.post(
+                    '{{ route('reset-password') }}',
+                    datos,
+                    function(data) {
+                        swal({
+                            title: data.title,
+                            html: data.message,
+                            type: data.type,
+                        });
+                    }
+                );
+            } else {
+                //console.log("No se actualizará");
+            }
+        })
+
     });
             
             
