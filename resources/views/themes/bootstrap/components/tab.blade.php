@@ -26,10 +26,11 @@
             <a href="#tab_0" data-toggle="tab"> <b>Mis asignaturas </b></a>
         </li>
         @php
-       // dd($grupo);
+        //dd($grupo->asignaturas->where('i_vigencia',2471));
+        use App\Modulos\Configuracion\Configuracion;
         @endphp
 
-        @foreach($grupo->asignaturas as $key => $asignatura)
+        @foreach($grupo->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL) as $key => $asignatura)
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>
@@ -67,9 +68,9 @@
                 <div id="loading{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}"></div>
                 
                 
-                <table class="cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}'>
+                <table class="table cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}'>
                 </table>
-                <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
+                <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado <br><b>n.a</b> =  No aplica
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
                 
                
@@ -120,6 +121,15 @@ $(document).ready(function() {
                 var grupo = $(this).data('grupo');
                 var estudiante = $(this).data('estudiante');
                 var periodo = $(this).data('periodo');
+                
+                
+                if ( $.fn.dataTable.isDataTable( '#tablaNotas'+asignatura+'_'+periodo) ) {
+                    $('#tablaNotas'+asignatura+'_'+periodo).empty();
+                    $('#tablaNotas'+asignatura+'_'+periodo).dataTable().fnClearTable(); 
+                    $('#tablaNotas'+asignatura+'_'+periodo).DataTable().clear().destroy();
+                   
+                }
+                
 
                 $('#loading'+asignatura+'_'+periodo).html('<div class="loader">Loading...</div>');
 
@@ -130,7 +140,7 @@ $(document).ready(function() {
                         data: {'asignatura':asignatura, 'grupo':grupo, 'estudiante':estudiante, 'periodo':periodo},
                         dataType: "json",
                         success: function (data) {
-                                console.log(data);
+                                
                                 $('#convencionTablaTrabajo_'+asignatura+'_'+periodo).html(data.convenhtml);
                                 var datos = [
                                     { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" },
@@ -156,12 +166,17 @@ $(document).ready(function() {
                                     tablaDatos = $('#tablaNotas'+asignatura+'_'+periodo).DataTable();
                                 }
                                 else {
+                                    var groupColumn = 0;
                                     let tablaDatos = $('#tablaNotas'+asignatura+'_'+periodo).DataTable({
                                         "pageLength": "50",
                                         "columns": data.columnas,
                                         "columnDefs": data.titulos,
                                         "data": data.datos,
-                                        "paging": false
+                                        "destroy": true,
+                                        "paging": false,
+                                        scrollX: true,
+                                        scrollY: 400,
+                                        "order": [[ groupColumn, 'asc',  1, 'asc' ]]
                                     });
                                 }
 
@@ -172,7 +187,45 @@ $(document).ready(function() {
 
 
                         }
+                    
                     });
+            });
+
+            $(document).on('blur','.califica_nota_sin_evidencia',function(e){ 
+                
+                var trabajo = $(this).data('trabajo');
+                var estudiante = $(this).data('estudiante');
+                var calificacion = $(this).val();
+                    if(calificacion<=5){
+
+                      
+                        
+                        fetch('{{ route('guardar_nota_sin_evidencia') }}', {
+                            headers:{
+                                'Content-Type': 'application/json',
+                                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                            },
+                            method:'POST',
+                            body: JSON.stringify({'trabajo':trabajo,'calificacion':calificacion,'estudiante':estudiante})
+                        })
+                        .then((response) => {
+                            return response.ok ?  response.json(): Promise.reject(response);
+                        })
+                        .then(function(data){
+                                document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="block";
+                                setTimeout(function() {
+                                    document.getElementById(data.i_fk_id_usu_estudiante+"_label").style.display="none";
+                                },2000);
+                        })
+                        .catch(function (error) {
+                            $('#modal_lista_evidencia').modal('hide');
+                            swal("Error!", "Error de conexión de internet: "+error, "error")
+                        });
+
+
+                    }else{
+                                $(this).val("");
+                    }
             });
 
 
