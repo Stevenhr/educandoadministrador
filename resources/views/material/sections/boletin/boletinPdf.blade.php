@@ -274,12 +274,7 @@
       <tr>
         <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >   <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br><br><br></td>
       </tr> 
-            
-      <tr >
-        
-      </tr> 
-
-      
+              
 
       <tr class="bordered" style=" font-size:14; background: lightgoldenrodyellow; ">
         <td  Colspan="3" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;"> <b>Documento:</b> {{$estudiante->i_cedula}}</td>
