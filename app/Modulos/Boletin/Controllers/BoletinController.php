@@ -588,7 +588,7 @@ class BoletinController extends Controller
                                     'ser' =>($SERpromedioNota>0) ? $SERpromedioNota : "N/A",
                                     'saber' =>($SABpromedioNota>0) ? $SABpromedioNota : "N/A",
                                     'saberh' =>($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A",
-                                    'ihs' => ($ihs) ? $ihs->pivot_i_ihs: 'N.R',
+                                    'ihs' => ($ihs) ? $ihs->pivot->i_ihs : 'N.R',
                                     'ina' =>$ina,
                                 ];
 
