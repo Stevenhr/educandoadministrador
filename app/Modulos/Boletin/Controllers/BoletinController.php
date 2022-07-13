@@ -577,7 +577,7 @@ class BoletinController extends Controller
                                 
                                 $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $request->val_grupo)->first(); 
                                 $ina = count($estudiante->asistencias->where('i_fk_id_asignatura',$asignatura->i_pk_id));
-
+                                
 
                                 $sumaTotalAsignatura += $promedioAsignatura;
                                 $numeroTotalAsignatura++;
@@ -588,7 +588,7 @@ class BoletinController extends Controller
                                     'ser' =>($SERpromedioNota>0) ? $SERpromedioNota : "N/A",
                                     'saber' =>($SABpromedioNota>0) ? $SABpromedioNota : "N/A",
                                     'saberh' =>($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A",
-                                    'ihs' =>$ihs->pivot->i_ihs,
+                                    'ihs' => ($ihs) ? $ihs->pivot_i_ihs: 'N.R',
                                     'ina' =>$ina,
                                 ];
 
