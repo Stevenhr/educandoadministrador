@@ -322,14 +322,12 @@
                   </tr>
 
                   @php                      
-                              $promedioArea = 0;
-                              $contArea = 0;
-                              $sumaArea = 0;
-
-                              $comportamiento = 0;
-                              
+                      $promedioArea = 0;
+                      $contArea = 0;
+                      $sumaArea = 0;
+                      $comportamiento = 0;
                   @endphp
-                  @foreach($area  as $key =>  $asignatura)
+                  @foreach($area->unique('nom_asignatura')  as $key =>  $asignatura)
 
                               
                           @php                      
