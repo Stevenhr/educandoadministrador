@@ -7,7 +7,11 @@ var dataTableServer = function () {
                     [5, 10, 25, 50, -1],
                     [5, 10, 25, 50, "Todo"]
                 ],
-                responsive: true,
+                responsive: false,
+                scrollX: true,
+                scrollY: 250,
+                retrieve: true,
+                paging: false,
                 colReorder: true,
                 processing: true,
                 serverSide: true,
