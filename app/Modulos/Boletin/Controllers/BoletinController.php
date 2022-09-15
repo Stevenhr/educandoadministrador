@@ -708,10 +708,10 @@ class BoletinController extends Controller
                 case ($row->d_promedio >=3.0 && $row->d_promedio <= 3.9):
                       $estadoFinal = "BÁSICO";
                     break;
-                case ($row->d_promedio > 3.9 && $row->d_promedio <= 4.5):
+                case ($row->d_promedio >= 4.0 && $row->d_promedio <= 4.5):
                       $estadoFinal = "ALTO";
                     break;
-                case ($row->d_promedio > 4.5 && $row->d_promedio <= 5):
+                case ($row->d_promedio >= 4.6 && $row->d_promedio <= 5):
                       $estadoFinal = "SUPERIOR";
                     break;
             }
