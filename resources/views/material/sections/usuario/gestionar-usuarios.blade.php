@@ -223,6 +223,13 @@
 @push('functions')
 <script>
     jQuery(document).ready(function () {
+
+        $('#i_fk_genero').val(83); 
+        $('#i_fk_etnia').val(85); 
+        $('#i_fk_eps').val(9); 
+        $('#i_fk_ciudad').val(318); 
+        $(".selectpicker").selectpicker('refresh');
+
         @if (session('message'))
             swal({
                 title: "{{ session('title') }}",

@@ -108,7 +108,7 @@
                 </div>
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ( $errors->has('i_fk_ciudad')) has-error @else has-info @endif"> 
-                        {!!Form::select('i_fk_ciudad',$ciudades,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Ciudad','data-size'=>'8'])!!}                                
+                        {!!Form::select('i_fk_ciudad',$ciudades,null,['class'=>'form-control selectpicker','id'=>'i_fk_ciudad','data-live-search'=>'true','title'=>'Ciudad','data-size'=>'8'])!!}                                
                         <label for="i_fk_ciudad">Ciudad Expedición (*)</label>
                         <span class="help-block @if ($errors->has('i_fk_ciudad')) help-block-error @endif">@if ($errors->has('i_fk_ciudad')) {{ $errors->first('i_fk_ciudad')}}  @endif</span>
                     </div>               
@@ -117,21 +117,21 @@
             <div class="row">
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ( $errors->has('i_fk_genero')) has-error @else has-info @endif">
-                        {!!Form::select('i_fk_genero',$generos,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Genero'])!!}                                
+                        {!!Form::select('i_fk_genero',$generos,null,['class'=>'form-control selectpicker','id'=>'i_fk_genero','data-live-search'=>'true','title'=>'Genero'])!!}                                
                         <label for="i_fk_genero">Genero (*)</label>
                         <span class="help-block @if ($errors->has('i_fk_genero')) help-block-error @endif">@if ($errors->has('i_fk_genero')) {{ $errors->first('i_fk_genero')}}  @endif</span>
                     </div>                  
                 </div>
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input has-info">
-                        {!!Form::select('i_fk_etnia',$etnias,null,['class'=>'form-control selectpicker','data-live-search'=>'true','title'=>'Etnia','data-size'=>'8'])!!}                                
+                        {!!Form::select('i_fk_etnia',$etnias,null,['class'=>'form-control selectpicker','id'=>'i_fk_etnia','data-live-search'=>'true','title'=>'Etnia','data-size'=>'8'])!!}                                
                         <label for="i_fk_etnia">Etnia</label>
                         <span class="help-block"></span>
                     </div>                  
                 </div>                                     
                 <div class="col-md-3">
                     <div class="form-group form-md-line-input @if ( $errors->has('i_fk_eps')) has-error @else has-info @endif">
-                        {!!Form::select('i_fk_eps',$eps,null,['class'=>'form-control selectpicker dropup','data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
+                        {!!Form::select('i_fk_eps',$eps,null,['class'=>'form-control selectpicker dropup','id'=>'i_fk_eps' , 'data-live-search'=>'true','title'=>'EPS','data-size'=>'3'])!!}                           
                         <label for="i_fk_eps">EPS (*)</label>  
                         <span class="help-block @if ($errors->has('i_fk_eps')) help-block-error @endif">@if ($errors->has('i_fk_eps')) {{ $errors->first('i_fk_eps')}}  @endif</span>
                     </div>                                

@@ -186,6 +186,7 @@ jQuery(function() {
                 i_fk_genero: requerido,
                 i_fk_eps: requerido,
                 i_fk_area: requerido,
+                email: requerido,
             },
             messages: {
                 i_cedula: {
