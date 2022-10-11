@@ -185,19 +185,19 @@ class Configuracion
         $id_anualizacion=0;
         switch ($vigencia) {
             case 2020:
-                $id_anualizacion=1;
+                $id_anualizacion=2469;
                 break;
             case 2021:
-                $id_anualizacion=2;
+                $id_anualizacion=2470;
                 break;
             case 2022:
-                $id_anualizacion=3;
+                $id_anualizacion=2471;
                 break;
             case 2023:
-                $id_anualizacion=4;
+                $id_anualizacion=2660;
                 break;
             case 2024:
-                $id_anualizacion=5;
+                $id_anualizacion=2661;
                 break;
             default:
                 $id_anualizacion=0;
