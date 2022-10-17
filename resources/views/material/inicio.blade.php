@@ -76,71 +76,25 @@
 
 @section('content')
     <div class="col-xs-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'RECUERDA VISUALIZAR LAS LISTA DE UTILES Y LA NORMA UNICA PARA CUADERNOS'])
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MI Colegio Finlandes Juan Pablo II'])
             <div class="row">
-                <div class="col-md-12">
-                    {{-- BEGIN HTML SAMPLE --}}
-
-                        <div class="col-md-2 col-md-offset-1 text-center">
-                            <H3> NORMA UNICA DEL CUADERNO</H3>
-                            <br><br>
+                <div class="col-md-12"></div>
+                <div class="col-md-4 text-center">
+                    
+                    <img src="{{asset('assets/global/img/inicio.jpeg')}}"  width="100%" alt="">
+                    </div> 
+            
+                <div class="col-md-4 text-center">
+                    
+                        <img src="{{asset('assets/global/img/inicio2.jpeg')}}"  width="100%" alt="">
                         </div> 
-
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES PREESCOLAR</H3>
-                            <br><br>
+          
+                <div class="col-md-4 text-center">
+                    
+                        <img src="{{asset('assets/global/img/inicio3.jpeg')}}"  width="100%" alt="">
                         </div> 
-                        
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES PRIMARIA</H3>
-                            <br><br>
-                        </div> 
-                                    
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES SECUNDARIA</H3>
-                            <br><br>
-                        </div> 
-
-                        <div class="col-md-2 text-center">
-                            <H3>LISTA DE UTILES MEDIA</H3>
-                            <br><br>
-                        </div> 
-
-                        <div class="col-md-12">
-                        </div> 
-
-                        <div class="col-md-2 col-md-offset-1 text-center">
-                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'nuc']) !!}
-                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn purple']) }}
-                            {!! Form::close() !!}
-                        </div> 
-
-                        <div class="col-md-2 col-md text-center">
-                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
-                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
-                            {!! Form::close() !!}
-                        </div> 
-
-                        <div class="col-md-2 col-md text-center">
-                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
-                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn purple']) }}
-                            {!! Form::close() !!}
-                        </div> 
-
-                        <div class="col-md-2 col-md text-center">
-                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
-                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
-                            {!! Form::close() !!}
-                        </div> 
-
-                        <div class="col-md-2 col-md text-center">
-                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
-                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn purple']) }}
-                            {!! Form::close() !!}
-                        </div> 
-                    {{-- END HTML SAMPLE --}}
-                </div>
-            </div>
+          
+            
         @endcomponent
     </div>
 
