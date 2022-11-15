@@ -447,7 +447,8 @@ class BoletinController extends Controller
         
         $periodo = ParametroDetalles::with('modulos')->find($request->val_periodo);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
-      
+     
+
         foreach ($grupousuarios as $key => $value) {
             $estudiante =User::where('id', $value->i_fk_id_usuario)->first(['id']);
             
@@ -457,7 +458,7 @@ class BoletinController extends Controller
                 $promedioTotalAsignatura = 0; 
             
             $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->val_vigencia)->first();
-            
+           
             if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
 
                 foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$request->val_vigencia)->where('i_estado','>=',1) as $asignatura){ 
@@ -482,7 +483,7 @@ class BoletinController extends Controller
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',1);
                                 
-                                
+                                                      
                                 $array_trabajo_evidencia = [];
                                 if(count($trabaConEvidencia)>0 ){
 
@@ -525,8 +526,8 @@ class BoletinController extends Controller
                                         $SAHpromedioNota = $promedioNota;
                                 }
                                 else{
+                                    
                                         foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
-                                            
                                             
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
 
@@ -601,7 +602,8 @@ class BoletinController extends Controller
                                     $numeroTotalAsignatura++;
                                 }
                                 //if(!isset($ihs->pivot))
-                               ### dd($asignatura);
+                            
+                              
                                 
                                 $array_promedios[] = [
                                     'id_asignatura' =>$asignatura->i_pk_id,
@@ -614,9 +616,12 @@ class BoletinController extends Controller
                                     'ina' =>$ina,
                                 ];
 
+                               
+
                     //}
 
                 }
+                
                 #if($numeroTotalAsignatura==0){
                  #   dd($estudiante->matriculaEstudiante->grados);
                 #}
@@ -624,7 +629,7 @@ class BoletinController extends Controller
             }
 
 
-            $sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
+            //$sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
 
             $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                                         ->where('i_fk_id_grupo',$request->val_grupo)
@@ -632,7 +637,7 @@ class BoletinController extends Controller
                                         ->where('i_fk_id_periodo',$request->val_periodo)
                                         ->first(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
            
-            $num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
+            //$num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
 
 
             if($consolidado !=null ){
@@ -644,8 +649,8 @@ class BoletinController extends Controller
                 $consolidado->i_fk_id_periodo   = $request->val_periodo;
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
-                $consolidado->d_promedio_insignias             = count($num_insignia);
+                $consolidado->d_promedio_comportamiento        = 0;
+                $consolidado->d_promedio_insignias             = 0;
                 $consolidado->save();
                 ///dd($consolidado->i_pk_id);
             }else{
@@ -658,8 +663,8 @@ class BoletinController extends Controller
                 $consolidado->i_fk_id_periodo   = $request->val_periodo;
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
-                $consolidado->d_promedio_insignias             = count($num_insignia);
+                $consolidado->d_promedio_comportamiento        = 0;
+                $consolidado->d_promedio_insignias             = 0;
                 $consolidado->save();
             }
 
@@ -2100,7 +2105,7 @@ class BoletinController extends Controller
                     $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
                 }
 
-                $sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
+                //$sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
 
                 $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                                             ->where('i_fk_id_grupo',$grupo->i_pk_id)
@@ -2108,7 +2113,7 @@ class BoletinController extends Controller
                                             ->where('i_fk_id_periodo',$periodo_conf)
                                             ->first(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
             
-                $num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
+                //$num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
 
                 if($consolidado !=null ){
                 
@@ -2119,8 +2124,8 @@ class BoletinController extends Controller
                     $consolidado->i_fk_id_periodo   = $periodo_conf;
                     $consolidado->tx_notas          = json_encode($array_promedios);
                     $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                    $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
-                    $consolidado->d_promedio_insignias             = count($num_insignia);
+                    $consolidado->d_promedio_comportamiento        = 0;
+                    $consolidado->d_promedio_insignias             = 0;
                     $consolidado->save();
                     ///dd($consolidado->i_pk_id);
                 }else{
@@ -2133,8 +2138,8 @@ class BoletinController extends Controller
                     $consolidado->i_fk_id_periodo   = $periodo_conf;
                     $consolidado->tx_notas          = json_encode($array_promedios);
                     $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                    $consolidado->d_promedio_comportamiento        = round($sedimos->pluck('d_nota')->avg(),1);
-                    $consolidado->d_promedio_insignias             = count($num_insignia);
+                    $consolidado->d_promedio_comportamiento        = 0;
+                    $consolidado->d_promedio_insignias             = 0;
                     $consolidado->save();
                 }
 

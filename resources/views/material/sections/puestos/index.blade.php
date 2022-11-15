@@ -264,6 +264,7 @@
 
                     }            
                 ).fail(function(data) {
+                    console.log(data);
                     $('#contenido_mnj').html('');
                     if(data.status == 419){
                         swal({
@@ -272,8 +273,6 @@
                             type: `error`,
                             showConfirmButton: false,
                             timer: 3000                         
-                        }).then(()=>{
-                            location.reload();
                         }); 
             
                     }else if(data.status == 500){
@@ -283,8 +282,6 @@
                             type: `error`,
                             showConfirmButton: false,
                             timer: 3000                         
-                        }).then(()=>{
-                            location.reload();
                         });                     
                     }else if(data.status == 504){
                         swal({
@@ -293,8 +290,6 @@
                             type: `error`,
                             showConfirmButton: false,
                             timer: 3000                         
-                        }).then(()=>{
-                            location.reload();
                         });                     
                     }
                 }); 	
