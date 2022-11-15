@@ -79,20 +79,15 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MI Colegio Finlandes Juan Pablo II'])
             <div class="row">
                 <div class="col-md-12"></div>
-                <div class="col-md-4 text-center">
+                <div class="col-md-8 text-center">
                     
-                    <img src="{{asset('assets/global/img/inicio.jpeg')}}"  width="100%" alt="">
-                    </div> 
+                    <img src="{{asset('assets/global/img/proceso.png')}}"  width="100%" alt="">
+                </div>
+               <div class="col-md-4">
+                     <img src="{{asset('assets/global/img/inscripcion.png') }}"   width="100%" alt="" >
+                </div>
             
-                <div class="col-md-4 text-center">
-                    
-                        <img src="{{asset('assets/global/img/inicio2.jpeg')}}"  width="100%" alt="">
-                        </div> 
-          
-                <div class="col-md-4 text-center">
-                    
-                        <img src="{{asset('assets/global/img/inicio3.jpeg')}}"  width="100%" alt="">
-                        </div> 
+               
           
             
         @endcomponent
