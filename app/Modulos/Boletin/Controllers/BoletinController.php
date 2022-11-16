@@ -482,7 +482,7 @@ class BoletinController extends Controller
 
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',1);
-                                
+                              
                                                       
                                 $array_trabajo_evidencia = [];
                                 if(count($trabaConEvidencia)>0 ){
@@ -495,6 +495,8 @@ class BoletinController extends Controller
                                         }
                                     }
                                 }
+
+                               
 
                                 $SERpromedioPonderado = Configuracion::SER_PONDERADO;
                                 $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
@@ -528,7 +530,7 @@ class BoletinController extends Controller
                                 else{
                                     
                                         foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
-                                            
+                                            dd($trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id));
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
 
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
@@ -1100,7 +1102,7 @@ class BoletinController extends Controller
     public function actualizar_notas_puesto_job_P1(Request $request){
         $date = date("H:i:00");
 
-        $periodo_conf = Configuracion::PERIODO_3;
+        $periodo_conf = Configuracion::PERIODO_2;
 
         $var = 0;
         
