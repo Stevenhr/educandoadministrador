@@ -22,6 +22,22 @@ class Configuracion
     const PERIODO_2 = 2522;
     const PERIODO_3 = 2523;
     const PERIODO_4 = 2524;
+    const MODULO_1 = 2525;
+    const MODULO_2 = 2526;
+    const MODULO_3 = 2527;
+
+    const MODULO_4 = 2528;
+    const MODULO_5 = 2529;
+    const MODULO_6 = 2530;
+  
+    const MODULO_7 = 2531;
+    const MODULO_8 = 2532;
+    const MODULO_9 = 2533;
+
+    const MODULO_10 = 2534;
+    const MODULO_11 = 2535;
+    const MODULO_12 = 2536;
+
     const CONCEPTOS = 22;
     const DIMENSIONES = 23;
     const AREAS_ACADEMICAS = 25;

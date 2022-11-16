@@ -225,6 +225,11 @@ class TrabajoRepository implements TrabajoInterface
 		return $trabajo;
 	}
 
+    public function obtenerPorGrupoAsignaturaModulo( $grupo, $asignatura, $mod,  $relaciones = []){
+		$trabajo = Trabajo::with($relaciones)->where('i_fk_id_grupo',$grupo)->where('i_fk_id_asignatura',$asignatura)->where('i_fk_id_modulo',$mod)->get();
+		return $trabajo;
+	}
+
 
     public function guardar_permiso_trabajo($request)
 	{

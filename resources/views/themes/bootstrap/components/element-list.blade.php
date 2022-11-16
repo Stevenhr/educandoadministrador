@@ -105,24 +105,62 @@ use App\Modulos\Configuracion\Configuracion;
                                                         </ul>
                                                         <div class="task-footer bg-grey">
                                                             <div class="row">
-                                                                <div class="col-xs-6">
-                                                                <i class="glyphicon glyphicon-list-alt"> </i> <b> Notas: </b>
-                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_1 ]) }}"  target="_blank">
-                                                                       P1
+                                                                <div class="col-xs-2">
+                                                                    <i class="glyphicon glyphicon-list-alt"> </i> <b> P1: </b><br>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_1,  'id_modulo' => Configuracion::MODULO_1 ]) }}"  target="_blank">
+                                                                       M1
                                                                     </a>
-                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_2 ]) }}"  target="_blank">
-                                                                       P2
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_1 ,  'id_modulo' => Configuracion::MODULO_2 ]) }}"  target="_blank">
+                                                                       M2
                                                                     </a>
-                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_3 ]) }}"  target="_blank">
-                                                                       P3
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_1,  'id_modulo' => Configuracion::MODULO_3 ]) }}"  target="_blank">
+                                                                       M3
                                                                     </a>
-                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_4 ]) }}"  target="_blank">
-                                                                       P4
+
+                                                                  
+                                                                </div>
+                                                                <div class="col-xs-3">
+                                                                    <i class="glyphicon glyphicon-list-alt"> </i> <b> P2: </b><br>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_2,  'id_modulo' => Configuracion::MODULO_4   ]) }}"  target="_blank">
+                                                                       M4
+                                                                    </a>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_2,  'id_modulo' => Configuracion::MODULO_5  ]) }}"  target="_blank">
+                                                                       M5
+                                                                    </a>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_2,  'id_modulo' => Configuracion::MODULO_6  ]) }}"  target="_blank">
+                                                                       M6
                                                                     </a>
                                                                 </div>
-                                                                <div class="col-xs-6">
+                                                                <div class="col-xs-3">
+                                                                    <i class="glyphicon glyphicon-list-alt"> </i> <b> P3: </b><br>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_3,  'id_modulo' => Configuracion::MODULO_7  ]) }}"  target="_blank">
+                                                                       M7
+                                                                    </a>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_3,  'id_modulo' => Configuracion::MODULO_8  ]) }}"  target="_blank">
+                                                                       M8
+                                                                    </a>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_3,  'id_modulo' => Configuracion::MODULO_9  ]) }}"  target="_blank">
+                                                                       M9
+                                                                    </a>
+                                                                    
+                                                                    
+                                                                </div>
+                                                                <div class="col-xs-3">
+                                                                    <i class="glyphicon glyphicon-list-alt"> </i> <b> P4: </b><br>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_4,  'id_modulo' => Configuracion::MODULO_10  ]) }}"  target="_blank">
+                                                                       M10
+                                                                    </a>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_4,  'id_modulo' => Configuracion::MODULO_11  ]) }}"  target="_blank">
+                                                                       M11
+                                                                    </a>
+                                                                    <a class="task-trash" href="{{ route('asignatura_nota',[ 'id_grupo' =>  $id_grupo,  'id_grado' =>  $grado->i_pk_id,  'id_periodo' => Configuracion::PERIODO_4,  'id_modulo' => Configuracion::MODULO_12  ]) }}"  target="_blank">
+                                                                       M12
+                                                                    </a>
+                                                                </div>
+
+                                                                <div class="col-xs-1">
                                                                     <a class="task-trash" href="{{ route('miHorarioGrupo',[ 'id' =>  $id_grupo ]) }}"  target="_blank">
-                                                                        <i class="glyphicon glyphicon-calendar"> </i> <b>Horario</b>
+                                                                        <i class="glyphicon glyphicon-calendar"> </i> <b>H</b>
                                                                     </a>
                                                                 </div>
                                                                 

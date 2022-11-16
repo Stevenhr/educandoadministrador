@@ -443,6 +443,7 @@ class AsignaturaController extends Controller
                 $id_grupo = $request->id_grupo;
                 $id_grado = $request->id_grado;
                 $id_periodo = $request->id_periodo;
+                $id_modulo  = $request->id_modulo;
 
                 $grado = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id, $id_grupo ) {
                     $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
@@ -464,6 +465,7 @@ class AsignaturaController extends Controller
                     'docente'=>$id,
                     'estudiante'=>'',
                     'periodo'=>ParametroDetalles::find($id_periodo),
+                    'modulo' =>ParametroDetalles::find($id_modulo),
                 ];
                 
                 return view("material.sections.asignatura.notas.index_notas", $data );
@@ -497,6 +499,9 @@ class AsignaturaController extends Controller
             public function mostrar_notas_asignatura(Request $request){
                 
               
+                if( isset($request->modulo) )
+                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignaturaModulo($request->grupo,$request->asignatura, $request->modulo,['notas']);
+                else
                 $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
 
                 $trabajosModulos = collect([]);
@@ -532,16 +537,7 @@ class AsignaturaController extends Controller
                    $trabajos = $trabajosModulos;
                 }else{
                     $trabajos = collect([]);
-                }
-                
-                foreach ($trabajos as $key => $value) {
-                    $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
-                    $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
-
-                    $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
-                }
-
-                $convenhtml =$convenhtml.'</tbody></table>';
+                }            
 
 
                 $titulos = [];
@@ -549,18 +545,38 @@ class AsignaturaController extends Controller
                     "title"=> 'Estudiante', 
                     "targets"=> 0
                 ];
+
+                $columnas = [];
+
                 if($trabajos){
 
                     $cont=1;
-                    foreach ($trabajos as $key => $trabajo) {
+                    foreach ($trabajos as $key => $value) {
+
+                        $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
+                        $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
+    
+                        $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                        
                         # code...
+
+                        if($cont==1)
+                        $columnas  [] = [
+                            "data" => "".$titulos[0]['title'],
+                        ];
+
                         
                         $titulos [] = [
-                            "title"=> ''.$trabajo->i_pk_id, 
-                            
+                            "title"=> ''.$value->i_pk_id, 
                             "targets"=> $cont,
-                            "js_estudiantes_nivelacion" => $trabajo->js_estudiantes_nivelacion,
-                            "i_nivelacion"=> ''.$trabajo->i_nivelacion
+                            "js_estudiantes_nivelacion" => $value->js_estudiantes_nivelacion,
+                            "i_nivelacion"=> ''.$value->i_nivelacion
+                        ];
+
+                       
+                        
+                        $columnas  [] = [
+                            "data" => "".$value->i_pk_id,
                         ];
 
                         $cont++;
@@ -569,14 +585,7 @@ class AsignaturaController extends Controller
                     
                 }
 
-                $columnas = [];
-                foreach ($titulos as $key => $titulo) {
-                    # code...
-                        $columnas  [] = [
-                            "data" => "".$titulo['title'],
-                        ];
-                        
-                }
+                $convenhtml =$convenhtml.'</tbody></table>';
 
 
                 $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
@@ -587,10 +596,6 @@ class AsignaturaController extends Controller
                 $datas =  $grupo->usuarios->where('id',$request->estudiante);
                 else
                 $datas = $grupo->usuarios->sortBy('id');
-
-
-                
-      
 
                 foreach ($datas  as $key => $estudiante) {
                     # code...
@@ -626,9 +631,9 @@ class AsignaturaController extends Controller
                                     } else {
 
                                         if($nota->i_calificacion!='')
-                                            $estdian[''.$titulo['title']] ='<input type="number"   step="0.5" min="0" max="5" class="form-control califica_nota_sin_evidencia" value="'.$nota->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                            $estdian[''.$titulo['title']] ='<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="'.$nota->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
                                         else
-                                            $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="form-control califica_nota_sin_evidencia" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                            $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
                                     }
 
                                 }
@@ -642,23 +647,23 @@ class AsignaturaController extends Controller
                                     $array_trabajo_evidencia = [];
                                     if($js_estudiantes_nivelacion)
                                     if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
-                                        array_push($array_trabajo_evidencia, $trabajo);
+                                        array_push($array_trabajo_evidencia, $titulo);
                                     }
                                     if(count($array_trabajo_evidencia)>0   )
-                                    $estdian[''.$titulo['title']]= '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a>';
+                                    $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
                                     else
                                     $estdian[''.$titulo['title']]= '<a href="" class="bg-yellow-mint bg-font-yellow-mint"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.a</a>';
 
                                 }else{
 
-                                    $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="form-control califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                    $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
 
                                     if($request->estudiante){
 
                                         $estdian[''.$titulo['title']]= '<a  href="" data-datos="" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.p</a>';
 
                                     } else {
-                                        $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="form-control califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                        $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
                                     }
                                 }
 
@@ -682,7 +687,6 @@ class AsignaturaController extends Controller
                     'convenhtml'=>$convenhtml,
                 ];
               
-//dd($data);
                 return response()->json($data) ;
             }
 

@@ -43,7 +43,11 @@
                 <div class="col-xs-6 col-md-6 ">
                     <h1 class="page-title"> GRUPO {{$grupo->vc_grupo}}
                         <small>MIS CALIFICACIONES</small>
-                        <small><b>{{$periodo->vc_parametro_detalle}}</b></small>
+                        <medium><b>{{$periodo->vc_parametro_detalle}}</b></medium>
+                        @if($modulo)
+                        <small>MÓDULO</small>
+                        <medium class="uppercase purple"><b class="purple">{{$modulo->vc_parametro_detalle}}</b></medium>
+                        @endif
                     </h1>
                 </div>
                 <div class="col-xs-6 col-md-6 float-right">
@@ -57,7 +61,7 @@
                 {{-- END PAGE HEADER --}}
                 {{-- BEGIN CUSTOM CONTENT --}}
                 <div class="row">
-                    @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo]) 
+                    @component('themes.bootstrap.components.tab', ['icon' => 'fa fa-building-o', 'title' =>"Mis trabajos" , 'color' => 'green', 'grupo' => $grupo,'docente' => $docente,'estudiante' => $estudiante,'periodo' => $periodo,'modulo' => $modulo]) 
                 
                     @endcomponent 
                 </div>
