@@ -157,6 +157,7 @@
                                 <th>Promedio Comportamiento</th>
                                 <th>Numero Insignia</th>
                                 <th>Estado</th>
+                                <th>Actualizar notas</th>
                             </tr>
                             </thead>
                             <tbody >
@@ -175,6 +176,7 @@
                                 <th>Promedio Comportamiento</th>
                                 <th>Numero Insignia</th>
                                 <th>Estado</th>
+                                <th>Actualizar notas</th>
                             </tr>
                             </tfoot>
                         </table>
@@ -237,14 +239,23 @@
     @endif  
       $('#tabla').hide(500);
 
-    $('#buscar').on('submit', function (e) {
-                e.preventDefault();
-                  var idGrupo = $("#grupo").val();
-                    $('#tabla').show(1000);
-                   // actualizarTabla(idGrupo);
-    });
+    
 
     $(document).on('click','#actualizar_notas',function(e){ 
+
+        swal({
+            title: "Actualizar notas grupo",
+            text: "Estas seguro de actualizar todos los estudiantes de este grupo, puede tardar varios inutos?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonText: "Si",
+            confirmButtonClass: "btn-warning",
+            cancelButtonText: "No",
+            cancelButtonClass: "btn-danger"
+        },
+        function(isConfirm) {
+            if (isConfirm) {
+
                 $('#contenido_mnj').html('<div class="loader">Espere por favor</div>');
                 var datos = {
                         'val_vigencia' : $("#vigencia").val(),
@@ -264,7 +275,6 @@
 
                     }            
                 ).fail(function(data) {
-                    console.log(data);
                     $('#contenido_mnj').html('');
                     if(data.status == 419){
                         swal({
@@ -292,8 +302,11 @@
                             timer: 3000                         
                         });                     
                     }
-                }); 	
-        
+                }); 
+            } 
+        });
+               	
+                return false;
     });
 
     
@@ -303,6 +316,7 @@
         var idVigencia=$("#vigencia").val();
         var idPeriodo=$("#periodo").val();
         actualizarTabla(idGrupo, idVigencia, idPeriodo);
+        return false;
     });
 
     function actualizarTabla(idGrupo, idVigencia, idPeriodo) {
@@ -356,6 +370,7 @@
                     {data: 'promedio_comportamiento', name: 'promedio_comportamiento'},
                     {data: 'promedio_insignia', name: 'promedio_insignia'},
                     {data: 'estado', name: 'estado'},
+                    {data: 'bton_actualizar', name: 'bton_actualizar'},
                 ],
                 
 
@@ -366,6 +381,7 @@
                     cell.innerHTML = i+1;
                 } );
             } ).draw();
+            return false;
     }
 
     
@@ -395,7 +411,45 @@
 
             }            
         );        
+        return false;
+    });
 
+    $(document).on('click','.refrescar_notas',function(e){
+        console.log('bien');
+        $(this).attr('disabled','disabled');
+        
+        var datos = {
+        'estudiante' : $(this).data('estudiante'),
+        'periodo' : $(this).data('periodo'),
+        'grupo' : $(this).data('grupo'),
+        'grado' : $(this).data('grado'),
+        'vigencia' : $(this).data('vigencia'),
+        };
+
+        $.post(
+            '{{ route('actualizar_notas_estudiante') }}',
+            datos,
+            function(data)
+            {  
+                
+                
+                if(data){
+
+         
+                    $('.refrescar_notas').prop("disabled", false);
+                    swal({
+                        title: `¡Bien!`,
+                        html: `Estudiante actualziado`,
+                        type: `success`,
+                        showConfirmButton: false,
+                        timer: 3000                         
+                    });  
+                } 
+
+            }            
+        );    
+
+        return false;
     });
 
 });
