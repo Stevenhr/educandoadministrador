@@ -67,6 +67,11 @@
             'as' => 'actualizar_notas_puesto'
         ]);
 
+        Route::post('/actualizar-notas-estudiante', [
+            'uses' => $controller.'BoletinController@actualizar_notas_estudiante',
+            'as' => 'actualizar_notas_estudiante'
+        ]);
+
         Route::get('/prueba-job', [
             'uses' => $controller.'BoletinController@prueba_job',
             'as' => 'prueba-job'
