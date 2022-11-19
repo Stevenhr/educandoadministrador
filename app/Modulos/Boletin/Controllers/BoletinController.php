@@ -720,7 +720,7 @@ class BoletinController extends Controller
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
                               
-                                                      
+                                            
                                 $array_trabajo_evidencia = [];
                                 if(count($trabaConEvidencia)>0 ){
 
@@ -2438,7 +2438,7 @@ class BoletinController extends Controller
             }
             else{
                 $dataAcademico[] = [
-                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
                     'nom_asignatura' =>$asignatura->vc_nombre,
                     'asignatura' =>$asignatura,
@@ -2648,7 +2648,7 @@ class BoletinController extends Controller
             }
             else{
                 $dataAcademico[] = [
-                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
                     'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
                     'nom_asignatura' =>$asignatura->vc_nombre,
                     'asignatura' =>$asignatura,
