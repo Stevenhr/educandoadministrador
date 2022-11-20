@@ -717,7 +717,7 @@ class BoletinController extends Controller
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
                                 
-                                if ($estudiante->id == 2255) {
+                                if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697) {
 
                                     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
 
@@ -777,7 +777,7 @@ class BoletinController extends Controller
                                 }
                                 else{
 
-                                    if ($estudiante->id == 2255) {
+                                    if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697) {
 
                                         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
     
