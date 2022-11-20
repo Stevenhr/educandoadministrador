@@ -680,13 +680,10 @@ class BoletinController extends Controller
     public function actualizar_notas_estudiante(Request $request) {
         
         $estudiantes =[];
-
-
+        
         $periodo = ParametroDetalles::with('modulos')->find($request->periodo);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
-     
-
-    
+            // id = 2255
             $estudiante =User::where('id', $request->estudiante)->first(['id']);
             
                 $array_promedios = [];
@@ -695,8 +692,8 @@ class BoletinController extends Controller
                 $promedioTotalAsignatura = 0; 
             
             $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->vigencia)->first();
-           
-            if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
+            
+            if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
 
                 foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
@@ -716,13 +713,27 @@ class BoletinController extends Controller
                                 $SAHsumaNota = 0;
                                 $SAHnumeroNota = 0;                      
                                 $SAHpromedioNota = 0;
-
+                                
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
-                              
-                                            
+                                
+                                if ($estudiante->id == 2255) {
+
+                                    $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+
+                                    foreach ($gruposusuario as $key => $grupo) {
+                                        if ($grupo->deleted_at != null) {
+                                            $grupoAnt = $grupo->i_fk_id_grupo;
+                                        }
+                                    }
+                                    
+                                    if ($trabaConEvidencia->count() == 0) {
+                                        $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',1);
+                                    }
+                                }
+                                                
                                 $array_trabajo_evidencia = [];
-                                if(count($trabaConEvidencia)>0 ){
+                                if(count($trabaConEvidencia)>0){
 
                                     foreach($trabaConEvidencia  as $key =>  $trabajo){
                                         $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
@@ -765,9 +776,27 @@ class BoletinController extends Controller
                                         $SAHpromedioNota = $promedioNota;
                                 }
                                 else{
-                                    
-                                        foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
-                                            
+
+                                    if ($estudiante->id == 2255) {
+
+                                        $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+    
+                                        foreach ($gruposusuario as $key => $grupo) {
+                                            if ($grupo->deleted_at != null) {
+                                                $grupoAnt = $grupo->i_fk_id_grupo;
+                                            }
+                                        }
+                                        
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
+
+                                    }else{
+
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
+
+                                    }
+                                        
+                                        foreach($trabajos  as $key =>  $trabajo){
+                                                
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
 
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
