@@ -414,7 +414,7 @@
                       
 
                           <tr class="bordered" style = "background: aliceblue; " >
-                            <td Colspan="2" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
+                            <td Colspan="1" style="text-align: left; font-weight: bold; "> <b>ASIGNATURA: {{$asignatura['nom_asignatura']}}</b></td>
                             
                             @if($asignatura['nom_asignatura']=="Comportamiento")
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($periodo->vc_codigo_interno >=1 ) ? $notaComportamiento1   : '' }}</b></td>
@@ -483,6 +483,7 @@
                           
 
                           @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_tipo',$estudiante->i_tipo_inclucion)->sortBy('i_fk_id_modulo')  as $key =>  $logro)
+                 
                             <tr class="bordered">
 
                               <td Colspan="12" style="text-align: left;">
