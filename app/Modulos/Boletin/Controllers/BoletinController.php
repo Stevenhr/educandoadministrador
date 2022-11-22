@@ -2628,9 +2628,9 @@ class BoletinController extends Controller
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
-                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
             }else{
-                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
             }  
         }
         
@@ -2877,9 +2877,9 @@ class BoletinController extends Controller
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
-                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
             }else{
-                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." asignatura(s)";
+                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
             }  
         }
         
