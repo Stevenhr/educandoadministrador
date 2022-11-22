@@ -2708,17 +2708,27 @@ class BoletinController extends Controller
                 }
                 
             }
-            #dd($sumNotas);
+            
+            $nom_area =null;
+
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+                $nom_area = (count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null;
+            }
+            else
+            {
+                $nom_area = (count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle: null;
+            }  
             if($cont>0)
             $asignatura_nota[$asignatura->i_pk_id]=[
                 'promedio' =>round($sumNotas/$cont,1),
                 'ihs' => $sumihs ,
+                'nom_area' => $nom_area,
             ];
             
         }
         
         $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
-        
+      
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
@@ -2731,12 +2741,42 @@ class BoletinController extends Controller
         ];
         
         array_push($asignatura_nota, $arrayComportamiento);
-        //dd($asignatura_nota);
-        foreach ($asignatura_nota as $key => $asignaturaNota) {
-            if ($asignaturaNota["promedio"] < 3.5) {
+       
+        $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
+        $definitivasnotas = [];
+        $definitivas = [];
+        $nom = '';
+        foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
+            $contadorNotaAsig=0;
+            $contadorSumaNota=0;
+            foreach ($areas_asignaturas as $key => $asignat) {
+                # code...
+                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                $contadorSumaNota+=round($asignat['promedio'] ,1);
+                $contadorNotaAsig++;
+
+                $definitivasnotas [] = [
+                    'contadorSumaNota' => $contadorSumaNota,
+                    'contadorNotaAsig' =>  $contadorNotaAsig
+                ];
+
+            }
+
+            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+
+            $definitivas [] = [
+                'area' => $nom,
+                'definitiva' =>  $promedio,
+                'definitivasnotas' =>  $definitivasnotas
+            ];
+            
+            if ($promedio < 3.5) {
                 $contadorNota++;
             }
         }
+
+
+        
         
         switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
             case ("PREJARDIN"):
@@ -2832,6 +2872,7 @@ class BoletinController extends Controller
             'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
             'consolidadoNotas' => $asignatura_nota,
             'mensaje' => $mensaje,
+            'definitivas' => $definitivas,
         ];
     //    dd($data);
         $view =  view('material.sections.boletin.boletinPdfFinal', $data);

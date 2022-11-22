@@ -352,13 +352,51 @@
         @foreach($areasInfo  as $key =>  $area)
 
                     <tr class="bordered">
-                        <td Colspan="12" style="text-align: left; font-weight: bold;background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
+                        <td Colspan="6" style="text-align: left; font-weight: bold;background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
+                        
+                        
+                        
+
+                         @php
+
+                              $estadoFinal = "";
+                              $promedio = null;
+
+                              foreach ($definitivas as $key2 => $a_asignatura) {
+
+                                if($a_asignatura['area']==$key)
+                                $promedio = $a_asignatura['definitiva'];
+
+                              }
+                  
+
+                              if($promedio)
+                              switch ($promedio) {
+                                  case ($promedio  < 3.5):
+                                        $estadoFinal = "BAJO";
+                                      break;
+                                  case ($promedio  >=3.5 && $promedio  <= 3.9):
+                                        $estadoFinal = "BÁSICO";
+                                      break;
+                                  case ($promedio  > 3.9 && $promedio  <= 4.5):
+                                        $estadoFinal = "ALTO";
+                                      break;
+                                  case ($promedio  > 4.5 && $promedio <= 5):
+                                        $estadoFinal = "SUPERIOR";
+                                      break;
+                              }
+                          @endphp
+
+                        <td Colspan="3" style="text-align: center; font-weight: bold;background: #cee8ff;" style="text-align: center; "> <b>{{ $promedio }} </b></td>   
+
+                        <td Colspan="3" style="text-align: center; font-weight: bold;background: #cee8ff;" style="text-align: center; "> <b> {{$estadoFinal}} </b></td>                    
                     </tr>
 
                     @php                      
                                 $promedioArea = 0;
                                 $contArea = 0;
                                 $sumaArea = 0;
+                                
                     @endphp
                     @foreach($area  as $key =>  $asignatura)
                     
@@ -437,7 +475,7 @@
         <tr class="bordered">
           <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
           <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
-          <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}   "></td>
+          <td Colspan="12" style="text-align: center;"></td>
         </tr>
         <tr class="bordered">
           <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
