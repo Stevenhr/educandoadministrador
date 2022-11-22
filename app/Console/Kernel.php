@@ -31,6 +31,8 @@ class Kernel extends ConsoleKernel
         
        // '' $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P4' ]))->everyMinute();
          $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P1' ]))->everyMinute();
+         $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P2' ]))->everyMinute();
+         
         // ''$schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P3' ]))->everyMinute();
         
         // $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P2' ]))->everyMinute();
