@@ -2622,9 +2622,9 @@ class BoletinController extends Controller
             }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas" ;
             }else{
-                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
@@ -2871,9 +2871,9 @@ class BoletinController extends Controller
             }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas" ;
             }else{
-                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." asignatura(s)" ;
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
