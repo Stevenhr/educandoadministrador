@@ -777,23 +777,23 @@ class BoletinController extends Controller
                                 }
                                 else{
 
-                                    // if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697) {
+                                //     if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697) {
 
-                                    //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+                                //         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
                                         
-                                    //     foreach ($gruposusuario as $key => $grupo) {
-                                    //         if ($grupo->deleted_at != null) {
-                                    //             $grupoAnt = $grupo->i_fk_id_grupo;
-                                    //         }
-                                    //     }
+                                //         foreach ($gruposusuario as $key => $grupo) {
+                                //             if ($grupo->deleted_at != null) {
+                                //                 $grupoAnt = $grupo->i_fk_id_grupo;
+                                //             }
+                                //         }
                                         
-                                    //     $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
+                                //         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
 
-                                   // }else{
+                                //    }else{
 
-                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
+                                       $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
 
-                                   // }
+                                //    }
                                         
                                         foreach($trabajos  as $key =>  $trabajo){
                                                 
@@ -2481,7 +2481,7 @@ class BoletinController extends Controller
             $cont=0;
             $contadorNota=0;
            
-            foreach ($consolidado as $key => $consol_periodo ) {
+            foreach ($consolidado as $key => $consol_periodo) {
                 #dd(json_decode($consol_periodo->tx_notas));
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
                 foreach ($notasp as $key => $notap) {
@@ -2566,9 +2566,6 @@ class BoletinController extends Controller
             }
         }
 
-
-        
-        
         switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
             case ("PREJARDIN"):
                   $gradoPro = "JARDIN";
@@ -2613,7 +2610,7 @@ class BoletinController extends Controller
                 $gradoPro = "UNI";
                 break;
         }
-
+        // dd($contadorNota);
         if ($contadorNota === 0) {
             if ($gradoPro == "UNI") {
                 $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
@@ -2780,12 +2777,13 @@ class BoletinController extends Controller
             'ihs' => 0
         ];
         
-        array_push($asignatura_nota, $arrayComportamiento);
+        // array_push($asignatura_nota, $arrayComportamiento);
        
         $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
         $definitivasnotas = [];
         $definitivas = [];
         $nom = '';
+        
         foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
             $contadorNotaAsig=0;
             $contadorSumaNota=0;
@@ -2803,7 +2801,7 @@ class BoletinController extends Controller
             }
 
             $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
-
+            
             $definitivas [] = [
                 'area' => $nom,
                 'definitiva' =>  $promedio,
@@ -2814,9 +2812,6 @@ class BoletinController extends Controller
                 $contadorNota++;
             }
         }
-
-
-        
         
         switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
             case ("PREJARDIN"):
@@ -2862,7 +2857,7 @@ class BoletinController extends Controller
                 $gradoPro = "UNI";
                 break;
         }
-
+        // dd($contadorNota);
         if ($contadorNota === 0) {
             if ($gradoPro == "UNI") {
                 $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
