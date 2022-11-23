@@ -77,4 +77,15 @@
             'as' => 'actualizar_notas_puesto_job'
         ]);
 
+        
+        Route::get('/generar_boletin_final/{id}/{periodo}/{vigencia}', [
+            'uses' => $controller.'BoletinController@boletinPdfFinal',
+            'as' => 'generar_boletin_final'
+        ]);
+
+        Route::get('/generar_boletin_online_final/{id}/{periodo}/{vigencia}', [
+            'uses' => $controller.'BoletinController@boletinPdfOnlineFinal',
+            'as' => 'generar_boletin_online_final'
+        ]);
+
     });     

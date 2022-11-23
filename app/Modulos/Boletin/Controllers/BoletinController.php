@@ -119,8 +119,8 @@ class BoletinController extends Controller
             return $acciones;
         })->addColumn('final', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin', ['id' =>  $row->id, 'periodo' =>  5]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
-            <a role="button" href="'.route('generar_boletin_online', ['id' =>  $row->id, 'periodo' =>  5]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  $request->idvigencia]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin_online_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })
         ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
@@ -1072,6 +1072,504 @@ class BoletinController extends Controller
                 
             }
         }
+    }
+
+
+
+    public function boletinPdfFinal(Request $request, $id, $idperiodo, $vigencia)
+    {
+       
+        $estudiante = User::with(['matriculaEstudiante' => function($consulta) use ($vigencia) {
+            $consulta->where('vc_year', $vigencia);
+          }])->find($id);
+        
+        $dataAcademico =[];
+
+        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
+        
+        $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_1)->get()->pluck('i_pk_id')->toArray();
+        $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
+        $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
+        $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
+        
+        $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
+                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('vc_year',$vigencia)
+                        ->when($estudiante->id == 1692, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
+                        })
+                        ->when($estudiante->id == 1680, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
+                        })
+                        ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
+        
+        $asignatura_nota = [];
+        
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
+            
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+        
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    'i_pk_id' =>$asignatura->i_pk_id,  
+                ];
+                
+            }
+            else{
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    'i_pk_id' =>$asignatura->i_pk_id,
+                ];
+            }
+
+            $sumNotas=0;
+            $sumihs=0;
+            $cont=0;
+            $contadorNota=0;
+           
+            foreach ($consolidado as $key => $consol_periodo ) {
+                #dd(json_decode($consol_periodo->tx_notas));
+                $notasp = collect(json_decode($consol_periodo->tx_notas));
+                foreach ($notasp as $key => $notap) {
+                    
+                    if($notap->id_asignatura == $asignatura->i_pk_id){
+                       
+                        if(!is_numeric($notap->promedio) ){
+                            $notap->promedio=2; // Nota pendiente
+                        }
+                            $sumNotas=$sumNotas+$notap->promedio;
+                            $cont++;
+                            $sumihs= $sumihs+$notap->ina;
+                    }
+                  
+                }
+                
+            }
+            
+            $nom_area =null;
+
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+                $nom_area = (count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null;
+            }
+            else
+            {
+                $nom_area = (count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle: null;
+            }  
+            if($cont>0)
+            $asignatura_nota[$asignatura->i_pk_id]=[
+                'promedio' =>round($sumNotas/$cont,1),
+                'ihs' => $sumihs ,
+                'nom_area' => $nom_area,
+            ];
+            
+        }
+        
+        $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
+      
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
+        
+        $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
+        
+        $arrayComportamiento = [
+            'promedio' => $promedioComportamiento/4,
+            'ihs' => 0
+        ];
+        
+        array_push($asignatura_nota, $arrayComportamiento);
+       
+        $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
+        $definitivasnotas = [];
+        $definitivas = [];
+        $nom = '';
+        foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
+            $contadorNotaAsig=0;
+            $contadorSumaNota=0;
+            foreach ($areas_asignaturas as $key => $asignat) {
+                # code...
+                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                $contadorSumaNota+=round($asignat['promedio'] ,1);
+                $contadorNotaAsig++;
+
+                $definitivasnotas [] = [
+                    'contadorSumaNota' => $contadorSumaNota,
+                    'contadorNotaAsig' =>  $contadorNotaAsig
+                ];
+
+            }
+
+            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+
+            $definitivas [] = [
+                'area' => $nom,
+                'definitiva' =>  $promedio,
+                'definitivasnotas' =>  $definitivasnotas
+            ];
+            
+            if ($promedio < 3.5) {
+                $contadorNota++;
+            }
+        }
+
+
+        
+        
+        switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
+            case ("PREJARDIN"):
+                  $gradoPro = "JARDIN";
+                break;
+            case ("JARDIN"):
+                  $gradoPro = "CERO";
+                break;
+            case ("CERO"):
+                  $gradoPro = "PRIMERO";
+                break;
+            case ("PRIMERO"):
+                  $gradoPro = "SEGUNDO";
+                break;
+            case ("SEGUNDO"):
+                $gradoPro = "TERCERO";
+                break;
+            case ("TERCERO"):
+                $gradoPro = "CUARTO";
+                break;
+            case ("CUARTO"):
+                $gradoPro = "QUINTO";
+                break;
+            case ("QUINTO"):
+                $gradoPro = "SEXTO";
+                break;
+            case ("SEXTO"):
+                $gradoPro = "SEPTIMO";
+                break;
+            case ("SEPTIMO"):
+                $gradoPro = "OCTAVO";
+                break;
+            case ("OCTAVO"):
+                $gradoPro = "NOVENO";
+                break;
+            case ("NOVENO"):
+                $gradoPro = "DECIMO";
+                break;
+            case ("DECIMO"):
+                $gradoPro = "ONCE";
+                break;
+            case ("ONCE"):
+                $gradoPro = "UNI";
+                break;
+        }
+
+        if ($contadorNota === 0) {
+            if ($gradoPro == "UNI") {
+                $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
+            }else{
+                $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+            }
+        }elseif ($contadorNota === 1 || $contadorNota === 2) {
+            if ($gradoPro == "UNI") {
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
+            }else{
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
+            } 
+        }elseif ($contadorNota === 3 || $contadorNota > 3) {
+            if ($gradoPro == "UNI") {
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
+            }else{
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
+            }  
+        }
+        
+        $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
+        $consolidadoP2 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_2);
+        $consolidadoP3 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_3);
+        $consolidadoP4 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_4);
+        
+        $data = [
+            'estudiante' =>$estudiante,
+            'matricula' =>$estudiante->matriculaEstudiante,
+            'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
+            'areasInfo'=>$dataAcademico,
+            'periodo'=>$periodo,
+            'inasistencia'=>$estudiante->asistencias,
+            'observacionBoletin'=>$observacionBoletin,
+            'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento3' => round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento4' => round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1),
+            'coordiandora' => User::find(Configuracion::COORDINADOR_USER),
+            'director' => User::find(Configuracion::RECTOR_USER),
+            'consolidadoP1' => (count($consolidadoP1)>0) ? $consolidadoP1->first() : null,
+            'notasP1' => (count($consolidadoP1)>0) ?  collect(json_decode( $consolidadoP1->first()->tx_notas)): null,
+            'consolidadoP2' => (count($consolidadoP2)>0) ? $consolidadoP2->first() : null,
+            'notasP2' =>  (count($consolidadoP2)>0) ? collect(json_decode( $consolidadoP2->first()->tx_notas)): null,
+            'consolidadoP3' => (count($consolidadoP3)>0) ? $consolidadoP3->first() : null,
+            'notasP3' => (count($consolidadoP3)>0) ? collect(json_decode( $consolidadoP3->first()->tx_notas)) : null,
+            'consolidadoP4' => (count($consolidadoP4)>0) ? $consolidadoP4->first() : null,
+            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
+            'consolidadoNotas' => $asignatura_nota,
+            'mensaje' => $mensaje,
+            'definitivas' => $definitivas,
+        ];
+        // dd($data);
+        $view =  view('material.sections.boletin.boletinPdfFinal', $data);
+        //return $view;
+        //exit();
+        $pdf = PDF::loadHTML($view);
+        return $pdf->download($estudiante->FullApellidos."_".date("Ymd") .".pdf"); 
+    }
+
+    public function boletinPdfOnlineFinal(Request $request, $id, $idperiodo, $vigencia)
+    {
+        
+        $estudiante = User::with(['matriculaEstudiante' => function($consulta) use ($vigencia) {
+            $consulta->where('vc_year', $vigencia);
+          }])->find($id);
+        
+        $dataAcademico =[];
+
+        $periodo = ParametroDetalles::with('modulos')->where('i_fk_id_parametro',Configuracion::PERIODO)->where('vc_codigo_interno',$idperiodo)->first();
+        
+        $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_1)->get()->pluck('i_pk_id')->toArray();
+        $periodo2Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_2)->get()->pluck('i_pk_id')->toArray();
+        $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
+        $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
+        
+        $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
+                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('vc_year',$vigencia)
+                        ->when($estudiante->id == 1692, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
+                        })
+                        ->when($estudiante->id == 1680, function ($query) {
+                            return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1);
+                        })
+                        ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
+        
+        $asignatura_nota = [];
+        
+        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
+            
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+        
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','Dimensión')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    'i_pk_id' =>$asignatura->i_pk_id,  
+                ];
+                
+            }
+            else{
+                $dataAcademico[] = [
+                    'nom_area' =>(count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle : null,
+                    'area' =>$asignatura->areas->where('vc_codigo_interno','area')->first(),
+                    'nom_asignatura' =>$asignatura->vc_nombre,
+                    'asignatura' =>$asignatura,
+                    'i_pk_id' =>$asignatura->i_pk_id,
+                ];
+            }
+
+            $sumNotas=0;
+            $sumihs=0;
+            $cont=0;
+            $contadorNota=0;
+           
+            foreach ($consolidado as $key => $consol_periodo ) {
+                #dd(json_decode($consol_periodo->tx_notas));
+                $notasp = collect(json_decode($consol_periodo->tx_notas));
+                foreach ($notasp as $key => $notap) {
+                    
+                    if($notap->id_asignatura == $asignatura->i_pk_id){
+                       
+                        if(!is_numeric($notap->promedio) ){
+                            $notap->promedio=2; // Nota pendiente
+                        }
+                            $sumNotas=$sumNotas+$notap->promedio;
+                            $cont++;
+                            $sumihs= $sumihs+$notap->ina;
+                    }
+                  
+                }
+                
+            }
+            
+            $nom_area =null;
+
+            if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
+                $nom_area = (count($asignatura->areas->where('vc_codigo_interno','Dimensión'))>0) ? $asignatura->areas->where('vc_codigo_interno','Dimensión')->first()->vc_parametro_detalle: null;
+            }
+            else
+            {
+                $nom_area = (count($asignatura->areas->where('vc_codigo_interno','area'))>0) ? $asignatura->areas->where('vc_codigo_interno','area')->first()->vc_parametro_detalle: null;
+            }  
+            if($cont>0)
+            $asignatura_nota[$asignatura->i_pk_id]=[
+                'promedio' =>round($sumNotas/$cont,1),
+                'ihs' => $sumihs ,
+                'nom_area' => $nom_area,
+            ];
+            
+        }
+        
+        $dataAcademico = collect($dataAcademico)->groupBy('nom_area');
+      
+        $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
+        
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
+        
+        $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
+        
+        $arrayComportamiento = [
+            'promedio' => $promedioComportamiento/4,
+            'ihs' => 0
+        ];
+        
+        array_push($asignatura_nota, $arrayComportamiento);
+       
+        $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
+        $definitivasnotas = [];
+        $definitivas = [];
+        $nom = '';
+        foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
+            $contadorNotaAsig=0;
+            $contadorSumaNota=0;
+            foreach ($areas_asignaturas as $key => $asignat) {
+                # code...
+                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                $contadorSumaNota+=round($asignat['promedio'] ,1);
+                $contadorNotaAsig++;
+
+                $definitivasnotas [] = [
+                    'contadorSumaNota' => $contadorSumaNota,
+                    'contadorNotaAsig' =>  $contadorNotaAsig
+                ];
+
+            }
+
+            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+
+            $definitivas [] = [
+                'area' => $nom,
+                'definitiva' =>  $promedio,
+                'definitivasnotas' =>  $definitivasnotas
+            ];
+            
+            if ($promedio < 3.5) {
+                $contadorNota++;
+            }
+        }
+
+
+        
+        
+        switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
+            case ("PREJARDIN"):
+                  $gradoPro = "JARDIN";
+                break;
+            case ("JARDIN"):
+                  $gradoPro = "CERO";
+                break;
+            case ("CERO"):
+                  $gradoPro = "PRIMERO";
+                break;
+            case ("PRIMERO"):
+                  $gradoPro = "SEGUNDO";
+                break;
+            case ("SEGUNDO"):
+                $gradoPro = "TERCERO";
+                break;
+            case ("TERCERO"):
+                $gradoPro = "CUARTO";
+                break;
+            case ("CUARTO"):
+                $gradoPro = "QUINTO";
+                break;
+            case ("QUINTO"):
+                $gradoPro = "SEXTO";
+                break;
+            case ("SEXTO"):
+                $gradoPro = "SEPTIMO";
+                break;
+            case ("SEPTIMO"):
+                $gradoPro = "OCTAVO";
+                break;
+            case ("OCTAVO"):
+                $gradoPro = "NOVENO";
+                break;
+            case ("NOVENO"):
+                $gradoPro = "DECIMO";
+                break;
+            case ("DECIMO"):
+                $gradoPro = "ONCE";
+                break;
+            case ("ONCE"):
+                $gradoPro = "UNI";
+                break;
+        }
+
+        if ($contadorNota === 0) {
+            if ($gradoPro == "UNI") {
+                $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
+            }else{
+                $mensaje = "Felicitaciones fue promovido a grado ".$gradoPro;
+            }
+        }elseif ($contadorNota === 1 || $contadorNota === 2) {
+            if ($gradoPro == "UNI") {
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
+            }else{
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
+            } 
+        }elseif ($contadorNota === 3 || $contadorNota > 3) {
+            if ($gradoPro == "UNI") {
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
+            }else{
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
+            }  
+        }
+        
+        $consolidadoP1 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_1);
+        $consolidadoP2 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_2);
+        $consolidadoP3 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_3);
+        $consolidadoP4 = $consolidado->where('i_fk_id_periodo', Configuracion::PERIODO_4);
+        
+        $data = [
+            'estudiante' =>$estudiante,
+            'matricula' =>$estudiante->matriculaEstudiante,
+            'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
+            'areasInfo'=>$dataAcademico,
+            'periodo'=>$periodo,
+            'inasistencia'=>$estudiante->asistencias,
+            'observacionBoletin'=>$observacionBoletin,
+            'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento3' => round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1),
+            'notaComportamiento4' => round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1),
+            'coordiandora' => User::find(Configuracion::COORDINADOR_USER),
+            'director' => User::find(Configuracion::RECTOR_USER),
+            'consolidadoP1' => (count($consolidadoP1)>0) ? $consolidadoP1->first() : null,
+            'notasP1' => (count($consolidadoP1)>0) ?  collect(json_decode( $consolidadoP1->first()->tx_notas)): null,
+            'consolidadoP2' => (count($consolidadoP2)>0) ? $consolidadoP2->first() : null,
+            'notasP2' =>  (count($consolidadoP2)>0) ? collect(json_decode( $consolidadoP2->first()->tx_notas)): null,
+            'consolidadoP3' => (count($consolidadoP3)>0) ? $consolidadoP3->first() : null,
+            'notasP3' => (count($consolidadoP3)>0) ? collect(json_decode( $consolidadoP3->first()->tx_notas)) : null,
+            'consolidadoP4' => (count($consolidadoP4)>0) ? $consolidadoP4->first() : null,
+            'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
+            'consolidadoNotas' => $asignatura_nota,
+            'mensaje' => $mensaje,
+            'definitivas' => $definitivas,
+        ];
+   
+        $view =  view('material.sections.boletin.boletinPdfFinal', $data);
+        return $view;
+        exit();
     }
 
        
