@@ -470,19 +470,22 @@
       </tbody>
     </table>
     <br>
+
     <table style="width: 100%;">
-      <tbody class="bordered" style=" font-size:14">
-        <tr class="bordered">
-          <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-          <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
-          <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}   "></td>
-        </tr>
-        <tr class="bordered">
-          <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
-          <td Colspan="12" style="text-align: center;"><b>{{$coordiandora->FullApellidos}}</b><br>Coordinación Academica</td>   
-          <td Colspan="12" style="text-align: center;"><b>{{$director->FullApellidos}}</b><br>Código de Seguridad Rectoria</b></td>
-        </tr>
-      </tbody>
+    <tbody class="bordered" style=" font-size:14">
+      <tr class="bordered">
+
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><br><br><b>   </b></td>  
+        <td Colspan="12" style="text-align: center;"><br><br><br><br><b>  </b></td>   
+        <td Colspan="12" style="text-align: center;"></td>
+      </tr>
+      <tr class="bordered">
+        <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
+        <td Colspan="12" style="text-align: center;"><b></b><br>Coordinación Academica</td>   
+        <td Colspan="12" style="text-align: center;"><b>{{$director->FullApellidos}}</b><br>Rectoria</b></td>
+      </tr>
+    </tbody>
+    
     </table>
     <footer>
     <small></small>
