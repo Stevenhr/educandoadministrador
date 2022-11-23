@@ -119,8 +119,8 @@ class BoletinController extends Controller
             return $acciones;
         })->addColumn('final', function ($row) {
             $acciones = '
-            <a role="button" href="'.route('generar_boletin_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  $request->idvigencia]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
-            <a role="button" href="'.route('generar_boletin_online_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  $request->idvigencia]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
+            <a role="button" href="'.route('generar_boletin_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  2471]).'" class="btn btn-icon-only red glyphicon glyphicon-download-alt"  title="final" target="blank" ></a>
+            <a role="button" href="'.route('generar_boletin_online_final', ['id' =>  $row->id, 'periodo' =>  5, 'vigencia'=>  2471]).'"  class="btn btn-icon-only blue glyphicon glyphicon-export"  target="blank" title="primer" ></a>';
             return $acciones;
         })
         ->rawColumns(['primer','segundo','tercero','cuarto','final' ])->make(true);
