@@ -2531,7 +2531,7 @@ class BoletinController extends Controller
             'ihs' => 0
         ];
         
-        array_push($asignatura_nota, $arrayComportamiento);
+        // array_push($asignatura_nota, $arrayComportamiento);
        
         $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
         $definitivasnotas = [];
