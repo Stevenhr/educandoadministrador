@@ -1095,6 +1095,7 @@ class BoletinController extends Controller
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
                         ->where('vc_year',$vigencia)
+                        ->where('i_fk_id_periodo','<>',2577)
                         ->when($estudiante->id == 1692, function ($query) {
                             return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
                         })
@@ -1133,7 +1134,7 @@ class BoletinController extends Controller
             $cont=0;
             $contadorNota=0;
            
-            foreach ($consolidado as $key => $consol_periodo ) {
+            foreach ($consolidado as $key => $consol_periodo) {
                 #dd(json_decode($consol_periodo->tx_notas));
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
                 foreach ($notasp as $key => $notap) {
@@ -1174,7 +1175,7 @@ class BoletinController extends Controller
       
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
-        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
         
         $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
         
@@ -1182,45 +1183,49 @@ class BoletinController extends Controller
             'promedio' => $promedioComportamiento/4,
             'ihs' => 0
         ];
-        
-        array_push($asignatura_nota, $arrayComportamiento);
+
+        $inasistencia = Asistencia::where('i_fk_id_estudiante', $id)
+						->where('i_fk_id_asignatura', 70)
+						->whereYear('dt_fecha_inasistencia',2022)
+						->count();
+        // array_push($asignatura_nota, $arrayComportamiento);
        
         $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
         $definitivasnotas = [];
         $definitivas = [];
         $nom = '';
+        
         foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
-            $contadorNotaAsig=0;
-            $contadorSumaNota=0;
-            foreach ($areas_asignaturas as $key => $asignat) {
-                # code...
-                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
-                $contadorSumaNota+=round($asignat['promedio'] ,1);
-                $contadorNotaAsig++;
+            if($key != "Comportamiento" &&  $key != ""){
+                $contadorNotaAsig=0;
+                $contadorSumaNota=0;
+                foreach ($areas_asignaturas as $key => $asignat) {
+                    # code...
+                    $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                    $contadorSumaNota+=round($asignat['promedio'] ,1);
+                    $contadorNotaAsig++;
 
-                $definitivasnotas [] = [
-                    'contadorSumaNota' => $contadorSumaNota,
-                    'contadorNotaAsig' =>  $contadorNotaAsig
+                    $definitivasnotas [] = [
+                        'contadorSumaNota' => $contadorSumaNota,
+                        'contadorNotaAsig' =>  $contadorNotaAsig
+                    ];
+
+                }
+
+                $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+
+                $definitivas [] = [
+                    'area' => $nom,
+                    'definitiva' =>  $promedio,
+                    'definitivasnotas' =>  $definitivasnotas
                 ];
-
-            }
-
-            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
-
-            $definitivas [] = [
-                'area' => $nom,
-                'definitiva' =>  $promedio,
-                'definitivasnotas' =>  $definitivasnotas
-            ];
-            
-            if ($promedio < 3.5) {
-                $contadorNota++;
+                
+                if ($promedio < 3.5) {
+                    $contadorNota++;
+                }
             }
         }
 
-
-        
-        
         switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
             case ("PREJARDIN"):
                   $gradoPro = "JARDIN";
@@ -1265,7 +1270,7 @@ class BoletinController extends Controller
                 $gradoPro = "UNI";
                 break;
         }
-
+        // dd($contadorNota);
         if ($contadorNota === 0) {
             if ($gradoPro == "UNI") {
                 $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
@@ -1297,7 +1302,7 @@ class BoletinController extends Controller
             'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
-            'inasistencia'=>$estudiante->asistencias,
+            'inasistencia'=>$inasistencia,
             'observacionBoletin'=>$observacionBoletin,
             'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
             'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
@@ -1343,6 +1348,7 @@ class BoletinController extends Controller
         
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('i_fk_id_periodo','<>',2577)
                         ->where('vc_year',$vigencia)
                         ->when($estudiante->id == 1692, function ($query) {
                             return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
@@ -1387,8 +1393,8 @@ class BoletinController extends Controller
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
                 foreach ($notasp as $key => $notap) {
                     
+                    
                     if($notap->id_asignatura == $asignatura->i_pk_id){
-                       
                         if(!is_numeric($notap->promedio) ){
                             $notap->promedio=2; // Nota pendiente
                         }
@@ -1423,52 +1429,60 @@ class BoletinController extends Controller
       
         $observacionBoletin = ObservacionBoletin::with('estudiante', 'grados','grupo','vigencia')->where('deleted_at' , null)->where('i_fk_id_estudiante' , $id)->where('vc_year',$vigencia)->where('i_fk_id_periodo' , $periodo->i_pk_id)->get();
         
-        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('deleted_at', null)->get();
+        $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
         
         $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
+        
+        $inasistencia = Asistencia::where('i_fk_id_estudiante', $id)
+						->where('i_fk_id_asignatura', 70)
+						->whereYear('dt_fecha_inasistencia',2022)
+						->count();
         
         $arrayComportamiento = [
             'promedio' => $promedioComportamiento/4,
             'ihs' => 0
         ];
         
-        array_push($asignatura_nota, $arrayComportamiento);
+        // array_push($asignatura_nota, $arrayComportamiento);
        
         $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
         $definitivasnotas = [];
         $definitivas = [];
         $nom = '';
+        
         foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
-            $contadorNotaAsig=0;
-            $contadorSumaNota=0;
-            foreach ($areas_asignaturas as $key => $asignat) {
-                # code...
-                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
-                $contadorSumaNota+=round($asignat['promedio'] ,1);
-                $contadorNotaAsig++;
 
-                $definitivasnotas [] = [
-                    'contadorSumaNota' => $contadorSumaNota,
-                    'contadorNotaAsig' =>  $contadorNotaAsig
+
+            if($key != "Comportamiento" &&  $key != ""){
+
+                $contadorNotaAsig=0;
+                $contadorSumaNota=0;
+                foreach ($areas_asignaturas as $key => $asignat) {
+                    # code...
+                    $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                    $contadorSumaNota+=round($asignat['promedio'] ,1);
+                    $contadorNotaAsig++;
+    
+                    $definitivasnotas [] = [
+                        'contadorSumaNota' => $contadorSumaNota,
+                        'contadorNotaAsig' =>  $contadorNotaAsig
+                    ];
+    
+                }
+    
+                $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+    
+                $definitivas [] = [
+                    'area' => $nom,
+                    'definitiva' =>  $promedio,
+                    'definitivasnotas' =>  $definitivasnotas
                 ];
-
-            }
-
-            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
-
-            $definitivas [] = [
-                'area' => $nom,
-                'definitiva' =>  $promedio,
-                'definitivasnotas' =>  $definitivasnotas
-            ];
-            
-            if ($promedio < 3.5) {
-                $contadorNota++;
+                
+                if ($promedio < 3.5) {
+                    $contadorNota++;
+                }
             }
         }
-
-
-        
         
         switch ($estudiante->matriculaEstudiante->grados->vc_parametro_detalle) {
             case ("PREJARDIN"):
@@ -1514,7 +1528,7 @@ class BoletinController extends Controller
                 $gradoPro = "UNI";
                 break;
         }
-
+        // dd($contadorNota);
         if ($contadorNota === 0) {
             if ($gradoPro == "UNI") {
                 $mensaje = "Recuerda siempre: no hay límite para lo que puedes hacer si sigues creyendo en ti mismo"; 
@@ -1546,7 +1560,7 @@ class BoletinController extends Controller
             'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
-            'inasistencia'=>$estudiante->asistencias,
+            'inasistencia'=>$inasistencia,
             'observacionBoletin'=>$observacionBoletin,
             'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
             'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
@@ -1571,6 +1585,7 @@ class BoletinController extends Controller
         return $view;
         exit();
     }
+    
 
        
     
