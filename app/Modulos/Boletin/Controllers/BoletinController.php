@@ -27,6 +27,7 @@ use App\Modulos\Nota\ConsolidadoNotas;
 use App\Modulos\Insignia\Insignia;
 use App\Modulos\Trabajo\ViewTrabajoNota;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Modulos\Asistencia\Asistencia;
 
 class BoletinController extends Controller
 {
@@ -2443,6 +2444,7 @@ class BoletinController extends Controller
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
                         ->where('vc_year',$vigencia)
+                        ->where('i_fk_id_periodo','<>',2577)
                         ->when($estudiante->id == 1692, function ($query) {
                             return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
                         })
@@ -2530,7 +2532,11 @@ class BoletinController extends Controller
             'promedio' => $promedioComportamiento/4,
             'ihs' => 0
         ];
-        
+
+        $inasistencia = Asistencia::where('i_fk_id_estudiante', $id)
+						->where('i_fk_id_asignatura', 70)
+						->whereYear('dt_fecha_inasistencia',2022)
+						->count();
         // array_push($asignatura_nota, $arrayComportamiento);
        
         $asignatura_nota_coll = collect($asignatura_nota)->groupBy('nom_area');
@@ -2645,7 +2651,7 @@ class BoletinController extends Controller
             'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
-            'inasistencia'=>$estudiante->asistencias,
+            'inasistencia'=>$inasistencia,
             'observacionBoletin'=>$observacionBoletin,
             'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
             'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
@@ -2691,6 +2697,7 @@ class BoletinController extends Controller
         
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('i_fk_id_periodo','<>',2577)
                         ->where('vc_year',$vigencia)
                         ->when($estudiante->id == 1692, function ($query) {
                             return $query->where('i_fk_id_periodo','<>', Configuracion::PERIODO_1)->where('i_fk_id_periodo','<>', Configuracion::PERIODO_2);
@@ -2735,7 +2742,7 @@ class BoletinController extends Controller
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
                 foreach ($notasp as $key => $notap) {
                     
-                    dd($notap);
+                    
                     if($notap->id_asignatura == $asignatura->i_pk_id){
                         if(!is_numeric($notap->promedio) ){
                             $notap->promedio=2; // Nota pendiente
@@ -2774,6 +2781,11 @@ class BoletinController extends Controller
         $sedimos=Sedimo::where('i_fk_id_estudiante' , $id)->where('i_vigengia', $vigencia)->where('deleted_at', null)->get();
         
         $promedioComportamiento = round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo3Mod)->pluck('d_nota')->avg(),1) + round($sedimos->whereIn('i_fk_id_modulo',$periodo4Mod)->pluck('d_nota')->avg(),1);
+        
+        $inasistencia = Asistencia::where('i_fk_id_estudiante', $id)
+						->where('i_fk_id_asignatura', 70)
+						->whereYear('dt_fecha_inasistencia',2022)
+						->count();
         
         $arrayComportamiento = [
             'promedio' => $promedioComportamiento/4,
@@ -2897,7 +2909,7 @@ class BoletinController extends Controller
             'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
-            'inasistencia'=>$estudiante->asistencias,
+            'inasistencia'=>$inasistencia,
             'observacionBoletin'=>$observacionBoletin,
             'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
             'notaComportamiento2' => round($sedimos->whereIn('i_fk_id_modulo',$periodo2Mod)->pluck('d_nota')->avg(),1),
