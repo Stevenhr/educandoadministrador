@@ -453,7 +453,7 @@
         @if($mensaje)
             <tr class="bordered">
               <td Colspan="12" style="text-align: left;">{{$mensaje}}
-              <br><br>
+              <br><br><br><br>
               </td>  
             </tr>
         @endif
