@@ -2537,32 +2537,35 @@ class BoletinController extends Controller
         $definitivasnotas = [];
         $definitivas = [];
         $nom = '';
+        
         foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
-            $contadorNotaAsig=0;
-            $contadorSumaNota=0;
-            foreach ($areas_asignaturas as $key => $asignat) {
-                # code...
-                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
-                $contadorSumaNota+=round($asignat['promedio'] ,1);
-                $contadorNotaAsig++;
+            if($key != "Comportamiento" &&  $key != ""){
+                $contadorNotaAsig=0;
+                $contadorSumaNota=0;
+                foreach ($areas_asignaturas as $key => $asignat) {
+                    # code...
+                    $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                    $contadorSumaNota+=round($asignat['promedio'] ,1);
+                    $contadorNotaAsig++;
 
-                $definitivasnotas [] = [
-                    'contadorSumaNota' => $contadorSumaNota,
-                    'contadorNotaAsig' =>  $contadorNotaAsig
+                    $definitivasnotas [] = [
+                        'contadorSumaNota' => $contadorSumaNota,
+                        'contadorNotaAsig' =>  $contadorNotaAsig
+                    ];
+
+                }
+
+                $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+
+                $definitivas [] = [
+                    'area' => $nom,
+                    'definitiva' =>  $promedio,
+                    'definitivasnotas' =>  $definitivasnotas
                 ];
-
-            }
-
-            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
-
-            $definitivas [] = [
-                'area' => $nom,
-                'definitiva' =>  $promedio,
-                'definitivasnotas' =>  $definitivasnotas
-            ];
-            
-            if ($promedio < 3.5) {
-                $contadorNota++;
+                
+                if ($promedio < 3.5) {
+                    $contadorNota++;
+                }
             }
         }
 
@@ -2732,8 +2735,8 @@ class BoletinController extends Controller
                 $notasp = collect(json_decode($consol_periodo->tx_notas));
                 foreach ($notasp as $key => $notap) {
                     
+                    dd($notap);
                     if($notap->id_asignatura == $asignatura->i_pk_id){
-                       
                         if(!is_numeric($notap->promedio) ){
                             $notap->promedio=2; // Nota pendiente
                         }
@@ -2785,31 +2788,36 @@ class BoletinController extends Controller
         $nom = '';
         
         foreach ($asignatura_nota_coll as $key => $areas_asignaturas) {
-            $contadorNotaAsig=0;
-            $contadorSumaNota=0;
-            foreach ($areas_asignaturas as $key => $asignat) {
-                # code...
-                $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
-                $contadorSumaNota+=round($asignat['promedio'] ,1);
-                $contadorNotaAsig++;
 
-                $definitivasnotas [] = [
-                    'contadorSumaNota' => $contadorSumaNota,
-                    'contadorNotaAsig' =>  $contadorNotaAsig
+
+            if($key != "Comportamiento" &&  $key != ""){
+
+                $contadorNotaAsig=0;
+                $contadorSumaNota=0;
+                foreach ($areas_asignaturas as $key => $asignat) {
+                    # code...
+                    $nom = (isset($asignat['nom_area'])) ? $asignat['nom_area']: '';
+                    $contadorSumaNota+=round($asignat['promedio'] ,1);
+                    $contadorNotaAsig++;
+    
+                    $definitivasnotas [] = [
+                        'contadorSumaNota' => $contadorSumaNota,
+                        'contadorNotaAsig' =>  $contadorNotaAsig
+                    ];
+    
+                }
+    
+                $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
+    
+                $definitivas [] = [
+                    'area' => $nom,
+                    'definitiva' =>  $promedio,
+                    'definitivasnotas' =>  $definitivasnotas
                 ];
-
-            }
-
-            $promedio = round($contadorSumaNota / $contadorNotaAsig ,1);
-            
-            $definitivas [] = [
-                'area' => $nom,
-                'definitiva' =>  $promedio,
-                'definitivasnotas' =>  $definitivasnotas
-            ];
-            
-            if ($promedio < 3.5) {
-                $contadorNota++;
+                
+                if ($promedio < 3.5) {
+                    $contadorNota++;
+                }
             }
         }
         
@@ -2909,7 +2917,7 @@ class BoletinController extends Controller
             'mensaje' => $mensaje,
             'definitivas' => $definitivas,
         ];
-    //    dd($data);
+   
         $view =  view('material.sections.boletin.boletinPdfFinal', $data);
         return $view;
         exit();
