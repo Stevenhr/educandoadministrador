@@ -27,6 +27,7 @@ use App\Modulos\Nota\ConsolidadoNotas;
 use App\Modulos\Insignia\Insignia;
 use App\Modulos\Trabajo\ViewTrabajoNota;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Modulos\Asistencia\Asistencia;
 
 class BoletinController extends Controller
 {
