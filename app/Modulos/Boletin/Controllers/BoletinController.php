@@ -718,20 +718,20 @@ class BoletinController extends Controller
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
                                 
-                                // if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697) {
+                                if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
 
-                                //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+                                    $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
 
-                                //     foreach ($gruposusuario as $key => $grupo) {
-                                //         if ($grupo->deleted_at != null) {
-                                //             $grupoAnt = $grupo->i_fk_id_grupo;
-                                //         }
-                                //     }
+                                    foreach ($gruposusuario as $key => $grupo) {
+                                        if ($grupo->deleted_at != null) {
+                                            $grupoAnt = $grupo->i_fk_id_grupo;
+                                        }
+                                    }
                                     
-                                //     if ($trabaConEvidencia->count() == 0) {
-                                //         $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',1);
-                                //     }
-                                // }
+                                    if ($trabaConEvidencia->count() == 0) {
+                                        $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',1);
+                                    }
+                                }
                                                 
                                 $array_trabajo_evidencia = [];
                                 if(count($trabaConEvidencia)>0){
@@ -778,23 +778,23 @@ class BoletinController extends Controller
                                 }
                                 else{
 
-                                //     if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697) {
+                                    if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
 
-                                //         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+                                        $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
                                         
-                                //         foreach ($gruposusuario as $key => $grupo) {
-                                //             if ($grupo->deleted_at != null) {
-                                //                 $grupoAnt = $grupo->i_fk_id_grupo;
-                                //             }
-                                //         }
+                                        foreach ($gruposusuario as $key => $grupo) {
+                                            if ($grupo->deleted_at != null) {
+                                                $grupoAnt = $grupo->i_fk_id_grupo;
+                                            }
+                                        }
                                         
-                                //         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
 
-                                //    }else{
+                                   }else{
 
                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
 
-                                //    }
+                                   }
                                         
                                         foreach($trabajos  as $key =>  $trabajo){
                                                 
