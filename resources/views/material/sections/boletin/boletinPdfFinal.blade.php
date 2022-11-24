@@ -320,11 +320,11 @@
       <tbody  >
   
         <tr>
-          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >  <br><br>  <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br><br><br></td>
+          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >  <br><br>  <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br></td>
         </tr> 
               
         <tr >
-          <td  colspan="12" class="col-1 text-center bordered" ><br><br></td>
+          <td  colspan="12" class="col-1 text-center bordered" ><br></td>
         </tr> 
   
         
@@ -416,7 +416,7 @@
 
                     @endphp
                         <tr class="bordered "  >
-                          <td Colspan="3" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br><br></td>
+                          <td Colspan="3" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br></td>
                           <td Colspan="3" style="text-align: center; "> <b>{{ $asignatura['nom_asignatura']=="COMPORTAMIENTO" ? $inasistencia : 0 }}</b></td>
                           <td Colspan="3" style="text-align: center; "> <b> {{ $datosAsig['promedio'] }}</b></td>
                           @php
