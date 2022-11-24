@@ -315,7 +315,7 @@
           </tr>
       </thead>
     </table>
-    <br>
+    
     <table style="width: 100%;">
       <tbody  >
   
@@ -416,7 +416,7 @@
 
                     @endphp
                         <tr class="bordered "  >
-                          <td Colspan="3" style="text-align: center; "><br> <b>{{ $asignatura['nom_asignatura'] }}</b><br></td>
+                          <td Colspan="3" style="text-align: center; "> <b>{{ $asignatura['nom_asignatura'] }}</b><br></td>
                           <td Colspan="3" style="text-align: center; "> <b>{{ $asignatura['nom_asignatura']=="COMPORTAMIENTO" ? $inasistencia : 0 }}</b></td>
                           <td Colspan="3" style="text-align: center; "> <b> {{ $datosAsig['promedio'] }}</b></td>
                           @php
