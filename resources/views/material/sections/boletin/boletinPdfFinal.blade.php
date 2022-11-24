@@ -477,7 +477,7 @@
         <tr class="bordered">
           <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
           <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
-          <td Colspan="12" style="text-align: center;"></td>
+          <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}   "></td>
         </tr>
         <tr class="bordered">
           <td Colspan="12" style="text-align: center; font-weight: bold;"> <b>{{$grupo->director->FullApellidos}}</b><br>Director de Grupo</td>  
