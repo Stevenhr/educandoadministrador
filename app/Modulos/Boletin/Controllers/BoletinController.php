@@ -2619,15 +2619,15 @@ class BoletinController extends Controller
             }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas" ;
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
             }else{
-                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas" ;
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
-                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
             }else{
-                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
             }  
         }
         
@@ -2866,15 +2866,15 @@ class BoletinController extends Controller
             }
         }elseif ($contadorNota === 1 || $contadorNota === 2) {
             if ($gradoPro == "UNI") {
-                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas" ;
+                $mensaje = "Fue promovido con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
             }else{
-                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas" ;
+                $mensaje = "Fue promovido a ".$gradoPro." con compromiso, ya que perdió ".$contadorNota." áreas(a)" ;
             } 
         }elseif ($contadorNota === 3 || $contadorNota > 3) {
             if ($gradoPro == "UNI") {
-                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
             }else{
-                $mensaje = "No aprobó el año lectivo, ya que perdió 3 o mas áreas. ";
+                $mensaje = "No aprobó el año lectivo, ya que perdió ".$contadorNota." áreas(a)";
             }  
         }
         
