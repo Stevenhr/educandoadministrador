@@ -7,6 +7,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@inicio',
         'as' => 'conceptos_gasto'
     ]);
+    Route::get('/gestion-de-productos', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@inicioProducto',
+        'as' => 'productos_gasto'
+    ]);
     Route::put('/save/{id}', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@actualizar',
         'as' => 'save_concepto_gasto'
@@ -15,7 +19,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@crear',
         'as' => 'create_concepto_gasto'
     ]);
-
+    Route::post('/create/producto', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@crearProducto',
+        'as' => 'create_producto_gasto'
+    ]);
     Route::post('/obtenerTabla', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@data',
         'as' => 'obtener_tabla_conceptos'

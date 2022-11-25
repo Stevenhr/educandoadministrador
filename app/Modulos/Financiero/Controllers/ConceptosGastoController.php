@@ -49,6 +49,16 @@ class ConceptosGastoController extends Controller
         return view('material.sections.financiero.gestorConceptos',$data);
     }
 
+    public function inicioProducto(){
+
+        $data = [
+            'vigencia' =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS)
+        ]; 
+
+        return view('material.sections.financiero.gestorConceptos2023',$data);
+    }
+
     public function data(Request $request)
     {
        
@@ -97,7 +107,17 @@ class ConceptosGastoController extends Controller
             return redirect('/financiero/gestion-de-conceptos')->with($mensajes)->withInput();
         }
     }
-     public function editar($id)
+    
+    public function crearProducto(Request $request)
+    {
+        if($request['i_pk_id'] == 0){
+            return $this->conceptoRepository->crearProducto($request->all());
+        }else{
+            return $this->conceptoRepository->actualizarProducto($request->all(), $request['i_pk_id']);
+        }
+    }
+
+    public function editar($id)
     {
         $concepto = $this->conceptoRepository->obtener($id, []);
         $conceptos = ConceptosGasto::with(['tipo', 'vigencia'])->get();

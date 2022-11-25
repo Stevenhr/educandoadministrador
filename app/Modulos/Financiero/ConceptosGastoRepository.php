@@ -7,7 +7,9 @@ use App\Modulos\Financiero\ConceptosGastoInterface;
 use App\Modulos\Financiero\ConceptosFacturas;
 use Illuminate\Support\Facades\Cache;
 use App\Modulos\Configuracion\Configuracion;
+use Psy\Command\ListCommand\FunctionEnumerator;
 use Yajra\DataTables\DataTables;
+use App\Modulos\Estado\Estado;
 
 class ConceptosGastoRepository implements ConceptosGastoInterface
 {
@@ -19,6 +21,11 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 		return $this->procesar($conceptosGasto, $data);
 	}
 
+    public function crearProducto(array $data)
+	{
+		return $this->procesarProducto(Estado::ACTIVO, null, $data);
+	}
+
     public function dataTable(array $relaciones=[])
     {
 	}
@@ -28,6 +35,13 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         $conceptosGasto = ConceptosGasto::find($request['i_pk_id']);
 
 		return $this->procesar($conceptosGasto, $request);
+	}
+
+    public function actualizarProducto(array $request, $id)
+	{
+        $conceptosGastoFind = ConceptosGasto::find($request['i_pk_id']);
+
+		return $this->procesarProducto(null, $conceptosGastoFind, $request);
 	}
 
 	public function obtener($id, array $relaciones = [])
@@ -102,6 +116,57 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 
         return $conceptosGasto;
 	}
+
+    private function procesarProducto($conceptosGastoNew, $conceptoGastoFind, $request){
+        
+        if($conceptosGastoNew === Estado::ACTIVO){
+
+            if ($request['i_fk_id_grado']) {
+                foreach ($request['i_fk_id_grado'] as $key => $grado) {
+                    $conceptoGasto = new ConceptosGasto;
+                    $conceptoGasto->vc_concepto = $request['vc_producto'];
+                    $conceptoGasto->i_grado = $grado;
+                    $conceptoGasto->i_valor = trim(str_replace([',','.'], '', $request['i_valor_full']));;
+                    $conceptoGasto->i_valor_descuento = trim(str_replace([',','.'], '', $request['i_valor']));
+                    $conceptoGasto->i_vigencia = $request['i_vigencia'];
+                    $conceptoGasto->i_fk_id_user = auth()->user()->id;
+                    $conceptoGasto->i_estado = Estado::ACTIVO;
+
+                    $conceptoGasto->save();
+
+                   
+                }
+
+                if ($conceptoGasto->i_pk_id != 0) {
+                    $mensajes = [
+                        'message'=>'Exito en la operacion',
+                        'title'=>'Datos creados correctamente',
+                        'type'=>'success'
+                    ];
+      
+                    return $mensajes;
+                  
+                }else{
+                    $mensajes = [
+                        'message'=>'Ocurrio un problema al crear los datos ',
+                        'title'=>'Lo sentimos',
+                        'type'=>'error'
+                    ];
+                    
+                    return $mensajes;
+                 
+                }
+            }else{
+                if ($conceptoGastoFind != null) {
+
+
+                }
+            }
+
+        }
+       
+    }
+
     public function obtenerTabla($request){
 
          $conceptos = ConceptosGasto::where('i_fk_id_user',$request->i_fk_id_user)->with(['tipo', 'vigencia'])->get();

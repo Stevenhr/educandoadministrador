@@ -12,8 +12,17 @@ class ConceptosGasto extends Model
     protected $primaryKey= 'i_pk_id';
     protected $dates = ['deleted_at'];
     protected $fillable = [
-        'vc_concepto', 'i_grado', 'i_fk_id_tipo','i_valor','i_descuento','i_valor_descuento', 'i_dias_descuento',
-        'i_vigencia','i_fk_id_user','i_estado','d_fecha_cobro'
+        'vc_concepto', 
+        'i_grado', 
+        'i_fk_id_tipo',
+        'i_valor',
+        'i_descuento',
+        'i_valor_descuento', 
+        'i_dias_descuento',
+        'i_vigencia',
+        'i_fk_id_user',
+        'i_estado',
+        'd_fecha_cobro'
     ];
     public $timestamps = true;
      public function tipo()
