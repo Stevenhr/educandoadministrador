@@ -10,6 +10,8 @@ use App\Modulos\Configuracion\Configuracion;
 use Psy\Command\ListCommand\FunctionEnumerator;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Estado\Estado;
+use Carbon\Carbon;
+use App\Modulos\Parametrizable\ParametroDetalles;
 
 class ConceptosGastoRepository implements ConceptosGastoInterface
 {
@@ -222,4 +224,44 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
                 return $estado;
             })->rawColumns(['i_estado','editar', 'eliminar'])->make(true);
     }
+
+    public function dataTablePro(){
+
+        $date = Carbon::now();
+		$dateAnio = $date->year + 1 ;
+		$vigencia = ParametroDetalles::where('vc_parametro_detalle',$dateAnio)->first();
+        
+        $conceptos = ConceptosGasto::where('i_vigencia', $vigencia->i_pk_id)->with(['usuario', 'vigencia', 'grado'])->get();
+
+        return Datatables::of($conceptos->sortBy('i_pk_id'))
+           ->addColumn('id', function ($row) {
+               return $row->i_pk_id;
+           })
+           ->addColumn('producto', function ($row) {
+               return $row->vc_concepto;
+           })
+           ->addColumn('grado', function ($row) {
+                return $row->grado->vc_parametro_detalle;
+           })
+           ->addColumn('valorFull', function ($row) {
+               return number_format($row->i_valor);
+           })
+           ->addColumn('valor', function ($row) {
+               return number_format($row->i_valor_descuento);
+           })
+           ->addColumn('usuario', function ($row) {
+               return $row->usuario->full_name;
+           })
+           ->addColumn('vigencia', function ($row) {
+               return $row->vigencia->vc_parametro_detalle;
+           })
+           ->addColumn('acciones', function ($row) {
+            $acciones ='
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="edit btn btn-info fa fa-pencil" title="Asignar" data-toggle="modal" data-target="#editarProducto"></a>
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash" title="Eliminar" data-toggle="modal" data-target="#eliminarProducto"></a>
+            ';
+                return $acciones;
+            })->rawColumns(['acciones'])->make(true);
+   }
+
 }

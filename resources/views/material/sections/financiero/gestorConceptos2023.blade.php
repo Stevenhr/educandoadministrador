@@ -50,10 +50,10 @@
                                     <th class="text-center">Grado</th>
                                     <th class="text-center">Valor Sin Descuento</th>
                                     <th class="text-center">Valor Con Descuento</th>
+                                    <th class="text-center">Usuario Registro</th>
                                     <th class="text-center">Vigencia</th>
-                                    <th class="text-center">Editar</th>
-                                    <th class="text-center">Eliminar</th>
-                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
+                                    
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -66,10 +66,9 @@
                                     <th class="text-center">Grado</th>
                                     <th class="text-center">Valor Sin Descuento</th>
                                     <th class="text-center">Valor Con Descuento</th>
+                                    <th class="text-center">Usuario Registro</th>
                                     <th class="text-center">Vigencia</th>
-                                    <th class="text-center">Editar</th>
-                                    <th class="text-center">Eliminar</th>
-                                    <th class="text-center">Estado</th>
+                                    <th class="text-center">Acciones</th>
                                 </tr>
                                 </tfoot>
                         </table>
@@ -152,7 +151,7 @@
             });
         @endif
 
-        // actualizarTabla();
+        actualizarTabla();
 
         $(document).on("click",'#create',function(e){
             var validateFormInsumos = $('#createProductos');
@@ -210,6 +209,56 @@
                     }
                 });
         });
+
+        function actualizarTabla() {
+            
+            $('#tbl_productos').DataTable({
+                processing: true,
+                serverSide: true,
+                responsive: false,
+                "destroy": true,
+                language: {
+                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                    "sLengthMenu": "Mostrar _MENU_ registros",
+                    "sZeroRecords": "No se encontraron resultados",
+                    "sEmptyTable": "Ningún dato disponible en esta tabla",
+                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                    "sInfoPostFix": "",
+                    "sSearch": "Buscar:",
+                    "sUrl": "",
+                    "sInfoThousands": ",",
+                    "sLoadingRecords": "Cargando...",
+                    "oPaginate": {
+                        "sFirst": "Primero",
+                        "sLast": "Último",
+                        "sNext": "Siguiente",
+                        "sPrevious": "Anterior"
+                    },
+                    "oAria": {
+                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                    }
+                },
+                "ajax": {
+                    "url": '{{ route('obtener_tabla_productos') }}',
+                    "type": 'POST',
+                    "data": {}
+                },
+                columns: [
+                    {data: 'id', name: 'id'},
+                    {data: 'producto', name: 'producto'},
+                    {data: 'grado', name: 'grado'}, 
+                    {data: 'valorFull', name: 'valorFull'}, 
+                    {data: 'valor', name: 'valor'},
+                    {data: 'usuario', name: 'usuario'},
+                    {data: 'vigencia', name: 'vigencia'}, 
+                    {data: 'acciones', name: 'acciones', orderable: false, searchable: false},
+                ],
+            });
+
+        }
 
         function formatNumber(n) {
             n = String(n).replace(/\D/g, "");

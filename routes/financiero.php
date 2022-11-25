@@ -48,6 +48,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@busqueda',
         'as' => 'busqueda_reporte'
     ]);
+    Route::post('/obtener-tabla-productos', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@dataTablePro',
+        'as' => 'obtener_tabla_productos'
+    ]);
 
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){

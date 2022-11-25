@@ -174,6 +174,10 @@ class ConceptosGastoController extends Controller
         }
 
     }
+
+    public function dataTablePro(){
+        return $this->conceptoRepository->dataTablePro();
+    }
        
     
 }
