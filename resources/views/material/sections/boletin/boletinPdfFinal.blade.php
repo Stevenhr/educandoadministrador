@@ -320,7 +320,7 @@
       <tbody  >
   
         <tr>
-          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >  <br><br>  <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br></td>
+          <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >   <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br></td>
         </tr> 
               
         <tr >
@@ -453,7 +453,7 @@
         @if($mensaje)
             <tr class="bordered">
               <td Colspan="12" style="text-align: left;">{{$mensaje}}
-              <br><br><br><br>
+              <br><br><br>
               </td>  
             </tr>
         @endif
@@ -475,8 +475,8 @@
     <table style="width: 100%;">
       <tbody class="bordered" style=" font-size:10">
         <tr class="bordered">
-          <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="120px" height="100px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
-          <td Colspan="12" style="text-align: center;"><br><br><b> <img width="120px" height="100px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
+          <td Colspan="12" style="text-align: center; font-weight: bold;"> <br><br><b>  <img width="100px" height="80px"   src="{{$grupo->director->tx_firma}}" class="col-1 text-center bordered"/> </b></td>  
+          <td Colspan="12" style="text-align: center;"><br><br><b> <img width="100px" height="80px"   src="{{$coordiandora->tx_firma}}" class="col-1 text-center bordered"/> </b></td>
           <td Colspan="12" style="text-align: center;"><img src="data:image/png;base64, {!! base64_encode(QrCode::format('png')->size(100)->generate( $matricula->vc_codigo_matricula.' - '.$estudiante->FullApellidos )) !!}   "></td>
         </tr>
         <tr class="bordered">
