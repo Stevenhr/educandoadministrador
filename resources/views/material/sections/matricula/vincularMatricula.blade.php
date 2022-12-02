@@ -70,7 +70,7 @@
 
                                 {!! Field::select('i_grados', $grados ,[ 'class'=>'form-control pmd-select2','id' => 'i_grados','label' => 'Grados de la matricula','data-live-search'=>'true']) !!} 
 
-                                {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año de la atricula','data-live-search'=>'true']) !!} 
+                                {!! Field::select('i_year', $years ,[ 'class'=>'form-control pmd-select2','id' => 'i_year','label' => 'Año de la matricula','data-live-search'=>'true']) !!} 
 
                                 {!! Field::text('i_name', null ,[ 'class'=>'form-control mayuscula','id' => 'i_name','label' => 'Nombre del Estudiante','data-live-search'=>'true']) !!} 
 
