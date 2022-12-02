@@ -84,7 +84,7 @@
                     <img src="{{asset('assets/global/img/proceso.png')}}"  width="100%" alt="">
                 </div>
                <div class="col-md-6">
-                     <img src="{{asset('assets/global/img/inscripcion.png') }}"   width="100%" alt="" >
+                     <img src="{{asset('assets/global/img/fechas.jpg') }}"   width="100%" alt="" >
                 </div>
             
                
