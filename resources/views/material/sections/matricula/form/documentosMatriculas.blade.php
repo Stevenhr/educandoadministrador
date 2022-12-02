@@ -365,7 +365,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">6.	Certificado del acudiente financiero quien firma el contrato de matrícula..</label>
+                <label class="control-label col-md-3">6.	Certificado laboral del acudiente financiero quien firma el contrato de matrícula.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
