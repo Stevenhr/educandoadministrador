@@ -39,7 +39,7 @@
                             </div>
                         </div>
                         <div class="col2">
-                            <div class="date"> Vig 2021  </div>
+                            <div class="date">Vigencia {{$matricula->vigencia->vc_parametro_detalle}} &nbsp;&nbsp;&nbsp;&nbsp;</div>
                         </div>
                     </a>
                 </li>
