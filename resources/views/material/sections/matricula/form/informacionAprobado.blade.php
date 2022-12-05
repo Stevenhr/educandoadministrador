@@ -8,20 +8,15 @@
 
 
 
-<div class="col-md-4 text-center">
-    <H3> VISUALIZAR PAGARE-Y-CARTA-DE-INSTRUCCIONES</H3>
-    <br><br>
-  
-</div> 
 
 
-<div class="col-md-4 text-center">
+<div class="col-md-6 text-center">
     <H3>VISUALIZAR POLÍTICA USO DE DATOS PERSONALES Y ADMIN BASES DE DATOS</H3>
     <br><br>
 </div> 
 
-<div class="col-md-4 text-center">
-    <H3>VISUALIZAR MANUAL DE CONVIVENCIA AÑO 2021</H3>
+<div class="col-md-6 text-center">
+    <H3>VISUALIZAR MANUAL DE CONVIVENCIA AÑO 2023</H3>
     <br><br>
 </div> 
 
@@ -30,8 +25,7 @@
 
 
 
-
-<div class="col-md-4 text-center">
+{{--<div class="col-md-4 text-center">
 
     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'doc_pagare']) !!}
   
@@ -39,10 +33,11 @@
         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
     {!! Form::close() !!}
     <br>
-</div> 
+</div> --}}
 
 
-<div class="col-md-4 text-center">
+
+<div class="col-md-6 text-center">
   
     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'doc_politicas']) !!}
  
@@ -52,7 +47,7 @@
     <br>
 </div> 
 
-<div class="col-md-4 text-center">
+<div class="col-md-6 text-center">
   
     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'doc_manual']) !!}
  
@@ -103,7 +98,7 @@
     <h3 style = "text-align: center"><b>¡RECUERDE PARA FINALIZAR PROCESO! </b><br> </h3>
     <h4 style = "text-align: center">Recuerde que debe descargar e imprimir los archivos que se generan de los 3 botones de color verde y hacer llegar estos documentos firmados a la oficina de secretaria en la institución. </h4>
     <img src="{{asset('assets/global/img/proceso.jpeg')}}"  with="80%" alt="">
-    <h2 style = "text-align: center"><b>MUCHAS GRACIAS!! </b><br> </h2>
+    <h2 style = "text-align: center"><b>¡BIENVENIDOS AL COLEGIO FINLANDES JUAN PABLO II! </b><br> </h2>
     <br><br>
 </div>
 
