@@ -90,7 +90,7 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 
 	private function procesar($conceptosGasto, $request)
 	{
-    
+        
         $request['i_valor']=intval($request['i_valor']);
         $request['i_dias_descuento']=($request['i_dias_descuento']>0) ? intval($request['i_dias_descuento'])+1 : 0;
         $request['i_descuento']=($request['i_descuento']>0)  ? $request['i_descuento'] : 0;
@@ -133,10 +133,9 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
                     $conceptoGasto->i_vigencia = $request['i_vigencia'];
                     $conceptoGasto->i_fk_id_user = auth()->user()->id;
                     $conceptoGasto->i_estado = Estado::ACTIVO;
-
+                    $conceptoGasto->i_fk_id_tipo = Estado::TIPO_TARIFA;
+                    
                     $conceptoGasto->save();
-
-                   
                 }
 
                 if ($conceptoGasto->i_pk_id != 0) {
