@@ -64,32 +64,39 @@
 
 <div class="col-md-12"><hr></div> 
 <div class="col-md-1 text-center"></div>
-<div class="col-md-3 text-center">
+<div class="col-md-2 text-center">
     <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>HOJA DE MATRICULA</b</H3>
 </div> 
-<div class="col-md-3 text-center">
-    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>CARTA DE INTRUCCIONES Y PAGARE</b</H3>
+<div class="col-md-2 text-center">
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>PAGARE Y CARTA DE INSTRUCCIONES </H3>
+</div>
+<div class="col-md-2 text-center">
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>CONTRATO DE MATRICULA</b></H3>
 </div>
 <div class="col-md-3 text-center">
-    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>CONTRATO DE MATRICULA</b></H3>
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2023</b></H3>
 </div>
 <div class="col-md-1 text-center"></div>
 <div class="col-md-12"></div>
 <div class="col-md-1 text-center"></div>
-<div class="col-md-3 text-center">
+<div class="col-md-2 text-center">
     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => route('pdf-matricula')]) !!}
 
         <input type="hidden" name="id_matricula_revision" id="id_matricula_revision" value="{{$matricula['i_pk_id']}}">
         {{ Form::submit('Descargar', ['class' => 'form-control btn green-meadow']) }}
     {!! Form::close() !!}
 </div> 
-<div class="col-md-3 text-center">
-    <a href="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA 2022.pdf')}}" download="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA 2022.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+<div class="col-md-2 text-center">
+    <a href="{{asset('assets/documentos/F-GAM-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES 2023.pdf')}}" download="{{asset('assets/documentos/F-GAM-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
-<div class="col-md-3 text-center">
-    <a href="{{asset('assets/documentos/F-GD-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2022 PARA RADICAR.pdf')}}" download="{{asset('assets/documentos/FIRMAS FORMALIZAR MATRICULA.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+<div class="col-md-2 text-center">
+    <a href="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
-<div class="col-md-1 text-center"></div>
+
+
+<div class="col-md-3 text-center">
+    <a href="{{asset('assets/documentos/F-GAM-03 NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2023_1.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+</div>
 
 <div class="col-xs-12" style = "text-align: center">
     <br><br>
