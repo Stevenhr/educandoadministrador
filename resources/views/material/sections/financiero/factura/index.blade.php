@@ -488,7 +488,7 @@ jQuery(document).ready(function () {
                     
                         if (data){
 
-                            console.log(data);
+                            // console.log(data);
 
                                 $.each(data.dataConceptosContantes, function(index, dato) {
                                     var disabl ='';
@@ -697,24 +697,24 @@ jQuery(document).ready(function () {
                 var id_grado_fact = formData.get('id_grado_fact'); 
                 var i_vigencia_fact = formData.get('i_vigencia_fact'); 
                 
-                if ($('#dt_fecha_1').val()!= null || $('#dt_fecha_1').val()!= '') {
-                    if ($('#i_conceptos_1').val() == '' ||  $('#i_modo_1').val() == '' ||  $('#i_valor_1').val() == '' ||  $('#i_tipo_pago_1').val() == '') {
+                if ($('#dt_fecha_1').val() != "") {
+                    if ($('#i_conceptos_1').val() == "" ||  $('#i_modo_1').val() == "" ||  $('#i_valor_1').val() == "" ||  $('#i_tipo_pago_1').val() == "") {
                         $('#modal-facturacion').modal('hide');
                         swal("Error Campos vacios!");
                         return false
                     }
                 }
 
-                if ($('#dt_fecha_2').val()!= null || $('#dt_fecha_2').val()!= '') {
-                    if ($('#i_conceptos_2').val() == '' ||  $('#i_modo_2').val() == '' ||  $('#i_valor_2').val() == '' ||  $('#i_tipo_pago_2').val() == '') {
+                if ($('#dt_fecha_2').val() != "") {
+                    if ($('#i_conceptos_2').val() == "" ||  $('#i_modo_2').val() == "" ||  $('#i_valor_2').val() == "" ||  $('#i_tipo_pago_2').val() == "") {
                         $('#modal-facturacion').modal('hide');
                         swal("Error Campos vacios!");
                         return false
                     }
                 }
 
-                if ($('#dt_fecha_3').val()!= null || $('#dt_fecha_3').val()!= '') {
-                    if ($('#i_conceptos_3').val() == '' ||  $('#i_modo_3').val() == '' ||  $('#i_valor_3').val() == '' ||  $('#i_tipo_pago_3').val() == '') {
+                if ($('#dt_fecha_3').val() != "") {
+                    if ($('#i_conceptos_3').val() == "" ||  $('#i_modo_3').val() == "" ||  $('#i_valor_3').val() == "" ||  $('#i_tipo_pago_3').val() == "") {
                         $('#modal-facturacion').modal('hide');
                         swal("Error Campos vacios!");
                         return false

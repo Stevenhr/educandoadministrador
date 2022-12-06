@@ -88,7 +88,7 @@ class FacturaRepository implements FacturaInterface
         
         if ($request['i_conceptos'] != null) {
             
-            $data[] = [
+            $data = [
                 'id_matricula' => $request['id_matricula'],
                 'dt_fecha' => isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now(),
                 'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor'])),
@@ -101,12 +101,13 @@ class FacturaRepository implements FacturaInterface
             
             $factura = $this->saveFactura($data);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor'])))]);
+            return $factura;
 
         }
 
         if ($request['i_conceptos_1'] != null) {
 
-            $data[] = [
+            $data = [
                 'id_matricula' => $request['id_matricula'],
                 'dt_fecha' => isset($request['dt_fecha_1']) ? $request['dt_fecha_1'] : Carbon::now(),
                 'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor_1'])),
@@ -119,12 +120,13 @@ class FacturaRepository implements FacturaInterface
 
             $factura = $this->saveFactura($data);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos_1'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_1'])))]);
+            return $factura;
 
         }
 
         if ($request['i_conceptos_2'] != null) {
 
-            $data[] = [
+            $data = [
                 'id_matricula' => $request['id_matricula'],
                 'dt_fecha' => isset($request['dt_fecha_2']) ? $request['dt_fecha_2'] : Carbon::now(),
                 'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor_2'])),
@@ -137,12 +139,13 @@ class FacturaRepository implements FacturaInterface
 
             $factura = $this->saveFactura($request);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos_2'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_2'])))]);
+            return $factura;
 
         }
 
         if ($request['i_conceptos_3'] != null) {
 
-            $data[] = [
+            $data = [
                 'id_matricula' => $request['id_matricula'],
                 'dt_fecha' => isset($request['dt_fecha_3']) ? $request['dt_fecha_3'] : Carbon::now(),
                 'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor_3'])),
@@ -155,6 +158,7 @@ class FacturaRepository implements FacturaInterface
 
             $factura = $this->saveFactura($request);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos_3'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_3'])))]);
+            return $factura;
 
         }
             
@@ -170,8 +174,6 @@ class FacturaRepository implements FacturaInterface
             //     $factura->conceptofacturaPivot()->attach($concepto,  ['i_valor_aplicado' => intval($valor)]);
             // }
 
-
-        return $factura;
     }
 
 
