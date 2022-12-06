@@ -120,6 +120,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
             'as' => 'busquedaEstudianteAcu'
         ]);
 
+        Route::post('servicio/busquedaValorProducto', [
+            'uses' => 'FacturaController@busquedaValorProducto',
+            'as' => 'get_valor_producto'
+        ]);
+
     });
 
     //Pdf Factura

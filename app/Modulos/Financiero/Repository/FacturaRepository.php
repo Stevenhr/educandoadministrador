@@ -83,31 +83,92 @@ class FacturaRepository implements FacturaInterface
        
 	}
 
-	private function procesar($factura, $request)
+	private function procesar($facturas, $request)
 	{
-            //dd($request['i_estado']);
-            $factura->i_fk_id_matricula = $request['id_matricula'];
-            $factura->tt_fecha = isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now();
-            $factura->tt_fecha_registro= now();
-            $factura->i_valor=  $request['i_valor'];
-            $factura->tx_observacion  =  $request['tx_observaciones'];
-            $factura->tx_referencia=  $request['dt_referencia'];
-            $factura->i_usuario=  Auth::id();
-            $factura->i_fk_id_tipo=  $request['i_tipo_pago'];
-            $factura->i_estado=  isset($request['i_estado']) ? $request['i_estado'] : '0';
-            $factura->save();
+        
+        if ($request['i_conceptos'] != null) {
             
-            foreach ($request['i_conceptos'] as $key => $concepto) {
-                # code...
-                $json =json_decode($request['i_valor_agregado']);
-                $valor= 0;
-                foreach ($json as $item) {
-                    if ($item->id == $concepto) {
-                        $valor = $item->valor;
-                    }
-                }
-                $factura->conceptofacturaPivot()->attach($concepto,  ['i_valor_aplicado' => intval($valor)]);
-            }
+            $data[] = [
+                'id_matricula' => $request['id_matricula'],
+                'dt_fecha' => isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now(),
+                'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor'])),
+                'tx_observaciones' => $request['tx_observaciones'],
+                'dt_referencia' => isset($request['dt_referencia']) ? $request['dt_referencia'] : null,
+                'i_tipo_pago' => $request['i_tipo_pago'],
+                'i_estado' => isset($request['i_estado']) ? $request['i_estado'] : '1',
+                'i_modo' => $request['i_modo']
+            ];
+            
+            $factura = $this->saveFactura($data);
+            $factura->conceptofacturaPivot()->attach($request['i_conceptos'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor'])))]);
+
+        }
+
+        if ($request['i_conceptos_1'] != null) {
+
+            $data[] = [
+                'id_matricula' => $request['id_matricula'],
+                'dt_fecha' => isset($request['dt_fecha_1']) ? $request['dt_fecha_1'] : Carbon::now(),
+                'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor_1'])),
+                'tx_observaciones' => $request['tx_observaciones'],
+                'dt_referencia' => isset($request['dt_referencia']) ? $request['dt_referencia'] : null,
+                'i_tipo_pago' => $request['i_tipo_pago_1'],
+                'i_estado' => isset($request['i_estado']) ? $request['i_estado'] : '1',
+                'i_modo' => $request['i_modo_1']
+            ];
+
+            $factura = $this->saveFactura($data);
+            $factura->conceptofacturaPivot()->attach($request['i_conceptos_1'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_1'])))]);
+
+        }
+
+        if ($request['i_conceptos_2'] != null) {
+
+            $data[] = [
+                'id_matricula' => $request['id_matricula'],
+                'dt_fecha' => isset($request['dt_fecha_2']) ? $request['dt_fecha_2'] : Carbon::now(),
+                'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor_2'])),
+                'tx_observaciones' => $request['tx_observaciones'],
+                'dt_referencia' => isset($request['dt_referencia']) ? $request['dt_referencia'] : null,
+                'i_tipo_pago' => $request['i_tipo_pago_2'],
+                'i_estado' => isset($request['i_estado']) ? $request['i_estado'] : '1',
+                'i_modo' => $request['i_modo_2']
+            ];
+
+            $factura = $this->saveFactura($request);
+            $factura->conceptofacturaPivot()->attach($request['i_conceptos_2'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_2'])))]);
+
+        }
+
+        if ($request['i_conceptos_3'] != null) {
+
+            $data[] = [
+                'id_matricula' => $request['id_matricula'],
+                'dt_fecha' => isset($request['dt_fecha_3']) ? $request['dt_fecha_3'] : Carbon::now(),
+                'i_valor' => trim(str_replace(array(',','.'), '', $request['i_valor_3'])),
+                'tx_observaciones' => $request['tx_observaciones'],
+                'dt_referencia' => isset($request['dt_referencia']) ? $request['dt_referencia'] : null,
+                'i_tipo_pago' => $request['i_tipo_pago_3'],
+                'i_estado' => isset($request['i_estado']) ? $request['i_estado'] : '1',
+                'i_modo' => $request['i_modo_3']
+            ];
+
+            $factura = $this->saveFactura($request);
+            $factura->conceptofacturaPivot()->attach($request['i_conceptos_3'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_3'])))]);
+
+        }
+            
+            // foreach ($request['i_conceptos'] as $key => $concepto) {
+            //     # code...
+            //     $json =json_decode($request['i_valor_agregado']);
+            //     $valor= 0;
+            //     foreach ($json as $item) {
+            //         if ($item->id == $concepto) {
+            //             $valor = $item->valor;
+            //         }
+            //     }
+            //     $factura->conceptofacturaPivot()->attach($concepto,  ['i_valor_aplicado' => intval($valor)]);
+            // }
 
 
         return $factura;
@@ -122,6 +183,27 @@ class FacturaRepository implements FacturaInterface
         $factura->save();
 		return $factura;
 	}
+
+    public function saveFactura($request){
+
+        $factura = new Facturas;
+        
+        $factura->i_fk_id_matricula = $request['id_matricula'];
+        $factura->tt_fecha = isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now();
+        $factura->tt_fecha_registro= now();
+        $factura->i_valor = $request['i_valor'];
+        $factura->tx_observacion  =  $request['tx_observaciones'];
+        $factura->tx_referencia =  isset($request['dt_referencia']) ? $request['dt_referencia'] : null;
+        $factura->i_usuario =  Auth::id();
+        $factura->i_fk_id_tipo =  $request['i_tipo_pago'];
+        $factura->i_estado =  isset($request['i_estado']) ? $request['i_estado'] : '1';
+        $factura->i_fk_id_modo = isset($request['i_modo']) ? $request['i_modo'] : null;
+
+        $factura->save();
+
+        return $factura;
+
+    }
 
     public function insertarDatosMasivo()
 	{

@@ -263,4 +263,21 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
             })->rawColumns(['acciones'])->make(true);
    }
 
+   public function obtenerConcepto($data)
+	{
+        
+        $conceptosGasto = ConceptosGasto::find($data['idProducto']);
+        
+        if ($data['idModo'] == Configuracion::CON_DESCUENTO) {
+            $valor = $conceptosGasto->i_valor_descuento;
+        }else if ($data['idModo'] == Configuracion::SIN_DESCUENTO) {
+            $valor = $conceptosGasto->i_valor;
+        }else{
+            $valor = "false";
+        }
+        
+		return $valor;
+
+	}
+
 }

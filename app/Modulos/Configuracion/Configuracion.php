@@ -76,6 +76,12 @@ class Configuracion
     const SAH_PONDERADO = 30;
     const SAB_PONDERADO = 40;
 
+    // Modos Factura
+
+    const CON_DESCUENTO = 2663;
+    const SIN_DESCUENTO = 2664;
+    const OTRO = 2665;
+
     static function tipoUsuario($tipo)
     {
         $estado = '';
