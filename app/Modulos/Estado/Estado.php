@@ -33,6 +33,7 @@ class Estado
     const TIPO_PAGO = 31;
     const CODIGO_ANOTACIONES = 32;
     const CODIGO_MODULO = 30;
+    const MODO_PAGO = 35;
 
 
     //Rolles

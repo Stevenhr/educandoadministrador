@@ -488,9 +488,7 @@ jQuery(document).ready(function () {
                     
                         if (data){
 
-                            console.log(data);
-                             
-                                
+                            // console.log(data);
 
                                 $.each(data.dataConceptosContantes, function(index, dato) {
                                     var disabl ='';
@@ -514,6 +512,9 @@ jQuery(document).ready(function () {
                             
 
                             $("#i_conceptos").html(html);
+                            $("#i_conceptos_1").html(html);
+                            $("#i_conceptos_2").html(html);
+                            $("#i_conceptos_3").html(html);
                             $(".selectpicker").selectpicker('refresh');
 
                             $('#modal-facturacion').modal('show');
@@ -534,61 +535,152 @@ jQuery(document).ready(function () {
             let valorGlobal= 0;
             let valor_agregado = [];
 
-            $("#i_conceptos").on("changed.bs.select", function(e, clickedIndex, isSelected, oldValue) {
+            // $("#i_conceptos").on("changed.bs.select", function(e, clickedIndex, isSelected, oldValue) {
                     
-                        let id, fecha, valor, valorDescu, dias;
-                        id = e.target.options[clickedIndex].getAttribute("value");
-                        fecha = e.target.options[clickedIndex].getAttribute("fechaCobro");
-                        valor = e.target.options[clickedIndex].getAttribute("valor");
-                        valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
-                        dias = parseInt(e.target.options[clickedIndex].getAttribute("diasdes"));
+            //             let id, fecha, valor, valorDescu, dias;
+            //             id = e.target.options[clickedIndex].getAttribute("value");
+            //             fecha = e.target.options[clickedIndex].getAttribute("fechaCobro");
+            //             valor = e.target.options[clickedIndex].getAttribute("valor");
+            //             valorDescu = e.target.options[clickedIndex].getAttribute("valordes");
+            //             dias = parseInt(e.target.options[clickedIndex].getAttribute("diasdes"));
                         
-                        var datearray = fecha.split("-");
-                        var fecha1 = new Date(parseInt(datearray[0]), parseInt(datearray[1]-1), parseInt(datearray[2]));
-                        fecha1.setDate(fecha1.getDate() + dias);
-                        var hoy = new Date();
+            //             var datearray = fecha.split("-");
+            //             var fecha1 = new Date(parseInt(datearray[0]), parseInt(datearray[1]-1), parseInt(datearray[2]));
+            //             fecha1.setDate(fecha1.getDate() + dias);
+            //             var hoy = new Date();
 
 
-                    if(e.target.options[clickedIndex].selected){
+            //         if(e.target.options[clickedIndex].selected){
 
-                        if(hoy>fecha1){
-                            valorGlobal+=parseFloat(valor);
-                            valor_agregado.push({id:id, valor: valor});
-                        }else{
-                            valorGlobal+=parseFloat(valorDescu);
-                            valor_agregado.push({id:id, valor: valorDescu});
-                        }
-                        $('#i_valor').val(valorGlobal);
-                        $('#valorGlobal').text(number_format(valorGlobal));
+            //             if(hoy>fecha1){
+            //                 valorGlobal+=parseFloat(valor);
+            //                 valor_agregado.push({id:id, valor: valor});
+            //             }else{
+            //                 valorGlobal+=parseFloat(valorDescu);
+            //                 valor_agregado.push({id:id, valor: valorDescu});
+            //             }
+            //             $('#i_valor').val(valorGlobal);
+            //             $('#valorGlobal').text(number_format(valorGlobal));
                         
-                        $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); //store array
+            //             $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); //store array
 
-			        }else{
+			//         }else{
                         
 
-                        if(hoy>fecha1){
-                            valorGlobal-=parseFloat(valor);
-                        }else{
-                            valorGlobal-=parseFloat(valorDescu);
-                        }
+            //             if(hoy>fecha1){
+            //                 valorGlobal-=parseFloat(valor);
+            //             }else{
+            //                 valorGlobal-=parseFloat(valorDescu);
+            //             }
 
-                        let valor_agregado_copia = valor_agregado;
-                        valor_agregado=[];
-                        valor_agregado_copia.forEach(element => {
+            //             let valor_agregado_copia = valor_agregado;
+            //             valor_agregado=[];
+            //             valor_agregado_copia.forEach(element => {
                             
-                            if(element.id != id)
-                            valor_agregado.push(element);
+            //                 if(element.id != id)
+            //                 valor_agregado.push(element);
 
-                        });
+            //             });
 
-                        $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); 
+            //             $('#i_valor_agregado').val(JSON.stringify(valor_agregado)); 
 
 
-                        $('#i_valor').val(valorGlobal);
-                        $('#valorGlobal').text(number_format(valorGlobal));
-                    }
+            //             $('#i_valor').val(valorGlobal);
+            //             $('#valorGlobal').text(number_format(valorGlobal));
+            //         }
 
                 
+            // });
+
+            $(document).on("change", "#i_modo", function(e) {
+                const idProducto = $("#i_conceptos").val();
+                const idModo = $(this).val();
+                $.ajax({
+
+                    url: '{{ route('get_valor_producto') }}',
+                    type: 'POST',
+                    data: {'idProducto':idProducto, 'idModo':idModo},
+                    dataType: "json",
+                    success: function (resp) {
+                        if (idModo == 2663 || idModo == 2664) {
+                            $('#i_valor').attr('readonly', 'readonly');
+                        }
+                        if(resp == false){
+                            $('#i_valor').attr('readonly', false);
+                        }
+                        $('#i_valor').val(number_format(resp));
+                    }
+
+                });
+            });
+
+            $(document).on("change", "#i_modo_1", function(e) {
+
+                const idProducto = $("#i_conceptos_1").val();
+                const idModo = $(this).val();
+                $.ajax({
+
+                    url: '{{ route('get_valor_producto') }}',
+                    type: 'POST',
+                    data: {'idProducto':idProducto, 'idModo':idModo},
+                    dataType: "json",
+                    success: function (resp) {
+                        if (idModo === 2663 || idModo === 2664) {
+                            $('#i_valor_1').attr('disabled', 'disabled');
+                        }
+                        if(resp == false){
+                            $('#i_valor_1').attr('readonly', false);
+                        }
+                        $('#i_valor_1').val(number_format(resp));
+                    }
+
+                });
+            });
+
+            $(document).on("change", "#i_modo_2", function(e) {
+
+                const idProducto = $("#i_conceptos_2").val();
+                const idModo = $(this).val();
+                $.ajax({
+
+                    url: '{{ route('get_valor_producto') }}',
+                    type: 'POST',
+                    data: {'idProducto':idProducto, 'idModo':idModo},
+                    dataType: "json",
+                    success: function (resp) {
+                        if (idModo === 2663 || idModo === 2664) {
+                            $('#i_valor_2').attr('disabled', 'disabled');
+                        }
+                        if(resp == false){
+                            $('#i_valor_2').attr('readonly', false);
+                        }
+                        $('#i_valor_2').val(number_format(resp));
+                    }
+
+                });
+            });
+
+            $(document).on("change", "#i_modo_3", function(e) {
+
+                const idProducto = $("#i_conceptos_3").val();
+                const idModo = $(this).val();
+                $.ajax({
+
+                    url: '{{ route('get_valor_producto') }}',
+                    type: 'POST',
+                    data: {'idProducto':idProducto, 'idModo':idModo},
+                    dataType: "json",
+                    success: function (resp) {
+                        if (idModo === 2663 || idModo === 2664) {
+                            $('#i_valor_3').attr('disabled', 'disabled');
+                        }
+                        if(resp == false){
+                            $('#i_valor_3').attr('readonly', false);
+                        }
+                        $('#i_valor_3').val(number_format(resp));
+                    }
+
+                });
             });
 
             function convert(current_datetime){                
@@ -604,8 +696,32 @@ jQuery(document).ready(function () {
                 var id_matricula = formData.get('id_matricula'); 
                 var id_grado_fact = formData.get('id_grado_fact'); 
                 var i_vigencia_fact = formData.get('i_vigencia_fact'); 
+                
+                if ($('#dt_fecha_1').val() != "") {
+                    if ($('#i_conceptos_1').val() == "" ||  $('#i_modo_1').val() == "" ||  $('#i_valor_1').val() == "" ||  $('#i_tipo_pago_1').val() == "") {
+                        $('#modal-facturacion').modal('hide');
+                        swal("Error Campos vacios!");
+                        return false
+                    }
+                }
 
-                console.log(id_grado_fact);
+                if ($('#dt_fecha_2').val() != "") {
+                    if ($('#i_conceptos_2').val() == "" ||  $('#i_modo_2').val() == "" ||  $('#i_valor_2').val() == "" ||  $('#i_tipo_pago_2').val() == "") {
+                        $('#modal-facturacion').modal('hide');
+                        swal("Error Campos vacios!");
+                        return false
+                    }
+                }
+
+                if ($('#dt_fecha_3').val() != "") {
+                    if ($('#i_conceptos_3').val() == "" ||  $('#i_modo_3').val() == "" ||  $('#i_valor_3').val() == "" ||  $('#i_tipo_pago_3').val() == "") {
+                        $('#modal-facturacion').modal('hide');
+                        swal("Error Campos vacios!");
+                        return false
+                    }
+                }
+
+                // console.log(id_grado_fact);
 
                 $.ajax({
                     url: vURL+'/crearFactura',
@@ -817,8 +933,19 @@ jQuery(document).ready(function () {
                     return false;
             });
 
+    $(document).on("click", "#agregarItem", function(e) {
 
+        var original = document.getElementById("item");
+        var nuevo = original.cloneNode(true);
+        nuevo.id = '';
+        destino = document.getElementById("destinoItem");
+        destino.appendChild(nuevo);
 
+    });
+
+    $(document).on('click', '.eliminarItem', function() {
+            $(this).parent('div').parent('div').remove();
+    });
 
 });
 </script>
