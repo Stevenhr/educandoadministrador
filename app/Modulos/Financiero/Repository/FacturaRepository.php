@@ -101,7 +101,6 @@ class FacturaRepository implements FacturaInterface
             
             $factura = $this->saveFactura($data);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor'])))]);
-            return $factura;
 
         }
 
@@ -120,7 +119,6 @@ class FacturaRepository implements FacturaInterface
 
             $factura = $this->saveFactura($data);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos_1'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_1'])))]);
-            return $factura;
 
         }
 
@@ -139,7 +137,6 @@ class FacturaRepository implements FacturaInterface
 
             $factura = $this->saveFactura($request);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos_2'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_2'])))]);
-            return $factura;
 
         }
 
@@ -158,10 +155,10 @@ class FacturaRepository implements FacturaInterface
 
             $factura = $this->saveFactura($request);
             $factura->conceptofacturaPivot()->attach($request['i_conceptos_3'],  ['i_valor_aplicado' => intval(trim(str_replace(array(',','.'), '', $request['i_valor_3'])))]);
-            return $factura;
 
         }
-            
+        
+        return $factura;
             // foreach ($request['i_conceptos'] as $key => $concepto) {
             //     # code...
             //     $json =json_decode($request['i_valor_agregado']);
