@@ -45,7 +45,8 @@ class FacturaController extends Controller {
         $data = [
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
-            'select_activo'=>( in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ? true : false )
+            'select_activo'=>( in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ? true : false ),
+            'modos'=>$this->parametrosRepository->obtenerParametro(Estado::MODO_PAGO),
         ];
 	    return view('material.sections.financiero.factura.index',$data);
 	}
@@ -339,15 +340,15 @@ class FacturaController extends Controller {
         $idmatricula = $request->id_matricula;
         $matricula  = $this->matriculaRepository->obtener($idmatricula,['grados','facturas.conceptofactura']);
         $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($matricula->vc_grado,$matricula->vc_year,[]);
+        
         $array_resultante=[];
         foreach ($matricula->facturas as $key => $factura) {
-            # code...
             $array_resultante= array_merge($array_resultante,$factura->conceptofactura->pluck('i_fk_id_concepto')->toArray());
         }
 
         $dataConceptosContantes =[];
+        
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_TARIFA) as $key => $concepto) {
-            # code...
             $estado="";
             if (in_array($concepto->i_pk_id, $array_resultante)) {
                 $estado="(Pagado)";
@@ -367,12 +368,9 @@ class FacturaController extends Controller {
             ];
         }
 
-        // dd($dataConceptosContantes);
-
         $dataConceptosOtros =[];
         foreach ($conceptos->where('i_fk_id_tipo',Estado::TIPO_OTRO) as $key => $concepto) {
-            # code...
-            
+        
             $estado="";
             if (in_array($concepto->i_pk_id, $array_resultante)) {
                 $estado="(Pagado)";
@@ -583,6 +581,12 @@ class FacturaController extends Controller {
             
         }
         return $data;
+        
+    }
+
+    public function busquedaValorProducto(Request $request){
+        
+        return $this->conceptoRepository->obtenerConcepto($request->all());
         
     }
 
