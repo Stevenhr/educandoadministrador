@@ -152,23 +152,22 @@
                                             <th>N Factura</th>
                                             <th>Valor</th>
                                             <th>Fecha</th>
+                                            <th>Modo Pago</th>
                                             <th>Tipo Pago</th>
                                             <th>Observación</th>
                                             <th>Estado</th>
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        @php
-                                        
-                                        @endphp
+                                   
                                         @if($matricula->facturas->count())
                                         @foreach($matricula->facturas as $factura)
-
 
                                         <tr>
                                             <td>{{$factura->i_pk_id}}</td>
                                             <td>${{number_format($factura->i_valor)}}</td>
                                             <td>{{$factura->tt_fecha}}</td>
+                                            <td>{{isset($factura->modo) ? $factura->modo->vc_parametro_detalle :'Sin modo de pago' }}</td>
                                             <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
                                             <td>{{$factura->tx_observacion}}</td>
                                             <td>

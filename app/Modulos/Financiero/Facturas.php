@@ -43,5 +43,9 @@ class Facturas extends Model
          return $this->belongsTo(config('usuarios.modelo_user'), 'i_usuario', 'id');
     }
 
+    public function modo()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_modo', 'i_pk_id');
+    }
 
 }
