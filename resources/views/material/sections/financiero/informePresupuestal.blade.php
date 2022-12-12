@@ -76,8 +76,7 @@
                                         @endphp
                                         @if($matricula->conceptofactura->count())
                                         @foreach($matricula->conceptofactura->sortBy('vc_concepto') as $concepto)
-
-
+                                        
                                         <tr>
                                             <td>{{$concepto->i_pk_id}}</td>
                                             <td>{{$concepto->vc_concepto}}</td>

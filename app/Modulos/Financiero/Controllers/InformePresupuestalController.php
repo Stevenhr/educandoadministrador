@@ -16,18 +16,17 @@ class InformePresupuestalController extends Controller
     {
     	$id_usuario=auth()->user()->id;
 
-    	$matriculas =Matricula::where('vc_year',Configuracion::VIGENCIA_ACTUAL)->where('i_fk_id_user',$id_usuario)->get();
-
-
+    	$matriculas = Matricula::where('vc_year',Configuracion::VIGENCIA_POSTERIOR)->where('i_fk_id_user',$id_usuario)->get();
+        
         foreach ($matriculas as $key => $matricula) {
-            $conceptosGrados = ConceptosGasto::where('i_grado' , $matricula->vc_grado )->get();
+
+            $conceptosGrados = ConceptosGasto::where('i_grado', $matricula->vc_grado)->where('i_vigencia', Configuracion::VIGENCIA_POSTERIOR)->get();
             $conceptos= collect([]);
             $matricula->facturas=Facturas::where('i_fk_id_matricula',$matricula->i_pk_id)->with('tipo' , 'conceptofactura')->get();
 
-               
                 if($matricula->facturas->count() > 0){
                         
-                        foreach ($matricula->facturas as $key => $factura) {
+                    foreach ($matricula->facturas as $key => $factura) {
 
                            ($factura->i_estado == 1) ? $matricula->valor_total_factura= $matricula->valor_total_factura+$factura->i_valor:
                            $matricula->valor_total_factura= $matricula->valor_total_factura+0; 
@@ -52,36 +51,26 @@ class InformePresupuestalController extends Controller
 
                             $concepto->conceptoGasto->i_fk_id_factura =$concepto->i_fk_id_factura ;
                             $conceptos->push($concepto->conceptoGasto);
-
-                           
-
-
                             
                         }
 
-                      }
+                    }
 
-                      
-                         $conceptosPendientes = $conceptosGrados->diff($conceptos);
+                    $conceptosPendientes = $conceptosGrados->diff($conceptos);
 
-                         foreach ($conceptosPendientes as $key => $conceptog) {
-                                $conceptog->i_fk_id_factura = 'Concepto pendiente de factura';
-                                $conceptos->push($conceptog);
-                                $matricula->valor_Pendiente=$matricula->valor_Pendiente+$conceptog->i_valor_descuento;
-                                
-                            }
-                      
-                         
-
+                        foreach ($conceptosPendientes as $key => $conceptog) {
+                            $conceptog->i_fk_id_factura = 'Concepto pendiente de factura';
+                            $conceptos->push($conceptog);
+                            $matricula->valor_Pendiente=$matricula->valor_Pendiente+$conceptog->i_valor_descuento;
+                            
+                    }
+                
                 }else{
-
                     foreach ($conceptosGrados as $key => $conceptog) {
                         $conceptog->i_fk_id_factura = 'Concepto pendiente de factura';
                         $conceptos->push($conceptog);
                         $matricula->valor_Pendiente=$matricula->valor_Pendiente+$conceptog->i_valor_descuento;
                     }
-
-
                 }
                
             $matricula->valor_total=$matricula->valor_Pagado+$matricula->valor_Pendiente;

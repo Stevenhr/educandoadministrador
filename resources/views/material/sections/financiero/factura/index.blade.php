@@ -200,7 +200,6 @@ jQuery(document).ready(function () {
 
         });
 
-        //Eliminar PAA
         $('#tbl_busqueda').delegate('a[data-funcion="Seleccionar"]', 'click', function(e) {
             var id_estudiante = $(this).data('rel');
             var nombre_acudiente = $(this).data('nombre');
@@ -231,7 +230,6 @@ jQuery(document).ready(function () {
             $('#div-gestor-factura').show();
             return false;
         });
-
 
         let tbl_conceptos_estudiante =   $('#tbl_conceptos_estudiante').DataTable({
             dom: 'Bfrtip',
@@ -738,6 +736,9 @@ jQuery(document).ready(function () {
 
                             swal("Buen trabajo!", "Factura generada con exito!", "success")
                             $('#modal-facturacion').modal('hide');
+                            var validateForm = $('#form-crear-facturacion');
+                            validateForm[0].reset();
+                            $("#selectpicker").selectpicker('refresh');
                     }
                     else{
                         swal("Error!", "Error en la carga, intente de nuevo, o comuníquese con soporte!", "error")

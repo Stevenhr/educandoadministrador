@@ -49,6 +49,7 @@ class Configuracion
     CONST TIPO_PREGUNTA=33;
     const ID_ENTREVISTA = 1;
     const VIGENCIA_ACTUAL = 2471;
+    const VIGENCIA_POSTERIOR = 2660;
     //areas
     const ACUDIENTE = 2472;
     const DIRECTOR = 2480;
