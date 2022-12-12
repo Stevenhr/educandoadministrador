@@ -834,13 +834,15 @@ jQuery(document).ready(function () {
 
                             tbl_facturas_estudiante.clear().draw();
                             $.each(data.dataFacturas, function(i, dataFactura) {
-                                    
+                                    console.log(dataFactura)
                                     tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
                                                     '<td class="text-center">' + (i+1) + '</td>' +
                                                     '<td class="text-center font-purple-studio"><b>' + dataFactura.i_pk_id + '</b></td>' +
                                                     '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
                                                     '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
                                                     '<td class="text-center">' + dataFactura.tipo + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.modo + '</td>' +
+                                                    '<td class="text-center">' + dataFactura.observacion + '</td>' +
                                                     '<td class="text-center">' + dataFactura.estado + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonDescarga + '</td>' +
                                                     '<td class="text-center">' + dataFactura.btonEliminar + '</td>' +

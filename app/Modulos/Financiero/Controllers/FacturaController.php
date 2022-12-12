@@ -228,6 +228,7 @@ class FacturaController extends Controller {
             }
             
             $ruta = route('pdfFactura', ['id' =>  $factura->i_pk_id]);
+            
             $dataFacturas [] = [
                 "i_pk_id" => $factura->i_pk_id,
                 "i_fk_id_matricula" => $factura->i_fk_id_matricula,
@@ -235,6 +236,8 @@ class FacturaController extends Controller {
                 "tt_fecha_registro" => $factura->tt_fecha_registro,
                 "valor" => $factura->i_valor,
                 "tipo" => $factura->tipo->vc_parametro_detalle,
+                "modo" => $factura->modo ? $factura->modo->vc_parametro_detalle : 'Sin Registro',
+                "observacion" => $factura->tx_observacion != null ? $factura->tx_observacion : 'Sin Observación',
                 "user" => $factura->usuarioAccion->full_name,
                 "conceptospagos"=> $dataConceptosPagos,
                 "estado"=> ($factura->i_estado == 0  &&  in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ) ? ' <a href="#" data-id="'.$factura->i_pk_id.'"  data-grado="'.$request->i_grado.'"  data-matricula="'.$request->id_matricula.'"  data-vigencia="'.$request->vigencia.'" data-funcion="estado" class="btn red-pink btn-xs bton_estado"><i class="fa fa-exchange"></i>
@@ -305,7 +308,7 @@ class FacturaController extends Controller {
                 
             ];
         }
-
+        
         $data = [
             "dataConceptosContantes" => $dataConceptosContantes,
             "dataConceptosOtros" => $dataConceptosOtros,

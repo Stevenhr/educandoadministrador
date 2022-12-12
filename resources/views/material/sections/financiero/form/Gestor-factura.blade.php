@@ -84,6 +84,8 @@
             <th class="text-center">Fecha</th>
             <th class="text-center">valor</th>
             <th class="text-center">Tipo <BR> Pago</th>
+            <th class="text-center">Modo <BR> Pago</th>
+            <th class="text-center">Observaciones</th>
             <th class="text-center">Estado</th>
             <th class="text-center">Recibo</th>
             <th class="text-center">Eliminar</th>
@@ -102,6 +104,8 @@
             <th class="text-center">Fecha</th>
             <th class="text-center">valor</th>
             <th class="text-center">Tipo <BR>Pago</th>
+            <th class="text-center">Modo <BR> Pago</th>
+            <th class="text-center">Observaciones</th>
             <th class="text-center">Estado</th>
             <th class="text-center">Recibo</th>
             <th class="text-center">Eliminar</th>
