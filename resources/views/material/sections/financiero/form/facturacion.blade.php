@@ -4,6 +4,7 @@
     <input type="hidden" class="form-control" name="i_vigencia_fact" id="i_vigencia_fact" >
     <input type="hidden" class="form-control" name="i_valor_agregado" id="i_valor_agregado" >
     <input type="hidden" class="form-control" name="flag_user_log" id="flag_user_log" >
+    <input type="hidden" class="form-control" value="" name="datos_items" id="datos_items">
 </div> 
 
 {{-- <div class="col-md-12">
@@ -12,116 +13,138 @@
         Agregar Item
     </button> 
 </div> --}}
-<div id="destinoItem">
-    <div class="col-md-12 row">
-        <div class="col-md-2">
-            <br>
-            <div class="form-group form-md-line-input has-info">
-                <div class="input-icon">
-                    {!!Form::date('dt_fecha', null, 
-                    [
-                        'class'=>'form-control',
-                        'id' => 'dt_fecha',
-                        'required'=>'required',
-                        'title'=>'Fecha de factura'
-                    ])!!}         
-                    <label for="dt_fecha">Fecha de factura</label>
-                    <span class="help-block"></span> 
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="form-group form-md-line-input @if ($errors->has('i_conceptos')) has-error @else has-info @endif">
-                <div class="form-group form-md-line-input has-info">
-                    <div class="input-icon">
-                        {!!Form::select('i_conceptos', 
-                        [], 
-                        [ 'required'],
-                        [
-                            'id' => 'i_conceptos',
-                            'class'=>'form-control selectpicker',
-                            'data-live-search'=>'true',
-                            'title'=>'Seleccione el concepto',
-                            'required'=>'required',
-                            // 'multiple'=>'multiple',
-                            // 'multiple data-actions-box'=>'false',
-                        ])!!}   
-
-                        <label for="i_conceptos">Concepto a pagar</label>
-                            <span class="help-block"></span>
-                            <i class="fa fa-cog" aria-hidden="true"></i>
-                    </div>        
-                </div>
-            </div>              
-        </div>
-        <div class="col-md-2">
-            <br>
-            <div class="form-group form-md-line-input has-info">
-                <div class="input-icon">
-                    {!!Form::select('i_modo', 
-                    $modos, 
-                    [ 'required'],
-                    [
-                        'id' => 'i_modo',
-                        'class'=>'form-control selectpicker',
-                        'data-live-search'=>'true',
-                        'title'=>'Seleccione..',
-                        'required'=>'required',
-                        // 'multiple'=>'multiple',
-                        // 'multiple data-actions-box'=>'true',
-                    ])!!}   
-
-                    <label for="i_tipo_pago">Modo</label>
-                        <span class="help-block"></span>
-                        <i class="fa fa-cog" aria-hidden="true"></i>
-                </div>        
-            </div>
-                
-        </div>
-        <div class="col-md-3">
-            <br>
-            <div class="form-group form-md-line-input has-info">
-                <div class="input-icon">
-                    {!!Form::text('i_valor', null, 
-                    [
-                        'class'=>'form-control',
-                        'id' => 'i_valor',
-                        'required'=>'required',
-                        'title'=>'Valor'
-                    ])!!}         
-                    <label for="dt_fecha">Valor</label>
-                    <span class="help-block"></span> 
-                </div>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <br>
-            <div class="form-group form-md-line-input has-info">
-                <div class="input-icon">
-                    {!!Form::select('i_tipo_pago', 
-                    $tipo_pago, 
-                    [ 'required'],
-                    [
-                        'id' => 'i_tipo_pago',
-                        'class'=>'form-control selectpicker',
-                        'data-live-search'=>'true',
-                        'title'=>'Seleccione..',
-                        'required'=>'required',
-                        // 'multiple'=>'multiple',
-                        // 'multiple data-actions-box'=>'true',
-                    ])!!}   
-
-                    <label for="i_tipo_pago">Tipo de pago</label>
-                        <span class="help-block"></span>
-                        <i class="fa fa-cog" aria-hidden="true"></i>
-                </div>        
-            </div>
-                
-        </div>
-    </div>
-</div>
 
 <div class="col-md-12 row">
+    <div class="col-md-2">
+        <br>
+        <div class="form-group form-md-line-input has-info">
+            <div class="input-icon">
+                {!!Form::date('dt_fecha', null, 
+                [
+                    'class'=>'form-control',
+                    'id' => 'dt_fecha',
+                    'title'=>'Fecha de factura'
+                ])!!}         
+                <label for="dt_fecha">Fecha de factura</label>
+                <span class="help-block"></span> 
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group form-md-line-input @if ($errors->has('i_conceptos')) has-error @else has-info @endif">
+            <div class="form-group form-md-line-input has-info">
+                <div class="input-icon">
+                    {!!Form::select('i_conceptos', 
+                    [], [],
+                    [
+                        'id' => 'i_conceptos',
+                        'class'=>'form-control selectpicker',
+                        'data-live-search'=>'true',
+                        'title'=>'Seleccione el concepto',
+                        // 'multiple'=>'multiple',
+                        // 'multiple data-actions-box'=>'false',
+                    ])!!}   
+
+                    <label for="i_conceptos">Concepto a pagar</label>
+                        <span class="help-block"></span>
+                        <i class="fa fa-cog" aria-hidden="true"></i>
+                </div>        
+            </div>
+        </div>              
+    </div>
+    <div class="col-md-2">
+        <br>
+        <div class="form-group form-md-line-input has-info">
+            <div class="input-icon">
+                {!!Form::select('i_modo', 
+                $modos, [],
+                [
+                    'id' => 'i_modo',
+                    'class'=>'form-control selectpicker',
+                    'data-live-search'=>'true',
+                    'title'=>'Seleccione..',
+                    // 'multiple'=>'multiple',
+                    // 'multiple data-actions-box'=>'true',
+                ])!!}   
+
+                <label for="i_tipo_pago">Modo</label>
+                    <span class="help-block"></span>
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+            </div>        
+        </div>
+            
+    </div>
+    <div class="col-md-3">
+        <br>
+        <div class="form-group form-md-line-input has-info">
+            <div class="input-icon">
+                {!!Form::text('i_valor', null, 
+                [
+                    'class'=>'form-control',
+                    'id' => 'i_valor',
+                    'title'=>'Valor'
+                ])!!}         
+                <label for="i_valor">Valor</label>
+                <span class="help-block"></span> 
+            </div>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <br>
+        <div class="form-group form-md-line-input has-info">
+            <div class="input-icon">
+                {!!Form::select('i_tipo_pago', 
+                $tipo_pago, [],
+                [
+                    'id' => 'i_tipo_pago',
+                    'class'=>'form-control selectpicker',
+                    'data-live-search'=>'true',
+                    'title'=>'Seleccione..',
+                    // 'multiple'=>'multiple',
+                    // 'multiple data-actions-box'=>'true',
+                ])!!}   
+
+                <label for="i_tipo_pago">Tipo de pago</label>
+                    <span class="help-block"></span>
+                    <i class="fa fa-cog" aria-hidden="true"></i>
+            </div>        
+        </div>
+            
+    </div>
+
+    <div class="col-md-12">
+        <div class="form-actions text-center" style="background-color: #74a8ea;">                                            
+            {{ Form::button('Agregar Item', ['class' => 'btn purple btn-block', 'id' => 'btn_agregar_item']) }}
+        </div>
+    </div>
+
+    <div class="col-md-12">
+        <br><br>
+    </div>
+
+    <div class="col-md-12">
+
+        <table class="table table-condensed table-bordered" id="tbl_items_factura" >
+            <thead>
+            <tr>
+                <th>Nº</th>
+                <th>Concepto o Producto</th>
+                <th>Modo</th>
+                <th>Valor</th>
+                <th>Tipo de pago</th>
+                <th>Eliminar</th>
+            </tr>
+            </thead>
+            <tbody id="registros_items">
+            </tbody>
+        </table>
+
+    </div>
+
+</div>
+
+
+{{-- <div class="col-md-12 row">
     <div class="col-md-2">
         <br>
         <div class="form-group form-md-line-input has-info">
@@ -409,7 +432,7 @@
         </div>
             
     </div>
-</div>
+</div> --}}
 
 
 <div class="col-md-12"></div>
@@ -475,6 +498,10 @@
 </div> --}}
 {{-- <div class="col-md-12">
 </div> --}}
+<div class="col-md-12">
+    <br><br>
+</div>
+
 <div class="col-md-12">
     <div class="form-group form-md-line-input @if ($errors->has('i_fk_years')) has-error @else has-info @endif">
         <br>

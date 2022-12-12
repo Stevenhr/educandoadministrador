@@ -122,6 +122,7 @@ jQuery(document).ready(function () {
             minViewMode: "years"
         });
         
+        vector_datos = new Array();
         
         let tabla_p =   $('#tbl_busqueda').DataTable({
             
@@ -893,59 +894,121 @@ jQuery(document).ready(function () {
             });
 
 
-            $('#tbl_facturas_estudiante').delegate('a[data-funcion="eliminar"]', 'click', function(e) {
+    $('#tbl_facturas_estudiante').delegate('a[data-funcion="eliminar"]', 'click', function(e) {
 
-                    var id_factura = $(this).data('id');
-                    var grado =$(this).data('grado');
-                    var matricula =$(this).data('matricula');
-                    var vigencia =  $(this).data('vigencia');
+            var id_factura = $(this).data('id');
+            var grado =$(this).data('grado');
+            var matricula =$(this).data('matricula');
+            var vigencia =  $(this).data('vigencia');
 
-                        swal({
-                            title: "Estas seguro?",
-                            text: "Vas a eliminar la factura con ID "+ id_factura +"!",
-                            type: "warning",
-                            showCancelButton: true,
-                            confirmButtonClass: "btn-danger",
-                            confirmButtonText: "Si, Eliminar!",
-                            closeOnConfirm: false
-                        },
-                        function(){
+                swal({
+                    title: "Estas seguro?",
+                    text: "Vas a eliminar la factura con ID "+ id_factura +"!",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonClass: "btn-danger",
+                    confirmButtonText: "Si, Eliminar!",
+                    closeOnConfirm: false
+                },
+                function(){
 
-                            $.ajax({
-                                url: vURL+'/eliminar-facturacion/'+id_factura,
-                                method: 'get',
-                                processData: false,
-                                contentType: false
-                            }).done(function (data) {
+                    $.ajax({
+                        url: vURL+'/eliminar-facturacion/'+id_factura,
+                        method: 'get',
+                        processData: false,
+                        contentType: false
+                    }).done(function (data) {
 
-                                if (data){
-                                        
-                                        actualizarTablas(matricula,grado,vigencia);
-                                        swal("Eliminado!", "Factura eliminada con éxito.", "success");
-                                }
-                            
-                            }).fail(function () {
-                                swal("Error!", "Error en el cambio.", "error")
-                            });
+                        if (data){
+                                
+                                actualizarTablas(matricula,grado,vigencia);
+                                swal("Eliminado!", "Factura eliminada con éxito.", "success");
+                        }
+                    
+                    }).fail(function () {
+                        swal("Error!", "Error en el cambio.", "error")
+                    });
 
-                            
-                        });
-                    return false;
+                    
+                });
+            return false;
+    });
+
+
+    $('#btn_agregar_item').on('click', function(e){
+            
+        var fecha = $('input[name="dt_fecha"]').val();
+        var producto = $('select[name="i_conceptos"]').find(':selected').val();
+        var productoTexto = $('select[name="i_conceptos"]').find(':selected').text();
+        var modo = $('select[name="i_modo"]').find(':selected').val();
+        var modoTexto = $('select[name="i_modo"]').find(':selected').text()
+        var valor = $('input[name="i_valor"]').val();
+        var tipo_pago = $('select[name="i_tipo_pago"]').find(':selected').val();
+        var tipo_pagoTexto = $('select[name="i_tipo_pago"]').find(':selected').text();
+        
+        if(producto!="" && modo!="" && tipo_pago!=""){
+            vector_datos.push({"fecha": fecha, "producto":producto, "textProducto":productoTexto, "modo": modo, "textModo":modoTexto, "valor":valor, "tipo_pago": tipo_pago, "textTipo":tipo_pagoTexto});
+        }
+        
+        var html = '';
+        if(vector_datos.length > 0)
+        {
+            var num=1;
+            $.each(vector_datos, function(i, e){
+                html += '<tr class="warning"><th scope="row" class="text-center">'+num+'</th>'+
+                    '<td>'+e['textProducto']+'</td>'+
+                    '<td>'+e['textModo']+'</td>'+
+                    '<td>'+e['valor']+'</td>'+
+                    '<td>'+e['textTipo']+'</td>'+
+                    '<td class="text-center"><button type="button" data-rel="'+i+'" data-funcion="eliminar" class="eliminar_dato"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button></td></tr>';
+                num++;
             });
+        }
+        $('#registros_items').html(html);
 
-    $(document).on("click", "#agregarItem", function(e) {
+        var datos_acti = JSON.stringify(vector_datos);
+        $('input[name="datos_items"]').val(datos_acti);
+        limpiarCampos();
+        return false;
+    });
 
-        var original = document.getElementById("item");
-        var nuevo = original.cloneNode(true);
-        nuevo.id = '';
-        destino = document.getElementById("destinoItem");
-        destino.appendChild(nuevo);
+    $('#tbl_items_factura').delegate('button[data-funcion="eliminar"]','click',function (e) {
+            var id = $(this).data('rel');
+            vector_datos.splice(id, 1);
+
+            var html = '';
+           if(vector_datos.length > 0)
+            {
+                var num=1;
+                $.each(vector_datos, function(i, e){
+                    html += '<tr class="warning"><th scope="row" class="text-center">'+num+'</th>'+
+                        '<td>'+e['textProducto']+'</td>'+
+                        '<td>'+e['textModo']+'</td>'+
+                        '<td>'+e['valor']+'</td>'+
+                        '<td>'+e['textTipo']+'</td>'+
+                        '<td class="text-center"><button type="button" data-rel="'+i+'" data-funcion="eliminar" class="eliminar_dato_actividad"><span class="glyphicon glyphicon-remove" aria-hidden="true"></span></button></td></tr>';
+                    num++;
+                });
+            }
+            $('#registros_items').html(html);
+
+            var datos_acti = JSON.stringify(vector_datos);
+            $('input[name="datos_items"]').val(datos_acti);
 
     });
 
-    $(document).on('click', '.eliminarItem', function() {
-            $(this).parent('div').parent('div').remove();
-    });
+    function limpiarCampos(){
+
+        $('#dt_fecha').attr('readonly', true);
+        $("#i_conceptos").val('default');
+        $("#i_modo").val('default');
+        $("#i_valor").val('');
+        $('#i_valor').attr('readonly', false);
+        $('#i_tipo_pago').attr('disabled', 'disabled');
+        $(".selectpicker").selectpicker('refresh');
+
+    }
+        
 
 });
 </script>
