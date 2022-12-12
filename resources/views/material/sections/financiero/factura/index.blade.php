@@ -478,7 +478,14 @@ jQuery(document).ready(function () {
                 var id_matricula = $("#id_matricula").val();
                 var html;
                 valorGlobal=0;
-                document.getElementById('form-crear-facturacion').reset();
+                var validateForm = $('#form-crear-facturacion');
+                validateForm[0].reset();
+                $('#dt_fecha').attr('readonly', false);
+                $('#i_tipo_pago').attr('disabled', false);
+                $('#registros_items').html("");
+                $('#datos_items').val('');
+                vector_datos.shift();
+                $("#selectpicker").selectpicker('refresh');
 
                 $.post(
                 vURL+'/datosFacturas',
