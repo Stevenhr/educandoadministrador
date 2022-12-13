@@ -101,6 +101,7 @@ class FacturaRepository implements FacturaInterface
         $factura->i_usuario = Auth::id();
         $factura->i_fk_id_tipo = $tipoPago;
         $factura->i_estado = isset($request['i_estado']) ? $request['i_estado'] : '1';
+        $factura->i_fk_id_modo = isset($request['i_modo']) ? $request['i_modo'] : null;
 
         $factura->save();
         
