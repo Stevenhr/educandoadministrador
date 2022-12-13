@@ -47,12 +47,10 @@
         <tr>
             <th class="text-center">id</th>
             <th >Concepto</th>
-            <th class="text-center">Valor</th>
+            <th class="text-center">Valor <BR>sin descuento</th>
             <th class="text-center">Valor <BR>con descuento</th>
             <th class="text-center">Dias Descuento<br> calendario</th>
-            <th class="text-center">Factura</th>
-
-        
+            <th class="text-center">Factura</th>        
         </tr>
         </thead>
         <tbody >
@@ -62,12 +60,10 @@
         <tr>
         <th class="text-center">id</th>
             <th >Concepto</th>
-            <th class="text-center">Valor</th>
+            <th class="text-center">Valor <BR>sin descuento</th>
             <th class="text-center">Valor <BR>con descuento</th>
             <th class="text-center">Dias Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
-
-            
         </tr>
         </tfoot>
     </table>

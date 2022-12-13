@@ -65,7 +65,7 @@
                                         <tr>
                                             <th>Id</th>
                                             <th>Concepto</th>
-                                            <th>Valor</th>
+                                            <th>Valor sin descuento</th>
                                             <th>Valor con descuento</th>
                                             <th>N Factura</th>
                                         </tr>
@@ -89,7 +89,6 @@
                                             @php 
                                                     $listadoIdFactura ='';
                                                     foreach ($concepto->conceptofactura as $key => $fact) {
-                                                        # code...
                                                         if($fact->factura)
                                                         if($fact->factura->i_fk_id_matricula==$matricula->i_pk_id){
 
@@ -128,9 +127,9 @@
                                 </table>  
                             </div>
                             <div align = "center">
-                            <h6><big><strong>Valor Total : ${{isset($matricula->valor_total) ? number_format($matricula->valor_total) : '0' }}</strong></big></h6>
-                        <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  number_format($matricula->valor_Pagado) : '0'}}</strong></big></h6>
-                        <h6><big><strong>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  number_format($matricula->valor_Pendiente) : '0'}}</strong></big></h6>   
+                                {{-- <h6><big><strong>Valor Total : ${{isset($matricula->valor_total) ? number_format($matricula->valor_total) : '0' }}</strong></big></h6> --}}
+                                {{-- <h6><big><strong>Valor Pagado : ${{isset($matricula->valor_Pagado) ?  number_format($matricula->valor_Pagado) : '0'}}</strong></big></h6> --}}
+                                {{-- <h6><big><strong>Valor Pendiente : ${{isset($matricula->valor_Pendiente) ?  number_format($matricula->valor_Pendiente) : '0'}}</strong></big></h6>    --}}
                             </div>
                         </div>
                     </div>
