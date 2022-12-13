@@ -91,7 +91,9 @@ class FacturaRepository implements FacturaInterface
         foreach ($itemsFactura as $key => $item) {
             $valorTotal = $valorTotal + trim(str_replace(array(',','.'), '', $item['valor']));
             $tipoPago = $item['tipo_pago'];
+            $modoPago = $item['modo'];
         }
+        
         $factura->i_fk_id_matricula = $request['id_matricula'];
         $factura->tt_fecha = isset($request['dt_fecha']) ? $request['dt_fecha'] : Carbon::now();
         $factura->tt_fecha_registro = now();
@@ -101,7 +103,7 @@ class FacturaRepository implements FacturaInterface
         $factura->i_usuario = Auth::id();
         $factura->i_fk_id_tipo = $tipoPago;
         $factura->i_estado = isset($request['i_estado']) ? $request['i_estado'] : '1';
-        $factura->i_fk_id_modo = isset($request['i_modo']) ? $request['i_modo'] : null;
+        $factura->i_fk_id_modo = $modoPago;
 
         $factura->save();
         
