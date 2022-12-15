@@ -33,6 +33,9 @@
 @section('content')
     <div class="col-md-12">
         <div class="row"></div>
+        <div class="col-md-12">
+            @include('material.sections.financiero.form.form-filtros-productos')
+        </div>
         <div id="tabla">
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados productos, servicios o costos educativos', 'color' => 'green'])
             <button type="button" data-toggle="modal" class="btn btn-xs purple-plum" id="create">
@@ -151,7 +154,11 @@
             });
         @endif
 
-        actualizarTabla();
+        $(document).on("click",'#busqueda_productos',function(e){
+            let idVigencia = $('#vigencia').val();
+            let idGrado = $('#grado').val();
+            actualizarTabla(idVigencia, idGrado);
+        });
 
         $(document).on("click",'#create',function(e){
             var validateFormInsumos = $('#createProductos');
@@ -210,7 +217,7 @@
                 });
         });
 
-        function actualizarTabla() {
+        function actualizarTabla(idVigencia, idGrado) {
             
             $('#tbl_productos').DataTable({
                 processing: true,
@@ -244,7 +251,7 @@
                 "ajax": {
                     "url": '{{ route('obtener_tabla_productos') }}',
                     "type": 'POST',
-                    "data": {}
+                    "data": {'idVigencia': idVigencia, 'idGrado': idGrado}
                 },
                 columns: [
                     {data: 'id', name: 'id'},

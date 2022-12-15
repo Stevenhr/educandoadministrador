@@ -239,14 +239,14 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
             })->rawColumns(['i_estado','editar', 'eliminar'])->make(true);
     }
 
-    public function dataTablePro(){
-
-        $date = Carbon::now();
-		$dateAnio = $date->year + 1 ;
-		$vigencia = ParametroDetalles::where('vc_parametro_detalle',$dateAnio)->first();
+    public function dataTablePro($data){
         
-        $conceptos = ConceptosGasto::where('i_vigencia', $vigencia->i_pk_id)->with(['usuario', 'vigencia', 'grado'])->get();
-
+        // $date = Carbon::now();
+		// $dateAnio = $date->year + 1 ;
+		// $vigencia = ParametroDetalles::where('vc_parametro_detalle',$dateAnio)->first();
+        $vigencia = $data['idVigencia'];
+        $conceptos = ConceptosGasto::where('i_vigencia', $vigencia)->where('i_grado', $data['idGrado'])->with(['usuario', 'vigencia', 'grado'])->get();
+        
         return Datatables::of($conceptos->sortBy('i_pk_id'))
            ->addColumn('id', function ($row) {
                return $row->i_pk_id;

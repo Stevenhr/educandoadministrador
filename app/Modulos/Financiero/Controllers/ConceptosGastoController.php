@@ -175,8 +175,8 @@ class ConceptosGastoController extends Controller
 
     }
 
-    public function dataTablePro(){
-        return $this->conceptoRepository->dataTablePro();
+    public function dataTablePro(Request $request){
+        return $this->conceptoRepository->dataTablePro($request->all());
     }
        
     
