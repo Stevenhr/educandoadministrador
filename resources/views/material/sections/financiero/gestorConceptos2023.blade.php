@@ -194,6 +194,8 @@
             e.preventDefault();
 
             var formData = new FormData(document.getElementById('createProductos'));
+            let idVigencia = $('#vigencia').val();
+            let idGrado = $('#grado').val();
 
             $.ajax({
                     url: '{{ route('create_producto_gasto') }}',
@@ -204,7 +206,7 @@
                     processData: false,
                     dataType: "json",
                     success: function (data) {
-                        // actualizarTabla();
+                        actualizarTabla(idVigencia, idGrado);
                         swal({
                             title:  data.title,
                             text: data.message ,
@@ -271,6 +273,69 @@
             n = String(n).replace(/\D/g, "");
             return n === '' ? n : Number(n).toLocaleString();
         }
+
+        $('#tbl_productos').delegate('a[data-target="#eliminarProducto"]', 'click', function (e) {
+
+            e.preventDefault();
+            var idProducto = $(this).data('gram');
+            var idVigencia = $(this).data('vigencia');
+            var idGrado = $(this).data('grado');
+
+            swal({
+                title: "¿Seguro de eliminar el Producto?",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#E11414",
+                confirmButtonCancel: "#2AE114",
+                cancelButtonText: "Cancelar",
+                confirmButtonText: "Confirmar"
+            }, function (isConfirm) {
+                if (isConfirm) {
+                    $.get(
+                        "{{ url('/financiero/eliminarProducto') }}"+'/' + idProducto
+                    ).done(function (data) {
+                        if (data) {
+                            swal({
+                                title: data.title,
+                                text: data.message ,
+                                buttonsStyling: false,
+                                confirmButtonClass: "btn btn-success",
+                                type: data.type,
+                            });
+                        }
+                        actualizarTabla(idVigencia, idGrado); 
+                    });
+                }
+            });
+        });
+
+        $('#tbl_productos').delegate('a[data-target="#editarProducto"]', 'click', function (e) {
+            
+            e.preventDefault();
+                
+            var idProducto = $(this).data('gram');
+            var idVigencia = $(this).data('vigencia');
+            var idGrado = $(this).data('grado');
+
+            $.get(
+                "{{ url('financiero/obtenerProducto') }}" + '/' + idProducto
+            ).done(function (data) {
+
+                let valorFull = data.i_valor_descuento.replace(/[.,]/g, "");
+                valorFull = valorFull.slice(0, -2)
+                
+                $('#i_pk_id').val(data.i_pk_id);
+                $('#i_vigencia').select({width: null,}).val(data.i_vigencia).trigger('change');
+                $('#vc_producto').val(data.vc_concepto);
+                $('#i_fk_id_grado').select({width: null,}).val(data.i_grado).trigger('change');
+                $('#i_valor').val(formatNumber(data.i_valor));
+                $('#i_valor_full').val(formatNumber(valorFull));
+                $(".selectpicker").selectpicker('refresh');
+                $('#create-productos').modal('show');
+
+            });
+
+        });
 
     });
 </script>

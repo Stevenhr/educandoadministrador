@@ -53,6 +53,16 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'obtener_tabla_productos'
     ]);
 
+    Route::get('/eliminarProducto/{id}', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@eliminarProducto',
+        'as' => 'eliminarProducto'
+    ]);
+
+    Route::get('/obtenerProducto/{id}', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@obtenerProducto',
+        'as' => 'obtenerProducto'
+    ]);
+
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){
         

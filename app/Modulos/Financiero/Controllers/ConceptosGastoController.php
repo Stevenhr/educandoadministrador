@@ -178,6 +178,16 @@ class ConceptosGastoController extends Controller
     public function dataTablePro(Request $request){
         return $this->conceptoRepository->dataTablePro($request->all());
     }
+
+    public function eliminarProducto($id){
+    	$respuesta = $this->conceptoRepository->eliminarProducto($id);   
+        return $respuesta;
+    }
+
+    public function obtenerProducto($id){
+    	$respuesta = $this->conceptoRepository->obtenerProducto($id);   
+        return $respuesta;
+    }
        
     
 }

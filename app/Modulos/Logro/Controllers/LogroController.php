@@ -51,7 +51,6 @@ class LogroController extends Controller
     public function eliminar($id){
     	$respuesta = $this->logroRepository->eliminar($id);   
         return $respuesta;
-
     }
 
     public function actualizar(Request $request){

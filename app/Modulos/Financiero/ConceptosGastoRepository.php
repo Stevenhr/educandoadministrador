@@ -172,11 +172,47 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
                     return $mensajes;
                  
                 }
-            }else{
-                if ($conceptoGastoFind != null) {
+            }
 
+        }else {
 
+            if ($conceptoGastoFind != null) {
+
+                try {
+
+                    $conceptoGastoFind->vc_concepto = $request['vc_producto'];
+                    $conceptoGastoFind->i_grado = $request['i_fk_id_grado'][0];
+                    $conceptoGastoFind->i_valor = trim(str_replace([',','.'], '', $request['i_valor_full']));;
+                    $conceptoGastoFind->i_valor_descuento = trim(str_replace([',','.'], '', $request['i_valor']));
+                    $conceptoGastoFind->i_vigencia = $request['i_vigencia'];
+                    $conceptoGastoFind->i_fk_id_user = auth()->user()->id;
+                    $conceptoGastoFind->i_estado = Estado::ACTIVO;
+                    $conceptoGastoFind->i_fk_id_tipo = Estado::TIPO_TARIFA;
+                    
+                    $conceptoGastoFind->save();
+
+                    $mensajes = [
+                        'message'=>'Exito en la operacion',
+                        'title'=>'Datos creados correctamente',
+                        'type'=>'success'
+                    ];
+      
+                    return $mensajes;
+
+                } catch (Exception $e) {
+
+                    $mensajes = [
+                        'message'=>'Ocurrio un problema al crear los datos ',
+                        'title'=>'Lo sentimos',
+                        'type'=>'error'
+                    ];
+                    
+                    return $mensajes;
+                    
                 }
+                
+                
+
             }
 
         }
@@ -271,8 +307,8 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
            })
            ->addColumn('acciones', function ($row) {
             $acciones ='
-            <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="edit btn btn-info fa fa-pencil" title="Asignar" data-toggle="modal" data-target="#editarProducto"></a>
-            <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash" title="Eliminar" data-toggle="modal" data-target="#eliminarProducto"></a>
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" data-vigencia="' . $row->i_vigencia . '" data-grado="' . $row->i_grado . '" class="edit btn btn-info fa fa-pencil" title="Asignar" data-toggle="modal" data-target="#editarProducto"></a>
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" data-vigencia="' . $row->i_vigencia . '" data-grado="' . $row->i_grado . '" class="delete btn btn-danger fa fa-trash" title="Eliminar" data-toggle="modal" data-target="#eliminarProducto"></a>
             ';
                 return $acciones;
             })->rawColumns(['acciones'])->make(true);
@@ -293,6 +329,33 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         
 		return $valor;
 
+	}
+
+    public function eliminarProducto($id){
+        
+		$producto = ConceptosGasto::find($id);
+            if ($producto->delete()) {
+                $mensajes = [
+                    'message'=>'Exito en la operacion',
+                    'title'=>'Datos eliminados correctamente',
+                    'type'=>'success'
+                ];
+
+                return $mensajes;
+            
+            }else{
+                $mensajes = [
+                    'message'=>'Ocurrio un problema al eliminar los datos ',
+                    'title'=>'Lo sentimos',
+                    'type'=>'error'
+                ];
+
+                return $mensajes;
+            }
+	}
+
+    public function obtenerProducto($id){
+		return $producto = ConceptosGasto::find($id);
 	}
 
 }
