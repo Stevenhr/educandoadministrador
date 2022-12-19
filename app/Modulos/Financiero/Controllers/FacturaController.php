@@ -282,7 +282,7 @@ class FacturaController extends Controller {
                 "i_valor" => $concepto->i_valor,
                 "i_descuento" => $concepto->i_descuento,
                 "i_valor_descuento" => $concepto->i_valor_descuento,
-                "i_dias_descuento" => ($concepto->i_dias_descuento != null) ? $concepto->i_dias_descuento : "7 dias Calendario",
+                "i_dias_descuento" => ($concepto->i_dias_descuento != null) ? $concepto->i_dias_descuento : "Siete",
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => $concepto->grado->vc_parametro_detalle,
                 "estado_pago" => $estado,
@@ -302,7 +302,7 @@ class FacturaController extends Controller {
                 "i_valor" => $concepto->i_valor,
                 "i_descuento" => $concepto->i_descuento,
                 "i_valor_descuento" => $concepto->i_valor_descuento,
-                "i_dias_descuento" => ($concepto->i_dias_descuento != null) ? $concepto->i_dias_descuento : "7 dias Calendario",
+                "i_dias_descuento" => ($concepto->i_dias_descuento != null) ? $concepto->i_dias_descuento : "Siete",
                 "vigencia" => $concepto->vigencia->vc_parametro_detalle,
                 "grado" => (isset( $concepto->grado )) ? $concepto->grado->vc_parametro_detalle : "GENERAL",
                 

@@ -49,7 +49,7 @@
             <th >Concepto</th>
             <th class="text-center">Valor <BR>sin descuento</th>
             <th class="text-center">Valor <BR>con descuento</th>
-            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Días Descuento<br> calendario</th>
             <th class="text-center">Factura</th>        
         </tr>
         </thead>
@@ -62,7 +62,7 @@
             <th >Concepto</th>
             <th class="text-center">Valor <BR>sin descuento</th>
             <th class="text-center">Valor <BR>con descuento</th>
-            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Días Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
         </tr>
         </tfoot>
@@ -129,7 +129,7 @@
             <th class="text-center">Valor</th>
             <th class="text-center">Valor <BR>con descuento</th>
             <th class="text-center">Valor <BR>aplicado</th>
-            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Días Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
             <th class="text-center">Estado</th>
            
@@ -146,7 +146,7 @@
             <th class="text-center">Valor</th>
             <th class="text-center">Valor <BR>con descuento</th>
             <th class="text-center">Valor <BR>aplicado</th>
-            <th class="text-center">Dias Descuento<br> calendario</th>
+            <th class="text-center">Días Descuento<br> calendario</th>
             <th class="text-center">Factura</th>
             <th class="text-center">Estado</th>
             
