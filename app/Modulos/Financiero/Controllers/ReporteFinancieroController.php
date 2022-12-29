@@ -10,10 +10,22 @@ use App\Modulos\Financiero\ConceptosGasto;
 use App\Modulos\Financiero\Facturas;
 use educando\usuario\Parametro;
 use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Estado\Estado;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use Yajra\DataTables\DataTables;
+use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Carbon;
 
 class ReporteFinancieroController extends Controller
 {
-     public function inicio()
+    
+	protected $parametrosRepository;
+
+	public function __construct(ParametroDetalleRepository $configuracion){
+        $this->parametrosRepository = $configuracion;
+    }  
+	
+	public function inicio()
     {
     	//$data = Visitas::whereBetween('dt_fecha', [$request->fecha_inicio, $request->fecha_fin])->where('i_fk_id_interventor',$id);
     	 $tipoPago=Parametro::with('detalles')->find(Configuracion::TIPO_PAGO);
@@ -27,12 +39,11 @@ class ReporteFinancieroController extends Controller
          return view('material.sections.financiero.reporteFinanciero', $data );
     }
 
-        public function busqueda(Request $request)
+    public function busqueda(Request $request)
     {
-    	//dd($request);
+		
     	$facturas=Facturas::whereIn('i_fk_id_tipo' , $request['tipos_pago'])->whereBetween('tt_fecha', [$request['fecha_inicio'], $request['fecha_fin']])->with( 'matricula', 'tipo')->get();
-    	//dd($data);
-
+    	
     	foreach ($facturas as $key => $factura) {
     		 $factura->conceptofactura=ConceptosFacturas::where('i_fk_id_factura', $factura->i_pk_id)->with('conceptoGasto')->get();
     		 $factura->matricula=Matricula::where('i_pk_id' , $factura->i_fk_id_matricula)->with('matriculaDatos', 'matriculaDatosAdicionales' ,'usuario')->first();
@@ -60,4 +71,136 @@ class ReporteFinancieroController extends Controller
     	//dd($facturas);
         return view('material.sections.financiero.reporteFinanciero', $data );
     }
+
+	public function indexCierreContable(){
+
+		$data=[
+    		'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+    	];  
+
+        return view('material.sections.financiero.indexCierre', $data);
+
+    }
+
+	public function dataTable(Request $request){
+
+		if ($request->fechaIni === $request->fechaFin) {
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereDate('tt_fecha', $request->fechaIni)
+					->where('i_fk_id_tipo', $request->tipo)
+					->get();
+		}else{
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereBetween('tt_fecha', [$request->fechaIni, $request->fechaFin])
+					->where('i_fk_id_tipo', $request->tipo)
+					->get();
+		}
+
+		return Datatables::of($facturas->sortBy('i_pk_id'))
+		->addColumn('id', function ($row) {
+			return '<h3>'.'<b>'.$row->i_pk_id.'</b>'.'</h3>';
+		})
+		->addColumn('estudiante', function ($row){
+			return ($row->matricula->estudiante) ? $row->matricula->estudiante->full_name : 'N/R';
+		})
+		->addColumn('identificacion', function ($row){
+			return ($row->matricula->estudiante) ? $row->matricula->estudiante->i_cedula : 'N/R';
+		})
+		->addColumn('grado', function ($row){
+			return $row->matricula->grados->vc_parametro_detalle;
+		})
+		->addColumn('acudiente', function ($row){
+			return ($row->matricula->usuario_financiero) ? $row->matricula->usuario_financiero->full_name : 'N/R';
+		})
+		->addColumn('cedula', function ($row){
+			return ($row->matricula->usuario_financiero) ? $row->matricula->usuario_financiero->i_cedula : 'N/R';
+		})
+		->addColumn('concepto', function ($row){
+			$concepto='';
+			foreach($row->conceptofacturaPivot as $value){
+				$concepto = $concepto.'<li>'.$value->vc_concepto.'</li>';
+			}
+			
+			return $concepto;
+		})
+		->addColumn('ingreso', function ($row){
+			return '<strong>'.'$'.number_format($row->i_valor, 2, ",",".").'</strong>';
+		})
+		->rawColumns(['concepto','id','ingreso'])->make(true);
+
+	}
+
+	public function excel_cierre_countable(Request $request)
+    {
+		
+		if ($request['fecha_ini'] === $request['fecha_fin']) {
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereDate('tt_fecha', $request['fecha_ini'])
+					->where('i_fk_id_tipo', $request['i_tipo'])
+					->get();
+		}else{
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
+					->where('i_fk_id_tipo', $request['i_tipo'])
+					->get();
+		}
+
+        $doc = public_path('assets/documentos/formatoCierreDeCaja.xlsx');
+		
+        Excel::load($doc, function($file) use ($facturas, $request) {
+
+			$incremantal = 11;
+			$item = 1;
+
+			foreach($facturas as $factura){
+				
+				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item) {
+
+					$sheet->cell('E'.'8', function($cell) use ($factura) {
+						$cell->setValue(auth()->user()->full_name);
+					});
+					$sheet->cell('H'.'8', function($cell) use ($factura) {
+						$cell->setValue('Fecha: '.Carbon::now());
+					}); 
+
+					$sheet->cell('B'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->i_pk_id);
+					}); 
+					$sheet->cell('C'.$incremantal, function($cell) use ($item) {
+						$cell->setValue($item);
+					}); 
+					$sheet->cell('D'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->full_name : 'N/R');
+					});
+					$sheet->cell('F'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->matricula->grados->vc_parametro_detalle);
+					});
+					$sheet->cell('G'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->i_cedula : 'N/R');
+					});
+					$sheet->cell('H'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->full_name : 'N/R');
+					});
+					$sheet->cell('I'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
+					});
+					$sheet->cell('J'.$incremantal, function($cell) use ($factura) {
+						$concepto='';
+						foreach($factura->conceptofacturaPivot as $value){
+							$concepto = $concepto.'-'.$value->vc_concepto;
+						}
+						$cell->setValue($concepto);
+					});
+					$sheet->cell('K'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->i_valor);
+					});
+				});
+				$item++;
+				$incremantal++;
+
+			}
+
+        })->export('xlsx');
+	}
+
 }

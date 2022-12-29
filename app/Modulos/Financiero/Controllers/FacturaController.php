@@ -504,7 +504,7 @@ class FacturaController extends Controller {
 
     public function leerFacturacion()
     {
-            return $this->facturaRepository->insertarDatosMasivo();
+        return $this->facturaRepository->insertarDatosMasivo();
     }
 
     public function gestorFacturaA()
@@ -574,5 +574,5 @@ class FacturaController extends Controller {
         return $this->conceptoRepository->obtenerConcepto($request->all());
         
     }
-
+    
 }

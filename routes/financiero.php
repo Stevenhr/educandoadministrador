@@ -63,6 +63,21 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'obtenerProducto'
     ]);
 
+    Route::get('indexCierreContable', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@indexCierreContable',
+        'as' => 'index-cierre-contable'
+    ]);
+
+    Route::get('/obtener-tabla-cierre', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@dataTable',
+        'as' => 'obtener_tabla_cierre'
+    ]);
+
+    Route::post('/excel/reporte-cierre-contable', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@excel_cierre_countable',
+        'as' => 'excel_cierre_countable'
+    ]);
+
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){
         
@@ -143,9 +158,6 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\InformePresupuestalController@index_pdf',
         'as' => 'pdf_facturacion'
     ]);
-
-    
-
 
 });
  
