@@ -81,7 +81,7 @@
                 <div class="col-md-12"></div>
                 <div class="col-md-6 text-center">
                     
-                    <img src="{{asset('assets/global/img/proceso.png')}}"  width="100%" alt="">
+                    <img src="{{asset('assets/global/img/cierreMatriculas.jpg')}}"  width="100%" alt="">
                 </div>
                <div class="col-md-6">
                      <img src="{{asset('assets/global/img/fechas.jpeg') }}"   width="100%" alt="" >
