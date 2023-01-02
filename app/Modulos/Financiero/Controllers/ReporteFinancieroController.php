@@ -154,13 +154,13 @@ class ReporteFinancieroController extends Controller
 
 			foreach($facturas as $factura){
 				
-				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item) {
+				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request) {
 
 					$sheet->cell('E'.'8', function($cell) use ($factura) {
 						$cell->setValue(auth()->user()->full_name);
 					});
-					$sheet->cell('H'.'8', function($cell) use ($factura) {
-						$cell->setValue('Fecha: '.Carbon::now());
+					$sheet->cell('H'.'8', function($cell) use ($factura, $request) {
+						$cell->setValue('Fecha: '.$request['fecha_ini']);
 					}); 
 
 					$sheet->cell('B'.$incremantal, function($cell) use ($factura) {
