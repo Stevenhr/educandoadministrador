@@ -137,10 +137,12 @@ class ReporteFinancieroController extends Controller
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereDate('tt_fecha', $request['fecha_ini'])
 					->where('i_fk_id_tipo', $request['i_tipo'])
+					->where('deleted_at', null)
 					->get();
 		}else{
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
+					->where('deleted_at', null)
 					->where('i_fk_id_tipo', $request['i_tipo'])
 					->get();
 		}
@@ -157,7 +159,7 @@ class ReporteFinancieroController extends Controller
 				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request) {
 
 					$sheet->cell('E'.'8', function($cell) use ($factura) {
-						$cell->setValue(auth()->user()->full_name);
+						$cell->setValue(auth()->user()->FullApellidos);
 					});
 					$sheet->cell('H'.'8', function($cell) use ($factura, $request) {
 						$cell->setValue('Fecha: '.$request['fecha_ini']);
@@ -170,7 +172,7 @@ class ReporteFinancieroController extends Controller
 						$cell->setValue($item);
 					}); 
 					$sheet->cell('D'.$incremantal, function($cell) use ($factura) {
-						$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->full_name : 'N/R');
+						$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R');
 					});
 					$sheet->cell('F'.$incremantal, function($cell) use ($factura) {
 						$cell->setValue($factura->matricula->grados->vc_parametro_detalle);
@@ -179,7 +181,7 @@ class ReporteFinancieroController extends Controller
 						$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->i_cedula : 'N/R');
 					});
 					$sheet->cell('H'.$incremantal, function($cell) use ($factura) {
-						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->full_name : 'N/R');
+						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->FullApellidos : 'N/R');
 					});
 					$sheet->cell('I'.$incremantal, function($cell) use ($factura) {
 						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
@@ -201,6 +203,111 @@ class ReporteFinancieroController extends Controller
 			}
 
         })->export('xlsx');
+	}
+
+	public function indexMasivoSigoo(){
+
+		$data=[
+    		'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+    	];  
+
+        return view('material.sections.financiero.indexSigoo', $data);
+
+    }
+
+	public function excelSiigo(Request $request)
+	{
+		
+		if ($request['fecha_ini'] === $request['fecha_fin']) {
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereDate('tt_fecha', $request['fecha_ini'])
+					->where('deleted_at', null)
+					->get();
+		}else{
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
+					->where('deleted_at', null)
+					->get();
+		}
+		
+        $doc = public_path('assets/documentos/formatoMasivoSigoo.xlsx');
+
+		Excel::load($doc, function($file) use ($facturas, $request) {
+
+			$incremantal = 2;
+			$item = $request['i_consecutivo'];
+			$fecha = Carbon::now();
+
+			foreach($facturas as $factura){
+				
+				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request, $fecha) {
+
+					$sheet->cell('A'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(2);
+					}); 
+					$sheet->cell('B'.$incremantal, function($cell) use ($item) {
+						$cell->setValue($item);
+					});
+					$sheet->cell('C'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
+					});
+					$sheet->cell('F'.$incremantal, function($cell) use ($fecha) {
+						$cell->setValue($fecha->format('d/m/Y'));
+					});
+					$sheet->cell('N'.$incremantal, function($cell) use ($factura) { //Codigo Producto
+						$concepto='';
+						foreach($factura->conceptofacturaPivot as $value){
+							switch ($value->vc_concepto) {
+								case 'Formulario':
+									$concepto = 5;
+								break;
+								case 'Matricula':
+									$concepto = 4;
+								break;
+								case 'Pensión Febrero' || 'Pensión Marzo' || 'Pensión Abril' || 'Pensión Mayo' || 'Pensión Junio' || 'Pensión Julio' || 'Pensión Agosto' || 'Pensión Septiembre' || 'Pensión Octubre' || 'Pensión Noviembre':
+									$concepto = 3;
+								break;
+								default:
+									$concepto = 0;
+								break;
+							}
+						}
+						$cell->setValue($concepto);
+					});
+					$sheet->cell('O'.$incremantal, function($cell) use ($factura) { // Descripcion Concepto
+						$desConcepto='';
+						foreach($factura->conceptofacturaPivot as $value){
+							$desConcepto = $value->vc_concepto;
+						}
+						$cell->setValue($desConcepto);
+					});
+					$sheet->cell('P'.$incremantal, function($cell) use ($fecha) {
+						$cell->setValue(901613037);
+					});
+					$sheet->cell('R'.$incremantal, function($cell) use ($fecha) { // Cantidad
+						$cell->setValue(1);
+					});
+					$sheet->cell('S'.$incremantal, function($cell) use ($factura) { // Valor
+						$cell->setValue($factura->i_valor);
+					});
+					// $sheet->cell('AB'.$incremantal, function($cell) use ($factura) { // Codigo forma de pago
+					// 	$cell->setValue($factura->i_valor);
+					// });
+					$sheet->cell('AC'.$incremantal, function($cell) use ($factura) { // Valor
+						$cell->setValue($factura->i_valor);
+					});
+					$sheet->cell('AE'.$incremantal, function($cell) use ($factura) { // Observaciones
+						$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
+					});
+
+				});
+				$item++;
+				$incremantal++;
+
+			}
+
+        })->export('xlsx');
+
 	}
 
 }

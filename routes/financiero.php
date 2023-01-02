@@ -78,6 +78,18 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'excel_cierre_countable'
     ]);
 
+    Route::get('index_Masivo_Sigoo', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@indexMasivoSigoo',
+        'as' => 'index-Masivo-Sigoo'
+    ]);
+
+    Route::post('/excel/reporte-masivo-siigo', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@excelSiigo',
+        'as' => 'excel_siigo'
+    ]);
+
+    
+
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){
         
