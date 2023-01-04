@@ -15,6 +15,7 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use Yajra\DataTables\DataTables;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Carbon;
+use educando\usuario\ParametroDetalles as ParametroDetalle;
 
 class ReporteFinancieroController extends Controller
 {
@@ -123,10 +124,13 @@ class ReporteFinancieroController extends Controller
 			
 			return $concepto;
 		})
-		->addColumn('ingreso', function ($row){
-			return '<strong>'.'$'.number_format($row->i_valor, 2, ",",".").'</strong>';
+		->addColumn('tipo', function ($row){
+			return $row->tipo->vc_parametro_detalle;
 		})
-		->rawColumns(['concepto','id','ingreso'])->make(true);
+		->addColumn('ingreso', function ($row){
+			return '$'.number_format($row->i_valor);
+		})
+		->rawColumns(['concepto','id'])->make(true);
 
 	}
 
@@ -139,30 +143,36 @@ class ReporteFinancieroController extends Controller
 					->where('i_fk_id_tipo', $request['i_tipo'])
 					->where('deleted_at', null)
 					->get();
+			$fecha = $request['fecha_ini'];
 		}else{
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
 					->where('deleted_at', null)
 					->where('i_fk_id_tipo', $request['i_tipo'])
 					->get();
+			$fecha = $request['fecha_ini'].' - '.$request['fecha_fin'];
 		}
 
         $doc = public_path('assets/documentos/formatoCierreDeCaja.xlsx');
+		$tipo = ParametroDetalle::where('i_pk_id',$request['i_tipo'])->first()->vc_parametro_detalle;
 		
-        Excel::load($doc, function($file) use ($facturas, $request) {
+        Excel::load($doc, function($file) use ($facturas, $request, $tipo, $fecha) {
 
 			$incremantal = 11;
 			$item = 1;
 
 			foreach($facturas as $factura){
 				
-				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request) {
+				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request, $tipo, $fecha) {
 
 					$sheet->cell('E'.'8', function($cell) use ($factura) {
 						$cell->setValue(auth()->user()->FullApellidos);
 					});
-					$sheet->cell('H'.'8', function($cell) use ($factura, $request) {
-						$cell->setValue('Fecha: '.$request['fecha_ini']);
+					$sheet->cell('H'.'8', function($cell) use ($fecha) {
+						$cell->setValue('Fecha: '.$fecha);
+					});
+					$sheet->cell('L'.'2', function($cell) use ($tipo, $request) {
+						$cell->setValue($tipo);
 					}); 
 
 					$sheet->cell('B'.$incremantal, function($cell) use ($factura) {
@@ -298,6 +308,9 @@ class ReporteFinancieroController extends Controller
 					});
 					$sheet->cell('AE'.$incremantal, function($cell) use ($factura) { // Observaciones
 						$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
+					});
+					$sheet->cell('AF'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->tipo->vc_parametro_detalle);
 					});
 
 				});

@@ -53,6 +53,7 @@
                                         <th class="text-center">Acudiente</th>
                                         <th class="text-center">No de Identificación</th>
                                         <th class="text-center">Concepto</th>
+                                        <th class="text-center">Tipo de pago</th>
                                         <th class="text-center">Ingreso</th>
                                     </tr>
                                     </thead>
@@ -68,6 +69,7 @@
                                         <th class="text-center">Acudiente</th>
                                         <th class="text-center">No de Identificación</th>
                                         <th class="text-center">Concepto</th>
+                                        <th class="text-center">Tipo de pago</th>
                                         <th class="text-center">Ingreso</th>
                                     </tr>
                                     </tfoot>
@@ -128,6 +130,8 @@
             });
         @endif
 
+        var table = $('#tbl_cierre').DataTable();
+
         $(document).on("click",'#busqueda_cierre',function(e){
             let fecha_ini = $('#fecha_ini').val();
             let fecha_fin = $('#fecha_fin').val();
@@ -137,40 +141,47 @@
         });
 
         function actualizarTabla(fecha_ini, fecha_fin, idTipo) {
-
+            
             var fecha_ini = fecha_ini;
             var fecha_fin = fecha_fin;
-            var idTipo = idTipo;   
+            var idTipo = idTipo;  
+            
+            if ($.fn.DataTable.isDataTable( '#tbl_cierre' ) ) {
+                table.clear();
+                table.destroy();
+            }
 
-            $('#tbl_cierre').DataTable({
+            $('#tbl_cierre tfoot th').each( function () {
+                var title = $(this).text();
+                if(title!="Menu" && title!="N°"){
+                    $(this).html( '<input type="text" placeholder="Buscar"  width="100%" style="width: 100%;"/>' );
+                }
+            });
+            
+            table = $('#tbl_cierre').DataTable({
                 processing: true,
                 serverSide: true,
-                responsive: true,
+                responsive: false,
+                scrollX: true,
+                scrollY: 350,
+                retrieve: true,
+                "paging": false,
                 "destroy": true,
                 language: {
-                    "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
-                    "sLengthMenu": "Mostrar _MENU_ registros",
-                    "sZeroRecords": "No se encontraron resultados",
-                    "sEmptyTable": "Ningún dato disponible en esta tabla",
-                    "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
-                    "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
-                    "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
-                    "sInfoPostFix": "",
-                    "sSearch": "Buscar:",
-                    "sUrl": "",
-                    "sInfoThousands": ",",
-                    "sLoadingRecords": "Cargando...",
-                    "oPaginate": {
-                        "sFirst": "Primero",
-                        "sLast": "Último",
-                        "sNext": "Siguiente",
-                        "sPrevious": "Anterior"
-                    },
-                    "oAria": {
-                        "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
-                        "sSortDescending": ": Activar para ordenar la columna de manera descendente"
-                    }
+                    "lengthMenu": "Ver _MENU_ registros por pagina",
+                        "zeroRecords": "No hay información, lo sentimos.",
+                        "info": "Mostrando pagina _PAGE_ de _PAGES_",
+                        "infoEmpty": "No hay registros disponibles",
+                        "infoFiltered": "(filtered from _MAX_ total records)",
+                        "search": "Filtrar"
                 },
+                dom: 'Bfrtip',
+                buttons: [
+                    {
+                        extend: 'excel',
+                        title: 'Consulta de Parametros'
+                    }
+                ],
                 "ajax": {
                     "url": '{{ route('obtener_tabla_cierre') }}',
                     "type": 'GET',
@@ -184,10 +195,67 @@
                     {data: 'acudiente', name: 'acudiente'},
                     {data: 'cedula', name: 'cedula'},
                     {data: 'concepto', name: 'concepto'},
+                    {data: 'tipo', name: 'tipo'},
                     {data: 'ingreso', name: 'ingreso'},
                 ],
-                
+                "footerCallback": function(row, data, start, end, display) {
+                        var api = this.api(),
+                            data;
+
+                        // Remove the formatting to get integer data for summation
+                        var intVal = function(i) {
+                            return typeof i === 'string' ?
+                                i.replace(/[\$,.]/g, '') * 1 :
+                                typeof i === 'number' ?
+                                i : 0;
+                        };
+
+                        // Total over all pages
+                        total = api
+                            .column(8)
+                            .data()
+                            .reduce(function(a, b) {
+                                return intVal(a) + intVal(b);
+                            }, 0);
+
+                        // Total over this page
+                        pageTotal = api
+                            .column(8, { filter: 'applied' })
+                            .data()
+                            .reduce(function(a, b) {
+                                return intVal(a) + intVal(b);
+                            }, 0);
+
+                        // Update footer
+                        $(api.column(8).footer()).html(
+                            '<br>Total: <br>$' + number_format(total, 0, '.', '') + ''
+                        );
+                    }
             });
+
+        }
+
+        function number_format(amount, decimals) {
+
+            amount += ''; // por si pasan un numero en vez de un string
+            amount = parseFloat(amount.replace(/[^0-9\.]/g, '')); // elimino cualquier cosa que no sea numero o punto
+
+            decimals = decimals || 0; // por si la variable no fue fue pasada
+
+            // si no es un numero o es igual a cero retorno el mismo cero
+            if (isNaN(amount) || amount === 0) 
+                return parseFloat(0).toFixed(decimals);
+
+            // si es mayor o menor que cero retorno el valor formateado como numero
+            amount = '' + amount.toFixed(decimals);
+
+            var amount_parts = amount.split('.'),
+                regexp = /(\d+)(\d{3})/;
+
+            while (regexp.test(amount_parts[0]))
+                amount_parts[0] = amount_parts[0].replace(regexp, '$1' + '.' + '$2');
+
+            return amount_parts.join('.');
 
         }
 
