@@ -65,8 +65,7 @@ class ReporteFinancieroController extends Controller
     	 //dd($tipoPago->detalles->pluck('vc_parametro_detalle', 'i_pk_id'));
     	$data=[
     		'tipoPago' => $tipoPago->detalles->pluck('vc_parametro_detalle', 'i_pk_id')->toArray(),
-    		'facturas' => $facturas
-
+    		'facturas' => $factura
     	];    	
 
     	//dd($facturas);
