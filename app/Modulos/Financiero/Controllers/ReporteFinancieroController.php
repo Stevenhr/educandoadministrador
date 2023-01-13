@@ -217,8 +217,14 @@ class ReporteFinancieroController extends Controller
 
 	public function indexMasivoSigoo(){
 
+		$vigencias = [
+			'2022' => 2022,
+			'2023' => 2023,
+		];
+
 		$data=[
     		'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
+			'years'=>$vigencias
     	];  
 
         return view('material.sections.financiero.indexSigoo', $data);
@@ -227,15 +233,17 @@ class ReporteFinancieroController extends Controller
 
 	public function excelSiigo(Request $request)
 	{
-		
+
 		if ($request['fecha_ini'] === $request['fecha_fin']) {
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereDate('tt_fecha', $request['fecha_ini'])
+					->where('i_vigencia', $request['vigencia'])
 					->where('deleted_at', null)
 					->get();
 		}else{
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
+					->where('i_vigencia', $request['vigencia'])
 					->where('deleted_at', null)
 					->get();
 		}
@@ -311,6 +319,9 @@ class ReporteFinancieroController extends Controller
 					});
 					$sheet->cell('AF'.$incremantal, function($cell) use ($factura) {
 						$cell->setValue($factura->tipo->vc_parametro_detalle);
+					});
+					$sheet->cell('AG'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->i_pk_id);
 					});
 
 				});
