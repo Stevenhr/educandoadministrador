@@ -12,8 +12,9 @@
 <style type="text/css">
     @media print {
         @page {
-            size: folio;
-            margin: 5px;
+            size: A4;
+            margin-left: 0.5cm;
+		        margin-right: 0;
         }
     }
 
@@ -73,27 +74,27 @@
     } 
 
     .titulo-seccion, .subtitulo-paso, td > span.bold{
-        font-size: 12pt;
+        font-size: 10pt;
         font-weight: bold;
       }
       .titulo-paso{
-        font-size: 13pt;
+        font-size: 10pt;
         font-weight: bold;
       }
       .titulo-campo, td > label{
-        font-size: 10pt;
+        font-size: 9pt;
         font-weight: bold;
       }  
       .texto-campo, td > p{
-        font-size: 9pt;
+        font-size: 8pt;
         margin: 3px;
       } 
       .titulo-tabla{
-        font-size: 9pt;
+        font-size: 8pt;
         font-weight: bold;        
       }
       .texto-tabla-8{
-        font-size: 8pt;
+        font-size: 6pt;
       } 
       .texto-tabla-7{
         font-size: 7pt;
@@ -134,7 +135,6 @@
       .text-capitalize, .capitalize {
         text-transform: capitalize; }    
     
-
     .table {
         width: 100%;
         max-width: 100%;
@@ -170,17 +170,16 @@
         }
 
         footer {
-                position: fixed; 
-                bottom: -25px; 
-                left: 0px; 
-                right: 0px;
-                height: 50px; 
-                text-align: center;
-                line-height: 35px;
-            }
+          position: fixed; 
+          bottom: -25px; 
+          left: 0px; 
+          right: 0px;
+          height: 50px; 
+          text-align: center;
+          line-height: 35px;
+        }
 </style>
 <body>
-
 
 @php 
     use App\Modulos\Configuracion\Configuracion;
@@ -247,7 +246,8 @@
             <h1>Recibo a acudiente:</h1>
         </td>
         <td>
-            <b>{{ isset($factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->name_f2)?$factura->matricula->matriculaDatosAdicionales->name_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2:' ' }}</b>
+          <b>{{$factura->matricula->usuario_financiero->FullApellidos}}</b>
+            {{-- <b>{{ isset($factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->name_f2)?$factura->matricula->matriculaDatosAdicionales->name_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2:' ' }}</b> --}}
         </td>
         <td style="background-color: #d99594">
             <p>CUENTA CORRIENTE AV-VILLAS</p>
@@ -259,7 +259,8 @@
             <h1>Recibo a acudiente:</h1>
         </td>
         <td>
-            <b>{{ isset($factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->name_f2)?$factura->matricula->matriculaDatosAdicionales->name_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2:' ' }}</b>
+          <b><b>{{$factura->matricula->usuario_financiero->FullApellidos}}</b></b>
+            {{-- <b>{{ isset($factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->name_f2)?$factura->matricula->matriculaDatosAdicionales->name_f2:' ' }} {{ isset($factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2)?$factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2:' ' }}</b> --}}
         </td>
         <td style="background-color: #d99594;">
             <p style="background-color: #d99594">CUENTA CORRIENTE AV-VILLAS</p>
@@ -289,36 +290,48 @@
     </tr>
     <tr class="bordered">
         <td>NOMBRE DE ACUDIENTE</td>
-        <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
+        <td>{{$factura->matricula->usuario_financiero->FullApellidos}}</td>
+        {{-- <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td> --}}
         <td>TIPO DE ID ACUDIENTE</td>
-        <td>{{  $factura->matricula->matriculaDatosAdicionales->tipo_documento1->vc_parametro_detalle  }}</td>
+        <td>{{$factura->matricula->usuario_financiero->tipoDocumento->vc_parametro_detalle}}</td>
+        {{-- <td>{{  $factura->matricula->matriculaDatosAdicionales->tipo_documento1->vc_parametro_detalle  }}</td> --}}
 
         <td>NOMBRE DE ACUDIENTE</td>
-        <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td>
+        <td>{{$factura->matricula->usuario_financiero->FullApellidos}}</td>
+        {{-- <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_primer_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_apellido_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->name_f2 }} {{ $factura->matricula->matriculaDatosAdicionales->vc_segundo_nombre_f2 }}</td> --}}
         <td>TIPO DE ID ACUDIENTE</td>
-        <td>{{  $factura->matricula->matriculaDatosAdicionales->tipo_documento1->vc_parametro_detalle  }}</td>
+        <td>{{$factura->matricula->usuario_financiero->tipoDocumento->vc_parametro_detalle}}</td>
+        {{-- <td>{{  $factura->matricula->matriculaDatosAdicionales->tipo_documento1->vc_parametro_detalle  }}</td> --}}
     </tr>
     <tr class="bordered">
         <td>ID ACUDIENTE</td>
-        <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
+        <td>{{$factura->matricula->usuario_financiero->i_cedula}}</td>
+        {{-- <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td> --}}
         <td>CORREO</td>
-        <td>{{ isset($factura->matricula->matriculaDatosAdicionales->usuariof2->email) ? $factura->matricula->matriculaDatosAdicionales->usuariof2->email : 'No registra' }}</td>
+        <td>{{$factura->matricula->usuario_financiero->email}}</td>
+        {{-- <td>{{ isset($factura->matricula->matriculaDatosAdicionales->usuariof2->email) ? $factura->matricula->matriculaDatosAdicionales->usuariof2->email : 'No registra' }}</td> --}}
 
         <td>ID ACUDIENTE</td>
-        <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td>
+        {{-- <td>{{ $factura->matricula->matriculaDatosAdicionales->vc_num_documento_f2 }}</td> --}}
+        <td>{{$factura->matricula->usuario_financiero->i_cedula}}</td>
         <td>CORREO</td>
-        <td>{{ isset($factura->matricula->matriculaDatosAdicionales->usuariof2->email) ? $factura->matricula->matriculaDatosAdicionales->usuariof2->email : 'No registra' }}</td>
+        <td>{{$factura->matricula->usuario_financiero->email}}</td>
+        {{-- <td>{{ isset($factura->matricula->matriculaDatosAdicionales->usuariof2->email) ? $factura->matricula->matriculaDatosAdicionales->usuariof2->email : 'No registra' }}</td> --}}
     </tr>
     <tr class="bordered">
         <td>TELEFONO</td>
-        <td>{{$factura->matricula->matriculaDatosAdicionales->vc_telefono_f2}}</td>
+        {{-- <td>{{$factura->matricula->matriculaDatosAdicionales->vc_telefono_f2}}</td> --}}
+        <td>{{$factura->matricula->usuario_financiero->vc_celular}}</td>
         <td>DIRECCIÓN</td>
-        <td>{{$factura->matricula->matriculaDatosAdicionales->vc_direccion_f2}}</td>
+        <td>{{$factura->matricula->usuario_financiero->vc_direccion}}</td>
+        {{-- <td>{{$factura->matricula->matriculaDatosAdicionales->vc_direccion_f2}}</td> --}}
 
         <td>TELEFONO</td>
-        <td>{{$factura->matricula->matriculaDatosAdicionales->vc_telefono_f2}}</td>
+        {{-- <td>{{$factura->matricula->matriculaDatosAdicionales->vc_telefono_f2}}</td> --}}
+        <td>{{$factura->matricula->usuario_financiero->vc_celular}}</td>
         <td>DIRECCIÓN</td>
-        <td>{{$factura->matricula->matriculaDatosAdicionales->vc_direccion_f2}}</td>
+        <td>{{$factura->matricula->usuario_financiero->vc_direccion}}</td>
+        {{-- <td>{{$factura->matricula->matriculaDatosAdicionales->vc_direccion_f2}}</td> --}}
     </tr>
   </thead>
     
