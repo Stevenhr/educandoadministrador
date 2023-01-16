@@ -94,6 +94,7 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         $conceptosGasto = ConceptosGasto::where('i_grado',$grado)
                           ->where('i_vigencia',$vigencia)
                           ->orWhere('i_grado', NULL)
+                          ->orWhere('i_grado', 1)
                           ->where('i_estado',1)
                           ->get();
         
