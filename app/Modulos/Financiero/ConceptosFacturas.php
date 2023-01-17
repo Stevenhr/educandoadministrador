@@ -21,6 +21,6 @@ class ConceptosFacturas extends Model
     }
      public function conceptoGasto()
     {
-         return $this->belongsTo(ConceptosGasto::class, 'i_fk_id_concepto', 'i_pk_id');
+         return $this->belongsTo(ConceptosGasto::class, 'i_fk_id_concepto', 'i_pk_id')->where('i_reporte', 1);
     }
 }
