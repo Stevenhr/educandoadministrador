@@ -149,6 +149,7 @@
                                         <tr>
                                             
                                             <th>N Factura</th>
+                                            <th>Concepto</th>
                                             <th>Valor</th>
                                             <th>Fecha</th>
                                             <th>Modo Pago</th>
@@ -161,9 +162,9 @@
                                    
                                         @if($matricula->facturas->count())
                                         @foreach($matricula->facturas as $factura)
-
                                         <tr>
                                             <td>{{$factura->i_pk_id}}</td>
+                                            <td>{{$factura->conceptofacturaPivot[0]->vc_concepto}}</td>
                                             <td>${{number_format($factura->i_valor)}}</td>
                                             <td>{{$factura->tt_fecha}}</td>
                                             <td>{{isset($factura->modo) ? $factura->modo->vc_parametro_detalle :'Sin modo de pago' }}</td>

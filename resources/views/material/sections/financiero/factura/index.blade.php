@@ -834,10 +834,12 @@ jQuery(document).ready(function () {
 
                             tbl_facturas_estudiante.clear().draw();
                             $.each(data.dataFacturas, function(i, dataFactura) {
-                                    console.log(dataFactura)
+                                $.each(dataFactura.conceptospagos, function(j, concepto){
+                                    // console.log(dataFactura)
                                     tabla_arm = '<tr id="' + dataFactura.i_pk_id + '">' +
                                                     '<td class="text-center">' + (i+1) + '</td>' +
                                                     '<td class="text-center font-purple-studio"><b>' + dataFactura.i_pk_id + '</b></td>' +
+                                                    '<td><div class="campoArea"><b>' + concepto.vc_concepto + '</b></div></td>' +
                                                     '<td class="text-center">' + dataFactura.tt_fecha + '</td>' +
                                                     '<td class="text-center">' + number_format(dataFactura.valor) + '</td>' +
                                                     '<td class="text-center">' + dataFactura.tipo + '</td>' +
@@ -851,6 +853,7 @@ jQuery(document).ready(function () {
 
                                     var tr = $(tabla_arm);
                                     tbl_facturas_estudiante.row.add(tr).draw(false);
+                                });
                             });
 
                         }

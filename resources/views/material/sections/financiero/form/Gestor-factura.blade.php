@@ -77,6 +77,7 @@
         <tr>
             <th class="text-center">id</th>
             <th class="text-center">N° Factura</th>
+            <th class="text-center">Concepto</th>
             <th class="text-center">Fecha</th>
             <th class="text-center">valor</th>
             <th class="text-center">Tipo <BR> Pago</th>
@@ -97,6 +98,7 @@
         <tr>
             <th class="text-center">id</th>
             <th class="text-center">N° Factura</th>
+            <th class="text-center">Concepto</th>
             <th class="text-center">Fecha</th>
             <th class="text-center">valor</th>
             <th class="text-center">Tipo <BR>Pago</th>
