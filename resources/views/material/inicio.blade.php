@@ -80,45 +80,56 @@
     
     <div class="col-xs-12">
         
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles'])
-            <div class="row" >        
-                <div class="col-md-3 text-center">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
+            <div class="row" >
+                <div class="col-md-1 "></div>        
+                <div class="col-md-2 text-center">
                     <H3> LISTA DE UTILES PREESCOLAR</H3>
                    
                 </div> 
-                <div class="col-md-3 text-center">
+                <div class="col-md-2 text-center">
                     <H3> LISTA DE UTILES PRIMARIA</H3>
                     
                 </div> 
-                <div class="col-md-3 text-center">
+                <div class="col-md-2 text-center">
                     <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
                     
                 </div> 
-                <div class="col-md-3 text-center">
+                <div class="col-md-2 text-center">
                     <H3> LISTA DE UTILES MEDIA</H3>
+                    
+                </div> 
+                <div class="col-md-2 text-center">
+                    <H3> NORMAS NUC 2023</H3>
                     
                 </div> 
                 
             </div>
             <div class="row">
-                <div class="col-md-3 col-md text-center">
+                <div class="col-md-1 "></div>
+                <div class="col-md-2 col-md text-center">
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
                         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
                     {!! Form::close() !!}
                 </div> 
-                <div class="col-md-3 col-md text-center">
+                <div class="col-md-2 col-md text-center">
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
                         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
                     {!! Form::close() !!}
                 </div> 
-                <div class="col-md-3 col-md text-center">
+                <div class="col-md-2 col-md text-center">
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
                         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
                     {!! Form::close() !!}
                 </div> 
-                <div class="col-md-3 col-md text-center">
+                <div class="col-md-2 col-md text-center">
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
                         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                    {!! Form::close() !!}
+                </div> 
+                <div class="col-md-2 col-md text-center">
+                    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'nuc']) !!}
+                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
                     {!! Form::close() !!}
                 </div> 
             </div>
@@ -145,11 +156,6 @@
         @endcomponent    
     </div>
 
-
-
-    
-
-
     @component('themes.bootstrap.components.modal-large', 
         [
             'id' => 'modal-visualizador-nuc',
@@ -160,7 +166,7 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vTMjPPryYpX4-e9aO0k1CoGiUI9-okhb1eZPA6XK4LPLW3yRtJac2vn73i2iOTYBg/pub?embedded=true"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vS4TUWaI_rwyOnPRiqiN-GeOH81ATirCR4DVrj1nhBw0x8d0B5d3cTTx3MidqlDwNEYoroX7kxSusHx/pub?embedded=true"></iframe>
             
         @endslot 
         @slot('footer')
