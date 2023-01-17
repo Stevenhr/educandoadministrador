@@ -91,13 +91,14 @@
                     
                 </div> 
                 <div class="col-md-3 text-center">
-                    <H3> LISTA DE UTILES MEDIA</H3>
-                    
-                </div> 
-                <div class="col-md-3 text-center">
                     <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
                     
                 </div> 
+                <div class="col-md-3 text-center">
+                    <H3> LISTA DE UTILES MEDIA</H3>
+                    
+                </div> 
+                
             </div>
             <div class="row">
                 <div class="col-md-3 col-md text-center">
@@ -177,7 +178,7 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vSNL9LYhnbmXBasjHIkircKl1eSZ0nO9nB4-i9__1zLYLF5aV4_Bl0xXqy1In4tPx5KsU3ksI9tyAEV/pub?embedded=true"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQlirM23q6evvsc9ov0ch71zkJiPVUblQy8yJX4JFe8-YdusP66oEE6hzjbwovZtHRSAhvEuZ60ADTr/pub"></iframe>
             
         @endslot 
         @slot('footer')
@@ -213,7 +214,7 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vT61PtbJDLHlbkkA6HjPiQ3sozm8bv2nW5onWEm2UY4QdDDRbAhEYEgR-NJ6h7M8UxCq3otdFNn2z8E/pub"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQMKV0JpWIA2F3hk-AHVeL30hzh9YBNG96M8lYPejDN7vnQU0JtgAwP05bnvIK5_dyEpRDnD40NNQYW/pub"></iframe>
             
         @endslot 
         @slot('footer')
@@ -231,7 +232,7 @@
     @slot('body')  
     
             
-            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQMKV0JpWIA2F3hk-AHVeL30hzh9YBNG96M8lYPejDN7vnQU0JtgAwP05bnvIK5_dyEpRDnD40NNQYW/pub"></iframe>
+            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vT61PtbJDLHlbkkA6HjPiQ3sozm8bv2nW5onWEm2UY4QdDDRbAhEYEgR-NJ6h7M8UxCq3otdFNn2z8E/pub"></iframe>
         
     @endslot 
     @slot('footer')
