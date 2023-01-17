@@ -71,6 +71,21 @@
                         <div class="col-md-4"></div>
                         <div class="col-md-4">
                             <div class="form-group form-md-line-input has-info"> 
+                                <label for="form_control_2">Vigencia (*)</label> 
+                                <span class="help-block"></span>
+                                {!!Form::select('vigencia',$years,null,[
+                                    'class'=>'selectpicker form-control',
+                                    'id'=>'vigencia', 
+                                    'title'=>'Seleccione vigencia',                               
+                                    'required'=>'true',
+                                ])!!}
+                            </div>                        
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="form-group form-md-line-input has-info"> 
                                 <label for="i_consecutivo">Consecutivo (*)</label>
                                 {!!Form::number('i_consecutivo', null,[
                                     'class'=>'form-control',

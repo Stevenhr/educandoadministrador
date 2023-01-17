@@ -48,6 +48,7 @@ class Configuracion
     const TIPO_DOCENTE = 6;
     CONST TIPO_PREGUNTA=33;
     const ID_ENTREVISTA = 1;
+    const VIGENCIA_ACTUAL_NUM = 2023;
     const VIGENCIA_ACTUAL = 2471;
     const VIGENCIA_POSTERIOR = 2660;
     //areas

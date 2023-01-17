@@ -39,6 +39,7 @@ class Estado
     //Rolles
     const ROL_ADMIN = 1;
     const ROL_ACUDIENTE = 5;
+    const ROL_OPFINAN = 14;
 
     const USUARIOS_FACTRURA_APROBDAS = [
         7,

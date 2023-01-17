@@ -22,7 +22,8 @@ class ConceptosGasto extends Model
         'i_vigencia',
         'i_fk_id_user',
         'i_estado',
-        'd_fecha_cobro'
+        'd_fecha_cobro',
+        'i_reporte'
     ];
     public $timestamps = true;
      public function tipo()
