@@ -85,54 +85,42 @@
                 <div class="col-md-1 "></div>        
                 <div class="col-md-2 text-center">
                     <H3> LISTA DE UTILES PREESCOLAR</H3>
-                   
-                </div> 
-                <div class="col-md-2 text-center">
-                    <H3> LISTA DE UTILES PRIMARIA</H3>
-                    
-                </div> 
-                <div class="col-md-2 text-center">
-                    <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
-                    
-                </div> 
-                <div class="col-md-2 text-center">
-                    <H3> LISTA DE UTILES MEDIA</H3>
-                    
-                </div> 
-                <div class="col-md-2 text-center">
-                    <H3> NORMAS NUC 2023</H3>
-                    
-                </div> 
-                
-            </div>
-            <div class="row">
-                <div class="col-md-1 "></div>
-                <div class="col-md-2 col-md text-center">
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
                         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
                     {!! Form::close() !!}
                 </div> 
-                <div class="col-md-2 col-md text-center">
+                <div class="col-md-2 text-center">
+                    <H3> LISTA DE UTILES PRIMARIA</H3>
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
-                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                    {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
                     {!! Form::close() !!}
+                    
                 </div> 
-                <div class="col-md-2 col-md text-center">
+                <div class="col-md-2 text-center">
+                    <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
-                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
+                    {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
                     {!! Form::close() !!}
+                    
                 </div> 
-                <div class="col-md-2 col-md text-center">
+                <div class="col-md-2 text-center">
+                    <H3> LISTA DE UTILES MEDIA</H3><br>
                     {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
                         {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
                     {!! Form::close() !!}
+                    
                 </div> 
-                <div class="col-md-2 col-md text-center">
-                    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'nuc']) !!}
-                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
-                    {!! Form::close() !!}
+                <div class="col-md-2 text-center">
+                    <H3> NORMAS NUC 2023</H3><br>
+                    
+                        <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a>
+                    
+
+                    
                 </div> 
+                
             </div>
+            
 
             
             
@@ -166,7 +154,6 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vS4TUWaI_rwyOnPRiqiN-GeOH81ATirCR4DVrj1nhBw0x8d0B5d3cTTx3MidqlDwNEYoroX7kxSusHx/pub?embedded=true"></iframe>
             
         @endslot 
         @slot('footer')
@@ -183,9 +170,8 @@
         ])
         @slot('body')  
         
-                
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQlirM23q6evvsc9ov0ch71zkJiPVUblQy8yJX4JFe8-YdusP66oEE6hzjbwovZtHRSAhvEuZ60ADTr/pub"></iframe>
-            
+                <img src="{{asset('assets/global/img/preescolar.jpeg')}}"  width="100%" alt="">
+               
         @endslot 
         @slot('footer')
 
@@ -201,9 +187,7 @@
         ])
         @slot('body')  
         
-                
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vTHfBDEgge0zHo0s2uVrV2sMpkp8UimrUZPxy_kxHR2_fOYMnGR0YiJPnGru_if7O7yHpWy-jEKzock/pub"></iframe>
-            
+             <img src="{{asset('assets/global/img/primaria.jpeg')}}"  width="100%" alt="">
         @endslot 
         @slot('footer')
 
@@ -219,8 +203,7 @@
         ])
         @slot('body')  
         
-                
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQMKV0JpWIA2F3hk-AHVeL30hzh9YBNG96M8lYPejDN7vnQU0JtgAwP05bnvIK5_dyEpRDnD40NNQYW/pub"></iframe>
+             <img src="{{asset('assets/global/img/basica.jpeg')}}"  width="100%" alt="">     
             
         @endslot 
         @slot('footer')
@@ -237,9 +220,7 @@
     ])
     @slot('body')  
     
-            
-            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vT61PtbJDLHlbkkA6HjPiQ3sozm8bv2nW5onWEm2UY4QdDDRbAhEYEgR-NJ6h7M8UxCq3otdFNn2z8E/pub"></iframe>
-        
+            <img src="{{asset('assets/global/img/media.jpeg')}}"  width="100%" alt="">
     @endslot 
     @slot('footer')
 
