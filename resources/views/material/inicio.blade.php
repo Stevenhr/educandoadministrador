@@ -91,13 +91,14 @@
                     
                 </div> 
                 <div class="col-md-3 text-center">
-                    <H3> LISTA DE UTILES MEDIA</H3>
-                    
-                </div> 
-                <div class="col-md-3 text-center">
                     <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
                     
                 </div> 
+                <div class="col-md-3 text-center">
+                    <H3> LISTA DE UTILES MEDIA</H3>
+                    
+                </div> 
+                
             </div>
             <div class="row">
                 <div class="col-md-3 col-md text-center">
@@ -213,7 +214,7 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vT61PtbJDLHlbkkA6HjPiQ3sozm8bv2nW5onWEm2UY4QdDDRbAhEYEgR-NJ6h7M8UxCq3otdFNn2z8E/pub"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQMKV0JpWIA2F3hk-AHVeL30hzh9YBNG96M8lYPejDN7vnQU0JtgAwP05bnvIK5_dyEpRDnD40NNQYW/pub"></iframe>
             
         @endslot 
         @slot('footer')
@@ -231,7 +232,7 @@
     @slot('body')  
     
             
-            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQMKV0JpWIA2F3hk-AHVeL30hzh9YBNG96M8lYPejDN7vnQU0JtgAwP05bnvIK5_dyEpRDnD40NNQYW/pub"></iframe>
+            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vT61PtbJDLHlbkkA6HjPiQ3sozm8bv2nW5onWEm2UY4QdDDRbAhEYEgR-NJ6h7M8UxCq3otdFNn2z8E/pub"></iframe>
         
     @endslot 
     @slot('footer')
