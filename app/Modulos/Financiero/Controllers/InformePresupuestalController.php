@@ -9,6 +9,7 @@ use App\Modulos\Financiero\ConceptosFacturas;
 use App\Modulos\Financiero\ConceptosGasto;
 use App\Modulos\Financiero\Facturas;
 use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Estado\Estado;
 
 class InformePresupuestalController extends Controller
 {
@@ -20,12 +21,13 @@ class InformePresupuestalController extends Controller
         
         foreach ($matriculas as $key => $matricula) {
 
-            $conceptosGrados = ConceptosGasto::where('i_grado', $matricula->vc_grado)->where('i_vigencia', Configuracion::VIGENCIA_POSTERIOR)->get();
+            $conceptosGrados = ConceptosGasto::where('i_grado', $matricula->vc_grado)->where('i_vigencia', Configuracion::VIGENCIA_POSTERIOR)->where('i_reporte', Estado::ACTIVO)->get();
             $conceptos= collect([]);
-            $matricula->facturas=Facturas::where('i_fk_id_matricula',$matricula->i_pk_id)->with('tipo' , 'conceptofactura')->get();
-
+            
+            $matricula->facturas=Facturas::has('conceptofactura.conceptoGastoFis')->with('tipo')->where('i_fk_id_matricula',$matricula->i_pk_id)->get();
+            
                 if($matricula->facturas->count() > 0){
-                        
+                    
                     foreach ($matricula->facturas as $key => $factura) {
 
                            ($factura->i_estado == 1) ? $matricula->valor_total_factura= $matricula->valor_total_factura+$factura->i_valor:

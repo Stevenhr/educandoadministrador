@@ -72,7 +72,7 @@
                                     </thead>
                                     <tbody>
                                         @php
-                                
+                                            // dd($matricula->conceptofactura);
                                         @endphp
                                         @if($matricula->conceptofactura->count())
                                         @foreach($matricula->conceptofactura->sortBy('vc_concepto') as $concepto)
