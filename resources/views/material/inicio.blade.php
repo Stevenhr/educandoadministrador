@@ -75,23 +75,79 @@
 
 
 @section('content')
+  
+      
+    
     <div class="col-xs-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'MI Colegio Finlandes Juan Pablo II'])
-            <div class="row">
-                <div class="col-md-12"></div>
-                <div class="col-md-6 text-center">
+        
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles'])
+            <div class="row" >        
+                <div class="col-md-3 text-center">
+                    <H3> LISTA DE UTILES PREESCOLAR</H3>
+                   
+                </div> 
+                <div class="col-md-3 text-center">
+                    <H3> LISTA DE UTILES PRIMARIA</H3>
                     
+                </div> 
+                <div class="col-md-3 text-center">
+                    <H3> LISTA DE UTILES MEDIA</H3>
+                    
+                </div> 
+                <div class="col-md-3 text-center">
+                    <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
+                    
+                </div> 
+            </div>
+            <div class="row">
+                <div class="col-md-3 col-md text-center">
+                    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
+                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
+                    {!! Form::close() !!}
+                </div> 
+                <div class="col-md-3 col-md text-center">
+                    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
+                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                    {!! Form::close() !!}
+                </div> 
+                <div class="col-md-3 col-md text-center">
+                    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
+                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
+                    {!! Form::close() !!}
+                </div> 
+                <div class="col-md-3 col-md text-center">
+                    {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
+                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                    {!! Form::close() !!}
+                </div> 
+            </div>
+
+            
+            
+        @endcomponent   
+    </div>
+
+    <div class="col-xs-12">
+        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
+
+            <div class="row">
+                <div class="col-md-12 " ></div>
+        
+
+                <div class="col-md-6 text-center">    
                     <img src="{{asset('assets/global/img/cierreMatriculas.jpg')}}"  width="100%" alt="">
                 </div>
-               <div class="col-md-6">
-                     <img src="{{asset('assets/global/img/fechas.jpeg') }}"   width="100%" alt="" >
+                <div class="col-md-6">
+                    <img src="{{asset('assets/global/img/fechas.jpeg') }}"   width="100%" alt="" >
                 </div>
-            
-               
-          
-            
-        @endcomponent
+            </div>
+        @endcomponent    
     </div>
+
+
+
+    
+
 
     @component('themes.bootstrap.components.modal-large', 
         [
@@ -139,7 +195,7 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vRRNXsdOa1Xl-8hG4962L6vN9SqaZaRsfppU3-2SrVSNQsRKNOZ-1RADhFciG9XP_GH1UkKM-h9t1WT/pub?embedded=true"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vTHfBDEgge0zHo0s2uVrV2sMpkp8UimrUZPxy_kxHR2_fOYMnGR0YiJPnGru_if7O7yHpWy-jEKzock/pub"></iframe>
             
         @endslot 
         @slot('footer')
@@ -157,7 +213,7 @@
         @slot('body')  
         
                 
-                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vTF0wdN3-CR11SbMHSEJopvTVKWfx6erqsVDzw5_brRnzfdMyjKKSII8ZFy6tGorhBL3_nAZ-aHb0vX/pub?embedded=true"></iframe>
+                <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vT61PtbJDLHlbkkA6HjPiQ3sozm8bv2nW5onWEm2UY4QdDDRbAhEYEgR-NJ6h7M8UxCq3otdFNn2z8E/pub"></iframe>
             
         @endslot 
         @slot('footer')
@@ -175,7 +231,7 @@
     @slot('body')  
     
             
-            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQYK4jY3muWZzXEhfW1ytehHgwlkZA0rJT15sC5_uGmVphqOu9jna9bbycwkovPzJ9dRepb-N0nrElw/pub?embedded=true"></iframe>
+            <iframe  width="100%" height="100%"  src="https://docs.google.com/document/d/e/2PACX-1vQMKV0JpWIA2F3hk-AHVeL30hzh9YBNG96M8lYPejDN7vnQU0JtgAwP05bnvIK5_dyEpRDnD40NNQYW/pub"></iframe>
         
     @endslot 
     @slot('footer')
