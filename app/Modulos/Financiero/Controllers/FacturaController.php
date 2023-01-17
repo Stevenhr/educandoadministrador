@@ -188,7 +188,7 @@ class FacturaController extends Controller {
 
     public function datosFinancieroMatricula(Request $request)
     {
-        // dd($request->all());
+        
         $conceptos = $this->conceptoRepository->obtenerVigenciaGrado($request->i_grado, $request->vigencia,[]);
         $matricula = $this->matriculaRepository->obtener($request->id_matricula,['facturas.conceptofactura']);
         $facturas =  $matricula->facturas;

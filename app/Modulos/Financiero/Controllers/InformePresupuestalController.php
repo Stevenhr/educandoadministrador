@@ -24,7 +24,7 @@ class InformePresupuestalController extends Controller
             $conceptosGrados = ConceptosGasto::where('i_grado', $matricula->vc_grado)->where('i_vigencia', Configuracion::VIGENCIA_POSTERIOR)->where('i_reporte', Estado::ACTIVO)->get();
             $conceptos= collect([]);
             
-            $matricula->facturas=Facturas::has('conceptofactura.conceptoGasto')->with('tipo')->where('i_fk_id_matricula',$matricula->i_pk_id)->get();
+            $matricula->facturas=Facturas::has('conceptofactura.conceptoGastoFis')->with('tipo')->where('i_fk_id_matricula',$matricula->i_pk_id)->get();
             
                 if($matricula->facturas->count() > 0){
                     
