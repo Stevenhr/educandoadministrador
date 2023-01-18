@@ -414,16 +414,16 @@ use App\Modulos\Configuracion\Configuracion;
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Alumno madre cabeza de familia?</td>
-              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p1_alumno_madre)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN2($data->matriculaDatos->i_p1_alumno_madre)}}</td>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Beneficiarios hijos dependientes madre cabeza de familia?</td>
-              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_madre)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN2($data->matriculaDatos->i_p2_beneficiario_madre)}}</td>
             </tr>
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Beneficiarios veteranos fuerza publica?</td>
-              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_vetera)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN2($data->matriculaDatos->i_p2_beneficiario_vetera)}}</td>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Beneficiarios héroes nación</td>
-              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_p2_beneficiario_heroe)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN2($data->matriculaDatos->i_p2_beneficiario_heroe)}}</td>
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
@@ -432,7 +432,7 @@ use App\Modulos\Configuracion\Configuracion;
 
             <tr>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Resguardo?</td>
-              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN($data->matriculaDatos->i_resguardo)}}</td>
+              <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{Configuracion::respuestaSN2($data->matriculaDatos->i_resguardo)}}</td>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: right">Etnia</td>
               <td  Colspan="3" style="width: 20%; height: 15pt; text-align: center">{{($data->matriculaDatos->i_etnia)?$data->matriculaDatos->etnia->vc_parametro_detalle:''}}</td>
             </tr>
