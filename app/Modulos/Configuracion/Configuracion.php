@@ -151,10 +151,10 @@ class Configuracion
         $estado = '';
         switch ($tipo) {
             case 0:
-                $estado = 'Si';
+                $estado = 'No';
             break;
             case 1:
-                $estado = 'No';
+                $estado = 'Si';
             break;
 
             default:
