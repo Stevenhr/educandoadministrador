@@ -359,4 +359,22 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 		return $producto = ConceptosGasto::find($id);
 	}
 
+    public function obtenerProductoVigencia($vigencia){
+        $producto = ConceptosGasto::where('i_vigencia',Configuracion::get_vigencia($vigencia))->where('i_estado', Estado::ACTIVO)->where('deleted_at', null)->get();
+        $select = [];
+
+        if (!empty($producto)) {
+            foreach ($producto as $registro) {
+				$select[] = [
+                    'id'    => $registro->vc_concepto,
+                    'text'  => $registro->vc_concepto
+				];		
+			}
+			$result = array_unique($select, SORT_REGULAR);
+		}
+    
+        return $result;
+       
+    }
+
 }

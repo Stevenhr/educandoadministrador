@@ -88,7 +88,20 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'excel_siigo'
     ]);
 
+    Route::get('indexReporteGeneral', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@indexReporteGeneral',
+        'as' => 'index-reporte-general'
+    ]);
+
+    Route::post('/excel/reporte-general-cont', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@excel_general',
+        'as' => 'excel_general'
+    ]);
     
+    Route::post('/obtenerConceptoVigencia', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@obtenerProductoVigencia',
+        'as' => 'api_conceptos_vigencia'
+    ]);
 
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){

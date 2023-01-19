@@ -188,6 +188,10 @@ class ConceptosGastoController extends Controller
     	$respuesta = $this->conceptoRepository->obtenerProducto($id);   
         return $respuesta;
     }
+
+    public function obtenerProductoVigencia(Request $request){
+        return $this->conceptoRepository->obtenerProductoVigencia($request['vigencia']);   
+    }
        
     
 }

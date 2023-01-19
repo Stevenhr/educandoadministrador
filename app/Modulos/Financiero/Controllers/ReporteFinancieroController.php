@@ -261,7 +261,7 @@ class ReporteFinancieroController extends Controller
 
 					$sheet->cell('A'.$incremantal, function($cell) use ($factura) {
 						$cell->setValue(2);
-					}); 
+					});
 					$sheet->cell('B'.$incremantal, function($cell) use ($item) {
 						$cell->setValue($item);
 					});
@@ -321,6 +321,101 @@ class ReporteFinancieroController extends Controller
 					});
 					$sheet->cell('AG'.$incremantal, function($cell) use ($factura) {
 						$cell->setValue($factura->i_pk_id);
+					});
+
+				});
+				$item++;
+				$incremantal++;
+
+			}
+
+        })->export('xlsx');
+
+	}
+
+	public function indexReporteGeneral()
+	{
+		$vigencias = [
+			'2022' => 2022,
+			'2023' => 2023,
+		];
+
+		$data=[
+			'years'=>$vigencias
+    	];  
+
+        return view('material.sections.financiero.indexReporGeneral', $data);
+	}
+
+	public function excel_general(Request $request)
+	{
+		
+		if ($request['fecha_ini'] === $request['fecha_fin']) {
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereHas('conceptofacturaPivot', function($model) use ($request){
+						$model->where('vc_concepto','like', '%'.$request['concepto'].'%');
+					})
+					->whereDate('tt_fecha', $request['fecha_ini'])
+					->where('i_vigencia', $request['vigencia'])
+					->where('deleted_at', null)
+					->get();
+			$fecha = $request['fecha_ini'];
+		}else{
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+					->whereHas('conceptofacturaPivot', function($model) use ($request){
+						$model->where('vc_concepto','like', '%'.$request['concepto'].'%');
+					})
+					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
+					->where('i_vigencia', $request['vigencia'])
+					->where('deleted_at', null)
+					->get();
+			$fecha = $request['fecha_ini'].' - '.$request['fecha_fin'];
+		}
+		
+        $doc = public_path('assets/documentos/reporteGeneral.xlsx');
+
+		Excel::load($doc, function($file) use ($facturas, $request, $fecha) {
+
+			$incremantal = 11;
+			$item = 1;
+
+			foreach($facturas as $factura){
+				
+				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request, $fecha) {
+
+					$sheet->cell('E'.'8', function($cell) use ($fecha) {
+						$cell->setValue($fecha);
+					}); 
+					$sheet->cell('B'.$incremantal, function($cell) use ($item) {
+						$cell->setValue($item);
+					});
+					$sheet->cell('C'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->i_pk_id);
+					});
+					$sheet->cell('D'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
+					});
+					$sheet->cell('F'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->matricula->grados->vc_parametro_detalle);
+					});
+					$sheet->cell('G'.$incremantal, function($cell) use ($factura) { // Valor
+						$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->i_cedula : 'N/R');
+					});
+					$sheet->cell('H'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->FullApellidos : 'N/R');
+					});
+					$sheet->cell('I'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
+					});
+					$sheet->cell('J'.$incremantal, function($cell) use ($factura) {
+						$concepto='';
+						foreach($factura->conceptofacturaPivot as $value){
+							$concepto = $concepto.'-'.$value->vc_concepto;
+						}
+						$cell->setValue($concepto);
+					});
+					$sheet->cell('K'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->i_valor);
 					});
 
 				});
