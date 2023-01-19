@@ -49,8 +49,8 @@ class Configuracion
     CONST TIPO_PREGUNTA=33;
     const ID_ENTREVISTA = 1;
     const VIGENCIA_ACTUAL_NUM = 2023;
-    const VIGENCIA_ACTUAL = 2471;
-    const VIGENCIA_POSTERIOR = 2660;
+    const VIGENCIA_ACTUAL = 2660;
+    const VIGENCIA_POSTERIOR = 2661;
     //areas
     const ACUDIENTE = 2472;
     const DIRECTOR = 2480;
@@ -147,6 +147,25 @@ class Configuracion
 
 
     static function respuestaSN($tipo)
+    {
+        $estado = '';
+        switch ($tipo) {
+            case 0:
+                $estado = 'No';
+            break;
+            case 1:
+                $estado = 'Si';
+            break;
+
+            default:
+                $estado = "";
+            break;
+        }
+
+        return $estado;
+    }
+
+    static function respuestaSN2($tipo)
     {
         $estado = '';
         switch ($tipo) {

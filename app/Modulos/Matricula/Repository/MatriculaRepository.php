@@ -78,6 +78,7 @@ class MatriculaRepository implements MatriculaInterface
 	{
 		$matriculas = Matricula::with('grados','entrevista')
 					  ->where('i_fk_id_user',$id)
+					  ->where('vc_year',Configuracion::VIGENCIA_ACTUAL)
 					  ->orderBy('i_pk_id', 'DESC')
 					  ->get();
 
