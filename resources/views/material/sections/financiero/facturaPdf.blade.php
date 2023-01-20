@@ -12,30 +12,31 @@
 <style type="text/css">
     @media print {
         @page {
-            size: folio;
-            margin: 5px;
+            size: A5;
+            margin-left: 0.5cm;
+		        margin-right: 0;
         }
     }
 
     * {
         font-family: Helvetica, Arial, sans-serif;
-        font-size: 9pt;
+        font-size: 7pt;
     }
 
     caption {
         background-color: #F7F7F7;
         border-color: #959594;
         border-style: solid;
-        border-width: 1px;
+        border-width: 0.5px;
     }
 
     .bordered td {
         border-color: #959594;
         border-style: solid ;
-        border-width: 1px;
+        border-width: 0.5px;
     }
     p {
-        margin: 1pt;
+        margin: 0.5pt;
     }
 
     table {
@@ -49,20 +50,17 @@
         background-color: transparent; }
 
       caption {
-        padding-top: 8px;
-        padding-bottom: 8px;
+        padding-top: 6px;
+        padding-bottom: 6px;
         color: #777777;
         text-align: left; }
 
       th {
-        text-align: left; }
-
-    
-
-    body{
-        /*font-family: Arial ,sans-serif;*/
-        font-family: DejaVu Sans;   
+        text-align: left; 
       }
+    body{
+      font-family: DejaVu Sans;   
+    }
 
     .bg-idartes{
         background: {{ env('BG-HEADER') }};
@@ -75,73 +73,71 @@
     } 
 
     .titulo-seccion, .subtitulo-paso, td > span.bold{
-        font-size: 12pt;
-        font-weight: bold;
-      }
-      .titulo-paso{
-        font-size: 13pt;
-        font-weight: bold;
-      }
-      .titulo-campo, td > label{
-        font-size: 10pt;
-        font-weight: bold;
-      }  
-      .texto-campo, td > p{
         font-size: 9pt;
-        margin: 3px;
-      } 
-      .titulo-tabla{
-        font-size: 8pt;
         font-weight: bold;
-        text-align: center;       
-      }
-      .texto-tabla-8{
-        font-size: 8pt;
-      }
+    }
+    .titulo-paso{
+      font-size: 9pt;
+      font-weight: bold;
+    }
+    .titulo-campo, td > label{
+      font-size: 7pt;
+      font-weight: bold;
+    }  
+    .texto-campo, td > p{
+      font-size: 6pt;
+      margin: 2px;
+    } 
+    .titulo-tabla{
+      font-size: 7pt;
+      font-weight: bold;
+      text-align: center;       
+    }
+    .texto-tabla-8{
+      font-size: 7pt;
+    }
 
-      .texto-tabla-12{
-        font-size: 10pt;
-        font-weight: bold;
-      } 
-      .texto-tabla-7{
-        font-size: 7pt;
-      }        
-      .texto-cifras-tabla-6{
-        font-size: 6pt;
-      }
-      .texto-cifras-tabla-5{
-        font-size: 5pt;
-      }  
-      .texto-blanco{
-        color: {{env('TABLA-BORDER-BLANCO')}};
-      } 
-      .bold{
-        font-weight: bold;           
-      }
-      .text-left {
-        text-align: left; }
+    .texto-tabla-12{
+      font-size: 8pt;
+      font-weight: bold;
+    } 
+    .texto-tabla-7{
+      font-size: 6pt;
+    }        
+    .texto-cifras-tabla-6{
+      font-size: 6pt;
+    }
+    .texto-cifras-tabla-5{
+      font-size: 5pt;
+    }  
+    .texto-blanco{
+      color: {{env('TABLA-BORDER-BLANCO')}};
+    } 
+    .bold{
+      font-weight: bold;           
+    }
+    .text-left {
+      text-align: left; }
 
-      .text-right {
-        text-align: right; }
+    .text-right {
+      text-align: right; }
 
-      .text-center {
-        text-align: center; }
+    .text-center {
+      text-align: center; }
 
-      .text-justify {
-        text-align: justify; }
+    .text-justify {
+      text-align: justify; }
+    .text-nowrap {
+      white-space: nowrap; }
 
-      .text-nowrap {
-        white-space: nowrap; }
+    .text-lowercase {
+      text-transform: lowercase; }
 
-      .text-lowercase {
-        text-transform: lowercase; }
+    .text-uppercase, .initialism, .uppercase {
+      text-transform: uppercase; }
 
-      .text-uppercase, .initialism, .uppercase {
-        text-transform: uppercase; }
-
-      .text-capitalize, .capitalize {
-        text-transform: capitalize; }    
-    
+    .text-capitalize, .capitalize {
+      text-transform: capitalize; }    
 
     .table {
         width: 100%;
