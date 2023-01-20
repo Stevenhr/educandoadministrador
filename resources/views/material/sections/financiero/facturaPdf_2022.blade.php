@@ -198,7 +198,7 @@
                 <h1 style="font-size:16px; color:white">RECIBO ESTADO DE CUENTA</h1>
             </div>
             <div style="background-color:#B7E1CD">
-                <b>Fecha:          {{ now() }}</b>
+                <b>Fecha:{{now()}}</b>
             </div>
             <div style="background-color:#B7E1CD">
                 <br>
@@ -213,7 +213,7 @@
                     <p style="font-size:12px;">Telefono: 310 389 55 42</p>
                 </div>
             </div>
-            <div style="background-color:#b7e1cd; height: 45px;"></div>
+            <div style="background-color:#b7e1cd; height: 25px;"></div>
         </td>
         
         {{-- <td style="text-align: center;" colspan="3" rowspan="1" class="col-1 text-left">
@@ -400,13 +400,18 @@
         <li>Banco Av Villas</li>
         <li>Inmobiliaria Talentos S.A.S</li>
       </td> --}}
-    </tr>    
+    </tr>
+    <tr>
+      <td colspan="4">
+        <small>Por favor guarde bien los comprobantes de pago. Cualquier tipo de reclamo, queja o segerencia solo se atiende con el comprobante de pago. De acuerdo a la resolución 14055-11 octubre de 1989,  no se hace devolucion de los costos de inscripción. Cualquier inquietud por favor comuniquese con la institución.</small>
+      </td>
+    </tr>  
   </tbody>
 
   </table>
 
   <footer>
-    <small>Por favor guarde bien los comprobantes de pago. Cualquier tipo de reclamo, queja o segerencia solo se atiende con el comprobante de pago. De acuerdo a la resolución 14055-11 octubre de 1989,  no se hace devolucion de los costos de inscripción. Cualquier inquietud por favor comuniquese con la institución.</small>
+    
   </footer>
 </body>
 </html>
