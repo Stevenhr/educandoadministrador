@@ -395,11 +395,9 @@
       <td colspan="2"></td>
       <td colspan="2">
         <br>
-        <br>
         <li>PSE Pago seguro en linea</li>
         <li>Banco Av Villas</li>
         <li>Inmobiliaria Talentos S.A.S</li>
-        <br>
         <br>
       </td>
       {{-- <td colspan="2"></td>
