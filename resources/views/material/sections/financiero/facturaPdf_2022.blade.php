@@ -400,18 +400,13 @@
         <li>Banco Av Villas</li>
         <li>Inmobiliaria Talentos S.A.S</li>
       </td> --}}
-    </tr> 
-    <tr class="bordered">
-      <td colspan="4" style="text-align:center">
-        <small>Por favor guarde bien los comprobantes de pago. Cualquier tipo de reclamo, queja o segerencia solo se atiende con el comprobante de pago. De acuerdo a la resolución 14055-11 octubre de 1989,  no se hace devolucion de los costos de inscripción. Cualquier inquietud por favor comuniquese con la institución.</small>
-      </td>
     </tr>    
   </tbody>
 
   </table>
 
   <footer>
-  
+    <small>Por favor guarde bien los comprobantes de pago. Cualquier tipo de reclamo, queja o segerencia solo se atiende con el comprobante de pago. De acuerdo a la resolución 14055-11 octubre de 1989,  no se hace devolucion de los costos de inscripción. Cualquier inquietud por favor comuniquese con la institución.</small>
   </footer>
 </body>
 </html>
