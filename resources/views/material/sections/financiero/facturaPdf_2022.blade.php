@@ -12,7 +12,7 @@
 <style type="text/css">
     @media print {
         @page {
-            size: A5;
+            size: A4;
             margin-left: 0.5cm;
 		        margin-right: 0;
         }
@@ -201,12 +201,12 @@
             </div>
             <div style="background-color:#B7E1CD">
                 <div style="background-color:#e9ecf5">
-                    <h1 style="font-size:16px;">COLEGIO FINLANDES JUAN PABLO II</h1>
-                    <p style="font-size:12px;">RESOLUCIÓN SEC. EDU. CUND. 007643 - 009599</p>
-                    <p style="font-size:12px;">NIT 1073155116-8</p>
-                    <p style="font-size:12px;">MADRID CUNDINAMARCA LOTE 1a VER. BOYERO</p>
-                    <p style="font-size:12px;">Correo: admisiones@colegiofinladesjuanpablosegundo.com</p>
-                    <p style="font-size:12px;">Telefono: 310 389 55 42</p>
+                    <h1 style="font-size:12px;">COLEGIO FINLANDES JUAN PABLO II</h1>
+                    <p style="font-size:10px;">RESOLUCIÓN SEC. EDU. CUND. 007643 - 009599</p>
+                    <p style="font-size:10px;">NIT 1073155116-8</p>
+                    <p style="font-size:10px;">MADRID CUNDINAMARCA LOTE 1a VER. BOYERO</p>
+                    <p style="font-size:10px;">Correo: admisiones@colegiofinladesjuanpablosegundo.com</p>
+                    <p style="font-size:10px;">Telefono: 310 389 55 42</p>
                 </div>
             </div>
             <div style="background-color:#b7e1cd; height: 25px;"></div>
@@ -250,7 +250,7 @@
             <p>CUENTA CORRIENTE AV-VILLAS</p>
         </td>
         <td style="background-color: #d99594;">
-            <p><b style="font-size: 16px;">622004984</b></p>
+            <p><b style="font-size: 12px;">622004984</b></p>
         </td>
         {{-- <td>
             <h1>Recibo a acudiente:</h1>
@@ -267,9 +267,9 @@
         </td> --}}
     </tr>
     <tr>
-        <td style="background-color: rgb(182, 182, 182);font-size: 16px;text-align: center;" colspan="2"><b>{{ $factura->matricula->vc_nombre_estudiante }}</b></td>
+        <td style="background-color: rgb(182, 182, 182);font-size: 12px;text-align: center;" colspan="2"><b>{{ $factura->matricula->vc_nombre_estudiante }}</b></td>
         <td style="background-color: #d99594;">IDENTIFICACIÓN-REFERENCIA</td>
-        <td style="background-color: #d99594;"><b style="font-size: 16px">{{ $factura->matricula->matriculaDatos->vc_num_documento }}</b></td>
+        <td style="background-color: #d99594;"><b style="font-size: 12px">{{ $factura->matricula->matriculaDatos->vc_num_documento }}</b></td>
         {{-- <td style="background-color: rgb(182, 182, 182);font-size: 16px;text-align: center;" colspan="2"><b>{{ $factura->matricula->vc_nombre_estudiante }}</b></td>
         <td style="background-color: #d99594;">IDENTIFICACIÓN-REFERENCIA</td>
         <td style="background-color: #d99594;"><b style="font-size: 16px">{{ $factura->matricula->matriculaDatos->vc_num_documento }}</b></td> --}}
@@ -334,10 +334,10 @@
     
   <tbody class="bordered">
       <tr class="bordered">
-          <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">CÓDIGO</td>
-          <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">DESCRIPCIÓN</td>
-          <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">REFERENCIA</td>
-          <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">VALOR</td>
+          <td style="background-color: #a1c7eb; color:white; font-size:10px; text-align:center">CÓDIGO</td>
+          <td style="background-color: #a1c7eb; color:white; font-size:10px; text-align:center">DESCRIPCIÓN</td>
+          <td style="background-color: #a1c7eb; color:white; font-size:10px; text-align:center">REFERENCIA</td>
+          <td style="background-color: #a1c7eb; color:white; font-size:10px; text-align:center">VALOR</td>
 
           {{-- <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">CÓDIGO</td>
           <td style="background-color: #a1c7eb; color:white; font-size:14px; text-align:center">DESCRIPCIÓN</td>
@@ -386,9 +386,11 @@
     <tr class="bordered">
       <td colspan="2"></td>
       <td colspan="2">
+        <br>
         <li>PSE Pago seguro en linea</li>
         <li>Banco Av Villas</li>
         <li>Inmobiliaria Talentos S.A.S</li>
+        <br>
       </td>
       {{-- <td colspan="2"></td>
       <td colspan="2">
