@@ -201,12 +201,12 @@
             </div>
             <div style="background-color:#B7E1CD">
                 <div style="background-color:#e9ecf5">
-                    <h1 style="font-size:12px;">COLEGIO FINLANDES JUAN PABLO II</h1>
-                    <p style="font-size:10px;">RESOLUCIÓN SEC. EDU. CUND. 007643 - 009599</p>
-                    <p style="font-size:10px;">NIT 1073155116-8</p>
-                    <p style="font-size:10px;">MADRID CUNDINAMARCA LOTE 1a VER. BOYERO</p>
-                    <p style="font-size:10px;">Correo: admisiones@colegiofinladesjuanpablosegundo.com</p>
-                    <p style="font-size:10px;">Telefono: 310 389 55 42</p>
+                    <h1 style="font-size:11px;">COLEGIO FINLANDES JUAN PABLO II</h1>
+                    <p style="font-size:8px;">RESOLUCIÓN SEC. EDU. CUND. 007643 - 009599</p>
+                    <p style="font-size:8px;">NIT 1073155116-8</p>
+                    <p style="font-size:8px;">MADRID CUNDINAMARCA LOTE 1a VER. BOYERO</p>
+                    <p style="font-size:8px;">Correo: admisiones@colegiofinladesjuanpablosegundo.com</p>
+                    <p style="font-size:8px;">Telefono: 310 389 55 42</p>
                 </div>
             </div>
             <div style="background-color:#b7e1cd; height: 25px;"></div>
