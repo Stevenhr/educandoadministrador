@@ -5,9 +5,9 @@
     <meta http-equiv="content-type" content="text/html; charset=utf-8">
     <title>Reporte de articulación.</title>
     <link type="text/css" rel="stylesheet" href="{{ asset('css/fotomultas.css') }}" />
-    <meta name="author" content="Andrés Herrera García">
-    <meta name="description" content="PDF de una fotomulta">
-    <meta name="keywords" content="fotomulta, comparendo">
+    <meta name="author" content="Colegio Finlandes Juan Pablo II">
+    <meta name="description" content="PDF de un comprobante de pago">
+    <meta name="keywords" content="comprobante de pago">
 </head>
 <style type="text/css">
     @media print {
