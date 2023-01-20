@@ -12,7 +12,7 @@
 <style type="text/css">
     @media print {
         @page {
-            size: A4;
+            size: A5;
             margin-left: 0.5cm;
 		        margin-right: 0;
         }

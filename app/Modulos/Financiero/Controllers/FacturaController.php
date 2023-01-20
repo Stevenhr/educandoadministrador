@@ -487,7 +487,7 @@ class FacturaController extends Controller {
         // return $view;
         $pdf = PDF::loadHTML($view);
         // portrait landscape
-        return $pdf->setPaper('A4', 'landscape')->download("Factura_".$id.".pdf"); 
+        return $pdf->setPaper('A5', 'landscape')->download("Factura_".$id.".pdf"); 
 
     }
 
