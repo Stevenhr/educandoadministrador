@@ -190,7 +190,7 @@
     use App\Modulos\Configuracion\Configuracion;
 @endphp
 <br>
-  <table style="width: 40%;" >
+  <table style="width: 50%;" >
             
   <thead style="border: 1px solid#38245f; " >
     <tr class="bordered">
