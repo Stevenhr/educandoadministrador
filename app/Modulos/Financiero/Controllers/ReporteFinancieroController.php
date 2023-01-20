@@ -234,25 +234,25 @@ class ReporteFinancieroController extends Controller
 	{
 
 		if ($request['fecha_ini'] === $request['fecha_fin']) {
+			
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereHas('conceptofacturaPivot', function($model) use ($request){
-						$model->where('i_reporte', Estado::ACTIVO)->orderBy('vc_concepto','DESC');
+						$model->where('i_reporte', Estado::ACTIVO);
 					})
 					->whereDate('tt_fecha', $request['fecha_ini'])
 					->where('i_vigencia', $request['vigencia'])
-					->where('deleted_at', null)
-					->get();
+					->where('deleted_at', null)->get();
 		}else{
+			
 			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereHas('conceptofacturaPivot', function($model) use ($request){
-						$model->where('i_reporte', Estado::ACTIVO)->orderBy('vc_concepto','DESC');
+						$model->where('i_reporte', Estado::ACTIVO);
 					})
 					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
 					->where('i_vigencia', $request['vigencia'])
-					->where('deleted_at', null)
-					->get();
+					->where('deleted_at', null)->get();
 		}
-		// dd($facturas);
+		
         $doc = public_path('assets/documentos/formatoMasivoSigoo.xlsx');
 
 		Excel::load($doc, function($file) use ($facturas, $request) {

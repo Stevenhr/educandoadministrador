@@ -69,6 +69,25 @@
                     </div>
                     <div class="col-md-12">
                         <div class="col-md-4"></div>
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-info">
+                                <div class="input-icon">
+                                    <label for="i_fk_years">Por Fecha de:</label>
+                                    <span class="help-block"></span>
+                                    <div class="input-group">
+                                        <div class="icheck-inline">
+                                            <label>
+                                                <input type="radio" name="i_option" checked class="icheck" data-radio="iradio_square-blue" value="1">Registro</label>
+                                            <label>
+                                                <input type="radio" name="i_option" class="icheck" data-radio="iradio_square-blue" value="2">Pago</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>                
+                    <div class="col-md-12">
+                        <div class="col-md-4"></div>
                         <div class="col-md-4">
                             <div class="form-group form-md-line-input has-info"> 
                                 <label for="form_control_2">Vigencia (*)</label> 
