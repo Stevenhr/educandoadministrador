@@ -35,7 +35,7 @@ class Facturas extends Model
 
     public function conceptofacturaPivot()
     {
-        return $this->belongsToMany(ConceptosGasto::class, 'tbl_finan_conceptos_facturas', 'i_fk_id_factura', 'i_fk_id_concepto')->withPivot(["i_valor_aplicado"]);;
+        return $this->belongsToMany(ConceptosGasto::class, 'tbl_finan_conceptos_facturas', 'i_fk_id_factura', 'i_fk_id_concepto')->withPivot(["i_valor_aplicado"])->orderBy('tbl_finan_conceptos_gasto.vc_concepto', 'desc');;
     }
 
     public function usuarioAccion()
