@@ -13,8 +13,8 @@
     @media print {
         @page {
             size: A4;
-            margin-left: 0;
-		        margin-right:0;
+            margin-left: 0.5cm;
+		        margin-right: 0;
         }
     }
 
