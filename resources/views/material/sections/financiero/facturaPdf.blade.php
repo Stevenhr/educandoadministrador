@@ -17,7 +17,6 @@
 		        margin-right: 0;
         }
     }
-
     * {
         font-family: Helvetica, Arial, sans-serif;
         font-size: 7pt;

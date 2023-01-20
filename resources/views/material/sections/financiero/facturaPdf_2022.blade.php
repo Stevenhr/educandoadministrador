@@ -12,7 +12,7 @@
 <style type="text/css">
     @media print {
         @page {
-            size: A4;
+            size: A5;
             margin-left: 0.5cm;
 		        margin-right: 0;
         }
@@ -20,14 +20,14 @@
 
     * {
         font-family: Helvetica, Arial, sans-serif;
-        font-size: 9pt;
+        font-size: 7pt;
     }
 
     caption {
         background-color: #F7F7F7;
         border-color: #959594;
         border-style: solid;
-        border-width: 1px;
+        border-width: 0.5px;
     }
 
     .bordered td {
@@ -36,34 +36,31 @@
         border-width: 0.5px;
     }
     p {
-        margin: 1pt;
+        margin: 0.5pt;
     }
 
     table {
-        border-collapse: collapse;
-        border-spacing: 0; }
-
-      td,
-      th {
-        padding: 0; }  
-      table {
-        background-color: transparent; 
-      }
-
-      caption {
-        padding-top: 8px;
-        padding-bottom: 8px;
-        color: #777777;
-        text-align: left; }
-      th {
-        text-align: left; 
-      }
-
-    body{
-        /*font-family: Arial ,sans-serif;*/
-        font-family: DejaVu Sans;   
+      border-collapse: collapse;
+      border-spacing: 0; 
     }
-
+    td,
+    th {
+      padding: 0; 
+    }  
+    table {
+      background-color: transparent; 
+    }
+    caption {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      color: #777777;
+      text-align: left; }
+    th {
+      text-align: left; 
+    }
+    body{
+      font-family: DejaVu Sans;   
+    }
     .bg-idartes{
       background: {{ env('BG-HEADER') }};
     } 
@@ -74,30 +71,30 @@
       background-color: {{env('BG-TABLA-CONTENT-A')}};
     } 
     .titulo-seccion, .subtitulo-paso, td > span.bold{
-      font-size: 8pt;
+      font-size: 6pt;
       font-weight: bold;
     }
     .titulo-paso{
-      font-size: 8pt;
+      font-size: 6pt;
       font-weight: bold;
     }
     .titulo-campo, td > label{
-      font-size: 8pt;
+      font-size: 6pt;
       font-weight: bold;
     }  
     .texto-campo, td > p{
-      font-size: 8pt;
-      margin: 3px;
+      font-size: 6pt;
+      margin: 2px;
     } 
     .titulo-tabla{
-      font-size: 7pt;
+      font-size: 6pt;
       font-weight: bold;        
     }
     .texto-tabla-8{
       font-size: 6pt;
     } 
     .texto-tabla-7{
-      font-size: 7pt;
+      font-size: 6pt;
     }        
     .texto-cifras-tabla-6{
       font-size: 6pt;
@@ -117,7 +114,6 @@
     .text-right {
       text-align: right; 
     }
-
     .text-center {
       text-align: center; 
     }
@@ -369,10 +365,10 @@
 
     <tr class="bordered">
            
-      <td style="background-color: #93c47d;"><b style="font-size:16px;">PAGUE ANTES DEL</b></td>
-      <td style="background-color: #93c47d; font-size:16px; text-align:center"><b style="font-size:16px;">{{ $factura->tt_fecha }}</b></td>
-      <td style="background-color: #fbd966; font-size:16px; text-align:center"><b style="font-size:16px;">TOTAL A PAGAR</b></td>
-      <td style="background-color: #fbd966; font-size:16px; text-align:center"><b style="font-size:16px;">{{ number_format($factura->i_valor) }}</b></td>
+      <td style="background-color: #93c47d;"><b style="font-size:10px;">PAGUE ANTES DEL</b></td>
+      <td style="background-color: #93c47d; font-size:10px; text-align:center"><b style="font-size:10px;">{{ $factura->tt_fecha }}</b></td>
+      <td style="background-color: #fbd966; font-size:10px; text-align:center"><b style="font-size:10px;">TOTAL A PAGAR</b></td>
+      <td style="background-color: #fbd966; font-size:10px; text-align:center"><b style="font-size:10px;">{{ number_format($factura->i_valor) }}</b></td>
 
       {{-- <td style="background-color: #93c47d; font-size:16px;"><b style="font-size:16px;">PAGUE ANTES DEL</b></td>
       <td style="background-color: #93c47d; font-size:16px; text-align:center"><b style="font-size:16px;">{{ $factura->tt_fecha }}</b></td>
