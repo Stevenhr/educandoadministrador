@@ -33,7 +33,7 @@
     .bordered td {
         border-color: #959594;
         border-style: solid ;
-        border-width: 1px;
+        border-width: 0.5px;
     }
     p {
         margin: 1pt;
@@ -47,21 +47,22 @@
       th {
         padding: 0; }  
       table {
-        background-color: transparent; }
+        background-color: transparent; 
+      }
 
       caption {
         padding-top: 8px;
         padding-bottom: 8px;
         color: #777777;
         text-align: left; }
-
       th {
-        text-align: left; }
+        text-align: left; 
+      }
 
     body{
         /*font-family: Arial ,sans-serif;*/
         font-family: DejaVu Sans;   
-      }
+    }
 
     .bg-idartes{
       background: {{ env('BG-HEADER') }};
@@ -73,15 +74,15 @@
       background-color: {{env('BG-TABLA-CONTENT-A')}};
     } 
     .titulo-seccion, .subtitulo-paso, td > span.bold{
-      font-size: 10pt;
+      font-size: 8pt;
       font-weight: bold;
     }
     .titulo-paso{
-      font-size: 10pt;
+      font-size: 8pt;
       font-weight: bold;
     }
     .titulo-campo, td > label{
-      font-size: 9pt;
+      font-size: 8pt;
       font-weight: bold;
     }  
     .texto-campo, td > p{
@@ -89,7 +90,7 @@
       margin: 3px;
     } 
     .titulo-tabla{
-      font-size: 8pt;
+      font-size: 7pt;
       font-weight: bold;        
     }
     .texto-tabla-8{
@@ -120,26 +121,21 @@
     .text-center {
       text-align: center; 
     }
-
     .text-justify {
       text-align: justify; 
     }
     .text-nowrap {
       white-space: nowrap; 
     }
-
     .text-lowercase {
       text-transform: lowercase; 
     }
-
     .text-uppercase, .initialism, .uppercase {
       text-transform: uppercase; 
     }
-
     .text-capitalize, .capitalize {
       text-transform: capitalize; 
     }    
-    
     .table {
         width: 100%;
         max-width: 100%;
@@ -394,11 +390,9 @@
     <tr class="bordered">
       <td colspan="2"></td>
       <td colspan="2">
-        <br>
         <li>PSE Pago seguro en linea</li>
         <li>Banco Av Villas</li>
         <li>Inmobiliaria Talentos S.A.S</li>
-        <br>
       </td>
       {{-- <td colspan="2"></td>
       <td colspan="2">
@@ -407,11 +401,11 @@
         <li>Inmobiliaria Talentos S.A.S</li>
       </td> --}}
     </tr> 
-    {{-- <tr class="bordered">
-      <td colspan="4" style="text-align: center">
+    <tr class="bordered">
+      <td colspan="4" style="text-align:center">
         <small>Por favor guarde bien los comprobantes de pago. Cualquier tipo de reclamo, queja o segerencia solo se atiende con el comprobante de pago. De acuerdo a la resolución 14055-11 octubre de 1989,  no se hace devolucion de los costos de inscripción. Cualquier inquietud por favor comuniquese con la institución.</small>
       </td>
-    </tr>     --}}
+    </tr>    
   </tbody>
 
   </table>
