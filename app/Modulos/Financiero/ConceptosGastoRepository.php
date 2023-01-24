@@ -377,4 +377,20 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
        
     }
 
+    public function obtenerConceptos($vigencia){
+
+        $productos = ConceptosGasto::where('i_vigencia',Configuracion::get_vigencia($vigencia))->where('i_estado', Estado::ACTIVO)->where('deleted_at', null)->get();
+        $arrayProductos = [];
+        if (!empty($productos)) {
+        
+            foreach ($productos as $producto) {
+				array_push($arrayProductos, $producto->vc_concepto);
+			}
+			$arrayProductos = array_unique($arrayProductos, SORT_REGULAR);
+		}
+        
+        return $arrayProductos;
+
+    }
+
 }

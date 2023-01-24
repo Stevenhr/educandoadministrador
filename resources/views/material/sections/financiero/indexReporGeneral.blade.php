@@ -174,15 +174,15 @@
                 '{{ route('api_conceptos_vigencia') }}',
                 datos,
                 function(data)
-                {  
+                {
                     $options = '';
+                        $options += '<option value="' + 'General' + '">' + 'General' + '</option>';
                     $.each(data, function(index, dato) {
                         $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
                     });
 
                     $("#concepto").html($options);
-                    $(".selectpicker").selectpicker('refresh');  
-
+                    $(".selectpicker").selectpicker('refresh');
                 });        
         });
 

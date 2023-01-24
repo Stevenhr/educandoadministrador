@@ -84,6 +84,8 @@ class Configuracion
     const SIN_DESCUENTO = 2664;
     const OTRO = 2665;
 
+    const REPORTE = 'General';
+
     static function tipoUsuario($tipo)
     {
         $estado = '';
