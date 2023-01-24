@@ -220,8 +220,7 @@ class ReporteFinancieroController extends Controller
 	public function indexMasivoSigoo(){
 
 		$vigencias = [
-			'2022' => 2022,
-			'2023' => 2023,
+			'2023' => 2023
 		];
 
 		$data=[
@@ -236,25 +235,21 @@ class ReporteFinancieroController extends Controller
 	public function excelSiigo(Request $request)
 	{
 
-		if ($request['fecha_ini'] === $request['fecha_fin']) {
-			
-			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+		$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereHas('conceptofacturaPivot', function($model) use ($request){
 						$model->where('i_reporte', Estado::ACTIVO);
 					})
-					->whereDate('tt_fecha', $request['fecha_ini'])
 					->where('i_vigencia', $request['vigencia'])
-					->where('deleted_at', null)->get();
-		}else{
-			
-			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
-					->whereHas('conceptofacturaPivot', function($model) use ($request){
-						$model->where('i_reporte', Estado::ACTIVO);
-					})
-					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
-					->where('i_vigencia', $request['vigencia'])
-					->where('deleted_at', null)->get();
-		}
+					->where('deleted_at', null);
+
+		$query->when($request['i_option'] == Estado::ACTIVO, function ($q) use($request) {
+			return $q->whereBetween('tt_fecha_registro', [$request['fecha_ini'], $request['fecha_fin']]);
+		});
+		$query->when($request['i_option'] != Estado::ACTIVO, function ($q) use($request) {
+			return $q->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']]);
+		});
+		
+		$facturas = $query->get();
 		
         $doc = public_path('assets/documentos/formatoMasivoSigoo.xlsx');
 
