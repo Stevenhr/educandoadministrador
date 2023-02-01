@@ -315,7 +315,7 @@
         var idGrupo = $("#grupo").val();
         var periodo = $("#periodo").val();
         var vigencia = $("#vigencia").val();
-        console.log(vigencia);
+        
         actualizarTablaObser(idGrupo, periodo, vigencia);
 
     });

@@ -282,14 +282,15 @@
     <tr>
         <td style="background-color: rgb(182, 182, 182);font-size: 12px;text-align: center;" colspan="2"><b>{{ $factura->matricula->vc_nombre_estudiante }}</b></td>
         <td style="background-color: #d99594;">IDENTIFICACIÓN-REFERENCIA</td>
-        <td style="background-color: #d99594;"><b style="font-size: 12px">{{ $factura->matricula->matriculaDatos->vc_num_documento }}</b></td>
+        <td style="background-color: #d99594;"><b style="font-size: 12px">{{ $factura->matricula->matriculaDatos != null ? $factura->matricula->matriculaDatos->vc_num_documento : $factura->matricula->vc_numero_documento }}</b></td>
         {{-- <td style="background-color: rgb(182, 182, 182);font-size: 16px;text-align: center;" colspan="2"><b>{{ $factura->matricula->vc_nombre_estudiante }}</b></td>
         <td style="background-color: #d99594;">IDENTIFICACIÓN-REFERENCIA</td>
         <td style="background-color: #d99594;"><b style="font-size: 16px">{{ $factura->matricula->matriculaDatos->vc_num_documento }}</b></td> --}}
     </tr>
     <tr class="bordered">
         <td>ID ESTUDIANTE</td>
-        <td>{{ $factura->matricula->matriculaDatos->vc_num_documento }}</td>
+        <td>{{ $factura->matricula->matriculaDatos != null ? $factura->matricula->matriculaDatos->vc_num_documento : $factura->matricula->vc_numero_documento }}
+        </td>
         <td>GRADO</td>
         <td>{{  $factura->matricula->grados->vc_parametro_detalle  }}</td>
 

@@ -219,13 +219,11 @@ class ReporteFinancieroController extends Controller
 
 	public function indexMasivoSigoo(){
 
-		$vigencias = [
-			'2023' => 2023
-		];
-
 		$data=[
     		'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
-			'years'=>$vigencias
+			'years'=>Configuracion::VIGENCIAS,
+			'filter'=>Configuracion::FILTER,
+			'meses'=>Configuracion::MESES
     	];  
 
         return view('material.sections.financiero.indexSigoo', $data);
@@ -237,7 +235,7 @@ class ReporteFinancieroController extends Controller
 
 		$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereHas('conceptofacturaPivot', function($model) use ($request){
-						$model->where('i_reporte', Estado::ACTIVO);
+						$model->where('i_reporte', Estado::ACTIVO)->where('vc_concepto','like', '%'.$request['concepto'].'%');
 					})
 					->where('i_vigencia', $request['vigencia'])
 					->where('deleted_at', null);
@@ -311,9 +309,20 @@ class ReporteFinancieroController extends Controller
 					$sheet->cell('S'.$incremantal, function($cell) use ($factura) { // Valor
 						$cell->setValue($factura->i_valor);
 					});
-					// $sheet->cell('AB'.$incremantal, function($cell) use ($factura) { // Codigo forma de pago
-					// 	$cell->setValue($factura->i_valor);
-					// });
+					$sheet->cell('AB'.$incremantal, function($cell) use ($factura) { // Codigo forma de pago
+						switch ($factura->tipo->vc_parametro_detalle) {
+							case 'Banco':
+								$tipoPago = 17;
+							break;
+							case 'Efectivo':
+								$tipoPago = 1;
+							break;
+							default:
+								$tipoPago = 0;
+							break;
+						}
+						$cell->setValue($tipoPago);
+					});
 					$sheet->cell('AC'.$incremantal, function($cell) use ($factura) { // Valor
 						$cell->setValue($factura->i_valor);
 					});

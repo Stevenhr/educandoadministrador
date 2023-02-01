@@ -86,6 +86,30 @@ class Configuracion
 
     const REPORTE = 'General';
 
+    const VIGENCIAS = [
+        '2023' => 2023
+    ];
+
+    const MESES = [
+        'Febrero' => 'Febrero',
+        'Marzo' => 'Marzo',
+        'Abril' => 'Abril',
+        'Mayo' => 'Mayo',
+        'Junio' => 'Junio',
+        'Julio' => 'Julio',
+        'Agosto' => 'Agosto',
+        'Septiembre' => 'Septiembre',
+        'Octubre' => 'Octubre',
+        'Noviembre' => 'Noviembre',
+        'Todos' => 'Todos'
+    ];
+
+    const FILTER = [
+        '1' => 'Por fecha de registro',
+        '2' => 'Por fecha de pago',
+        '3' => 'Por Mes',
+    ];
+
     static function tipoUsuario($tipo)
     {
         $estado = '';

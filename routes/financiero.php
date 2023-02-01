@@ -103,6 +103,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'api_conceptos_vigencia'
     ]);
 
+    Route::post('/obtenerConceptoVigenciaSiigo', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@obtenerProductoVigenciaSiigo',
+        'as' => 'api_conceptos_vigencia_siigo'
+    ]);
+
     // Gestor de facturación
     Route::group(['namespace' => '\Modulos\Financiero\Controllers', 'prefix' => 'factura' ], function (){
         

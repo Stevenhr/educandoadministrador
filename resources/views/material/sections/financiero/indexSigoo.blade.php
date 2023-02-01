@@ -41,55 +41,6 @@
                         <div class="col-md-4"></div>
                         <div class="col-md-4">
                             <div class="form-group form-md-line-input has-info"> 
-                                <label for="fecha_ini">Fecha Inicio (*)</label> 
-                                <span class="help-block"></span>
-                                {!!Form::date('fecha_ini', null,[
-                                    'class'=>'form-control',
-                                    'id'=>'fecha_ini', 
-                                    'required'=>'true', 
-                                    'placeholder'=>'Seleccione la fecha de inicio'
-                                ])!!}
-                            </div>                        
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-4">
-                            <div class="form-group form-md-line-input has-info"> 
-                                <label for="fecha_fin">Fecha Fin (*)</label> 
-                                <span class="help-block"></span>
-                                {!!Form::date('fecha_fin', null,[
-                                    'class'=>'form-control',
-                                    'id'=>'fecha_fin', 
-                                    'required'=>'true', 
-                                    'placeholder'=>'Seleccione la fecha de fin'
-                                ])!!}
-                            </div>                        
-                        </div>
-                    </div>
-                    <div class="col-md-12">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-6">
-                            <div class="form-group form-md-line-input has-info">
-                                <div class="input-icon">
-                                    <label for="i_fk_years">Por Fecha de:</label>
-                                    <span class="help-block"></span>
-                                    <div class="input-group">
-                                        <div class="icheck-inline">
-                                            <label>
-                                                <input type="radio" name="i_option" checked class="icheck" data-radio="iradio_square-blue" value="1">Registro</label>
-                                            <label>
-                                                <input type="radio" name="i_option" class="icheck" data-radio="iradio_square-blue" value="2">Pago</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>                
-                    <div class="col-md-12">
-                        <div class="col-md-4"></div>
-                        <div class="col-md-4">
-                            <div class="form-group form-md-line-input has-info"> 
                                 <label for="form_control_2">Vigencia (*)</label> 
                                 <span class="help-block"></span>
                                 {!!Form::select('vigencia',$years,null,[
@@ -101,6 +52,98 @@
                             </div>                        
                         </div>
                     </div>
+                    <div class="col-md-12">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="form-group form-md-line-input has-info"> 
+                                <label for="form_control_2">Concepto (*)</label> 
+                                <span class="help-block"></span>
+                                {!!Form::select('concepto',[],null,[
+                                    'class'=>'selectpicker form-control',
+                                    'id'=>'concepto',
+                                    'data-live-search'=>'true',
+                                    'title'=>'Seleccione concepto',                               
+                                    'required'=>'true',
+                                ])!!}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="form-group input-icon form-md-line-input has-info">
+                                <label for="i_option">Por Fecha de:</label>
+                                <span class="help-block"></span>
+                                <div class="input-group">
+                                    <div class="icheck-inline">
+                                        <label>
+                                            <input type="radio" name="i_option" checked class="icheck" data-radio="iradio_square-blue" value="1">Registro</label>
+                                        <label>
+                                            <input type="radio" name="i_option" class="icheck" data-radio="iradio_square-blue" value="2">Pago</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    {{-- <div class="col-md-12">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="form-group form-md-line-input has-info"> 
+                                <label for="form_control_2">Filtro (*)</label> 
+                                <span class="help-block"></span>
+                                {!!Form::select('filtro',$filter,null,[
+                                    'class'=>'selectpicker form-control',
+                                    'id'=>'filtro', 
+                                    'title'=>'Seleccione filtro',                               
+                                    'required'=>'true',
+                                ])!!}
+                            </div>                        
+                        </div>
+                    </div> --}}
+                    <div id="divFechas">
+                        <div class="col-md-12">
+                            <div class="col-md-4"></div>
+                            <div class="col-md-4">
+                                <div class="form-group form-md-line-input has-info"> 
+                                    <label for="fecha_ini">Fecha Inicio (*)</label> 
+                                    <span class="help-block"></span>
+                                    {!!Form::date('fecha_ini', null,[
+                                        'class'=>'form-control',
+                                        'required'=>'true', 
+                                        'placeholder'=>'Seleccione la fecha de inicio'
+                                    ])!!}
+                                </div>                        
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="col-md-4"></div>
+                            <div class="col-md-4">
+                                <div class="form-group form-md-line-input has-info"> 
+                                    <label for="fecha_fin">Fecha Fin (*)</label> 
+                                    <span class="help-block"></span>
+                                    {!!Form::date('fecha_fin', null,[
+                                        'class'=>'form-control',
+                                        'id'=>'fecha_fin',  
+                                        'placeholder'=>'Seleccione la fecha de fin'
+                                    ])!!}
+                                </div>                        
+                            </div>
+                        </div> 
+                    </div>
+                    {{-- <div class="col-md-12" id="divMes" hidden>
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="form-group form-md-line-input has-info"> 
+                                <label for="form_control_2">Mes (*)</label> 
+                                <span class="help-block"></span>
+                                {!!Form::select('mes',$meses,null,[
+                                    'class'=>'selectpicker form-control',
+                                    'id'=>'mes', 
+                                    'title'=>'Seleccione mes',                               
+                                ])!!}
+                            </div>                        
+                        </div>
+                    </div>         --}}
                     <div class="col-md-12">
                         <div class="col-md-4"></div>
                         <div class="col-md-4">
@@ -211,6 +254,46 @@
                 }            
             ); 
             
+        });
+
+        $(document).on("change", "#filtro", function(event) {
+
+            var option = $(this).val();
+
+            if (option === '1' || option === '2') {
+                $('#divFechas').show(1000);
+                $('#divMes').hide(1000);
+                $('#fecha_ini').prop('required',true);
+                $('#fecha_fin').prop('required',true);
+            }else if(option === '3'){
+                $('#divMes').show(1000);
+                $('#divFechas').hide(1000);
+                $('#mes').prop('required',true);
+            }else{
+                $('#divMes').hide(1000);
+                $('#divFechas').hide(1000);
+            }
+
+        });
+
+        $(document).on("change", "#vigencia", function(event) {
+
+            var datos = {
+                'vigencia' : $("#vigencia").val(),
+            };
+            $.post(
+                '{{ route('api_conceptos_vigencia_siigo') }}',
+                datos,
+                function(data)
+                {
+                    $options = '';
+                    $.each(data, function(index, dato) {
+                        $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                    });
+
+                    $("#concepto").html($options);
+                    $(".selectpicker").selectpicker('refresh');
+                });        
         });
 
     });
