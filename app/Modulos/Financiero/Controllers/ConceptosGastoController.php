@@ -14,6 +14,7 @@ use educando\usuario\Repository\ParametroDetalleRepository;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Financiero\ConceptosFacturas;
 use App\Modulos\Estado\Estado;
+use App\Modulos\Configuracion\Configuracion;
 
 class ConceptosGastoController extends Controller
 {
@@ -196,6 +197,28 @@ class ConceptosGastoController extends Controller
     public function obtenerProductoVigenciaSiigo(Request $request){
         return $this->conceptoRepository->obtenerProductoVigenciaSiigo($request['vigencia']);   
     }
-       
+
+    public function obtenerProductoVigenciaUnif(Request $request){
+        return $this->conceptoRepository->obtenerProductoVigenciaUnif($request['vigencia']);   
+    }
+
+    public function indexInventarioConcepto()
+    {
+
+        $data=[
+			'years'=>Configuracion::VIGENCIAS,
+    	];
+
+        return view('material.sections.financiero.indexInventarioConcep', $data);
+    }
+
+    public function crearInventarioConcepto(Request $request)
+    {
+        return $this->conceptoRepository->crearInventarioConcepto($request->all());
+    } 
+    
+    public function dataTableInvConcep(Request $request){
+        return $this->conceptoRepository->dataTableInvConcep($request->all());
+    }
     
 }

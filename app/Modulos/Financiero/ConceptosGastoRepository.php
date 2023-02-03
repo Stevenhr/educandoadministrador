@@ -394,6 +394,28 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         return $result;
     }
 
+    public function obtenerProductoVigenciaUnif($vigencia){
+        $producto = ConceptosGasto::where('i_vigencia',Configuracion::get_vigencia($vigencia))
+        ->where('i_estado', Estado::ACTIVO)
+        ->where('i_uniforme', Estado::ACTIVO)
+        ->where('deleted_at', null)
+        ->get();
+
+        $select = [];
+
+        if (!empty($producto)) {
+            foreach ($producto as $registro) {
+				$select[] = [
+                    'id'    => $registro->i_pk_id,
+                    'text'  => $registro->vc_concepto
+				];		
+			}
+			$result = array_unique($select, SORT_REGULAR);
+		}
+    
+        return $result;
+    }
+
     public function obtenerConceptos($vigencia){
 
         $productos = ConceptosGasto::where('i_vigencia',Configuracion::get_vigencia($vigencia))->where('i_estado', Estado::ACTIVO)->where('deleted_at', null)->get();
@@ -408,6 +430,69 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
         
         return $arrayProductos;
 
+    }
+
+    public function crearInventarioConcepto ($data){
+
+        $inventarioConcepto = new InventarioConcepto;
+
+        $inventarioConcepto->i_fk_id_concepto = $data['concepto'];
+        $inventarioConcepto->i_cantidad = $data['i_cantidad'];
+        $inventarioConcepto->save();
+
+        if ($inventarioConcepto->i_pk_id != 0) {
+
+            $mensajes = [
+                'message'=>'Exito en la operacion',
+                'title'=>'Datos creados correctamente',
+                'type'=>'success'
+            ];
+
+            return $mensajes;
+            
+        }else{
+            $mensajes = [
+                'message'=>'Ocurrio un problema al crear los datos ',
+                'title'=>'Lo sentimos',
+                'type'=>'error'
+            ];
+            
+            return $mensajes;
+            
+        }
+        
+    }
+
+    public function dataTableInvConcep(){
+        
+        $inventarioConcepto = InventarioConcepto::with('conceptoGasto')->whereNull('deleted_at')->get();
+        
+        return Datatables::of($inventarioConcepto->sortBy('i_pk_id'))
+           ->addColumn('id', function ($row) {
+               return $row->i_pk_id;
+           })
+           ->addColumn('concepto', function ($row) {
+               return $row->conceptoGasto->vc_concepto;
+           })
+           ->addColumn('cantidad', function ($row) {
+                return $row->i_cantidad;
+           })
+           ->addColumn('vendido', function ($row) {
+                return $row->i_cantidad_vendido;
+           })
+           ->addColumn('saldo', function ($row) {
+                return $row->i_cantidad_saldo;
+           })
+           ->addColumn('vigencia', function ($row) {
+               return Configuracion::get_anio_vigencia($row->conceptoGasto->i_vigencia);;
+           })
+           ->addColumn('acciones', function ($row) {
+            $acciones ='
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" data-vigencia="' . $row->conceptoGasto->i_vigencia .'" class="edit btn btn-info fa fa-pencil" title="Asignar" data-toggle="modal" data-target="#editarInvConcep"></a>
+            <a role="button" href="" data-gram="' . $row->i_pk_id . '" data-vigencia="' . $row->conceptoGasto->i_vigencia .'" class="delete btn btn-danger fa fa-trash" title="Eliminar" data-toggle="modal" data-target="#eliminarInvCocep"></a>
+            ';
+                return $acciones;
+            })->rawColumns(['acciones'])->make(true);
     }
 
 }
