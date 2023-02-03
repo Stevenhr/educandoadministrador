@@ -251,7 +251,7 @@
                     }
                 },
                 "ajax": {
-                    "url": '{{ route('obtener_tabla_productos') }}',
+                    "url": '{{ route('obtenerTablaProductos') }}',
                     "type": 'POST',
                     "data": {'idVigencia': idVigencia, 'idGrado': idGrado}
                 },

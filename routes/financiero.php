@@ -48,9 +48,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@busqueda',
         'as' => 'busqueda_reporte'
     ]);
-    Route::post('/obtener-tabla-productos', [
+
+    Route::post('/obtenerTablaProductos', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@dataTablePro',
-        'as' => 'obtener_tabla_productos'
+        'as' => 'obtenerTablaProductos'
     ]);
 
     Route::get('/eliminarProducto/{id}', [
