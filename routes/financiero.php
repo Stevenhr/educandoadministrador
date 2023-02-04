@@ -48,9 +48,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@busqueda',
         'as' => 'busqueda_reporte'
     ]);
-    Route::post('/obtener-tabla-productos', [
+
+    Route::post('/obtenerTablaProductos', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@dataTablePro',
-        'as' => 'obtener_tabla_productos'
+        'as' => 'obtenerTablaProductos'
     ]);
 
     Route::get('/eliminarProducto/{id}', [
@@ -68,6 +69,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'index-cierre-contable'
     ]);
 
+    Route::get('indexCarteraGeneral', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@indexCarteraGeneral',
+        'as' => 'index-cartera-general'
+    ]);
+
     Route::get('/obtener-tabla-cierre', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@dataTable',
         'as' => 'obtener_tabla_cierre'
@@ -76,6 +82,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
     Route::post('/excel/reporte-cierre-contable', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@excel_cierre_countable',
         'as' => 'excel_cierre_countable'
+    ]);
+
+    Route::post('/excel/excel-cartera-general', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@excel_cartera_general',
+        'as' => 'excel_cartera_general'
     ]);
 
     Route::get('index_Masivo_Sigoo', [
@@ -106,6 +117,31 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
     Route::post('/obtenerConceptoVigenciaSiigo', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@obtenerProductoVigenciaSiigo',
         'as' => 'api_conceptos_vigencia_siigo'
+    ]);
+
+    Route::post('/obtenerConceptoVigenciaUnif', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@obtenerProductoVigenciaUnif',
+        'as' => 'api_conceptos_vigencia_unif'
+    ]);
+
+    Route::get('indexInventarioConcepto', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@indexInventarioConcepto',
+        'as' => 'index-inventario-concepto'
+    ]);
+
+    Route::post('/create/inventario/concepto', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@crearInventarioConcepto',
+        'as' => 'create_inventario_concepto'
+    ]);
+
+    Route::post('/obtener-tabla-productos', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@dataTableInvConcep',
+        'as' => 'obtener_tabla_inventario_concepto'
+    ]);
+
+    Route::post('/obtenerTablaCartera', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ReporteFinancieroController@dataTableCartera',
+        'as' => 'obtener_tabla_cartera'
     ]);
 
     // Gestor de facturación

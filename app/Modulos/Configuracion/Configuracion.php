@@ -284,6 +284,12 @@ class Configuracion
             case 2471:
                 $vigencia=2022;
                 break;
+            case 2660:
+                $vigencia=2023;
+                break;
+            case 2661:
+                $vigencia=2024;
+                break;
             default:
                 $vigencia="0";
                 break;
