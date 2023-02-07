@@ -233,117 +233,179 @@ class ReporteFinancieroController extends Controller
 
 	public function excelSiigo(Request $request)
 	{
+		if ($request->tipoInfo === '1') {
+			
+			$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+						->whereHas('conceptofacturaPivot', function($model) use ($request){
+							$model->where('i_reporte', Estado::ACTIVO)->where('vc_concepto','like', '%'.'Formulario'.'%')->orWhere('vc_concepto','like', '%'.'Matricula'.'%');
+						})
+						->where('i_vigencia', $request['vigencia'])
+						->where('deleted_at', null);
 
-		$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
-					->whereHas('conceptofacturaPivot', function($model) use ($request){
-						$model->where('i_reporte', Estado::ACTIVO)->where('vc_concepto','like', '%'.$request['concepto'].'%');
-					})
-					->where('i_vigencia', $request['vigencia'])
-					->where('deleted_at', null);
+			$query->when($request['i_option'] == Estado::ACTIVO, function ($q) use($request) {
+				return $q->whereBetween('tt_fecha_registro', [$request['fecha_ini'], $request['fecha_fin']]);
+			});
+			$query->when($request['i_option'] != Estado::ACTIVO, function ($q) use($request) {
+				return $q->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']]);
+			});
+			
+			$facturas = $query->get();
 
-		$query->when($request['i_option'] == Estado::ACTIVO, function ($q) use($request) {
-			return $q->whereBetween('tt_fecha_registro', [$request['fecha_ini'], $request['fecha_fin']]);
-		});
-		$query->when($request['i_option'] != Estado::ACTIVO, function ($q) use($request) {
-			return $q->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']]);
-		});
+			$docVarios = public_path('assets/documentos/formatoInformeVarios.xlsx');
+
+			Excel::load($docVarios, function($file) use ($facturas, $request) {
+
+				$incremantal = 2;
+
+				foreach($facturas as $factura){
+					
+					$file->sheet(0, function ($sheet) use ($factura, $incremantal, $request) {
+
+						$sheet->cell('A'.$incremantal, function($cell) use ($factura) { //Cedula User Financiero
+							$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
+						});
+						$sheet->cell('B'.$incremantal, function($cell) use ($factura) { // Nombre User Financiero
+							$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->FullApellidos : 'N/R');
+						});
+						$sheet->cell('C'.$incremantal, function($cell) use ($factura) { //Concepto
+							$desConcepto='';
+							foreach($factura->conceptofacturaPivot as $value){
+								$desConcepto = $value->vc_concepto;
+							}
+							$cell->setValue($desConcepto);
+						});
+						$sheet->cell('D'.$incremantal, function($cell) use ($factura) { //valor
+							$cell->setValue($factura->i_valor);
+						});
+						$sheet->cell('E'.$incremantal, function($cell) use ($factura) { // Estudiante
+							$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
+						});
+						$sheet->cell('F'.$incremantal, function($cell) use ($factura) { //Id Factura
+							$cell->setValue($factura->i_pk_id);
+						});
+
+					});
+					
+					$incremantal++;
+
+				}
+
+			})->export('xlsx');
+
+		}else{
 		
-		$facturas = $query->get();
-		
-        $doc = public_path('assets/documentos/formatoMasivoSigoo.xlsx');
+			$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+						->whereHas('conceptofacturaPivot', function($model) use ($request){
+							$model->where('i_reporte', Estado::ACTIVO)->where('vc_concepto','like', '%'.$request['concepto'].'%');
+						})
+						->where('i_vigencia', $request['vigencia'])
+						->where('deleted_at', null);
 
-		Excel::load($doc, function($file) use ($facturas, $request) {
+			$query->when($request['i_option'] == Estado::ACTIVO, function ($q) use($request) {
+				return $q->whereBetween('tt_fecha_registro', [$request['fecha_ini'], $request['fecha_fin']]);
+			});
+			$query->when($request['i_option'] != Estado::ACTIVO, function ($q) use($request) {
+				return $q->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']]);
+			});
+			
+			$facturas = $query->get();
+			
+			$doc = public_path('assets/documentos/formatoMasivoSigoo.xlsx');
 
-			$incremantal = 2;
-			$item = $request['i_consecutivo'];
-			$fecha = Carbon::now();
+			Excel::load($doc, function($file) use ($facturas, $request) {
 
-			foreach($facturas as $factura){
-				
-				$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request, $fecha) {
+				$incremantal = 2;
+				$item = $request['i_consecutivo'];
+				$fecha = Carbon::now();
 
-					$sheet->cell('A'.$incremantal, function($cell) use ($factura) {
-						$cell->setValue(2);
-					});
-					$sheet->cell('B'.$incremantal, function($cell) use ($item) {
-						$cell->setValue($item);
-					});
-					$sheet->cell('C'.$incremantal, function($cell) use ($factura) {
-						$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
-					});
-					$sheet->cell('F'.$incremantal, function($cell) use ($fecha) {
-						$cell->setValue($fecha->format('d/m/Y'));
-					});
-					$sheet->cell('N'.$incremantal, function($cell) use ($factura) { //Codigo Producto
-						$concepto='';
-						foreach($factura->conceptofacturaPivot as $value){
-							switch ($value->vc_concepto) {
-								case 'Formulario':
-									$concepto = 5;
+				foreach($facturas as $factura){
+					
+					$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request, $fecha) {
+
+						$sheet->cell('A'.$incremantal, function($cell) use ($factura) {
+							$cell->setValue(2);
+						});
+						$sheet->cell('B'.$incremantal, function($cell) use ($item) {
+							$cell->setValue($item);
+						});
+						$sheet->cell('C'.$incremantal, function($cell) use ($factura) {
+							$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
+						});
+						$sheet->cell('F'.$incremantal, function($cell) use ($fecha) {
+							$cell->setValue($fecha->format('d/m/Y'));
+						});
+						$sheet->cell('N'.$incremantal, function($cell) use ($factura) { //Codigo Producto
+							$concepto='';
+							foreach($factura->conceptofacturaPivot as $value){
+								switch ($value->vc_concepto) {
+									case 'Formulario':
+										$concepto = 5;
+									break;
+									case 'Matricula':
+										$concepto = 4;
+									break;
+									case 'Pensión Febrero' || 'Pensión Marzo' || 'Pensión Abril' || 'Pensión Mayo' || 'Pensión Junio' || 'Pensión Julio' || 'Pensión Agosto' || 'Pensión Septiembre' || 'Pensión Octubre' || 'Pensión Noviembre':
+										$concepto = 3;
+									break;
+									default:
+										$concepto = 0;
+									break;
+								}
+							}
+							$cell->setValue($concepto);
+						});
+						$sheet->cell('O'.$incremantal, function($cell) use ($factura) { // Descripcion Concepto
+							$desConcepto='';
+							foreach($factura->conceptofacturaPivot as $value){
+								$desConcepto = $value->vc_concepto;
+							}
+							$cell->setValue($desConcepto);
+						});
+						$sheet->cell('P'.$incremantal, function($cell) use ($fecha) {
+							$cell->setValue(901613037);
+						});
+						$sheet->cell('R'.$incremantal, function($cell) use ($fecha) { // Cantidad
+							$cell->setValue(1);
+						});
+						$sheet->cell('S'.$incremantal, function($cell) use ($factura) { // Valor
+							$cell->setValue($factura->i_valor);
+						});
+						$sheet->cell('AB'.$incremantal, function($cell) use ($factura) { // Codigo forma de pago
+							switch ($factura->tipo->vc_parametro_detalle) {
+								case 'Banco':
+									$tipoPago = 17;
 								break;
-								case 'Matricula':
-									$concepto = 4;
-								break;
-								case 'Pensión Febrero' || 'Pensión Marzo' || 'Pensión Abril' || 'Pensión Mayo' || 'Pensión Junio' || 'Pensión Julio' || 'Pensión Agosto' || 'Pensión Septiembre' || 'Pensión Octubre' || 'Pensión Noviembre':
-									$concepto = 3;
+								case 'Efectivo':
+									$tipoPago = 1;
 								break;
 								default:
-									$concepto = 0;
+									$tipoPago = 0;
 								break;
 							}
-						}
-						$cell->setValue($concepto);
-					});
-					$sheet->cell('O'.$incremantal, function($cell) use ($factura) { // Descripcion Concepto
-						$desConcepto='';
-						foreach($factura->conceptofacturaPivot as $value){
-							$desConcepto = $value->vc_concepto;
-						}
-						$cell->setValue($desConcepto);
-					});
-					$sheet->cell('P'.$incremantal, function($cell) use ($fecha) {
-						$cell->setValue(901613037);
-					});
-					$sheet->cell('R'.$incremantal, function($cell) use ($fecha) { // Cantidad
-						$cell->setValue(1);
-					});
-					$sheet->cell('S'.$incremantal, function($cell) use ($factura) { // Valor
-						$cell->setValue($factura->i_valor);
-					});
-					$sheet->cell('AB'.$incremantal, function($cell) use ($factura) { // Codigo forma de pago
-						switch ($factura->tipo->vc_parametro_detalle) {
-							case 'Banco':
-								$tipoPago = 17;
-							break;
-							case 'Efectivo':
-								$tipoPago = 1;
-							break;
-							default:
-								$tipoPago = 0;
-							break;
-						}
-						$cell->setValue($tipoPago);
-					});
-					$sheet->cell('AC'.$incremantal, function($cell) use ($factura) { // Valor
-						$cell->setValue($factura->i_valor);
-					});
-					$sheet->cell('AE'.$incremantal, function($cell) use ($factura) { // Observaciones
-						$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
-					});
-					$sheet->cell('AF'.$incremantal, function($cell) use ($factura) {
-						$cell->setValue($factura->tipo->vc_parametro_detalle);
-					});
-					$sheet->cell('AG'.$incremantal, function($cell) use ($factura) {
-						$cell->setValue($factura->i_pk_id);
-					});
+							$cell->setValue($tipoPago);
+						});
+						$sheet->cell('AC'.$incremantal, function($cell) use ($factura) { // Valor
+							$cell->setValue($factura->i_valor);
+						});
+						$sheet->cell('AE'.$incremantal, function($cell) use ($factura) { // Observaciones
+							$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
+						});
+						$sheet->cell('AF'.$incremantal, function($cell) use ($factura) {
+							$cell->setValue($factura->tipo->vc_parametro_detalle);
+						});
+						$sheet->cell('AG'.$incremantal, function($cell) use ($factura) {
+							$cell->setValue($factura->i_pk_id);
+						});
 
-				});
-				$item++;
-				$incremantal++;
+					});
+					$item++;
+					$incremantal++;
 
-			}
+				}
 
-        })->export('xlsx');
+			})->export('xlsx');
+			
+		}
 
 	}
 

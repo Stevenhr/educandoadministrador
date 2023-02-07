@@ -56,6 +56,23 @@
                         <div class="col-md-4"></div>
                         <div class="col-md-4">
                             <div class="form-group form-md-line-input has-info"> 
+                                <label for="form_control_2">Tipo Informe (*)</label> 
+                                <span class="help-block"></span>
+                                {!!Form::select('tipoInfo',[
+                                    '1' => 'Reporte de lo Facturado'
+                                ],null,[
+                                    'class'=>'selectpicker form-control',
+                                    'id'=>'tipoInfo', 
+                                    'title'=>'Seleccione tipo informe',                               
+                                    'required'=>'true',
+                                ])!!}
+                            </div>                        
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="col-md-4"></div>
+                        <div class="col-md-4">
+                            <div class="form-group form-md-line-input has-info"> 
                                 <label for="form_control_2">Concepto (*)</label> 
                                 <span class="help-block"></span>
                                 {!!Form::select('concepto',[],null,[
