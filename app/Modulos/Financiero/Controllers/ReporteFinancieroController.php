@@ -885,7 +885,7 @@ class ReporteFinancieroController extends Controller
 
 	public function excel_cartera_general(Request $request){
 
-		$matriculas = Matricula::with('facturas.conceptofactura', 'usuario_financiero')
+		$matriculas = Matricula::with('facturas.conceptofactura', 'usuario_financiero', 'estudiante')
 					->where('vc_year',$request['vigencia'])
 					->where('vc_grado',$request['grado'])
 					->whereNull('deleted_at')
@@ -916,7 +916,13 @@ class ReporteFinancieroController extends Controller
 					$sheet->cell('B'.$incremantal, function($cell) use ($matricula) {
 						$cell->setValue($matricula->usuario_financiero->FullApellidos);
 					});
-					$sheet->cell('C'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('C'.$incremantal, function($cell) use ($matricula) {
+						$cell->setValue(($matricula->estudiante != null) ? $matricula->estudiante->i_cedula : $matricula->vc_numero_documento);
+					});
+					$sheet->cell('D'.$incremantal, function($cell) use ($matricula) {
+						$cell->setValue(($matricula->estudiante != null) ? $matricula->estudiante->FullApellidos : $matricula->vc_nombre_estudiante);
+					});
+					$sheet->cell('E'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -933,7 +939,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('D'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('F'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -950,7 +956,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('E'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -967,7 +973,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('F'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -984,7 +990,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('I'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1001,7 +1007,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('J'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1018,7 +1024,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('I'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1035,7 +1041,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('J'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('L'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1052,7 +1058,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('M'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1069,7 +1075,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('L'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('N'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1086,7 +1092,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('M'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('O'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1103,7 +1109,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('N'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('P'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
