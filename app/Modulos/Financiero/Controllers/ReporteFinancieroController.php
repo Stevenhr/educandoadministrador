@@ -566,6 +566,7 @@ class ReporteFinancieroController extends Controller
 					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
 					->where('i_vigencia', $request['vigencia'])
 					->where('deleted_at', null)
+					->orderBy('tt_fecha','DESC')
 					->get();
 					
 			$fecha = $request['fecha_ini'].' - '.$request['fecha_fin'];
