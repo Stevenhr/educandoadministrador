@@ -233,6 +233,7 @@ class ReporteFinancieroController extends Controller
 
 	public function excelSiigo(Request $request)
 	{
+		
 		if ($request->tipoInfo === '1') {
 			
 			$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
@@ -282,6 +283,54 @@ class ReporteFinancieroController extends Controller
 						});
 						$sheet->cell('F'.$incremantal, function($cell) use ($factura) { //Id Factura
 							$cell->setValue($factura->i_pk_id);
+						});
+
+					});
+					
+					$incremantal++;
+
+				}
+
+			})->export('xlsx');
+
+		}else if($request->tipoInfo === '2'){
+
+			$matriculas = Matricula::with('estudiante','usuario_financiero','grados','vigencia')
+			->where('vc_year', Configuracion::get_vigencia($request['vigencia']))
+			->where('i_estado', Estado::APROBADO)
+			->where('deleted_at' , null)
+			->get();
+
+			$docMatriculas = public_path('assets/documentos/formatoMatriculas.xlsx');
+
+			Excel::load($docMatriculas, function($file) use ($matriculas, $request) {
+
+				$incremantal = 2;
+
+				foreach($matriculas as $matricula){
+					
+					$file->sheet(0, function ($sheet) use ($matricula, $incremantal, $request) {
+
+						$sheet->cell('A'.$incremantal, function($cell) use ($matricula) { //Identificacion estudiante
+							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->i_cedula : 'N/R');
+						});
+						$sheet->cell('B'.$incremantal, function($cell) use ($matricula) { // Nombre estudiante
+							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->FullApellidos : 'N/R');
+						});
+						$sheet->cell('C'.$incremantal, function($cell) use ($matricula) { //Grado
+							$cell->setValue(($matricula->grados) ? $matricula->grados->vc_parametro_detalle : 'N/R');
+						});
+						$sheet->cell('D'.$incremantal, function($cell) use ($matricula) { //Identificacion Acudiente Financiero
+							$cell->setValue(($matricula->usuario_financiero) ? $matricula->usuario_financiero->i_cedula : 'N/R');
+						});
+						$sheet->cell('E'.$incremantal, function($cell) use ($matricula) { //Nombre Acudiente Financiero
+							$cell->setValue(($matricula->usuario_financiero) ? $matricula->usuario_financiero->FullApellidos : 'N/R');
+						});
+						$sheet->cell('F'.$incremantal, function($cell) use ($matricula) { //Vigencia
+							$cell->setValue(($matricula->vigencia) ? $matricula->vigencia->vc_parametro_detalle : 'N/R');
+						});
+						$sheet->cell('G'.$incremantal, function($cell) use ($matricula) { //Vigencia
+							$cell->setValue($matricula->i_pk_id);
 						});
 
 					});

@@ -59,7 +59,8 @@
                                 <label for="form_control_2">Tipo Informe (*)</label> 
                                 <span class="help-block"></span>
                                 {!!Form::select('tipoInfo',[
-                                    '1' => 'Reporte de lo Facturado'
+                                    '1' => 'Reporte de lo Facturado',
+                                    '2' => 'Estudiantes Matriculados'
                                 ],null,[
                                     'class'=>'selectpicker form-control',
                                     'id'=>'tipoInfo', 
