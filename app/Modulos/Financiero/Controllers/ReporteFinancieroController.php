@@ -581,7 +581,7 @@ class ReporteFinancieroController extends Controller
 					
 					$file->sheet(0, function ($sheet) use ($factura, $incremantal, $item, $request, $fecha) {
 	
-						$sheet->cell('E'.'8', function($cell) use ($fecha) {
+						$sheet->cell('F'.'8', function($cell) use ($fecha) {
 							$cell->setValue($fecha);
 						}); 
 						$sheet->cell('B'.$incremantal, function($cell) use ($item) {
@@ -590,29 +590,32 @@ class ReporteFinancieroController extends Controller
 						$sheet->cell('C'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue($factura->i_pk_id);
 						});
-						$sheet->cell('D'.$incremantal, function($cell) use ($factura) {
+						$sheet->cell('D'.$incremantal, function($cell) use ($factura) { //Fecha Pago
+							$cell->setValue($factura->tt_fecha);
+						});
+						$sheet->cell('E'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue((($factura->matricula->estudiante) ? $factura->matricula->estudiante->FullApellidos : 'N/R'));
 						});
-						$sheet->cell('F'.$incremantal, function($cell) use ($factura) {
+						$sheet->cell('G'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue($factura->matricula->grados->vc_parametro_detalle);
 						});
-						$sheet->cell('G'.$incremantal, function($cell) use ($factura) { // Valor
+						$sheet->cell('H'.$incremantal, function($cell) use ($factura) { // Valor
 							$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->i_cedula : 'N/R');
 						});
-						$sheet->cell('H'.$incremantal, function($cell) use ($factura) {
+						$sheet->cell('I'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->FullApellidos : 'N/R');
 						});
-						$sheet->cell('I'.$incremantal, function($cell) use ($factura) {
+						$sheet->cell('J'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->i_cedula : 'N/R');
 						});
-						$sheet->cell('J'.$incremantal, function($cell) use ($factura) {
+						$sheet->cell('K'.$incremantal, function($cell) use ($factura) {
 							$concepto='';
 							foreach($factura->conceptofacturaPivot as $value){
 								$concepto = $concepto.'-'.$value->vc_concepto;
 							}
 							$cell->setValue($concepto);
 						});
-						$sheet->cell('K'.$incremantal, function($cell) use ($factura) {
+						$sheet->cell('L'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue($factura->i_valor);
 						});
 	
