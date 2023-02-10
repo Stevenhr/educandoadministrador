@@ -218,7 +218,7 @@ class ConceptosGastoController extends Controller
     } 
     
     public function dataTableInvConcep(Request $request){
-        return $this->conceptoRepository->dataTableInvConcep($request->all());
+        return $this->conceptoRepository->dataTableInvConcep();
     }
     
 }

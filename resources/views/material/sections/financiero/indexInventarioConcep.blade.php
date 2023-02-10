@@ -256,7 +256,7 @@
             },
             "ajax": {
                 "url": '{{ route('obtener_tabla_inventario_concepto') }}',
-                "type": 'POST',
+                "type": 'GET',
                 "data": {}
             },
             columns: [

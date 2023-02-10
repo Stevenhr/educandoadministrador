@@ -134,7 +134,7 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'as' => 'create_inventario_concepto'
     ]);
 
-    Route::post('/obtener-tabla-productos', [
+    Route::get('/obtener-tabla-productos', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@dataTableInvConcep',
         'as' => 'obtener_tabla_inventario_concepto'
     ]);
