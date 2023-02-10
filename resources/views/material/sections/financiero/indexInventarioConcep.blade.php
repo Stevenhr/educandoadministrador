@@ -219,8 +219,8 @@
                     type: data.type,
                 });
             }
-            actualizarTabla();
         });
+        actualizarTabla();
     });
 
     function actualizarTabla() {
