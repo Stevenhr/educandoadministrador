@@ -162,34 +162,33 @@
                         
                     </div> 
                     <div class="col-md-2 text-center">
-                        <H3> NORMAS NUC 2023</H3><br>
-                        
-                            <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a>
-                        
-
-                        
+                        <H3> NORMAS NUC 2023</H3><br>               
+                            <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a> 
                     </div> 
                 </div>     
             @endcomponent  
+
+            <div class="col-xs-12">
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
+        
+                    <div class="row">
+                        <div class="col-md-12 " ></div>
+                
+        
+                        <div class="col-md-6 text-center">    
+                            <img src="{{asset('assets/global/img/agenda.jpeg')}}"  width="100%" alt="">
+                        </div>
+                        <div class="col-md-6">
+                            <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
+                            <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-primary">PAY</a>
+                        </div>
+                    </div>
+                @endcomponent    
+            </div>
+
         @endif
     </div>
 
-    <div class="col-xs-12">
-        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
-
-            <div class="row">
-                <div class="col-md-12 " ></div>
-        
-
-                <div class="col-md-6 text-center">    
-                    <img src="{{asset('assets/global/img/cierreMatriculas.jpg')}}"  width="100%" alt="">
-                </div>
-                <div class="col-md-6">
-                    <img src="{{asset('assets/global/img/fechas.jpeg') }}"   width="100%" alt="" >
-                </div>
-            </div>
-        @endcomponent    
-    </div>
 
     @component('themes.bootstrap.components.modal-large', 
         [
