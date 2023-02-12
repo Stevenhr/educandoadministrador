@@ -131,7 +131,28 @@
     
     <div class="col-xs-12">
         @if(Auth::user()->tiposPersona[0]->vc_tipo == "ACUDIENTE" )
-            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
+
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
+            
+            <div class="row">
+                <div class="col-md-12 " ></div>
+
+
+                <div class="col-md-6 text-center">    
+                    <img src="{{asset('assets/global/img/agenda.jpeg')}}"  width="100%" alt="">
+                </div>
+                <div class="col-md-6">
+                    <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
+                    <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger">GO TO PAY</a>
+                </div>
+            </div>
+            @endcomponent    
+
+            
+
+            <div class="col-xs-12">
+
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
                 <div class="row" >
                     <div class="col-md-1 "></div>        
                     <div class="col-md-2 text-center">
@@ -167,23 +188,7 @@
                     </div> 
                 </div>     
             @endcomponent  
-
-            <div class="col-xs-12">
-                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
-        
-                    <div class="row">
-                        <div class="col-md-12 " ></div>
-                
-        
-                        <div class="col-md-6 text-center">    
-                            <img src="{{asset('assets/global/img/agenda.jpeg')}}"  width="100%" alt="">
-                        </div>
-                        <div class="col-md-6">
-                            <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
-                            <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-primary">PAY</a>
-                        </div>
-                    </div>
-                @endcomponent    
+              
             </div>
 
         @endif
