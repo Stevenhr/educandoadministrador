@@ -126,6 +126,18 @@
                     </div>
                 
                 @endcomponent  
+
+                <div class="col-xs-12">
+                    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
+                        <div class="row">
+                            <div class="col-md-12 " > 
+                                <img src="{{asset('assets/global/img/notas.jpeg')}}"  width="100%" alt="">
+                            </div>
+                        </div>
+                    @endcomponent    
+                </div>
+
+                
             </div>
         @endif
     
