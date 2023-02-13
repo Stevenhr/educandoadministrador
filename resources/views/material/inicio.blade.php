@@ -118,7 +118,7 @@
                             <div class="mt-card-avatar " style="width: 17rem;">
                                 <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
                                 <div class="mt-card-btn ">
-                                <h3 class=" ">ACTIVITIES AND DOCUMENTATION</h3>                           
+                                <h3 class=" ">ACTIVITIES AND DOCS</h3>                           
                                 <a href="http://finlandesjp.educandoparaunfuturo.com/mis-contenidos" class="btn btn-primary   ">View </a>  
                                 </div>
                             </div>
