@@ -908,10 +908,10 @@ class ReporteFinancieroController extends Controller
 					$sheet->cell('B'.'1', function($cell) use ($request) {
 						$cell->setValue(ParametroDetalles::find($request['grado'])->vc_parametro_detalle);
 					}); 
-					$sheet->cell('G'.'1', function($cell) use ($request) {
+					$sheet->cell('D'.'1', function($cell) use ($request) {
 						$cell->setValue(Configuracion::get_anio_vigencia($request['vigencia']));
 					}); 
-					$sheet->cell('H'.'1', function($cell) use ($request) {
+					$sheet->cell('F'.'1', function($cell) use ($request) {
 						$cell->setValue(Carbon::now());
 					}); 
 					$sheet->cell('A'.$incremantal, function($cell) use ($matricula) {
@@ -945,6 +945,20 @@ class ReporteFinancieroController extends Controller
 					});
 					$sheet->cell('F'.$incremantal, function($cell) use ($matricula, $request) {
 
+						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
+							$model->where('vc_concepto','like', '%'.'Formulario'.'%');
+						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
+						
+						$observacion='';
+						foreach($facturas as $key => $factura){
+							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
+						}
+					
+						$cell->setValue($observacion);
+
+					});
+					$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
+
 						$sumaValor = 0;
 
 						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
@@ -960,7 +974,22 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
+
+						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
+							$model->where('vc_concepto','like', '%'.'Matricula'.'%');
+						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
+						
+						$observacion='';
+						foreach($facturas as $key => $factura){
+							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
+						}
+					
+						$cell->setValue($observacion);
+
+					});
+					//
+					$sheet->cell('I'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -977,7 +1006,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -994,7 +1023,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('I'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('M'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1011,7 +1040,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('J'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('O'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1028,7 +1057,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('Q'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1045,7 +1074,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('L'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('S'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1062,7 +1091,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('M'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('U'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1079,7 +1108,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('N'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('W'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1096,7 +1125,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('O'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('Y'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
@@ -1113,7 +1142,7 @@ class ReporteFinancieroController extends Controller
 						}
 						$cell->setValue($sumaValor);
 					});
-					$sheet->cell('P'.$incremantal, function($cell) use ($matricula, $request) {
+					$sheet->cell('AA'.$incremantal, function($cell) use ($matricula, $request) {
 
 						$sumaValor = 0;
 
