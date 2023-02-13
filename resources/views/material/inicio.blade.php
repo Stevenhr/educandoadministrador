@@ -116,10 +116,19 @@
                         </div>
                         <div class="col-md-2">
                             <div class="mt-card-avatar " style="width: 17rem;">
-                                <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="85%" alt="">
+                                <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
                                 <div class="mt-card-btn ">
                                 <h3 class=" ">ACTIVITIES AND DOCUMENTATION</h3>                           
                                 <a href="http://finlandesjp.educandoparaunfuturo.com/mis-contenidos" class="btn btn-primary   ">View </a>  
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="mt-card-avatar " style="width: 17rem;">
+                                <img src="{{asset('assets/global/img/grades.jpeg') }}" class="card-img-top" width="93%" alt="">
+                                <div class="mt-card-btn ">
+                                <h3 class=" bg-after-green-meadow  ">GRADES QUERY</h3>                           
+                                <a href="http://finlandesjp.educandoparaunfuturo.com/asignatura-nota-estudiante" class="btn btn-success">Query </a>  
                                 </div>
                             </div>
                         </div>
