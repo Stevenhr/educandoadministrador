@@ -131,42 +131,149 @@
                                 <a href="http://finlandesjp.educandoparaunfuturo.com/asignatura-nota-estudiante" class="btn btn-success">Query </a>  
                                 </div>
                             </div>
+                            
                         </div>
+                        
                     </div>
                 
                 @endcomponent  
 
                 <div class="col-xs-12">
                     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
-                        <div class="row">
-                            <div class="col-md-12 " > 
-                                <img src="{{asset('assets/global/img/notas.jpeg')}}"  width="100%" alt="">
-                            </div>
-                        </div>
+                       
+                    <video  width="1110px" loop autoplay muted  >
+                        <source src="{{asset('assets/global/img/modulo3.mp4') }}" >
+                    </video>
+
                     @endcomponent    
                 </div>
 
                 
             </div>
         @endif
+        
+        @if(Auth::user()->tiposPersona[0]->vc_tipo == "DOCENTE" )
+        <div class="col-md-12">
+            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Menú'])
+                <div class="row" >                                                  
+                    <div class="col-md-2">
+                        <div class="mt-card-content " style="width: 18rem;">
+                            <img src="{{asset('assets/global/img/misAsignaturas.jpg') }}" class="card-img-top" width="100%" alt="...">
+                            <div class="mt-card-btn ">
+                                <h3 class="pmd-card-title-text ">MIS GRUPOS</h3>
+                                <h6 class="pmd-card-subtitle-text">Gestione sus tareas y notas</h5>
+                                <a href="http://finlandesjp.educandoparaunfuturo.com/docente/index" class="btn btn-danger ">Creación de trabajos</a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mt-card-avatar " style="width: 17rem;">
+                            <img src="{{asset('assets/global/img/observador-01.jpg') }}" class="card-img-top" width="100%" alt="...">
+                            <div class="mt-card-btn ">
+                            <h3 class=" ">OBSERVACIONES</h3>
+                            <h6 class="pmd-card-subtitle-text">Positivas y Reportes</h5>
+                            <a href="http://finlandesjp.educandoparaunfuturo.com/observador/anotaciones" class="btn btn-info">Observador</a>  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mt-card-avatar " style="width: 17rem;">
+                            <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
+                            <div class="mt-card-btn ">
+                            <h3 class=" ">ADELANTATE</h3>
+                            <h6 class="pmd-card-subtitle-text">Documentación y enlances</h5>
+                                                       
+                            <a href="http://finlandesjp.educandoparaunfuturo.com/docente/desarrolloAcademico" class="btn btn-success">Cargar </a>  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mt-card-avatar " style="width: 17rem;">
+                            <img src="{{asset('assets/global/img/grades.jpeg') }}" class="card-img-top" width="93%" alt="">
+                            <div class="mt-card-btn ">
+                            <h3 class=" bg-after-green-meadow  ">SABANAS DE NOTAS</h3>
+                            <a href="http://finlandesjp.educandoparaunfuturo.com/reporte/notas/reporte-notas-periodo" class="btn btn-warning">Consultas </a>  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="mt-card-avatar " style="width: 19rem;">
+                            <img src="{{asset('assets/global/img/icono_planeacion.png') }}" class="card-img-top" width="93%" alt="">
+                            <div class="mt-card-btn ">
+                            <h3 class=" bg-after-green-meadow  ">GESTIÓN DE LOGROS</h3>
+                            <a href="http://finlandesjp.educandoparaunfuturo.com/logro/inicio-logros" class="form-control btn green-meadow">Registrar</a>  
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-2">
+                        <div class="mt-card-avatar " style="width: 19rem;">
+                            <img src="{{asset('assets/global/img/99.jpg') }}" class="card-img-top" width="93%" alt="99px">
+                            <div class="mt-card-btn ">
+                            <h3 class=" bg-after-green-meadow  ">REGISTRO DE INASISTENCIA</h3>
+                            <a href="http://finlandesjp.educandoparaunfuturo.com/asistencia/asistencia-clase" class="form-control btn dark">Reporte</a>  
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            
+            @endcomponent  
+
+            <div class="col-xs-12">
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
+                    <div class="row">
+                        <div class="col-md-12 " > 
+                            <video  width="1110px" loop autoplay muted  >
+                                <source src="{{asset('assets/global/img/CalendarioProfes.mp4') }}" >
+                            </video>
+        
+
+                        </div>
+                        
+                    </div>
+                @endcomponent    
+            </div>
+
+            
+        </div>
+    @endif
     
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <div class="col-xs-12">
         @if(Auth::user()->tiposPersona[0]->vc_tipo == "ACUDIENTE" )
 
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
             
-            <div class="row">
-                <div class="col-md-12 " ></div>
+                <div class="row">
+                    <div class="col-md-12 " ></div>
 
 
-                <div class="col-md-6 text-center">    
-                    <img src="{{asset('assets/global/img/agenda.jpeg')}}"  width="100%" alt="">
+                    <div class="col-md-6 text-center">    
+                        <br><br>
+                        <video  width="600" loop autoplay muted>
+                            <source src="{{asset('assets/global/img/modulo3.mp4') }}" >
+                        </video>                    </div>
+                    <div class="col-md-6">
+                        <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
+                        <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger">GO TO PAY</a>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
-                    <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger">GO TO PAY</a>
-                </div>
-            </div>
             @endcomponent    
 
             
@@ -174,41 +281,41 @@
             <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
-                <div class="row" >
-                    <div class="col-md-1 "></div>        
-                    <div class="col-md-2 text-center">
-                        <H3> LISTA DE UTILES PREESCOLAR</H3>
-                        {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
-                            {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
-                        {!! Form::close() !!}
-                    </div> 
-                    <div class="col-md-2 text-center">
-                        <H3> LISTA DE UTILES PRIMARIA</H3>
-                        {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
-                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
-                        {!! Form::close() !!}
-                        
-                    </div> 
-                    <div class="col-md-2 text-center">
-                        <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
-                        {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
-                        {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
-                        {!! Form::close() !!}
-                        
-                    </div> 
-                    <div class="col-md-2 text-center">
-                        <H3> LISTA DE UTILES MEDIA</H3><br>
-                        {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
+                    <div class="row" >
+                        <div class="col-md-1 "></div>        
+                        <div class="col-md-2 text-center">
+                            <H3> LISTA DE UTILES PREESCOLAR</H3>
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
+                            {!! Form::close() !!}
+                        </div> 
+                        <div class="col-md-2 text-center">
+                            <H3> LISTA DE UTILES PRIMARIA</H3>
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'primaria']) !!}
                             {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
-                        {!! Form::close() !!}
-                        
-                    </div> 
-                    <div class="col-md-2 text-center">
-                        <H3> NORMAS NUC 2023</H3><br>               
-                            <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a> 
-                    </div> 
-                </div>     
-            @endcomponent  
+                            {!! Form::close() !!}
+                            
+                        </div> 
+                        <div class="col-md-2 text-center">
+                            <H3> LISTA DE UTILES BASICA SECUNDARIA</H3>
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'secundaria']) !!}
+                            {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
+                            {!! Form::close() !!}
+                            
+                        </div> 
+                        <div class="col-md-2 text-center">
+                            <H3> LISTA DE UTILES MEDIA</H3><br>
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                            {!! Form::close() !!}
+                            
+                        </div> 
+                        <div class="col-md-2 text-center">
+                            <H3> NORMAS NUC 2023</H3><br>               
+                                <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a> 
+                        </div> 
+                    </div>     
+                 @endcomponent  
               
             </div>
 
@@ -297,6 +404,8 @@
     @slot('footer')
 
     @endslot 
+
+
 @endcomponent
 
 @endsection
