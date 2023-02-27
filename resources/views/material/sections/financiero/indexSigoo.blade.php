@@ -60,7 +60,8 @@
                                 <span class="help-block"></span>
                                 {!!Form::select('tipoInfo',[
                                     '1' => 'Reporte de lo Facturado',
-                                    '2' => 'Estudiantes Matriculados'
+                                    '2' => 'Estudiantes Matriculados',
+                                    '3' => 'Cartera'
                                 ],null,[
                                     'class'=>'selectpicker form-control',
                                     'id'=>'tipoInfo', 

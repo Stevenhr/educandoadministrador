@@ -341,6 +341,113 @@ class ReporteFinancieroController extends Controller
 
 			})->export('xlsx');
 
+		}else if($request->tipoInfo === '3'){
+			
+			$matriculas = Matricula::with('facturas.conceptofactura.conceptoGasto', 'usuario_financiero')
+					->where('vc_year',Configuracion::get_vigencia($request['vigencia']))
+					->where('i_estado', Estado::APROBADO)
+					->whereNull('deleted_at')
+					->get();
+
+			$doc = public_path('assets/documentos/CarteraSiigo.xlsx');
+
+			Excel::load($doc, function($file) use ($matriculas, $request) {
+
+				$incremantal = 2;
+				$item = 1;
+
+				foreach($matriculas as $matricula){
+					
+					$file->sheet(0, function ($sheet) use ($matricula, $incremantal, $item, $request) {
+
+						$sheet->cell('A'.$incremantal, function($cell) use ($item) {
+							$cell->setValue($item);
+						});
+						$sheet->cell('B'.$incremantal, function($cell) use ($matricula) {
+							$cell->setValue($matricula->usuario_financiero->i_cedula);
+						});
+						$sheet->cell('C'.$incremantal, function($cell) use ($matricula, $request) {
+							$cell->setValue($matricula->usuario_financiero->FullApellidos);						
+						});
+						$sheet->cell('D'.$incremantal, function($cell) use ($matricula, $request) {
+
+							$fechas = [];
+							
+							$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
+								$model->where('vc_concepto','like', '%'.'Pensión Febrero'.'%');
+							})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', $request['vigencia'])->where('deleted_at', null)->get();
+							
+							if ($facturas->count() > 0) {
+								foreach ($facturas as $key => $factura) {
+									$fechas[] = $factura->tt_fecha;
+								}
+							}else {
+								$fechas = '';
+							}
+							$cell->setValue(json_encode($fechas));
+						});
+						$sheet->cell('E'.$incremantal, function($cell) use ($matricula, $request) {
+
+							$sumaValor = 0;
+							
+							$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
+								$model->where('vc_concepto','like', '%'.'Pensión Febrero'.'%');
+							})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', $request['vigencia'])->where('deleted_at', null)->get();
+							
+							if ($facturas->count() > 0) {
+								foreach ($facturas as $key => $factura) {
+									$sumaValor += $factura->i_valor;
+								}
+							}else {
+								$sumaValor = 0;
+							}
+							$cell->setValue($sumaValor);
+
+						});
+						$sheet->cell('F'.$incremantal, function($cell) use ($matricula, $request) {
+		
+							$conceptosGasto = ConceptosGasto::where('i_grado',$matricula->vc_grado)
+                          		->where('i_vigencia',Configuracion::get_vigencia($request['vigencia']))
+                          		->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
+								->where('i_estado',1)
+                          		->first();
+							
+							$cell->setValue($conceptosGasto->i_valor_descuento);
+
+						});
+						$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
+
+							$conceptosGasto = ConceptosGasto::where('i_grado',$matricula->vc_grado)
+                          		->where('i_vigencia',Configuracion::get_vigencia($request['vigencia']))
+                          		->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
+								->where('i_estado',1)
+                          		->first();
+							
+							$cell->setValue($conceptosGasto->i_valor);
+
+						});
+						$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
+							$cell->setValue('Pensión Febrero');
+						});
+						$sheet->cell('I'.$incremantal, function($cell) use ($matricula) {
+							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->i_cedula : 'N/R');
+						});
+						$sheet->cell('J'.$incremantal, function($cell) use ($matricula) { 
+							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->FullApellidos : 'N/R');
+						});
+						$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
+							$cell->setValue($matricula->grados->vc_parametro_detalle);
+						});
+						
+
+					});
+					$item++;
+					$incremantal++;
+
+				}
+
+			})->export('xlsx');
+
 		}else{
 		
 			$query = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
