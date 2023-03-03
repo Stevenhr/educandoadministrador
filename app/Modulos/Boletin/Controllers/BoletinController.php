@@ -1026,10 +1026,10 @@ class BoletinController extends Controller
     }
 
 
-    public function actualizar_notas_puesto_job_P4(Request $request){
+    public function actualizar_notas_puesto_job_P1(Request $request){
         $date = date("H:i:00");
 
-        $periodo_conf = Configuracion::PERIODO_4;
+        $periodo_conf = Configuracion::PERIODO_1;
 
         $var = 0;
         
@@ -1370,7 +1370,7 @@ class BoletinController extends Controller
         }
     }
 
-    public function actualizar_notas_puesto_job_P1(Request $request){
+    public function actualizar_notas_puesto_job_P3(Request $request){
         $date = date("H:i:00");
 
         $periodo_conf = Configuracion::PERIODO_3;
@@ -2070,10 +2070,10 @@ class BoletinController extends Controller
         }
     }
 
-    public function actualizar_notas_puesto_job_P3(Request $request){
+    public function actualizar_notas_puesto_job_P4(Request $request){
         $date = date("H:i:00");
 
-        $periodo_conf = Configuracion::PERIODO_3;
+        $periodo_conf = Configuracion::PERIODO_4;
 
         $var = 0;
         
