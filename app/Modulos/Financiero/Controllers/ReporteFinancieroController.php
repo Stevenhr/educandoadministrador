@@ -374,7 +374,7 @@ class ReporteFinancieroController extends Controller
 							$fechas = [];
 							
 							$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-								$model->where('vc_concepto','like', '%'.'Pensión Febrero'.'%');
+								$model->where('vc_concepto','like', '%'.$request['concepto'].'%');
 							})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', $request['vigencia'])->where('deleted_at', null)->get();
 							
 							if ($facturas->count() > 0) {
@@ -391,7 +391,7 @@ class ReporteFinancieroController extends Controller
 							$sumaValor = 0;
 							
 							$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-								$model->where('vc_concepto','like', '%'.'Pensión Febrero'.'%');
+								$model->where('vc_concepto','like', '%'.$request['concepto'].'%');
 							})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', $request['vigencia'])->where('deleted_at', null)->get();
 							
 							if ($facturas->count() > 0) {
@@ -408,7 +408,7 @@ class ReporteFinancieroController extends Controller
 		
 							$conceptosGasto = ConceptosGasto::where('i_grado',$matricula->vc_grado)
                           		->where('i_vigencia',Configuracion::get_vigencia($request['vigencia']))
-                          		->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
+                          		->where('vc_concepto','like', '%'.$request['concepto'].'%')
 								->where('i_estado',1)
                           		->first();
 							
@@ -419,7 +419,7 @@ class ReporteFinancieroController extends Controller
 
 							$conceptosGasto = ConceptosGasto::where('i_grado',$matricula->vc_grado)
                           		->where('i_vigencia',Configuracion::get_vigencia($request['vigencia']))
-                          		->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
+                          		->where('vc_concepto','like', '%'.$request['concepto'].'%')
 								->where('i_estado',1)
                           		->first();
 							
@@ -427,7 +427,7 @@ class ReporteFinancieroController extends Controller
 
 						});
 						$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
-							$cell->setValue('Pensión Febrero');
+							$cell->setValue($request['concepto']);
 						});
 						$sheet->cell('I'.$incremantal, function($cell) use ($matricula) {
 							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->i_cedula : 'N/R');
