@@ -345,6 +345,22 @@ class TrabajoRepository implements TrabajoInterface
     }
 
 
+    public function obtener_trabajos_vigencia($vigencia, $relaciones = [])
+	{
+        $year = Configuracion::get_vigencia($vigencia);
+        $modulos = ParametroDetalles::where('i_fk_id_parametro',30)->get();
+        
+        $modulos = $modulos->pluck('i_pk_id')->toArray();
+        
+            $trabajo = Trabajo::with(['tipo','grupo','asignatura','modulo'])
+            ->whereIn('i_fk_id_modulo',$modulos)
+            ->whereYear('created_at',$vigencia)
+            ->orderBy('i_fk_id_tipo')->get();
+
+        return response()->json($trabajo);    
+    }
+
+
 
 
    
