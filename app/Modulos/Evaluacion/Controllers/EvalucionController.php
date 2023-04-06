@@ -33,8 +33,10 @@ class EvalucionController extends Controller
         $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
         $grupos =collect([]);
 
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+
         foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
-            $grupos->push(GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->first());
+            $grupos->push(GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->where('vc_year',$vigenciaActual)->first());
 
         } 
  
@@ -68,7 +70,13 @@ class EvalucionController extends Controller
     public function obtenerTrabajos(Request $request)
     {
 
-    	$trabajos =Trabajo::where('i_fk_id_grupo' , $request['grupo'])->where('i_fk_id_asignatura' , $request['asignatura'])->get();
+    	$trabajos = Trabajo::with('tipo')->where('i_fk_id_grupo' , $request['grupo'])
+                    ->where('i_fk_id_asignatura' , $request['asignatura'])
+                    ->wherehas('tipo',function($query)  {
+                        $query->where('vc_codigo_interno','SSa'); 
+                    })
+                    ->get();
+
         return response()->json([
             'trabajos' => $trabajos
         ]);
@@ -76,9 +84,20 @@ class EvalucionController extends Controller
 
     public function obtenerTrabajoEspecifico(Request $request)
     {
-    	$trabajo =Trabajo::find($request['trabajo']);
+    	$trabajo =Trabajo::with('asignatura','grupo')->find($request['trabajo']);
+        $evaluacionTemp = Evaluacion::where('i_fk_id_trabajo' , $trabajo->i_pk_id)->with('trabajo')->first();
+        if($evaluacionTemp){
+            $evaluacionTemp->preguntas = Pregunta::where('i_fk_id_evaluacion' , $evaluacionTemp->i_pk_id)->get();
+            if($evaluacionTemp->preguntas != null){
+             foreach ($evaluacionTemp->preguntas as $key => $pregunta) {
+                 $pregunta->opciones = OpcionPregunta:: where('i_fk_id_pregunta' , $pregunta->i_pk_id)->get();
+             }
+            }
+        }
+         
         return response()->json([
-            'trabajo' => $trabajo
+            'trabajo' => $trabajo,
+            'evaluacion' => $evaluacionTemp,
         ]);
     }
 

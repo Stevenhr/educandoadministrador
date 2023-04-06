@@ -91,9 +91,8 @@
         @endif
   </div>
   
-  @endcomponent
- 
-         @component('themes.bootstrap.components.modal-large', 
+    @endcomponent
+        @component('themes.bootstrap.components.modal-large', 
         [
             'id' => 'modal_preguntas_evaluacion',
             'title' => 'Realizar evaluacion',
@@ -126,7 +125,7 @@
                     </div>
                 @endslot
                 @slot('footer')
-                @endslot
+        @endslot
     @endcomponent
        
 </div>
@@ -245,120 +244,114 @@
 
      function llenarModal(idEvaluacion){
       @foreach($evaluaciones as $key => $evaluacion)
+          if(idEvaluacion == {{$evaluacion->i_pk_id}}){
+            @foreach($evaluacion->preguntas as $key => $pregunta)
+                if ({{$pregunta->opciones->count()}} >1)  {
+                    var bloque =
+                    '<div id="pregunta'+{{$pregunta->i_pk_id}}+'" >'+
+                          '<div align="center">'+
+                              '<div class="mt-element-card ">'+
+                                '<div class="mt-card-item " style="width: 70rem">'+
+                                    '<div class="mt-card-header">'+
+                                        '<div class="row">'+     
+                                              '<div class="col-md-12">'+
+                                                '<div align= "left">'+
+                                                  '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
+                                                  '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
+                                                  '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
+                                                '</div>'+
+                                              '</div>'+
+                                        '</div>'+
+                                        '<hr>'+
+                                    '</div>'+ 
 
-        if(idEvaluacion == {{$evaluacion->i_pk_id}}){
-          @foreach($evaluacion->preguntas as $key => $pregunta)
-          if ({{$pregunta->opciones->count()}} >1)  {
-           var bloque =
-          '<div id="pregunta'+{{$pregunta->i_pk_id}}+'" >'+
-      '<div align="center">'+
-          '<div class="mt-element-card ">'+
-            '<div class="mt-card-item " style="width: 70rem">'+
-                '<div class="mt-card-header">'+
-                    '<div class="row">'+     
-                          '<div class="col-md-12">'+
-                            '<div align= "left">'+
-                              '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
-                              '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
-                              '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
-                            '</div>'+
+
+                                    '<div class="radio" id="multipleOpcion'+{{$pregunta->i_pk_id}}+'">'+
+                                            
+                                            
+
+                                    '</div>'+
+
+                              
+                                '</div>'+    
+
+                                          
+                              '</div>'+
+
                           '</div>'+
-                    '</div>'+
-                    '<hr>'+
-                '</div>'+ 
 
-
-                 '<div class="radio" id="multipleOpcion'+{{$pregunta->i_pk_id}}+'">'+
-                        
-                        
-
-                 '</div>'+
-
-          
-            '</div>'+    
-
-                      
-          '</div>'+
-
-      '</div>'+
-
-'</div>'      
-
-
-        ;
-                   
-          $('#preguntas').append(bloque);
-          var contador =0;
-          @foreach($pregunta->opciones as $key => $opcion)
-         
-          var bloque2 ='<div align="left">'+
-
-          '<div id="opcion-'+{{$opcion->i_pk_id}}+'">'+
-                           '<label>'+
-
-                            '&nbsp<input type="radio"  name="radioMulti-'+{{$pregunta->i_pk_id}}+'" id="radioMulti-'+{{$pregunta->i_pk_id}}+'" value="'+{{$opcion->i_pk_id}}+'" required> <strong>'+opciones(contador)+'</strong>&nbsp{{$opcion->tx_descripcion}}'+
-                           '</label>'+
-                           '<p>'+ 
-                        '</div>'+
-                        '</div>';
-          
-          $('#multipleOpcion'+{{$pregunta->i_pk_id}}).append(bloque2);
-           contador = contador +1;
-          @endforeach
- 
-          }else{
-
-          var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
-      '<div align="center">'+
-          '<div class="mt-element-card ">'+
-            '<div class="mt-card-item" style="width: 70rem">'+
-                '<div class="mt-card-header">'+
-                       '<div class="row">'+
-                          '<div class="col-md-12">'+
-                            '<div align= "left">'+
-                              '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
-                              '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
-                              '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
-                            '</div>'+
+                    '</div>';
                             
-                          '</div>'+
-
-                        '</div>'+
-                          '<hr>'+
-                 '</div>'+ 
-                '<div class="row">'+
-                          '<div class="col-md-3"></div>'+
-                          '<div class="col-md-6">'+
-                                     
-                                     '<div class="radio">'+
-                                        '<label>'+
-                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" value="1" required> Verdadero&nbsp&nbsp'+
-                                        '</label>'+
-
-                                        '<label>'+
-                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" value="0"> Falso'+
-                                        '</label>'+
-                                      '</div>'+
-                          
-                                    
-                          '</div>'+
-                          
-            
-               '</div>'+
-          
-           '</div>'+   
+                    $('#preguntas').append(bloque);
+                    var contador =0;
+                    @foreach($pregunta->opciones as $key => $opcion)
                       
-          '</div>'+
+                        var bloque2 ='<div align="left">'+
 
-      '</div>'+
+                        '<div id="opcion-'+{{$opcion->i_pk_id}}+'">'+
+                                        '<label>'+
 
-  '</div>';
-                   
-          $('#preguntas').append(bloque);
+                                          '&nbsp<input type="radio"  name="radioMulti-'+{{$pregunta->i_pk_id}}+'" id="radioMulti-'+{{$pregunta->i_pk_id}}+'" value="'+{{$opcion->i_pk_id}}+'" required> <strong>'+opciones(contador)+'</strong>&nbsp{{$opcion->tx_descripcion}}'+
+                                        '</label>'+
+                                        '<p>'+ 
+                                      '</div>'+
+                        '</div>';
+                        
+                        $('#multipleOpcion'+{{$pregunta->i_pk_id}}).append(bloque2);
+                        contador = contador +1;
+                    @endforeach
+      
+                }else{
+
+                    var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
+                      '<div align="center">'+
+                          '<div class="mt-element-card ">'+
+                            '<div class="mt-card-item" style="width: 70rem">'+
+                                '<div class="mt-card-header">'+
+                                      '<div class="row">'+
+                                          '<div class="col-md-12">'+
+                                            '<div align= "left">'+
+                                              '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
+                                              '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
+                                              '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
+                                            '</div>'+
+                                            
+                                          '</div>'+
+
+                                        '</div>'+
+                                          '<hr>'+
+                                '</div>'+ 
+                                '<div class="row">'+
+                                          '<div class="col-md-3"></div>'+
+                                          '<div class="col-md-6">'+
+                                                    
+                                                    '<div class="radio">'+
+                                                        '<label>'+
+                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" value="1" required> Verdadero&nbsp&nbsp'+
+                                                        '</label>'+
+
+                                                        '<label>'+
+                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" value="0"> Falso'+
+                                                        '</label>'+
+                                                      '</div>'+
+                                          
+                                                    
+                                          '</div>'+
+                                          
+                            
+                              '</div>'+
+                          
+                          '</div>'+   
+                                      
+                          '</div>'+
+
+                      '</div>'+
+                    '</div>';
+                            
+                    $('#preguntas').append(bloque);
+                }
+            @endforeach
           }
-
-          @endforeach
-        }
       @endforeach                 
     
 
@@ -463,7 +456,7 @@
      }
 
 
-     $('#crear').on('submit', function (e) {
+        $('#crear').on('submit', function (e) {
                   e.preventDefault();
                   var horaFinDescompuesta = horaFinalTemp.split(':');
                   var fechaActual = new Date();

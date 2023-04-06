@@ -52,10 +52,10 @@
         @endcomponent
 <div clas="col-md-12" id="Form_Creacion">
            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Creacion de evaluacion', 'color' => 'green'])
-          <h4 id="titulo"></h4>
-           <br>
-         
-          {{ Form::open(['role' => 'form','id' => 'crear', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}     
+           <div class="bg-green-sharp bg-font-green-sharp margin-bottom-10" style="padding: 10px; "> Información trabajo: </div>
+           <h4 id="titulo"></h4>
+           <div class="bg-green-sharp bg-font-green-sharp margin-bottom-10" style="padding: 10px; "> Registro Evaluación: </div>
+              {{ Form::open(['role' => 'form','id' => 'crear', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}     
                 @include('material.sections.gestor-evaluacion.form.form_evaluacion')
                 <hr>
                 <div id="preguntas">
@@ -80,13 +80,13 @@
                         </div>
                     </div>
                 </div>  
-            {{ Form::close() }}  
+              {{ Form::close() }}  
           @endcomponent  
 
+                          
+                          </div>
 
-        </div>
-     
-   
+                              
        
 </div>
 
@@ -152,13 +152,193 @@
                      'trabajo':$('#trabajo').val(),
                      };
         
-           $.get(vURL+'/evaluacion/obtener-trabajo-especifico', datos,function(data){  
-                $('#titulo').text('Trabajo Id '+data.trabajo.i_pk_id+': '+data.trabajo.tx_observacion); 
-                $('#idTrabajo').val(data.trabajo.i_pk_id);   
+              $.get(vURL+'/evaluacion/obtener-trabajo-especifico', datos,function(data){  
+                
+                $('#titulo').html(' <b>Trabajo Id :'+data.trabajo.i_pk_id+' </b><br> <b> Descripcion: </b>'+data.trabajo.tx_observacion+'<br> <b> Grupo: </b>'+data.trabajo.grupo.vc_grupo+'<br> <b> Asignatura: </b>'+data.trabajo.asignatura.vc_nombre); 
+                $('#idTrabajo').val(data.trabajo.i_pk_id);  
+
+                if(data.evaluacion){
+
+                  $('#idEvaluacion').val(data.evaluacion.i_pk_id);  
+                  $('#descripcion').val(data.evaluacion.tx_descripcion);   
+                  $('#fecha').val(data.evaluacion.dt_fecha);   
+                  $('#hora_inicio').val(data.evaluacion.t_hora_inicio);   
+                  $('#hora_fin').val(data.evaluacion.t_hora_fin);  
+                  
+                  $.each(data.evaluacion.preguntas, function(key, pregunta) {
+                    console.log(pregunta.opciones.length );
+                      if ( pregunta.opciones.length >1)  {
+
+                        var bloque =
+                            '<div id="pregunta'+ pregunta.i_pk_id +'" >'+
+                              '<div align="center">'+
+                                  '<div class="mt-element-card ">'+
+                                    '<div class="mt-card-item " style="width: 70rem">'+
+                                        '<div class="mt-card-header">'+
+                                            '<div class="row">'+     
+                                                  '<div class="col-md-12">'+
+                                                    '<div align= "left">'+
+                                                      '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
+                                                      '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
+                                                      '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+' </h6>'+
+                                                    '</div>'+
+                                                  '</div>'+
+                                            '</div>'+
+                                            '<hr>'+
+                                        '</div>'+ 
+
+
+                                        '<div class="radio" id="multipleOpcion'+ pregunta.i_pk_id +'">'+
+                                                
+                                                
+
+                                        '</div>'+
+
+                                  
+                                    '</div>'+    
+
+                                              
+                                  '</div>'+
+
+                              '</div>'+
+
+                        '</div>';
+
+                                  
+                        $('#preguntas').append(bloque);
+
+                        var contador =0;
+                        console.log(pregunta.opciones);
+                        if(pregunta.opciones){
+                          $.each(pregunta.opciones, function(key, opcion) {
+                              var bloque2 ='<div align="left">'+
+  
+                              '<div id="opcion-'+ opcion.i_pk_id +'">'+
+                                              '<label>'+
+  
+                                                '&nbsp<input type="radio"  name="radioMulti-'+ pregunta.i_pk_id +'" id="radioMulti-'+ pregunta.i_pk_id +'" value="'+ opcion.i_pk_id +'" required> <strong>'+opciones(contador)+'</strong>&nbsp '+ opcion.tx_descripcion +''+
+                                              '</label>'+
+                                              '<p>'+ 
+                                            '</div>'+
+                              '</div>';
+                              
+                              $('#multipleOpcion'+ pregunta.i_pk_id ).append(bloque2);
+                              contador = contador +1;
+                          });
+                        }
+
+                      }else{
+  
+                          var bloque ='<div id="pregunta'+ pregunta.i_pk_id +'">'+
+                            '<div align="center">'+
+                                '<div class="mt-element-card ">'+
+                                  '<div class="mt-card-item" style="width: 70rem">'+
+                                      '<div class="mt-card-header">'+
+                                            '<div class="row">'+
+                                                '<div class="col-md-12">'+
+                                                  '<div align= "left">'+
+                                                    '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
+                                                    '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
+                                                    '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+'</h6>'+
+                                                  '</div>'+
+                                                  
+                                                '</div>'+
+  
+                                              '</div>'+
+                                                '<hr>'+
+                                      '</div>'+ 
+                                      '<div class="row">'+
+                                                '<div class="col-md-3"></div>'+
+                                                '<div class="col-md-6">'+
+                                                          
+                                                          '<div class="radio">'+
+                                                              '<label>'+
+                                                                '<input type="radio"  name="radio-'+ '-' +'" id="radio-'+ '-' +'" value="1" required> Verdadero&nbsp&nbsp'+
+                                                              '</label>'+
+  
+                                                              '<label>'+
+                                                                '<input type="radio"  name="radio-'+'' +'" id="radio-'+'' +'" value="0"> Falso'+
+                                                              '</label>'+
+                                                            '</div>'+
+                                                
+                                                          
+                                                '</div>'+
+                                                
+                                  
+                                    '</div>'+
+                                
+                                '</div>'+   
+                                            
+                                '</div>'+
+  
+                            '</div>'+
+                          '</div>';
+                                  
+                          $('#preguntas').append(bloque);
+                      }
+                  }); 
+                }else{
+                  $('#idEvaluacion').val(0);  
+                  $('#descripcion').val('');   
+                  $('#fecha').val('');   
+                  $('#hora_inicio').val('');   
+                  $('#hora_fin').val('');  
+                }
+                
+                
+                
               });
            $('#Form_Creacion').show();
 
         })   
+
+        function opciones(opcion){
+        var retorno = '';
+
+        switch (opcion) {
+          case 0:
+             retorno ='A.)';
+            break;
+          case 1:
+             retorno ='B.)';
+            break;
+          case 2:
+             retorno ='C.)';
+            break;
+          case 3:
+             retorno ='D.)';
+            break;
+        
+          case 4:
+             retorno ='E.)';
+            break;
+          case 5:
+             retorno ='F.)';
+            break;
+          case 6:
+             retorno ='G.)';
+            break;
+          case 7:
+             retorno ='H.)';
+            break;
+          case 8:
+             retorno ='I.)';
+            break;
+        
+          case 9:
+             retorno ='J.)';
+            break;
+          case 10:
+             retorno ='K.)';
+            break;
+          default:
+           retorno ='';
+        }
+
+       return retorno;
+
+      }
+
         $('#grupo').change(function(e) {
                   
             var datos = {
@@ -236,7 +416,7 @@
 
                           $optionsTrabajos='';
                           $.each(data.trabajos,function(index,trabajo){
-                            $optionsTrabajos+='<option value="'+trabajo.i_pk_id+'">'+trabajo.vc_tarea+'</option>';
+                            $optionsTrabajos+='<option value="'+trabajo.i_pk_id+'">'+trabajo.vc_tarea+' - '+trabajo.tipo.vc_nombre+'</option>';
                           });
                           $("#trabajo").html($optionsTrabajos);
                           $(".selectpicker").selectpicker('refresh');
