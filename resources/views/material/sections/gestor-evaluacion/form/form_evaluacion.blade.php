@@ -4,6 +4,7 @@
                 <input type="hidden" name="contadorPreguntas" id="contadorPreguntas" value="0">
                 <input type="hidden" name="contadorOpciones" id="contadorOpciones" value="0">
                 <input type="hidden" name="idTrabajo" id="idTrabajo" value="0">
+                <input type="hidden" name="idEvaluacion" id="idEvaluacion" value="0">
                 <div class="form-group form-md-line-input has-success"> 
                       <div class="form-group form-md-line-input has-success">
                         <label for="form_control_1">Descripcion</label>  
