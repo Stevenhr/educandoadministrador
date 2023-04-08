@@ -166,7 +166,7 @@
                   $('#hora_fin').val(data.evaluacion.t_hora_fin);  
                   
                   $.each(data.evaluacion.preguntas, function(key, pregunta) {
-                    console.log(pregunta.opciones.length );
+                    
                       if ( pregunta.opciones.length >1)  {
 
                         var bloque =
@@ -176,11 +176,16 @@
                                     '<div class="mt-card-item " style="width: 70rem">'+
                                         '<div class="mt-card-header">'+
                                             '<div class="row">'+     
-                                                  '<div class="col-md-12">'+
+                                                  '<div class="col-md-9">'+
                                                     '<div align= "left">'+
                                                       '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
                                                       '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
                                                       '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+' </h6>'+
+                                                    '</div>'+
+                                                  '</div>'+
+                                                  '<div class="col-md-3">'+
+                                                    '<div align="right">'+
+                                                    '<a type="button" id="eliminar_pregunta_'+ pregunta.i_pk_id +'" name="eliminar_pregunta_'+ pregunta.i_pk_id +'" value="'+ pregunta.i_pk_id +'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
                                                     '</div>'+
                                                   '</div>'+
                                             '</div>'+
@@ -211,12 +216,19 @@
                         console.log(pregunta.opciones);
                         if(pregunta.opciones){
                           $.each(pregunta.opciones, function(key, opcion) {
-                              var bloque2 ='<div align="left">'+
-  
+                            
+                            var chequeado = '';  
+                            if(opcion.i_clasificacion==1)
+                              chequeado = 'checked';  
+                            else
+                              chequeado = '';  
+
+                            var bloque2 ='<div align="left">'+
+
                               '<div id="opcion-'+ opcion.i_pk_id +'">'+
                                               '<label>'+
   
-                                                '&nbsp<input type="radio"  name="radioMulti-'+ pregunta.i_pk_id +'" id="radioMulti-'+ pregunta.i_pk_id +'" value="'+ opcion.i_pk_id +'" required> <strong>'+opciones(contador)+'</strong>&nbsp '+ opcion.tx_descripcion +''+
+                                                '&nbsp<input type="radio"  name="radioMulti-'+ pregunta.i_pk_id +'" id="radioMulti-'+ pregunta.i_pk_id +'" value="'+ opcion.i_pk_id +'" required '+ chequeado +'> <strong>'+opciones(contador)+'</strong>&nbsp '+ opcion.tx_descripcion +''+
                                               '</label>'+
                                               '<p>'+ 
                                             '</div>'+
@@ -228,20 +240,42 @@
                         }
 
                       }else{
-  
+                        console.log("multiple" );
+                        var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
+                        var  verdadero =1;
+                        var  falso = '';
+
+                        var chequeado = '';  
+                            if(opcionrespuesta.i_clasificacion==1){
+
+                              verdadero ='checked';
+                              falso = '';
+                            }
+                            else{
+                              verdadero ='';
+                              falso = 'checked';
+
+                            }
+
+
                           var bloque ='<div id="pregunta'+ pregunta.i_pk_id +'">'+
                             '<div align="center">'+
                                 '<div class="mt-element-card ">'+
                                   '<div class="mt-card-item" style="width: 70rem">'+
                                       '<div class="mt-card-header">'+
                                             '<div class="row">'+
-                                                '<div class="col-md-12">'+
+                                                '<div class="col-md-9">'+
                                                   '<div align= "left">'+
                                                     '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
                                                     '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
                                                     '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+'</h6>'+
                                                   '</div>'+
                                                   
+                                                '</div>'+
+                                                '<div class="col-md-3">'+
+                                                  '<div align="right">'+
+                                                  '<a type="button" id="eliminar_pregunta_'+ pregunta.i_pk_id +'" name="eliminar_pregunta_'+ pregunta.i_pk_id +'" value="'+ pregunta.i_pk_id +'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
+                                                  '</div>'+
                                                 '</div>'+
   
                                               '</div>'+
@@ -253,11 +287,11 @@
                                                           
                                                           '<div class="radio">'+
                                                               '<label>'+
-                                                                '<input type="radio"  name="radio-'+ '-' +'" id="radio-'+ '-' +'" value="1" required> Verdadero&nbsp&nbsp'+
+                                                                '<input type="radio"  name="radio-'+ '-' +'" id="radio-'+ '-' +'" value="1" required '+verdadero+'> Verdadero&nbsp&nbsp'+
                                                               '</label>'+
   
                                                               '<label>'+
-                                                                '<input type="radio"  name="radio-'+'' +'" id="radio-'+'' +'" value="0"> Falso'+
+                                                                '<input type="radio"  name="radio-'+'' +'" id="radio-'+'' +'" value="0" '+falso+'> Falso'+
                                                               '</label>'+
                                                             '</div>'+
                                                 

@@ -3,7 +3,7 @@
                <div class="col-md-12">
                 <input type="hidden" name="contadorPreguntas" id="contadorPreguntas" value="0">
                 <input type="hidden" name="contadorOpciones" id="contadorOpciones" value="0">
-                <input type="hidden" name="" id="idTrabajo" value="0">
+                <input type="hidden" name="idTrabajo" id="idTrabajo" value="0">
                 <input type="hidden" name="idEvaluacion" id="idEvaluacion" value="0">
                 <div class="form-group form-md-line-input has-success"> 
                       <div class="form-group form-md-line-input has-success">
