@@ -711,7 +711,9 @@ class ReporteFinancieroController extends Controller
 							$cell->setValue($factura->matricula->grados->vc_parametro_detalle);
 						});
 						$sheet->cell('H'.$incremantal, function($cell) use ($factura) { // Valor
-							$cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->i_cedula : 'N/R');
+							
+							// $cell->setValue(($factura->matricula->estudiante) ? $factura->matricula->estudiante->i_cedula : 'N/R');
+							$cell->setValue($factura->matricula->vc_numero_documento);
 						});
 						$sheet->cell('I'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue(($factura->matricula->usuario_financiero) ? $factura->matricula->usuario_financiero->FullApellidos : 'N/R');
