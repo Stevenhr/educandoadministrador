@@ -22,6 +22,11 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
         'as' => 'obtener-trabajo-especifico' 
     ]);
 
+    Route::get('/eliminar-pregunta-especifico', [  
+        'uses' => $controller .'EvalucionController@eliminarPreguntaEspecifico' ,
+        'as' => 'eliminar-pregunta-especifico' 
+    ]);
+
     Route::get('/obtener-tipos-pregunta', [
         'uses' => $controller.'EvalucionController@obtenerTiposPregunta',
         'as' => 'obtener_tipos_pregunta'
