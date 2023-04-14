@@ -36,6 +36,12 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
         'uses' => $controller.'EvalucionController@crearEvaluacion',
         'as' => 'crear_evaluacion'
     ]); 
+
+    Route::post('/registroImg', [
+        'uses' =>  $controller.'EvalucionController@crearEvaluacion', 
+        'as' => 'registro_img'
+    ]);
+
  // evaluaciones estudiantes
     Route::get('/gestor-evaluacion-estudiantes', [
         'uses' => $controller.'EvalucionController@inicio_evaluacion_estudiante',

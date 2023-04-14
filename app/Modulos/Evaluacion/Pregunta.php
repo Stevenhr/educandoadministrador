@@ -16,7 +16,8 @@ class Pregunta extends Model
         'tx_pregunta',
         'tx_descripcion',
         //'i_fk_id_tipo',
-        'i_estado'
+        'i_estado',
+        'vc_imagen_foto'
 
     ];
     public $timestamps = true;

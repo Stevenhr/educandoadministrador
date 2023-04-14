@@ -417,4 +417,24 @@ class EvalucionController extends Controller
         return $mensajes;
     }
 
+
+    public function registroImg(Request $request)
+    {
+        $path = $request->file('photo');
+		$type = pathinfo($path, PATHINFO_EXTENSION);
+		$datImg = file_get_contents($path);
+		$base64 = 'data:image/' . $type . ';base64,' . base64_encode($datImg);
+		
+		$pregunta = Pregunta::find($request['id_pregunta']);
+		if($pregunta){
+
+            $pregunta['vc_imagen_foto'] = $base64;
+			$pregunta->save();
+
+		}
+        
+        return response()->json(['success'=>$pregunta]); 
+    }
+
+
 }

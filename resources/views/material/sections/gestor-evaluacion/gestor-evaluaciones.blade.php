@@ -203,14 +203,15 @@
 
         })   
 
-        $(document).on('click','.eliminar_preguntas',function() {
-           
+        $(document).on('click','.eliminar_preguntas',function(e) {
+            e.preventDefault();
+            var id =$(this).val();
             var datos = {
-                  'idpregunta':$(this).val(),
+                  'idpregunta':id,
               };
 
-            $.get(vURL+'/evaluacion/eliminar-pregunta-especifico', datos,function(data){  
-              $('#pregunta_'+$(this).val()).html('');
+            $.get(vURL+'/evaluacion/eliminar-pregunta-especifico', datos,function(data) {  
+              $('#pregunta_'+  id ).html('<div class="alert alert-danger"><strong>Error!</strong> Eliminada. </div>');
             });
         });
 
@@ -220,7 +221,7 @@
               var datos = {
                   'trabajo':$('#idTrabajo').val(),
               };
-
+              $('#preguntas_creadas').html('');
               $.get(vURL+'/evaluacion/obtener-trabajo-especifico', datos,function(data){  
                 
 
@@ -230,6 +231,7 @@
                   $.each(data.evaluacion.preguntas, function(key, pregunta) {
                     
                       if ( pregunta.opciones.length >1)  {
+                        console.log(pregunta);
 
                         var bloque =
                             '<div id="pregunta_'+ pregunta.i_pk_id +'" >'+
@@ -243,6 +245,26 @@
                                                       '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
                                                       '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
                                                       '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+' </h6>'+
+                                                    '</div>'+
+                                                    '<div class="col-md-12 text-center" >'+
+                                                        '<div class="fileinput fileinput-new" data-provides="fileinput">'+
+                                                            '<div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+'                                                                '+
+                                                                '<img src="'+ pregunta.vc_imagen_foto+'" alt="No registra" width="200" height="200">'+
+'                                                                '+
+                                                            '</div>'+
+                                                            '<div>'+
+                                                                '<form method="POST" enctype="multipart/form-data" id="upload_image_form2" action="javascript:void(0)" >'+
+                                                                    '<span class="btn red btn-outline btn-file">'+
+                                                                        '<span class="fileinput-new"> Selecionar imagen </span>'+
+                                                                        '<span class="fileinput-exists"> cambiar </span>  '+
+                                                                        '<input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>'+
+                                                                    '<a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>'+
+                                                                    '<input type="hidden" name="id_pregunta" value="'+ pregunta.i_pk_id+'">'+
+                                                                    '<button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>'+
+                                                                '</form>'+
+                                                            '</div>'+
+                                                        '</div>'+
                                                     '</div>'+
                                                   '</div>'+
                                                   '<div class="col-md-3">'+
@@ -258,16 +280,16 @@
 
                                         '</div>'+
 
-                                  
-                                    '</div>'+    
+                                      
+                                        '</div>'+    
 
-                                              
+                                                  
+                                      '</div>'+
+
                                   '</div>'+
 
-                              '</div>'+
-
-                        '</div>';
-                                  
+                            '</div>';
+                                      
                         $('#preguntas_creadas').append(bloque);
 
                         var contador =0;
@@ -328,6 +350,27 @@
                                                     '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
                                                     '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+'</h6>'+
                                                   '</div>'+
+
+                                                    '<div class="col-md-12 text-center" >'+
+                                                        '<div class="fileinput fileinput-new" data-provides="fileinput">'+
+                                                            '<div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+'                                                                '+
+                                                                '<img src="'+ pregunta.vc_imagen_foto+'" alt="Girl in a jacket" width="200" height="200">'+
+'                                                                '+
+                                                            '</div>'+
+                                                            '<div>'+
+                                                                '<form method="POST" enctype="multipart/form-data" id="upload_image_form1" action="javascript:void(0)" >'+
+                                                                    '<span class="btn red btn-outline btn-file">'+
+                                                                        '<span class="fileinput-new"> Selecionar imagen....... </span>'+
+                                                                        '<span class="fileinput-exists"> cambiar </span>  '+
+                                                                        '<input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>'+
+                                                                    '<a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>'+
+                                                                    '<input type="hidden" name="id_pregunta" value="'+ pregunta.i_pk_id+'">'+
+                                                                    '<button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>'+
+                                                                '</form>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                    '</div>'+
                                                   
                                                 '</div>'+
                                                 '<div class="col-md-3">'+
@@ -796,6 +839,55 @@
             $('#preguntas').html(''); 
 
         }
+
+        
+        $(document).on("submit", "upload_image_form1", function (e) {
+            e.preventDefault();
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url:  vURL+'/evaluacion/registroImg',
+                method: 'post',
+                data: formData,
+                processData: false,
+                contentType: false
+            }).done(function (data) {
+                if (data.success){
+                    $('#form-datos-personales  input[name="id"]').val(data.success.i_pk_id);
+                    swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
+                }
+                else
+                swal("Error!", "Imagen no se cargo con éxito!", "error")
+            }).fail(function () {
+                swal("Error!", "Error en la carga, intente con otra imagen", "error")
+            });
+        });
+
+        
+        $(document).on("submit", ".upload_image_form2", function (e) {
+
+              e.preventDefault();
+
+              var formData = new FormData(this);
+
+              $.ajax({
+                  url:  vURL+'/evaluacion/registroImg',
+                  method: 'post',
+                  data: formData,
+                  processData: false,
+                  contentType: false
+              }).done(function (data) {
+                  if (data.success){
+                      $('#form-datos-personales  input[name="id"]').val(data.success.i_pk_id);
+                      swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
+                  }
+                  else
+                  swal("Error!", "Imagen no se cargo con éxito!", "error")
+              }).fail(function () {
+                  swal("Error!", "Error en la carga, intente con otra imagen", "error")
+              });
+        });
      
 
 });
