@@ -253,15 +253,16 @@
                                                                 '<img src="'+ pregunta.vc_imagen_foto+'" alt="No registra" width="200" height="200">'+
 '                                                                '+
                                                             '</div>'+
+                                                            '<div class="col-md-12 text-center" ><br></div>'+
                                                             '<div>'+
-                                                                '<form method="POST" enctype="multipart/form-data" id="upload_image_form2" action="javascript:void(0)" >'+
+                                                                '<form method="POST" enctype="multipart/form-data" class="upload_image_form" id="upload_image_form2" action="javascript:void(0)" >'+
                                                                     '<span class="btn red btn-outline btn-file">'+
                                                                         '<span class="fileinput-new"> Selecionar imagen </span>'+
                                                                         '<span class="fileinput-exists"> cambiar </span>  '+
                                                                         '<input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>'+
-                                                                    '<a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>'+
                                                                     '<input type="hidden" name="id_pregunta" value="'+ pregunta.i_pk_id+'">'+
                                                                     '<button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>'+
+                                                                    '<div id="msj'+ pregunta.i_pk_id+'"></div>'+
                                                                 '</form>'+
                                                             '</div>'+
                                                         '</div>'+
@@ -358,15 +359,16 @@
                                                                 '<img src="'+ pregunta.vc_imagen_foto+'" alt="Girl in a jacket" width="200" height="200">'+
 '                                                                '+
                                                             '</div>'+
+                                                            '<div class="col-md-12 " ><br></div>'+
                                                             '<div>'+
-                                                                '<form method="POST" enctype="multipart/form-data" id="upload_image_form1" action="javascript:void(0)" >'+
+                                                                '<form method="POST" enctype="multipart/form-data" class="upload_image_form" id="upload_image_form1" action="javascript:void(0)" >'+
                                                                     '<span class="btn red btn-outline btn-file">'+
                                                                         '<span class="fileinput-new"> Selecionar imagen....... </span>'+
                                                                         '<span class="fileinput-exists"> cambiar </span>  '+
                                                                         '<input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>'+
-                                                                    '<a href="javascript:;" class="btn red fileinput-exists" data-dismiss="fileinput"> eliminar </a>'+
                                                                     '<input type="hidden" name="id_pregunta" value="'+ pregunta.i_pk_id+'">'+
                                                                     '<button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>'+
+                                                                    '<div id="msj'+ pregunta.i_pk_id+'"></div>'+
                                                                 '</form>'+
                                                             '</div>'+
                                                         '</div>'+
@@ -841,7 +843,7 @@
         }
 
         
-        $(document).on("submit", "upload_image_form1", function (e) {
+        $(document).on("submit", ".upload_image_form", function (e) {
             e.preventDefault();
 
             var formData = new FormData(this);
@@ -854,41 +856,19 @@
                 contentType: false
             }).done(function (data) {
                 if (data.success){
-                    $('#form-datos-personales  input[name="id"]').val(data.success.i_pk_id);
-                    swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
+                    console.log(data);
+                    $('#msj'+data.success.i_pk_id).html('<div class="success alert-success"><strong>Buen trabajo!</strong> Imagen cargada con éxito!. </div>');
+                    
                 }
                 else
-                swal("Error!", "Imagen no se cargo con éxito!", "error")
+                $('#msj'+data.success.i_pk_id).html('<div class="alert alert-danger"><strong>Error!</strong> Imagen no se cargo con éxito!. </div>');
             }).fail(function () {
-                swal("Error!", "Error en la carga, intente con otra imagen", "error")
+                $('#msj'+data.success.i_pk_id).html('<div class="alert alert-danger"><strong>Error!</strong> Error en la carga, intente con otra imagen. </div>');
             });
         });
 
         
-        $(document).on("submit", ".upload_image_form2", function (e) {
-
-              e.preventDefault();
-
-              var formData = new FormData(this);
-
-              $.ajax({
-                  url:  vURL+'/evaluacion/registroImg',
-                  method: 'post',
-                  data: formData,
-                  processData: false,
-                  contentType: false
-              }).done(function (data) {
-                  if (data.success){
-                      $('#form-datos-personales  input[name="id"]').val(data.success.i_pk_id);
-                      swal("Buen trabajo!", "Imagen cargada con éxito!", "success")
-                  }
-                  else
-                  swal("Error!", "Imagen no se cargo con éxito!", "error")
-              }).fail(function () {
-                  swal("Error!", "Error en la carga, intente con otra imagen", "error")
-              });
-        });
-     
+    
 
 });
 

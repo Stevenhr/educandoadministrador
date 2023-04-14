@@ -14,7 +14,7 @@ class TblPreguntaImg extends Migration
     public function up()
     {
         Schema::table('tbl_preguntas', function (Blueprint $table) {
-            $table->string('vc_imagen_foto')->nullable();  
+            $table->text('vc_imagen_foto')->nullable();  
         });
     }
 

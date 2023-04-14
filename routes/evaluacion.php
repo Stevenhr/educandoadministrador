@@ -38,7 +38,7 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
     ]); 
 
     Route::post('/registroImg', [
-        'uses' =>  $controller.'EvalucionController@crearEvaluacion', 
+        'uses' =>  $controller.'EvalucionController@registroImg', 
         'as' => 'registro_img'
     ]);
 
