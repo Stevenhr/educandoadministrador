@@ -130,7 +130,7 @@ class EvalucionController extends Controller
 		$evaluacion = Evaluacion::find($request['idEvaluacion']);
 
 		$evaluacion->i_fk_id_trabajo =$request['idTrabajo'];
-		$evaluacion->tx_descripcion =$request['descripcion'];
+		$evaluacion->tx_descripcion =  preg_replace('/[^a-zA-Z0-9\s+*-<>%]/', '', $request['descripcion'] );
 		$evaluacion->dt_fecha =$request['fecha'];
 		$evaluacion->t_hora_inicio =$request['hora_inicio'];
 		$evaluacion->t_hora_fin =$request['hora_fin'];
