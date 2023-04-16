@@ -786,7 +786,7 @@
         $('#crear').on('submit', function (e) {
                   e.preventDefault();
 
-                  if(contadorPreguntasAuxiliar == 0){
+                 /* if(contadorPreguntasAuxiliar == 0){  al editar la evaluaci[on n deja son tener preguntas
                       swal({
                             title:'Debe agregar preguntas',
                            text: 'Por favor agregue preguntas para poder crear la evaluacion' ,
@@ -796,7 +796,7 @@
                         
                         });
 
-                  }else{
+                  }else{ */
 
 
                   $('#contadorPreguntas').val(contadorPreguntas);
@@ -813,7 +813,7 @@
                        mostrarMensaje(data);
                    
                     });
-                  }
+                  /* }*/
                    
         });
 
@@ -837,7 +837,7 @@
 
 
         function limpiar(){
-            document.getElementById('crear').reset();
+            //document.getElementById('crear').reset();
             $('#preguntas').html(''); 
 
         }
