@@ -184,14 +184,14 @@
       var preguntasOriginal = $("#preguntas").html();
       var horaFinalTemp = '';
       $('body #contenedor_evaluaciones').on('click', 'a', function(){
-  
+        
             var fechasDivididas = $(this).attr('value').split('.');
             var HoraInicial = fechasDivididas[0];
             var segundaParte = fechasDivididas[1].split('_');
             var HoraFinal = segundaParte[0];
             var fecha = segundaParte[1];
             var fechaActual = new Date();
-
+            console.log(fecha + " " + formatDate(fechaActual)   );
             if(fecha > formatDate(fechaActual)){
                         
                         swal({
@@ -214,7 +214,7 @@
                         
             }else{
 
-
+              console.log(HoraInicial + " " + HoraFinal  + " " + fechaActual   );
               if(validarHora(HoraInicial , HoraFinal , fechaActual) < 1 ){
                     swal({
                             title:'No puede realizar la evaluacion ',
