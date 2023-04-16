@@ -261,6 +261,13 @@
                                                   '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
                                                 '</div>'+
                                               '</div>'+
+                                              '<div class="col-md-12">'+ 
+                                                '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+                                                    '<img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200">'+
+                                                '</div>'+ 
+                                              '</div>'+
+                                              '<div class="col-md-12"><br><br>'+ 
+                                              '</div>'+
                                         '</div>'+
                                         '<hr>'+
                                     '</div>'+ 
@@ -302,7 +309,7 @@
                     @endforeach
       
                 }else{
-
+                  
                     var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
                       '<div align="center">'+
                           '<div class="mt-element-card ">'+
@@ -316,6 +323,14 @@
                                               '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
                                             '</div>'+
                                             
+                                          '</div>'+
+
+                                          '<div class="col-md-12">'+ 
+                                                '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+                                                    '<img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200">'+
+                                                '</div>'+ 
+                                              '</div>'+
+                                              '<div class="col-md-12"><br><br>'+ 
                                           '</div>'+
 
                                         '</div>'+

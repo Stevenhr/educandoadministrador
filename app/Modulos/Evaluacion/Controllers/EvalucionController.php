@@ -85,7 +85,7 @@ class EvalucionController extends Controller
     public function obtenerTrabajoEspecifico(Request $request)
     {
     	$trabajo =Trabajo::with('asignatura','grupo')->find($request['trabajo']);
-        $evaluacionTemp = Evaluacion::where('i_fk_id_trabajo' , $trabajo->i_pk_id)->with('trabajo')->first();
+        $evaluacionTemp = Evaluacion::where('i_fk_id_trabajo' , $trabajo->i_pk_id)->orderBy('i_pk_id', 'desc')->with('trabajo')->first();
         if($evaluacionTemp){
             $evaluacionTemp->preguntas = Pregunta::where('i_fk_id_evaluacion' , $evaluacionTemp->i_pk_id)->get();
             if($evaluacionTemp->preguntas != null){
@@ -387,10 +387,9 @@ class EvalucionController extends Controller
               }else{
                 $bandera=false;
               }
-        $notas= Nota::all(['i_pk_id']);
-        $notaCreada=$notas->last();
+
         DB::table('tbl_calificacion_evaluaciones')->insert(
-            ['i_fk_id_evaluacion' => $request['id_evaluacion'], 'i_fk_id_estudiante' => auth()->user()->id , 'tx_respuestas_estudiante' => $respuestas , 'i_fk_id_nota'=>$notaCreada->i_pk_id]
+            ['i_fk_id_evaluacion' => $request['id_evaluacion'], 'i_fk_id_estudiante' => auth()->user()->id , 'tx_respuestas_estudiante' => $respuestas , 'i_fk_id_nota'=>$nota->i_pk_id]
         );
       
         if ($bandera == true) {
