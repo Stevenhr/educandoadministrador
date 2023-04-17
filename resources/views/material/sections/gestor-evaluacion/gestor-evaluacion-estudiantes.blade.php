@@ -264,8 +264,8 @@
                                               '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
                                                 '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
                                                     ' <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> '+
-                                                '</div> @endif'+ 
-                                              '</div>'+
+                                                '</div> '+ 
+                                              '</div>@endif'+
                                               '<div class="col-md-12"><br><br>'+ 
                                               '</div>'+
                                         '</div>'+
