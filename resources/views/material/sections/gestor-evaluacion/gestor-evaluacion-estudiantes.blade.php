@@ -261,10 +261,10 @@
                                                   '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !])", "",$pregunta->tx_pregunta) }}"</h6>'+
                                                 '</div>'+
                                               '</div>'+
-                                              '<div class="col-md-12">'+ 
+                                              '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
                                                 '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
-                                                    '@if($pregunta->vc_imagen_foto) <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> @endif'+
-                                                '</div>'+ 
+                                                    ' <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> '+
+                                                '</div> @endif'+ 
                                               '</div>'+
                                               '<div class="col-md-12"><br><br>'+ 
                                               '</div>'+
@@ -325,13 +325,13 @@
                                             
                                           '</div>'+
 
-                                          '<div class="col-md-12">'+ 
+                                          '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
                                                 '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
-                                                    '@if($pregunta->vc_imagen_foto) <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> @endif'+
+                                                    ' <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> '+
                                                 '</div>'+ 
                                               '</div>'+
                                               '<div class="col-md-12"><br><br>'+ 
-                                          '</div>'+
+                                          '</div> @endif'+
 
                                         '</div>'+
                                           '<hr>'+
