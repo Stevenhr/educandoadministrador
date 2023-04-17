@@ -231,7 +231,7 @@
                   $.each(data.evaluacion.preguntas, function(key, pregunta) {
                     
                       if ( pregunta.opciones.length >1)  {
-                        console.log(pregunta);
+                        
 
                         var bloque =
                             '<div id="pregunta_'+ pregunta.i_pk_id +'" >'+
@@ -294,8 +294,10 @@
                         $('#preguntas_creadas').append(bloque);
 
                         var contador =0;
-                        
-                        if(pregunta.opciones){
+                        if( pregunta.opciones === null){
+                          console.log(pregunta);
+                        }
+                        else if (pregunta.opciones){
                           $.each(pregunta.opciones, function(key, opcion) {
                             
                             var chequeado = '';  
@@ -322,10 +324,11 @@
 
                       }else{
                         
-                        var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
                         var  verdadero =1;
                         var  falso = '';
-
+                        
+                        
+                        var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
                         var chequeado = '';  
                             if(opcionrespuesta.i_clasificacion==1){
 
