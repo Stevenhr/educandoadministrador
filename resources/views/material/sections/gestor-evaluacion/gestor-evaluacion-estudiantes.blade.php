@@ -258,7 +258,7 @@
                                                 '<div align= "left">'+
                                                   '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
                                                   '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
-                                                  '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
+                                                  '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
                                                 '</div>'+
                                               '</div>'+
                                               '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
@@ -320,7 +320,7 @@
                                             '<div align= "left">'+
                                               '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
                                               '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
-                                              '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
+                                              '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
                                             '</div>'+
                                             
                                           '</div>'+
