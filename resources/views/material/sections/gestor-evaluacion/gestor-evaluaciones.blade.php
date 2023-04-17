@@ -294,7 +294,7 @@
                         $('#preguntas_creadas').append(bloque);
 
                         var contador =0;
-                        if( pregunta.opciones === null){
+                        if( pregunta.opciones === null || pregunta.opciones.length === 0){
                           console.log(pregunta);
                         }
                         else if (pregunta.opciones){
