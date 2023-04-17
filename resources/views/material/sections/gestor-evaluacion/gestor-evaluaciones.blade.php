@@ -223,7 +223,7 @@
               };
               $('#preguntas_creadas').html('');
               $.get(vURL+'/evaluacion/obtener-trabajo-especifico', datos,function(data){  
-                
+                console.log(data);
 
                 if(data.evaluacion){
 
