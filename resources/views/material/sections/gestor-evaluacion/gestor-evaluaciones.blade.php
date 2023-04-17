@@ -327,9 +327,12 @@
                         var  verdadero =1;
                         var  falso = '';
                         
-                        
-                        var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
-                        var chequeado = '';  
+                        if( pregunta.opciones === null || pregunta.opciones.length === 0){
+                          console.log(pregunta);
+                        }
+                        else if (pregunta.opciones){
+                            var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
+                            var chequeado = '';  
                             if(opcionrespuesta.i_clasificacion==1){
 
                               verdadero ='checked';
@@ -340,6 +343,7 @@
                               falso = 'checked';
 
                             }
+                        }
                           
                           
                           var bloque ='<div id="pregunta_'+ pregunta.i_pk_id +'">'+
