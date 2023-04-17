@@ -263,7 +263,7 @@
                                               '</div>'+
                                               '<div class="col-md-12">'+ 
                                                 '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
-                                                    '<img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200">'+
+                                                    '@if($pregunta->vc_imagen_foto) <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> @endif'+
                                                 '</div>'+ 
                                               '</div>'+
                                               '<div class="col-md-12"><br><br>'+ 
@@ -327,7 +327,7 @@
 
                                           '<div class="col-md-12">'+ 
                                                 '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
-                                                    '<img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200">'+
+                                                    '@if($pregunta->vc_imagen_foto) <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> @endif'+
                                                 '</div>'+ 
                                               '</div>'+
                                               '<div class="col-md-12"><br><br>'+ 
