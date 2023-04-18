@@ -24,7 +24,7 @@
     <!-- SweetAlert Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
           type="text/css"/>
-
+    
 
 
 @endpush
@@ -248,7 +248,7 @@
             @foreach($evaluacion->preguntas as $key => $pregunta)
                 if ({{$pregunta->opciones->count()}} >1)  {
 
-                  var stringpregunta = '{{ $pregunta->tx_pregunta }}';
+                  var stringpregunta = '{{ addslashes($pregunta->tx_pregunta) }}';
                     var bloque =
                     '<div id="pregunta'+{{$pregunta->i_pk_id}}+'" >'+
                           '<div align="center">'+
@@ -311,7 +311,7 @@
                     @endforeach
       
                 }else{
-                   var stringpregunta = '{{ $pregunta->tx_pregunta }}';
+                   var stringpregunta = '{{ addslashes($pregunta->tx_pregunta) }}';
                     var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
                       '<div align="center">'+
                           '<div class="mt-element-card ">'+
