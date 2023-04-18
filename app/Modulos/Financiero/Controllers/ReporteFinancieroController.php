@@ -409,26 +409,27 @@ class ReporteFinancieroController extends Controller
 				
 				$fechaCorte = Configuracion::fechasCorte($dataCollect['concepto']);
 				
-				if ($fechaCorte["inicial"] == null) {
-					if ($fechaCorte["final"] == null) {
-						//Formulario
-						$valorPendiente = 0;
+				if(is_array($fechaCorte)){
+					if ($fechaCorte["inicial"] == null) {
+						if ($fechaCorte["final"] == null) {
+							//Formulario
+							$valorPendiente = 0;
+						}else{
+							//Pensiones
+							if ($dataCollect['fechaPago'] <= $fechaCorte["final"]) {
+								$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
+							}else{
+								$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
+							}
+						}
 					}else{
-						//Pensiones
-						if ($dataCollect['fechaPago'] <= $fechaCorte["final"]) {
+						if ($dataCollect['fechaPago'] >= $fechaCorte["inicial"] && $dataCollect['fechaPago'] <= $fechaCorte["final"]) {
 							$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
 						}else{
 							$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
 						}
 					}
-				}else{
-					if ($dataCollect['fechaPago'] >= $fechaCorte["inicial"] && $dataCollect['fechaPago'] <= $fechaCorte["final"]) {
-						$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
-					}else{
-						$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
-					}
 				}
-
 				$collect[] = [
 					'idMatricula' => $dataCollect['idMatricula'],
 					'acudienteFinan' => $dataCollect['acudienteFinan'],
