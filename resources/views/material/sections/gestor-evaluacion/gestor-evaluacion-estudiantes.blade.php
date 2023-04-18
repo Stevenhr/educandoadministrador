@@ -24,7 +24,7 @@
     <!-- SweetAlert Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
           type="text/css"/>
-
+    
 
 
 @endpush
@@ -184,14 +184,14 @@
       var preguntasOriginal = $("#preguntas").html();
       var horaFinalTemp = '';
       $('body #contenedor_evaluaciones').on('click', 'a', function(){
-  
+        
             var fechasDivididas = $(this).attr('value').split('.');
             var HoraInicial = fechasDivididas[0];
             var segundaParte = fechasDivididas[1].split('_');
             var HoraFinal = segundaParte[0];
             var fecha = segundaParte[1];
             var fechaActual = new Date();
-
+            console.log(fecha + " " + formatDate(fechaActual)   );
             if(fecha > formatDate(fechaActual)){
                         
                         swal({
@@ -214,7 +214,7 @@
                         
             }else{
 
-
+              console.log(HoraInicial + " " + HoraFinal  + " " + fechaActual   );
               if(validarHora(HoraInicial , HoraFinal , fechaActual) < 1 ){
                     swal({
                             title:'No puede realizar la evaluacion ',
@@ -258,8 +258,15 @@
                                                 '<div align= "left">'+
                                                   '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
                                                   '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
-                                                  '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
+                                                  '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
                                                 '</div>'+
+                                              '</div>'+
+                                              '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
+                                                '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+                                                    ' <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> '+
+                                                '</div> '+ 
+                                              '</div>@endif'+
+                                              '<div class="col-md-12"><br><br>'+ 
                                               '</div>'+
                                         '</div>'+
                                         '<hr>'+
@@ -302,7 +309,7 @@
                     @endforeach
       
                 }else{
-
+                  
                     var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
                       '<div align="center">'+
                           '<div class="mt-element-card ">'+
@@ -313,10 +320,18 @@
                                             '<div align= "left">'+
                                               '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
                                               '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
-                                              '<h6 ><strong>&nbspDescripcion :</strong> {{$pregunta->tx_pregunta}}</h6>'+
+                                              '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
                                             '</div>'+
                                             
                                           '</div>'+
+
+                                          '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
+                                                '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+                                                    ' <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> '+
+                                                '</div>'+ 
+                                              '</div>'+
+                                              '<div class="col-md-12"><br><br>'+ 
+                                          '</div> @endif'+
 
                                         '</div>'+
                                           '<hr>'+
@@ -357,6 +372,7 @@
 
      }
 
+     
       function opciones(opcion){
         var retorno = '';
 

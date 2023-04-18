@@ -85,7 +85,7 @@ class EvalucionController extends Controller
     public function obtenerTrabajoEspecifico(Request $request)
     {
     	$trabajo =Trabajo::with('asignatura','grupo')->find($request['trabajo']);
-        $evaluacionTemp = Evaluacion::where('i_fk_id_trabajo' , $trabajo->i_pk_id)->with('trabajo')->first();
+        $evaluacionTemp = Evaluacion::where('i_fk_id_trabajo' , $trabajo->i_pk_id)->orderBy('i_pk_id', 'desc')->with('trabajo')->first();
         if($evaluacionTemp){
             $evaluacionTemp->preguntas = Pregunta::where('i_fk_id_evaluacion' , $evaluacionTemp->i_pk_id)->get();
             if($evaluacionTemp->preguntas != null){
@@ -101,6 +101,17 @@ class EvalucionController extends Controller
         ]);
     }
 
+    public function eliminarPreguntaEspecifico(Request $request)
+    {
+    	
+            $pregunta = Pregunta::find($request['idpregunta']);
+            $pregunta->delete();     
+         
+        return response()->json([
+            'pregunta' => $pregunta,
+        ]);
+    }
+
     public function obtenerTiposPregunta(Request $request)
     {
 
@@ -113,69 +124,81 @@ class EvalucionController extends Controller
 
     	public function crearEvaluacion(Request $request)
 	{
-		
+		if($request['idEvaluacion'] == 0)
 		$evaluacion = new Evaluacion;
+        else
+		$evaluacion = Evaluacion::find($request['idEvaluacion']);
+
 		$evaluacion->i_fk_id_trabajo =$request['idTrabajo'];
-		$evaluacion->tx_descripcion =$request['descripcion'];
+		$evaluacion->tx_descripcion =  preg_replace('/[^a-zA-Z0-9\s+*-<>%]/', '', $request['descripcion'] );
 		$evaluacion->dt_fecha =$request['fecha'];
 		$evaluacion->t_hora_inicio =$request['hora_inicio'];
 		$evaluacion->t_hora_fin =$request['hora_fin'];
 		$evaluacion->i_user_accion=auth()->user()->id;
 
-		 if($evaluacion->save()){
+		    if($evaluacion->save()){
 		  	  	$bandera=true;
 		  	  }else{
 		  	  	$bandera=false;
 		  	  }
-		$evaluaciones= Evaluacion::all();
-		$evaluacionCreada=$evaluaciones->last();
+		//$evaluaciones= Evaluacion::all();
+		$evaluacionCreada=$evaluacion;
 		$bandera=true;
 		for ($i=1; $i <= $request['contadorPreguntas'] ; $i++) { 
-          if($request['descripcionPregunta-'.$i]){
-            $preguntaTemp=new Pregunta();
-          $preguntaTemp->i_fk_id_evaluacion =$evaluacionCreada->i_pk_id;
-          $preguntaTemp->tx_pregunta =$request['descripcionPregunta-'.$i];
-          //$preguntaTemp->tx_descripcion =$request['descripcionPregunta-'.$i];
-          //$preguntaTemp->i_fk_id_tipo =$request['tipoPregunta-'.$i];
-          $preguntaTemp->i_estado =1;
-          if($preguntaTemp->save()){
-                $bandera=true;
-              }else{
-                $bandera=false;
-              }
-          $preguntas= Pregunta::all();
-          $preguntaCreada=$preguntas->last();
-          for ($j=1; $j <= $request['contadorOpciones']  ; $j++) { 
 
-            if($request['opcion-'.$i.'#'.$j]){
-              $opcionTemp=new OpcionPregunta();
-              $opcionTemp->i_fk_id_pregunta=$preguntaCreada->i_pk_id;
-              if($request['opcion-'.$i.'#'.$j] == '.'){
-                $opcionTemp->tx_descripcion=null;
-              }else{
-                $opcionTemp->tx_descripcion=isset($request['opcion-'.$i.'#'.$j]) ? $request['opcion-'.$i.'#'.$j] : null;
-              }
-              
-              if($request['radioMulti-'.$i]){
-                $opcionTemp->i_clasificacion= $this->comparacionRadioMultiple($request['radioMulti-'.$i] , $j);
-              }else{
-                 $opcionTemp->i_clasificacion=$request['radio-'.$i.'#'.$j];
-              }
-             
-              $opcionTemp->i_estado=1;  
-              if($opcionTemp->save()){
-                $bandera=true;
-              }else{
-                $bandera=false;
-              }
+            if($request['descripcionPregunta-'.$i]){
+                $preguntaTemp=new Pregunta();
+                $preguntaTemp->i_fk_id_evaluacion =$evaluacionCreada->i_pk_id;
+                $preguntaTemp->tx_pregunta =$request['descripcionPregunta-'.$i];
+                //$preguntaTemp->tx_descripcion =$request['descripcionPregunta-'.$i];
+                //$preguntaTemp->i_fk_id_tipo =$request['tipoPregunta-'.$i];
+                $preguntaTemp->i_estado =1;
+                        if($preguntaTemp->save()){
+                            $bandera=true;
+                        }else{
+                            $bandera=false;
+                        }
+                $preguntas= Pregunta::all();
+                $preguntaCreada=$preguntas->last();
+                        for ($j=1; $j <= $request['contadorOpciones']  ; $j++) { 
+
+                            if($request['opcion-'.$i.'#'.$j]){
+                            $opcionTemp=new OpcionPregunta();
+                            $opcionTemp->i_fk_id_pregunta=$preguntaCreada->i_pk_id;
+                            if($request['opcion-'.$i.'#'.$j] == '.'){
+                                $opcionTemp->tx_descripcion=null;
+                            }else{
+                                $opcionTemp->tx_descripcion=isset($request['opcion-'.$i.'#'.$j]) ? $request['opcion-'.$i.'#'.$j] : null;
+                            }
+                            
+                            if($request['radioMulti-'.$i]){
+                                $opcionTemp->i_clasificacion= $this->comparacionRadioMultiple($request['radioMulti-'.$i] , $j);
+                            }else{
+                                $opcionTemp->i_clasificacion=$request['radio-'.$i.'#'.$j];
+                            }
+                            
+                            $opcionTemp->i_estado=1;  
+                            if($opcionTemp->save()){
+                                $bandera=true;
+                            }else{
+                                $bandera=false;
+                            }
+                            }
+
+
+                        } 
             }
-
-
-          } 
-          }
 		 
 
 		}
+
+        foreach ($evaluacion->preguntas as $key => $pregunta) {
+            # code...
+            if($request['radio-'.$key]){
+            }
+        }
+
+
 
 
 
@@ -364,10 +387,9 @@ class EvalucionController extends Controller
               }else{
                 $bandera=false;
               }
-        $notas= Nota::all(['i_pk_id']);
-        $notaCreada=$notas->last();
+
         DB::table('tbl_calificacion_evaluaciones')->insert(
-            ['i_fk_id_evaluacion' => $request['id_evaluacion'], 'i_fk_id_estudiante' => auth()->user()->id , 'tx_respuestas_estudiante' => $respuestas , 'i_fk_id_nota'=>$notaCreada->i_pk_id]
+            ['i_fk_id_evaluacion' => $request['id_evaluacion'], 'i_fk_id_estudiante' => auth()->user()->id , 'tx_respuestas_estudiante' => $respuestas , 'i_fk_id_nota'=>$nota->i_pk_id]
         );
       
         if ($bandera == true) {
@@ -393,5 +415,25 @@ class EvalucionController extends Controller
   
         return $mensajes;
     }
+
+
+    public function registroImg(Request $request)
+    {
+        $path = $request->file('photo');
+		$type = pathinfo($path, PATHINFO_EXTENSION);
+		$datImg = file_get_contents($path);
+		$base64 = 'data:image/' . $type . ';base64,' . base64_encode($datImg);
+		
+		$pregunta = Pregunta::find($request['id_pregunta']);
+		if($pregunta){
+
+            $pregunta['vc_imagen_foto'] = $base64;
+			$pregunta->save();
+
+		}
+        
+        return response()->json(['success'=>$pregunta]); 
+    }
+
 
 }

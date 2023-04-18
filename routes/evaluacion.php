@@ -22,6 +22,11 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
         'as' => 'obtener-trabajo-especifico' 
     ]);
 
+    Route::get('/eliminar-pregunta-especifico', [  
+        'uses' => $controller .'EvalucionController@eliminarPreguntaEspecifico' ,
+        'as' => 'eliminar-pregunta-especifico' 
+    ]);
+
     Route::get('/obtener-tipos-pregunta', [
         'uses' => $controller.'EvalucionController@obtenerTiposPregunta',
         'as' => 'obtener_tipos_pregunta'
@@ -31,6 +36,12 @@ Route::group(['prefix' => 'evaluacion', 'middleware' => 'auth'], function(){
         'uses' => $controller.'EvalucionController@crearEvaluacion',
         'as' => 'crear_evaluacion'
     ]); 
+
+    Route::post('/registroImg', [
+        'uses' =>  $controller.'EvalucionController@registroImg', 
+        'as' => 'registro_img'
+    ]);
+
  // evaluaciones estudiantes
     Route::get('/gestor-evaluacion-estudiantes', [
         'uses' => $controller.'EvalucionController@inicio_evaluacion_estudiante',

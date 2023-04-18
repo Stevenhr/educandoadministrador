@@ -50,27 +50,38 @@
             <hr>
             
         @endcomponent
-<div clas="col-md-12" id="Form_Creacion">
+    <div clas="col-md-12" id="Form_Creacion">
            @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Creacion de evaluacion', 'color' => 'green'])
            <div class="bg-green-sharp bg-font-green-sharp margin-bottom-10" style="padding: 10px; "> Información trabajo: </div>
-           <h4 id="titulo"></h4>
+          
+              <div clas="col-md-8">
+                  <h4 id="titulo"></h4>
+              </div>
+              <div clas="col-md-2">
+                  <button type="button" data-dismiss="modal" class="btn blue btn-sm ver_preguntas">Ver Preguntas</button> 
+              </div>
+              <div clas="col-md-12">
+                  <br></br>
+              </div>
+         
            <div class="bg-green-sharp bg-font-green-sharp margin-bottom-10" style="padding: 10px; "> Registro Evaluación: </div>
               {{ Form::open(['role' => 'form','id' => 'crear', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}     
                 @include('material.sections.gestor-evaluacion.form.form_evaluacion')
                 <hr>
-                <div id="preguntas">
+                <div id="pregun">
                   <div align="center">
                     <h4 style="color:#4DB8A9"><strong>Añadir preguntas <i class="fa fa-plus-circle"></i> </strong></h4>
                      <button id="anadir_pregunta" type="button" class="btn btn-circle btn-primary">Verdadero / Falso</button>
                       <button id="anadir_pregunta_Multiple" type="button" class="btn btn-circle btn-light">Seleccion multiple </button>
                       <p>
                   </div>
-               
-                {{--@include('material.sections.gestor-evaluacion.form.form_preguntas')--}}
+                </div>
+                <div id="preguntas">
+                        {{--@include('material.sections.gestor-evaluacion.form.form_preguntas')--}}
                 </div>
 
 
-                 <div class="row">
+                <div class="row">
                     
                     <div class="col-md-12 form-group form-md-line-input has-success">
                         <div class="form-actions noborder">
@@ -88,9 +99,30 @@
 
                               
        
-</div>
+    </div>
 
-   
+
+@component('themes.bootstrap.components.modal-large', 
+    [
+        'id' => 'modal-facturacion',
+        'title' => 'LISTADO DE PREGUNTAS',
+        'class'=>'modalParametro',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+
+        <div id="preguntas_creadas">
+                {{--@include('material.sections.gestor-evaluacion.form.form_preguntas')--}}
+        </div>
+       
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+@endcomponent 
+
+
+
 @endsection
 
 @push('functions')
@@ -159,18 +191,50 @@
 
                 if(data.evaluacion){
 
-                  $('#idEvaluacion').val(data.evaluacion.i_pk_id);  
-                  $('#descripcion').val(data.evaluacion.tx_descripcion);   
-                  $('#fecha').val(data.evaluacion.dt_fecha);   
-                  $('#hora_inicio').val(data.evaluacion.t_hora_inicio);   
-                  $('#hora_fin').val(data.evaluacion.t_hora_fin);  
-                  
+                    $('#idEvaluacion').val(data.evaluacion.i_pk_id);  
+                    $('#descripcion').val(data.evaluacion.tx_descripcion);   
+                    $('#fecha').val(data.evaluacion.dt_fecha);   
+                    $('#hora_inicio').val(data.evaluacion.t_hora_inicio);   
+                    $('#hora_fin').val(data.evaluacion.t_hora_fin);  
+                }
+                
+              });
+           $('#Form_Creacion').show();
+
+        })   
+
+        $(document).on('click','.eliminar_preguntas',function(e) {
+            e.preventDefault();
+            var id =$(this).val();
+            var datos = {
+                  'idpregunta':id,
+              };
+
+            $.get(vURL+'/evaluacion/eliminar-pregunta-especifico', datos,function(data) {  
+              $('#pregunta_'+  id ).html('<div class="alert alert-danger"><strong>Error!</strong> Eliminada. </div>');
+            });
+        });
+
+        $('.ver_preguntas').click(function(e){
+
+              e.preventDefault();
+              var datos = {
+                  'trabajo':$('#idTrabajo').val(),
+              };
+              $('#preguntas_creadas').html('');
+              $.get(vURL+'/evaluacion/obtener-trabajo-especifico', datos,function(data){  
+                console.log(data);
+
+                if(data.evaluacion){
+
+            
                   $.each(data.evaluacion.preguntas, function(key, pregunta) {
                     
                       if ( pregunta.opciones.length >1)  {
+                        
 
                         var bloque =
-                            '<div id="pregunta'+ pregunta.i_pk_id +'" >'+
+                            '<div id="pregunta_'+ pregunta.i_pk_id +'" >'+
                               '<div align="center">'+
                                   '<div class="mt-element-card ">'+
                                     '<div class="mt-card-item " style="width: 70rem">'+
@@ -182,39 +246,58 @@
                                                       '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
                                                       '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+' </h6>'+
                                                     '</div>'+
+                                                    '<div class="col-md-12 text-center" >'+
+                                                        '<div class="fileinput fileinput-new" data-provides="fileinput">'+
+                                                            '<div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+'                                                                '+
+                                                                '<img src="'+ pregunta.vc_imagen_foto+'" alt="No registra" width="200" height="200">'+
+'                                                                '+
+                                                            '</div>'+
+                                                            '<div class="col-md-12 text-center" ><br></div>'+
+                                                            '<div>'+
+                                                                '<form method="POST" enctype="multipart/form-data" class="upload_image_form" id="upload_image_form2" action="javascript:void(0)" >'+
+                                                                    '<span class="btn red btn-outline btn-file">'+
+                                                                        '<span class="fileinput-new"> Selecionar imagen </span>'+
+                                                                        '<span class="fileinput-exists"> cambiar </span>  '+
+                                                                        '<input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>'+
+                                                                    '<input type="hidden" name="id_pregunta" value="'+ pregunta.i_pk_id+'">'+
+                                                                    '<button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>'+
+                                                                    '<div id="msj'+ pregunta.i_pk_id+'"></div>'+
+                                                                '</form>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                    '</div>'+
                                                   '</div>'+
                                                   '<div class="col-md-3">'+
                                                     '<div align="right">'+
-                                                    '<a type="button" id="eliminar_pregunta_'+ pregunta.i_pk_id +'" name="eliminar_pregunta_'+ pregunta.i_pk_id +'" value="'+ pregunta.i_pk_id +'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
+                                                    '<button type="button"  value="'+ pregunta.i_pk_id +'" class="btn red btn-xs eliminar_preguntas">Eliminar</button> '+
                                                     '</div>'+
                                                   '</div>'+
                                             '</div>'+
                                             '<hr>'+
                                         '</div>'+ 
 
-
-                                        '<div class="radio" id="multipleOpcion'+ pregunta.i_pk_id +'">'+
-                                                
-                                                
+                                        '<div class="radio" id="multipleOpcion'+ pregunta.i_pk_id +'">'+    
 
                                         '</div>'+
 
-                                  
-                                    '</div>'+    
+                                      
+                                        '</div>'+    
 
-                                              
+                                                  
+                                      '</div>'+
+
                                   '</div>'+
 
-                              '</div>'+
-
-                        '</div>';
-
-                                  
-                        $('#preguntas').append(bloque);
+                            '</div>';
+                                      
+                        $('#preguntas_creadas').append(bloque);
 
                         var contador =0;
-                        console.log(pregunta.opciones);
-                        if(pregunta.opciones){
+                        if( pregunta.opciones === null || pregunta.opciones.length === 0){
+                          console.log(pregunta);
+                        }
+                        else if (pregunta.opciones){
                           $.each(pregunta.opciones, function(key, opcion) {
                             
                             var chequeado = '';  
@@ -240,12 +323,16 @@
                         }
 
                       }else{
-                        console.log("multiple" );
-                        var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
+                        
                         var  verdadero =1;
                         var  falso = '';
-
-                        var chequeado = '';  
+                        
+                        if( pregunta.opciones === null || pregunta.opciones.length === 0){
+                          console.log(pregunta);
+                        }
+                        else if (pregunta.opciones){
+                            var opcionrespuesta = pregunta.opciones[pregunta.opciones.length - 1] ;
+                            var chequeado = '';  
                             if(opcionrespuesta.i_clasificacion==1){
 
                               verdadero ='checked';
@@ -256,9 +343,10 @@
                               falso = 'checked';
 
                             }
-
-
-                          var bloque ='<div id="pregunta'+ pregunta.i_pk_id +'">'+
+                        }
+                          
+                          
+                          var bloque ='<div id="pregunta_'+ pregunta.i_pk_id +'">'+
                             '<div align="center">'+
                                 '<div class="mt-element-card ">'+
                                   '<div class="mt-card-item" style="width: 70rem">'+
@@ -270,11 +358,33 @@
                                                     '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
                                                     '<h6 ><strong>&nbspDescripcion :</strong> '+ pregunta.tx_pregunta+'</h6>'+
                                                   '</div>'+
+
+                                                    '<div class="col-md-12 text-center" >'+
+                                                        '<div class="fileinput fileinput-new" data-provides="fileinput">'+
+                                                            '<div class="fileinput-preview thumbnail" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
+'                                                                '+
+                                                                '<img src="'+ pregunta.vc_imagen_foto+'" alt="Girl in a jacket" width="200" height="200">'+
+'                                                                '+
+                                                            '</div>'+
+                                                            '<div class="col-md-12 " ><br></div>'+
+                                                            '<div>'+
+                                                                '<form method="POST" enctype="multipart/form-data" class="upload_image_form" id="upload_image_form1" action="javascript:void(0)" >'+
+                                                                    '<span class="btn red btn-outline btn-file">'+
+                                                                        '<span class="fileinput-new"> Selecionar imagen....... </span>'+
+                                                                        '<span class="fileinput-exists"> cambiar </span>  '+
+                                                                        '<input type="file" name="photo" id="photo" accept=".gif,.jpg,.jpeg,.png"> </span>'+
+                                                                    '<input type="hidden" name="id_pregunta" value="'+ pregunta.i_pk_id+'">'+
+                                                                    '<button type="submit" class="btn green" id="guardar_img"  value="Guardar">  Guardar </button>'+
+                                                                    '<div id="msj'+ pregunta.i_pk_id+'"></div>'+
+                                                                '</form>'+
+                                                            '</div>'+
+                                                        '</div>'+
+                                                    '</div>'+
                                                   
                                                 '</div>'+
                                                 '<div class="col-md-3">'+
                                                   '<div align="right">'+
-                                                  '<a type="button" id="eliminar_pregunta_'+ pregunta.i_pk_id +'" name="eliminar_pregunta_'+ pregunta.i_pk_id +'" value="'+ pregunta.i_pk_id +'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
+                                                  '<button type="button"  value="'+ pregunta.i_pk_id +'" class="btn red btn-xs eliminar_preguntas">Eliminar</button>'+
                                                   '</div>'+
                                                 '</div>'+
   
@@ -287,11 +397,11 @@
                                                           
                                                           '<div class="radio">'+
                                                               '<label>'+
-                                                                '<input type="radio"  name="radio-'+ '-' +'" id="radio-'+ '-' +'" value="1" required '+verdadero+'> Verdadero&nbsp&nbsp'+
+                                                                '<input type="radio"  name="radio-'+ pregunta.i_pk_id +'" id="radio-'+ pregunta.i_pk_id +'" value="1" required '+verdadero+'> Verdadero&nbsp&nbsp'+
                                                               '</label>'+
   
                                                               '<label>'+
-                                                                '<input type="radio"  name="radio-'+'' +'" id="radio-'+'' +'" value="0" '+falso+'> Falso'+
+                                                                '<input type="radio"  name="radio-'+ pregunta.i_pk_id +'" id="radio-'+ pregunta.i_pk_id +'" value="0" '+falso+'> Falso'+
                                                               '</label>'+
                                                             '</div>'+
                                                 
@@ -307,24 +417,27 @@
   
                             '</div>'+
                           '</div>';
-                                  
-                          $('#preguntas').append(bloque);
+
+                   
+                          $('#preguntas_creadas').append(bloque);
                       }
                   }); 
+
+                  $('#modal-facturacion').modal('show');
+
                 }else{
                   $('#idEvaluacion').val(0);  
                   $('#descripcion').val('');   
                   $('#fecha').val('');   
                   $('#hora_inicio').val('');   
                   $('#hora_fin').val('');  
+                  $('#preguntas_creadas').html(''); 
+                  $('#modal-facturacion').modal('show');
                 }
                 
-                
-                
               });
-           $('#Form_Creacion').show();
-
-        })   
+          
+        });
 
         function opciones(opcion){
         var retorno = '';
@@ -548,68 +661,65 @@
 
           var bloque =
           '<div id="pregunta-'+contadorPreguntas+'" >'+
-      '<div align="center">'+
-          '<div class="mt-element-card ">'+
-            '<div class="mt-card-item " style="width: 70rem">'+
-                '<div class="mt-card-header">'+
-                    '<div class="row">'+     
-                          '<div class="col-md-3">'+
-                            '<div align= "left">'+
-                              '<h6 style="color:#4DB8A9" ><strong>Pregunta Seleccion multiple</strong></h6>'+
-                            '</div>'+
-                          '</div>'+
-                          '<div class="col-md-6">'+
-                            '<div class="form-group form-md-line-input has-success">'+ 
-                               '<textarea  placeholder= "Escriba una descripcion para la pregunta" class="form-control" id="descripcionPregunta-'+contadorPreguntas+'" name="descripcionPregunta-'+contadorPreguntas+'" value="0"rows="2" cols="20" required></textarea>'+
+            '<div align="center">'+
+              '<div class="mt-element-card ">'+
+                '<div class="mt-card-item " style="width: 70rem">'+
+                    '<div class="mt-card-header">'+
+                        '<div class="row">'+     
+                              '<div class="col-md-3">'+
+                                '<div align= "left">'+
+                                  '<h6 style="color:#4DB8A9" ><strong>Pregunta Seleccion multiple</strong></h6>'+
+                                '</div>'+
                               '</div>'+
-                          '</div>'+
-                          '<div class="col-md-3">'+
-                            '<div align="right">'+
-                             '<a type="button" id="preguntaM_eliminar-'+contadorPreguntas+'" name="preguntaM_eliminar-'+contadorPreguntas+'" value="pregunta-'+contadorPreguntas+'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
+                              '<div class="col-md-6">'+
+                                '<div class="form-group form-md-line-input has-success">'+ 
+                                  '<textarea  placeholder= "Escriba una descripcion para la pregunta" class="form-control" id="descripcionPregunta-'+contadorPreguntas+'" name="descripcionPregunta-'+contadorPreguntas+'" value="0"rows="2" cols="20" required></textarea>'+
+                                  '</div>'+
+                              '</div>'+
+                              '<div class="col-md-3">'+
+                                '<div align="right">'+
+                                '<a type="button" id="preguntaM_eliminar-'+contadorPreguntas+'" name="preguntaM_eliminar-'+contadorPreguntas+'" value="pregunta-'+contadorPreguntas+'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
+                                '</div>'+
+                              '</div>'+
+                        '</div>'+
+                        '<hr>'+
+                    '</div>'+ 
+
+                    '<div align="center">'+
+                        '<div class="form-group form-md-line-input has-success">'+
+                          '<button type="button" id="anadir_opcion'+contadorPreguntas+'" name="anadir_opcion'+contadorPreguntas+'" value="'+contadorPreguntas+'" class="btn btn-circle light"  title="Añadir Opcion">Añadir Respuesta <i class="fa fa-plus-circle"></i></button>'+
+
+                        '</div>'+
+
+                    '</div>'+
+
+                    '<div class="radio" id="multipleOpcion'+contadorPreguntas+'">'+
+                            
+                            '<div id="opcion-'+contadorOpcionesTemp+'">'+
+                              '<label>'+
+                                '<input type="radio"  name="radioMulti-'+contadorPreguntas+'" id="radioMulti-'+contadorPreguntas+'" value="'+contadorOpcionesTemp+'" required> &nbsp<input type="text"  placeholder="escriba la respuesta" style="width : 300px; "name="opcion-'+contadorPreguntas+'#'+contadorOpcionesTemp+'" id="opcion-'+contadorPreguntas+'#'+contadorOpcionesTemp+'" required>'+
+                              '</label>'+
+                              '<p>'+ 
                             '</div>'+
-                          '</div>'+
+                          
+                            '<div id="opcion-'+contadorOpciones+'">'+
+                              '<label>'+
+                                '<input type="radio"  name="radioMulti-'+contadorPreguntas+'" id="radioMulti-'+contadorPreguntas+'" value="'+contadorOpciones+'" required> &nbsp<input type="text"  placeholder="escriba la respuesta" style="width : 300px; "name="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" id="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" required>'+
+                              '</label>'+
+                              '<p>'+ 
+                            '</div>'+
+
                     '</div>'+
-                    '<hr>'+
-                '</div>'+ 
 
-                '<div align="center">'+
-                    '<div class="form-group form-md-line-input has-success">'+
-                      '<button type="button" id="anadir_opcion'+contadorPreguntas+'" name="anadir_opcion'+contadorPreguntas+'" value="'+contadorPreguntas+'" class="btn btn-circle light"  title="Añadir Opcion">Añadir Respuesta <i class="fa fa-plus-circle"></i></button>'+
+              
+                '</div>'+    
 
-                    '</div>'+
+                          
+              '</div>'+
 
-                '</div>'+
+            '</div>'+
 
-                 '<div class="radio" id="multipleOpcion'+contadorPreguntas+'">'+
-                        
-                        '<div id="opcion-'+contadorOpcionesTemp+'">'+
-                           '<label>'+
-                            '<input type="radio"  name="radioMulti-'+contadorPreguntas+'" id="radioMulti-'+contadorPreguntas+'" value="'+contadorOpcionesTemp+'" required> &nbsp<input type="text"  placeholder="escriba la respuesta" style="width : 300px; "name="opcion-'+contadorPreguntas+'#'+contadorOpcionesTemp+'" id="opcion-'+contadorPreguntas+'#'+contadorOpcionesTemp+'" required>'+
-                           '</label>'+
-                           '<p>'+ 
-                        '</div>'+
-                      
-                        '<div id="opcion-'+contadorOpciones+'">'+
-                           '<label>'+
-                            '<input type="radio"  name="radioMulti-'+contadorPreguntas+'" id="radioMulti-'+contadorPreguntas+'" value="'+contadorOpciones+'" required> &nbsp<input type="text"  placeholder="escriba la respuesta" style="width : 300px; "name="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" id="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" required>'+
-                          '</label>'+
-                          '<p>'+ 
-                        '</div>'+
-
-                 '</div>'+
-
-          
-            '</div>'+    
-
-                      
-          '</div>'+
-
-      '</div>'+
-
-'</div>'      
-
-
-        ;
+          '</div>';
                    
           $('#preguntas').append(bloque);
 
@@ -625,57 +735,56 @@
           var bloque =
 
           '<div id="pregunta-'+contadorPreguntas+'">'+
-      '<div align="center">'+
-          '<div class="mt-element-card ">'+
-            '<div class="mt-card-item" style="width: 70rem">'+
-                '<div class="mt-card-header">'+
-                       '<div class="row">'+
-                          '<div class="col-md-6">'+
-                            '<div align= "left">'+
-                              '<h6 style="color:#4DB8A9"><strong>Pregunta verdadero/Falso</strong></h6>'+
-                            '</div>'+
-                            
-                          '</div>'+
-
-                          '<div class="col-md-6">'+
-                            '<div align="right">'+
-                              '<a type="button" id="preguntaT_eliminar-'+contadorPreguntas+'" name="preguntaT_eliminar-'+contadorPreguntas+'" value="pregunta-'+contadorPreguntas+'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
-                            '</div>'+
-                            
-                          '</div>'+
-                        '</div>'+
-                          '<hr>'+
-                 '</div>'+ 
-                '<div class="row">'+
-                          '<div class="col-md-3"></div>'+
-                          '<div class="col-md-6">'+
-                                  '<div class="form-group form-md-line-input has-success">'+ 
-                                     '<textarea  placeholder= "Escriba una descripcion para la pregunta" class="form-control" id="descripcionPregunta-'+contadorPreguntas+'" name="descripcionPregunta-'+contadorPreguntas+'" value="0"rows="2" cols="20" required></textarea>'+
-
-                                     '<input type="hidden"  name="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" id="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" value=".">'+
-                                     '<div class="radio">'+
-                                        '<label>'+
-                                          '<input type="radio" name="radio-'+contadorPreguntas+'#'+contadorOpciones+'" id="radio-'+contadorPreguntas+'#'+contadorOpciones+'" value="1" required> Verdadero&nbsp&nbsp'+
-                                        '</label>'+
-
-                                        '<label>'+
-                                          '<input type="radio"  name="radio-'+contadorPreguntas+'#'+contadorOpciones+'" id="radio-'+contadorPreguntas+'#'+contadorOpciones+'" value="0"> Falso'+
-                                        '</label>'+
-                                      '</div>'+
-                          
+              '<div align="center">'+
+                  '<div class="mt-element-card ">'+
+                    '<div class="mt-card-item" style="width: 70rem">'+
+                        '<div class="mt-card-header">'+
+                              '<div class="row">'+
+                                  '<div class="col-md-6">'+
+                                    '<div align= "left">'+
+                                      '<h6 style="color:#4DB8A9"><strong>Pregunta verdadero/Falso</strong></h6>'+
                                     '</div>'+
-                          '</div>'+
-                          '<div class="col-md-12"></div>'+
-            
-               '</div>'+
-          
-           '</div>'+   
-                      
-          '</div>'+
+                                    
+                                  '</div>'+
 
-      '</div>'+
+                                  '<div class="col-md-6">'+
+                                    '<div align="right">'+
+                                      '<a type="button" id="preguntaT_eliminar-'+contadorPreguntas+'" name="preguntaT_eliminar-'+contadorPreguntas+'" value="pregunta-'+contadorPreguntas+'" class="btn btn-circle light"  title="Eliminar pregunta"><i class="fa fa-trash"></i></a>'+
+                                    '</div>'+
+                                    
+                                  '</div>'+
+                                '</div>'+
+                                  '<hr>'+
+                        '</div>'+ 
+                        '<div class="row">'+
+                                  '<div class="col-md-3"></div>'+
+                                  '<div class="col-md-6">'+
+                                          '<div class="form-group form-md-line-input has-success">'+ 
+                                            '<textarea  placeholder= "Escriba una descripcion para la pregunta" class="form-control" id="descripcionPregunta-'+contadorPreguntas+'" name="descripcionPregunta-'+contadorPreguntas+'" value="0"rows="2" cols="20" required></textarea>'+
 
-  '</div>';
+                                            '<input type="hidden"  name="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" id="opcion-'+contadorPreguntas+'#'+contadorOpciones+'" value=".">'+
+                                            '<div class="radio">'+
+                                                '<label>'+
+                                                  '<input type="radio" name="radio-'+contadorPreguntas+'#'+contadorOpciones+'" id="radio-'+contadorPreguntas+'#'+contadorOpciones+'" value="1" required> Verdadero&nbsp&nbsp'+
+                                                '</label>'+
+
+                                                '<label>'+
+                                                  '<input type="radio"  name="radio-'+contadorPreguntas+'#'+contadorOpciones+'" id="radio-'+contadorPreguntas+'#'+contadorOpciones+'" value="0"> Falso'+
+                                                '</label>'+
+                                              '</div>'+
+                                  
+                                            '</div>'+
+                                  '</div>'+
+                                  '<div class="col-md-12"></div>'+
+                    
+                      '</div>'+
+                  
+                  '</div>'+   
+                              
+                  '</div>'+
+
+              '</div>'+
+          '</div>';
                    
           $('#preguntas').append(bloque);
         }
@@ -684,7 +793,7 @@
         $('#crear').on('submit', function (e) {
                   e.preventDefault();
 
-                  if(contadorPreguntasAuxiliar == 0){
+                 /* if(contadorPreguntasAuxiliar == 0){  al editar la evaluaci[on n deja son tener preguntas
                       swal({
                             title:'Debe agregar preguntas',
                            text: 'Por favor agregue preguntas para poder crear la evaluacion' ,
@@ -694,7 +803,7 @@
                         
                         });
 
-                  }else{
+                  }else{ */
 
 
                   $('#contadorPreguntas').val(contadorPreguntas);
@@ -711,7 +820,7 @@
                        mostrarMensaje(data);
                    
                     });
-                  }
+                  /* }*/
                    
         });
 
@@ -734,17 +843,39 @@
           }
 
 
-          function limpiar(){
-            document.getElementById('crear').reset();
+        function limpiar(){
+            //document.getElementById('crear').reset();
+            $('#preguntas').html(''); 
 
-            location.reload();
-             
+        }
 
-         }
-     
+        
+        $(document).on("submit", ".upload_image_form", function (e) {
+            e.preventDefault();
 
+            var formData = new FormData(this);
 
+            $.ajax({
+                url:  vURL+'/evaluacion/registroImg',
+                method: 'post',
+                data: formData,
+                processData: false,
+                contentType: false
+            }).done(function (data) {
+                if (data.success){
+                    console.log(data);
+                    $('#msj'+data.success.i_pk_id).html('<div class="success alert-success"><strong>Buen trabajo!</strong> Imagen cargada con éxito!. </div>');
+                    
+                }
+                else
+                $('#msj'+data.success.i_pk_id).html('<div class="alert alert-danger"><strong>Error!</strong> Imagen no se cargo con éxito!. </div>');
+            }).fail(function () {
+                $('#msj'+data.success.i_pk_id).html('<div class="alert alert-danger"><strong>Error!</strong> Error en la carga, intente con otra imagen. </div>');
+            });
+        });
 
+        
+    
 
 });
 
