@@ -351,100 +351,140 @@ class ReporteFinancieroController extends Controller
 					->where('i_estado', Estado::APROBADO)
 					->whereNull('deleted_at')
 					->get();
+			
+			
+			foreach ($matriculas as $key => $matricula) {
+				foreach ($matricula->facturas as $key => $factura) {
+					foreach ($factura->conceptofactura as $key => $concepto) {
+						if($concepto->conceptoGasto->i_grado != 1){
+							$arrayData[] = [
+								'idMatricula' => $matricula->i_pk_id,
+								'acudienteFinan' => $matricula->usuario_financiero->FullApellidos,
+								'identificacionFinan' => $matricula->usuario_financiero->i_cedula,
+								'estudiante' => $matricula->estudiante->FullApellidos,
+								'identificacionEstudiante' => $matricula->estudiante->i_cedula,
+								'concepto' => $concepto->conceptoGasto->vc_concepto,
+								'fechaPago' => $factura->tt_fecha,
+								'valorPagado' => $factura->i_valor,
+								'colecConcepto' => $concepto->conceptoGasto
+							];
+						}
+						
+					}
+				}
+			}
+			
+			$result = array();
+			foreach($arrayData as $data) {
+			
+				$repeat = false;
+				
+				for($i=0;$i<count($result);$i++)
+				{
+					if($result[$i]['concepto']==$data['concepto'] && $result[$i]['idMatricula'] == $data['idMatricula'])
+					{
+						$result[$i]['valorPagado'] += $data['valorPagado'];
+						$result[$i]['fechaPago'] = $data['fechaPago'];
+						$repeat=true;
+						break;
+					}
+				}
+				if($repeat==false)
+					$result[] = array(
+						'idMatricula' => $data['idMatricula'],
+						'acudienteFinan' => $data['acudienteFinan'],
+						'identificacionFinan' => $data['identificacionFinan'],
+						'estudiante' => $data['estudiante'],
+						'identificacionEstudiante' => $data['identificacionEstudiante'],
+						'concepto' => $data['concepto'],
+						'fechaPago' => $data['fechaPago'],
+						'valorPagado' => $data['valorPagado'],
+						'colecConcepto' => $data['colecConcepto']
+					);
+			}
+			
+			$collect = collect([]);
+			$valorPendiente = 0;
+			foreach($result as $dataCollect) {
+				
+				$fechaCorte = Configuracion::fechasCorte($dataCollect['concepto']);
+				
+				if(is_array($fechaCorte)){
+					if ($fechaCorte["inicial"] == null) {
+						if ($fechaCorte["final"] == null) {
+							//Formulario
+							$valorPendiente = 0;
+						}else{
+							//Pensiones
+							if ($dataCollect['fechaPago'] <= $fechaCorte["final"]) {
+								$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
+							}else{
+								$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
+							}
+						}
+					}else{
+						if ($dataCollect['fechaPago'] >= $fechaCorte["inicial"] && $dataCollect['fechaPago'] <= $fechaCorte["final"]) {
+							$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
+						}else{
+							$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
+						}
+					}
+				}
+				$collect[] = [
+					'idMatricula' => $dataCollect['idMatricula'],
+					'acudienteFinan' => $dataCollect['acudienteFinan'],
+					'identificacionFinan' => $dataCollect['identificacionFinan'],
+					'estudiante' => $dataCollect['estudiante'],
+					'identificacionEstudiante' => $dataCollect['identificacionEstudiante'],
+					'concepto' => $dataCollect['concepto'],
+					'fechaPago' => $dataCollect['fechaPago'],
+					'valorPagado' => $dataCollect['valorPagado'],
+					'valorPendiente' => $valorPendiente,
+					
+				];
 
-			$doc = public_path('assets/documentos/CarteraSiigo.xlsx');
+			}
+			
+			$doc = public_path('assets/documentos/carteraPendientes.xlsx');
 
-			Excel::load($doc, function($file) use ($matriculas, $request) {
+			Excel::load($doc, function($file) use ($collect, $request) {
 
 				$incremantal = 2;
-				$item = 1;
 
-				foreach($matriculas as $matricula){
+				foreach($collect as $value){
 					
-					$file->sheet(0, function ($sheet) use ($matricula, $incremantal, $item, $request) {
+					$file->sheet(0, function ($sheet) use ($value, $incremantal, $request) {
 
-						$sheet->cell('A'.$incremantal, function($cell) use ($item) {
-							$cell->setValue($item);
+						$sheet->cell('A'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['idMatricula']);
 						});
-						$sheet->cell('B'.$incremantal, function($cell) use ($matricula) {
-							$cell->setValue($matricula->usuario_financiero->i_cedula);
+						$sheet->cell('B'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['acudienteFinan']);
 						});
-						$sheet->cell('C'.$incremantal, function($cell) use ($matricula, $request) {
-							$cell->setValue($matricula->usuario_financiero->FullApellidos);						
+						$sheet->cell('C'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['identificacionFinan']);
 						});
-						$sheet->cell('D'.$incremantal, function($cell) use ($matricula, $request) {
-
-							$fechas = [];
-							
-							$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-								$model->where('vc_concepto','like', '%'.$request['concepto'].'%');
-							})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', $request['vigencia'])->where('deleted_at', null)->get();
-							
-							if ($facturas->count() > 0) {
-								foreach ($facturas as $key => $factura) {
-									$fechas[] = $factura->tt_fecha;
-								}
-							}else {
-								$fechas = '';
-							}
-							$cell->setValue(json_encode($fechas));
+						$sheet->cell('D'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['estudiante']);
 						});
-						$sheet->cell('E'.$incremantal, function($cell) use ($matricula, $request) {
-
-							$sumaValor = 0;
-							
-							$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-								$model->where('vc_concepto','like', '%'.$request['concepto'].'%');
-							})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', $request['vigencia'])->where('deleted_at', null)->get();
-							
-							if ($facturas->count() > 0) {
-								foreach ($facturas as $key => $factura) {
-									$sumaValor += $factura->i_valor;
-								}
-							}else {
-								$sumaValor = 0;
-							}
-							$cell->setValue($sumaValor);
-
+						$sheet->cell('E'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['identificacionEstudiante']);
 						});
-						$sheet->cell('F'.$incremantal, function($cell) use ($matricula, $request) {
-		
-							$conceptosGasto = ConceptosGasto::where('i_grado',$matricula->vc_grado)
-                          		->where('i_vigencia',Configuracion::get_vigencia($request['vigencia']))
-                          		->where('vc_concepto','like', '%'.$request['concepto'].'%')
-								->where('i_estado',1)
-                          		->first();
-							
-							$cell->setValue($conceptosGasto->i_valor_descuento);
-
+						$sheet->cell('F'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['concepto']);
 						});
-						$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
-
-							$conceptosGasto = ConceptosGasto::where('i_grado',$matricula->vc_grado)
-                          		->where('i_vigencia',Configuracion::get_vigencia($request['vigencia']))
-                          		->where('vc_concepto','like', '%'.$request['concepto'].'%')
-								->where('i_estado',1)
-                          		->first();
-							
-							$cell->setValue($conceptosGasto->i_valor);
-
+						$sheet->cell('G'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['fechaPago']);
 						});
-						$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
-							$cell->setValue($request['concepto']);
+						$sheet->cell('H'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['valorPagado']);
 						});
-						$sheet->cell('I'.$incremantal, function($cell) use ($matricula) {
-							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->i_cedula : 'N/R');
+						$sheet->cell('I'.$incremantal, function($cell) use ($value) {
+							$cell->setValue($value['valorPendiente']);
 						});
-						$sheet->cell('J'.$incremantal, function($cell) use ($matricula) { 
-							$cell->setValue(($matricula->estudiante) ? $matricula->estudiante->FullApellidos : 'N/R');
-						});
-						$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
-							$cell->setValue($matricula->grados->vc_parametro_detalle);
-						});
-						
 
 					});
-					$item++;
+					
 					$incremantal++;
 
 				}

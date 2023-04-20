@@ -347,6 +347,87 @@ class Configuracion
         return $periodo;
     }
 
+    static function fechasCorte($fechaRec){
+        $fecha=[];
+        switch ($fechaRec) {
+            case 'Formulario':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => null
+                ];
+                break;
+            case 'Matricula':
+                $fecha=[
+                    'inicial' => '2022-01-01',
+                    'final' => '2023-01-31'
+                ];
+                break;
+            case 'Pensión Febrero':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-02-07'
+                ];
+                break;
+            case 'Pensión Marzo':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-03-07'
+                ];
+                break;
+            case 'Pensión Abril':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-04-07'
+                ];
+                break;
+            case 'Pensión Mayo':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-05-07'
+                ];
+                break;
+            case 'Pensión Junio':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-06-07'
+                ];
+                break;
+            case 'Pensión Julio':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-07-07'
+                ];
+                break;
+            case 'Pensión Agosto':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-08-07'
+                ];
+                break;
+            case 'Pensión Septiembre':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-09-07'
+                ];
+                break;
+            case 'Pensión Octubre':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-10-07'
+                ];
+                break;
+            case 'Pensión Noviembre':
+                $fecha=[
+                    'inicial' => null,
+                    'final' => '2023-11-07'
+                ];
+                break;
+            default:
+                $fecha="0";
+                break;
+        }
+        return $fecha;
+    }
     
     
 } 
