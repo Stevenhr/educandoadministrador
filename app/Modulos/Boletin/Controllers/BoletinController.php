@@ -1035,106 +1035,97 @@ class BoletinController extends Controller
         
 
         switch ($date) {
+            case '21:00:00':
+                $var = 68;
+                break;
             case '23:10:00':
-                $var = 3;
+                $var = 69;
                 break;
             case '23:20:00':
-                $var = 4;
+                $var = 70;
                 break;
             case '23:30:00':
-                $var = 5;
+                $var = 71;
                 break;
             case '23:40:00':
-                $var = 6;
+                $var = 72;
                 break;
             case '23:50:00':
-                $var = 7;
+                $var = 73;
                 break;
             case '00:00:00':
-                $var = 8;
+                $var = 74;
                 break;
             case '00:10:00':
-                $var = 9;
+                $var = 75;
                 break;
             case '00:20:00':
-                $var = 10;
+                $var = 76;
                 break;
             case '00:30:00':
-                $var = 11;
+                $var = 77;
                 break;
             case '00:40:00':
-                $var = 12;
+                $var = 78;
                 break;
             case '00:50:00':
-                $var = 13;
+                $var = 79;
                 break;
             case '01:00:00':
-                $var = 14;
+                $var = 80;
                 break;
             case '01:10:00':
-                $var = 15;
+                $var = 81;
                 break;
             case '01:20:00':
-                $var = 16;
+                $var = 82;
                 break;
             case '01:30:00':
-                $var = 17;
+                $var = 83;
                 break;
             case '01:40:00':
-                $var = 18;
+                $var = 84;
                 break;
             case '01:50:00':
-                $var = 19;
+                $var = 85;
                 break;
             case '02:00:00':
-                $var = 20;
+                $var = 86;
                 break;
             case '02:10:00':
-                $var = 21;
+                $var = 87;
                 break;
             case '02:20:00':
-                $var = 22;
+                $var = 88;
                 break;
             case '02:30:00':
-                $var = 23;
+                $var = 89;
                 break;
             case '02:40:00':
-                $var = 24;
+                $var = 90;
                 break;
             case '02:50:00':
-                $var = 25;
+                $var = 91;
                 break;
             case '03:00:00':
-                $var = 26;
+                $var = 92;
                 break;
             case '03:10:00':
-                $var = 27;
+                $var = 93;
                 break;
             case '03:20:00':
-                $var = 28;
+                $var = 94;
                 break;
             case '03:30:00':
-                $var = 29;
+                $var = 95;
                 break;
             case '03:40:00':
-                $var = 30;
+                $var = 96;
                 break;
             case '03:50:00':
-                $var = 31;
+                $var = 98;
                 break;
-            case '04:00:00':
-                $var = 32;
-                break;
-            case '04:10:00':
-                $var = 33;
-                break;
-            case '04:20:00':
-                $var = 34;
-                break;
-            case '04:30:00':
-                $var = 35;
-                break;
-        
+          
 
             default:
             $var = 0;
