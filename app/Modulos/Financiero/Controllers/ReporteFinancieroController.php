@@ -1359,6 +1359,28 @@ class ReporteFinancieroController extends Controller
 						$cell->setValue($sumaValor);
 					});
 
+					$sheet->cell('AC'.$incremantal, function($cell) use ($matricula, $request) {
+						
+						$conceptos = ConceptosGasto::where('i_grado',$matricula->vc_grado)
+                          ->where('i_vigencia',$matricula->vc_year)
+                          ->where('i_estado',1)
+						  ->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
+                          ->first();
+						
+						$cell->setValue($conceptos->i_valor_descuento);
+					});
+					$sheet->cell('AD'.$incremantal, function($cell) use ($matricula, $request) {
+
+						$conceptos = ConceptosGasto::where('i_grado',$matricula->vc_grado)
+                          ->where('i_vigencia',$matricula->vc_year)
+                          ->where('i_estado',1)
+						  ->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
+                          ->first();
+						
+						$cell->setValue($conceptos->i_valor);
+
+					});
+
 				});
 				$incremantal++;
 			}
