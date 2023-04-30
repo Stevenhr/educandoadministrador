@@ -1062,7 +1062,8 @@ class ReporteFinancieroController extends Controller
 				$file->sheet(0, function ($sheet) use ($matricula, $incremantal, $request) {
 					
 					$sheet->cell('B'.'1', function($cell) use ($request) {
-						$cell->setValue(ParametroDetalles::find($request['grado'])->vc_parametro_detalle);
+						// $cell->setValue(ParametroDetalles::find($request['grado'])->vc_parametro_detalle);
+						$cell->setValue("Todos");
 					}); 
 					$sheet->cell('D'.'1', function($cell) use ($request) {
 						$cell->setValue(Configuracion::get_anio_vigencia($request['vigencia']));
