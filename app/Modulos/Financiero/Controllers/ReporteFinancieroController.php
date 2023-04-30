@@ -417,7 +417,11 @@ class ReporteFinancieroController extends Controller
 						}else{
 							//Pensiones
 							if ($dataCollect['fechaPago'] <= $fechaCorte["final"]) {
-								$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
+								if($dataCollect['valorPagado'] == $dataCollect['colecConcepto']->i_valor_descuento){
+									$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor_descuento;
+								}else{
+									$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
+								}
 							}else{
 								$valorPendiente = $dataCollect['valorPagado'] - $dataCollect['colecConcepto']->i_valor;
 							}
