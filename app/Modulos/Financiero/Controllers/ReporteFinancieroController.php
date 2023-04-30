@@ -1044,10 +1044,10 @@ class ReporteFinancieroController extends Controller
 	}
 
 	public function excel_cartera_general(Request $request){
-
+		
 		$matriculas = Matricula::with('facturas.conceptofactura', 'usuario_financiero', 'estudiante')
 					->where('vc_year',$request['vigencia'])
-					->where('vc_grado',$request['grado'])
+					// ->where('vc_grado',$request['grado'])
 					->whereNull('deleted_at')
 					->get();
 
