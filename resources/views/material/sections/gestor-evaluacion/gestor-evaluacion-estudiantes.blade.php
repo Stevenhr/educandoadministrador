@@ -248,46 +248,38 @@
             @foreach($evaluacion->preguntas as $key => $pregunta)
                 if ({{$pregunta->opciones->count()}} >1)  {
                     var bloque =
-                    '<div id="pregunta'+{{$pregunta->i_pk_id}}+'" >'+
-                          '<div align="center">'+
-                              '<div class="mt-element-card ">'+
-                                '<div class="mt-card-item " style="width: 70rem">'+
-                                    '<div class="mt-card-header">'+
-                                        '<div class="row">'+     
-                                              '<div class="col-md-12">'+
-                                                '<div align= "left">'+
-                                                  '<h5 style="color:#4DB8A9" ><strong>&nbspPregunta Seleccion multiple</strong></h5>'+
-                                                  '<h6 ><strong>&nbspIndicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
-                                                  '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
-                                                '</div>'+
+                    '<div id="pregunta'+{{ $pregunta->i_pk_id }}+'" >'+
+                      '<div align="center">'+
+                          '<div class="mt-element-card ">'+
+                              '<div class="mt-card-item " style="width: 70rem">'+
+                                  '<div class="mt-card-header">'+
+                                      '<div class="row">'+     
+                                          '<div class="col-md-12">'+
+                                              '<div align="left">'+
+                                                  '<h5 style="color:#4DB8A9"><strong>&nbsp;Pregunta Seleccion multiple</strong></h5>'+
+                                                  '<h6><strong>&nbsp;Indicaciones :</strong>Seleccione una opcion de las existentes con base en la descripcion de la pregunta</h6>'+
+                                                  '<h6><strong>&nbsp;Descripcion :</strong> "{{ htmlspecialchars(preg_replace("([^A-Za-z0-9áéíóú () !x=+-/<>])", "", iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta))) }}"</h6>'+
                                               '</div>'+
-                                              '@if($pregunta->vc_imagen_foto) <div class="col-md-12">'+ 
-                                                '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;"> '+
-                                                    ' <img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200"> '+
-                                                '</div> '+ 
-                                              '</div>@endif'+
-                                              '<div class="col-md-12"><br><br>'+ 
+                                          '</div>'+
+                                          '@if($pregunta->vc_imagen_foto)'+
+                                          '<div class="col-md-12">'+
+                                              '<div class="" data-trigger="fileinput" style="width: 200px; height: 150px;">'+
+                                                  '<img src="{{$pregunta->vc_imagen_foto}}" alt="No registra" width="200" height="200">'+
                                               '</div>'+
-                                        '</div>'+
-                                        '<hr>'+
-                                    '</div>'+ 
-
-
-                                    '<div class="radio" id="multipleOpcion'+{{$pregunta->i_pk_id}}+'">'+
-                                            
-                                            
-
-                                    '</div>'+
-
-                              
-                                '</div>'+    
-
-                                          
+                                          '</div>'+
+                                          '@endif'+
+                                          '<div class="col-md-12"><br><br>'+
+                                          '</div>'+
+                                      '</div>'+
+                                      '<hr>'+
+                                  '</div>'+
+                                  '<div class="radio" id="multipleOpcion'+{{ $pregunta->i_pk_id }}+'">'+
+                                  '</div>'+
                               '</div>'+
-
                           '</div>'+
+                      '</div>'+
+                  '</div>';
 
-                    '</div>';
                             
                     $('#preguntas').append(bloque);
                     var contador =0;
@@ -320,7 +312,7 @@
                                             '<div align= "left">'+
                                               '<h5 style="color:#4DB8A9"><strong>&nbspPregunta verdadero/Falso</strong></h5>'+
                                               '<h6 ><strong>&nbspIndicaciones :</strong> seleccione verdadero o falso con base en la descripcion de la pregunta</h6>'+
-                                              '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9 !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
+                                              '<h6 ><strong>&nbspDescripcion :</strong> "{{ preg_replace("([^A-Za-z0-9áéíóú() !x=+-/<>])", "",iconv("utf-8","ascii//TRANSLIT",$pregunta->tx_pregunta) ) }}"</h6>'+
                                             '</div>'+
                                             
                                           '</div>'+
