@@ -1049,8 +1049,9 @@ class ReporteFinancieroController extends Controller
 					->where('vc_year',$request['vigencia'])
 					// ->where('vc_grado',$request['grado'])
 					->whereNull('deleted_at')
+					->where('i_estado', Estado::APROBADO)
 					->get();
-
+		
 		$doc = public_path('assets/documentos/carteraGeneral2023.xlsx');
 
 		Excel::load($doc, function($file) use ($matriculas, $request) {
