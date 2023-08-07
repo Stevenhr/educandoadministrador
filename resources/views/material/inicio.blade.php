@@ -263,12 +263,14 @@
 
 
                     <div class="col-md-6 text-center">    
-                        <br><br>
-                        <video  width="600" loop autoplay muted>
-                            <source src="{{asset('assets/global/img/modulo3.mp4') }}" >
-                        </video>                    </div>
+                        <img src="assets/global/img/admisiones2024.png"  width="80%" alt="">
+                        <br> <br>
+                        <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn-primary " >GO TO WEB SITE</a>
+
+                    </div>
                     <div class="col-md-6">
                         <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
+                        <br><br>
                         <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger">GO TO PAY</a>
                     </div>
                 </div>
