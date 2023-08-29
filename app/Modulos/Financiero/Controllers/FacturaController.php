@@ -196,7 +196,7 @@ class FacturaController extends Controller {
         $user = Auth::user()->tiposPersona;
         $permisos=false;
         foreach ($user as $key => $tipo) {
-            if($tipo->i_pk_id==Estado::ROL_ADMIN || $tipo->i_pk_id==Estado::ROL_OPFINAN)
+            if($tipo->i_pk_id==Estado::ROL_ADMIN)
             $permisos=true;
         }
         $data =[];
