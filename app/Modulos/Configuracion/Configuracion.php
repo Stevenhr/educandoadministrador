@@ -87,7 +87,9 @@ class Configuracion
     const REPORTE = 'General';
 
     const VIGENCIAS = [
-        '2023' => 2023
+        '2023' => 2023,
+        '2024' => 2024,
+        
     ];
 
     const MESES = [
