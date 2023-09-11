@@ -321,7 +321,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">5.	Cedula padres de familia o acudientes.</label>
+                <label class="control-label col-md-3">5.	Cedula acudiente financiero.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
