@@ -30,6 +30,8 @@ class MatriculaDatos extends Model
         'vc_barrio',
         'vc_zona',
         'vc_telefono',
+        'vc_torre',
+        'vc_apartamento',
         'i_fk_id_eps',
         'vc_ips',
         'vc_ars',

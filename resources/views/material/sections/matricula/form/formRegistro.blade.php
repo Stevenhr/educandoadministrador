@@ -182,11 +182,32 @@ $imagen_foto="";
          </div>                   
      </div>   
      <div class="col-md-3">
+        <div class="form-group form-md-line-input has-info">
+            <div class="input-icon">
+                {!!Form::text('vc_torre',($matriculaDatos)?$matriculaDatos->vc_torre:null,['class'=>'form-control','placeholder'=>'Torre'])!!} 
+                <label for="vc_telefono">Torre (*)</label>   
+                <i class="fa fa-building"></i>                                               
+                <span class="help-block"></span>
+            </div>
+        </div>              
+    </div>
+    <div class="col-md-3">
+        <div class="form-group form-md-line-input has-info">
+            <div class="input-icon">
+                {!! Form::text('vc_apartamento', ($matriculaDatos && $matriculaDatos->vc_apartamento) ? $matriculaDatos->vc_apartamento : 'N/A', ['class' => 'form-control', 'placeholder' => 'Apartamento']) !!}
+                <label for="vc_apartamento">Apartamento (*)</label>
+                <i class="fa fa-map-signs"></i>
+                <span class="help-block"></span>
+            </div>
+        </div>
+                  
+    </div>
+     <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
              <div class="input-icon">
                  {!!Form::text('vc_zona',($matriculaDatos)?$matriculaDatos->vc_zona:null,['class'=>'form-control','placeholder'=>'Zona'])!!} 
                  <label for="vc_zona">Zona</label> 
-                 <i class="fa fa-mobile-phone"></i>                                               
+                 <i class="fa fa-map-marker"></i>                                               
                  <span class="help-block"></span>
              </div>
          </div>                 
@@ -202,6 +223,7 @@ $imagen_foto="";
              </div>
          </div>              
      </div>
+
                                           
  </div> 
 
@@ -305,8 +327,8 @@ $imagen_foto="";
      <div class="col-md-3">
          <div class="form-group form-md-line-input @if ($errors->has('vc_num_sisben')) has-error @else has-info @endif">
              <div class="input-icon">    
-                 {!!Form::text('vc_num_sisben',($matriculaDatos)?$matriculaDatos->vc_num_sisben:null,['class'=>'form-control','placeholder'=>'Numero de SISBEN'])!!}                                                             
-                 <label for="vc_num_sisben">Numero de SISBEN </label>
+                 {!!Form::text('vc_num_sisben',($matriculaDatos)?$matriculaDatos->vc_num_sisben:null,['class'=>'form-control','placeholder'=>'Categoria del sisben'])!!}                                                             
+                 <label for="vc_num_sisben">Categoria del sisben </label>
                  <span class="help-block @if ($errors->has('vc_num_sisben')) help-block-error @endif">@if ($errors->has('vc_num_sisben')) {{ $errors->first('vc_num_sisben')}}  @endif</span>
              </div>
          </div>                
