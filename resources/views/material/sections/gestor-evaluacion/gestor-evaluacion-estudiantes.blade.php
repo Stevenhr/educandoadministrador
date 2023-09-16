@@ -333,7 +333,7 @@
                                                     
                                                     '<div class="radio">'+
                                                         '<label>'+
-                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ?dd($pregunta) : dd($pregunta)}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" value="1" required> Verdadero&nbsp&nbsp'+
+                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones !== null && !$pregunta->opciones->isEmpty() ) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" value="1" required> Verdadero&nbsp&nbsp'+
                                                         '</label>'+
 
                                                         '<label>'+
