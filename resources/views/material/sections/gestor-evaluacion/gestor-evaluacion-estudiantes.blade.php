@@ -246,6 +246,7 @@
       @foreach($evaluaciones as $key => $evaluacion)
           if(idEvaluacion == {{$evaluacion->i_pk_id}}){
             @foreach($evaluacion->preguntas as $key => $pregunta)
+            dd($pregunta->opciones);
                 if ({{$pregunta->opciones->count()}} >1)  {
                     var bloque =
                     '<div id="pregunta'+{{ $pregunta->i_pk_id }}+'" >'+
@@ -301,7 +302,7 @@
                     @endforeach
       
                 }else{
-                     dd($pregunta->opciones);
+                    
                     
                     var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
                       '<div align="center">'+
