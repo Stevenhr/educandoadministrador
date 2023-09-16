@@ -243,6 +243,7 @@
 
 
      function llenarModal(idEvaluacion){
+      dd($idEvaluacion);
       @foreach($evaluaciones as $key => $evaluacion)
           if(idEvaluacion == {{$evaluacion->i_pk_id}}){
             @foreach($evaluacion->preguntas as $key => $pregunta)
