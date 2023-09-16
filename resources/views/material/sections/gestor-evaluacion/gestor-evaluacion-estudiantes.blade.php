@@ -301,7 +301,8 @@
                     @endforeach
       
                 }else{
-                  
+                    var prueba = ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta);
+                    
                     var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
                       '<div align="center">'+
                           '<div class="mt-element-card ">'+
