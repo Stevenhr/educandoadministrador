@@ -287,6 +287,8 @@ class EvalucionController extends Controller
             'evaluaciones'=>$evaluaciones->sortByDesc('dt_fecha'),
             
         ]; 
+
+        dd($data);
         return view("material.sections.gestor-evaluacion.gestor-evaluacion-estudiantes" , $data);
     }
 
