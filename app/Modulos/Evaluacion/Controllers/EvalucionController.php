@@ -288,7 +288,7 @@ class EvalucionController extends Controller
             
         ]; 
 
-        dd($data);
+        
         return view("material.sections.gestor-evaluacion.gestor-evaluacion-estudiantes" , $data);
     }
 
