@@ -243,7 +243,7 @@
       @foreach($evaluaciones as $key => $evaluacion)
           if(idEvaluacion == {{$evaluacion->i_pk_id}}){
             @foreach($evaluacion->preguntas as $key => $pregunta)
-            dd($pregunta->opciones);
+            //dd($pregunta->opciones);
                 if ({{$pregunta->opciones->count()}} >1)  {
                     var bloque =
                     '<div id="pregunta'+{{ $pregunta->i_pk_id }}+'" >'+
