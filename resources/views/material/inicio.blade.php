@@ -218,16 +218,15 @@
             
             @endcomponent  
 
-           {{-- <div class="col-md-12">
-                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
-                    <div class="row">
-                        <div class="col-12 d-flex justify-content-center"> 
-                            <video width="100%" max-width="800px" loop autoplay muted>
-                            </video>
-                        </div>
-                    </div>
-                @endcomponent    
-            </div>--}}
+            <div class="col-12">
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
+            
+                <div class="embed-responsive embed-responsive-16by9">
+                    <iframe class="embed-responsive-item" src="https://calendar.google.com/calendar/embed?src=calidad.colfinlandes%40gmail.com&ctz=UTC" style="border: 0;" scrolling="no"></iframe>
+                </div>
+            
+                @endcomponent
+            </div>
             
 
             
