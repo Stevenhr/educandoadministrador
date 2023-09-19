@@ -218,17 +218,16 @@
             
             @endcomponent  
 
-            <div class="col-md-12">
+           {{-- <div class="col-md-12">
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
                     <div class="row">
                         <div class="col-12 d-flex justify-content-center"> 
                             <video width="100%" max-width="800px" loop autoplay muted>
-                                <source src="{{ asset('assets/global/img/calendario2periodo.mp4') }}">
                             </video>
                         </div>
                     </div>
                 @endcomponent    
-            </div>
+            </div>--}}
             
 
             
