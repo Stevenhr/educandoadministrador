@@ -232,24 +232,6 @@
             
         </div>
     @endif
-    
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     <div class="col-xs-12">
         @if(Auth::user()->tiposPersona[0]->vc_tipo == "ACUDIENTE" )
@@ -260,23 +242,31 @@
                     <div class="col-md-12 " ></div>
 
 
-                    <div class="col-md-6 text-center">    
+                    <div class="col-md-4 text-center">    
                         <img src="assets/global/img/admisiones2024.png"  width="80%" alt="">
                         <br> <br>
-                        <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn-primary " >GO TO WEB SITE</a>
+                        <br> 
+                        <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn-primary" target="_blank" >GO TO WEB SITE</a>
 
                     </div>
-                    <div class="col-md-6">
+                    <div class="col-md-4 text-center">    
+                        <img src="assets/global/img/paso-a-paso.png" width="80%" alt="">
+                        <br><br>
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeaoLps4L8KrEV9RenPDq1lRmXtQcgeUiJcA-oVKb28pmCDGQ/viewform" class="form-control btn btn-success " target="_blank">PRE INSCRIPTION</a>
+                    </div>
+                    
+                    <div class="col-md-4">
                         <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
                         <br><br>
-                        <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger">GO TO PAY</a>
+                        <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger" target="_blank">GO TO PAY</a>
                     </div>
                 </div>
             @endcomponent    
 
             
 
-            <div class="col-xs-12">
+            {{-- LISTAS DE UTILES 
+                <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
                     <div class="row" >
@@ -315,7 +305,7 @@
                     </div>     
                  @endcomponent  
               
-            </div>
+            </div> --}}
 
         @endif
     </div>
@@ -395,6 +385,7 @@
         'class'=>'modalParametro',
         'icon'=>'icon-settings font-green-haze'
     ])
+    
     @slot('body')  
     
             <img src="{{asset('assets/global/img/media.jpeg')}}"  width="100%" alt="">
