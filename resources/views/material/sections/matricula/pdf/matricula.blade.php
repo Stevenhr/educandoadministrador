@@ -249,7 +249,7 @@ use App\Modulos\Configuracion\Configuracion;
   </thead>
   <tbody class="bordered" style=" font-size:14">
             <tr  >
-              <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> <b>HOJA DE MATRICULA {{$data->i_pk_id}}</b> <br> AÑO ELECTIVO 2023</td>
+              <td  Colspan="12" style="background:#bae9ff; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> <b>HOJA DE MATRICULA {{$data->i_pk_id}}</b> <br> AÑO ELECTIVO 2024</td>
             </tr>
             <tr  >
               <td  Colspan="5" style="width: 20%; height: 15pt; text-align: center"></td>
@@ -269,7 +269,7 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">UNICA</td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2023:</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2024:</td>
               <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">{{$data->grados->vc_parametro_detalle}}</td>
             </tr>
             
@@ -327,7 +327,7 @@ use App\Modulos\Configuracion\Configuracion;
             </tr>
 
             <tr style="    background: cornsilk;  font-size:14">
-              <td  Colspan="12" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">1.2 DIRECCIÓN RECIDENCIA DEL ESTUDIANTE</td>
+              <td  Colspan="12" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">1.2 DIRECCIÓN RESIDENCIA DEL ESTUDIANTE</td>
             </tr>
 
             <tr>
