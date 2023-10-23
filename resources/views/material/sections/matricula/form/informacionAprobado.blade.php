@@ -57,7 +57,7 @@
     <br>
 </div> 
 
-<div class="col-md-12"><hr></div> 
+{{-- <div class="col-md-12"><hr></div> 
 <div class="col-md-1 text-center"></div>
 <div class="col-md-2 text-center">
     <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>HOJA DE MATRICULA</b</H3>
@@ -100,14 +100,14 @@
     <img src="{{asset('assets/global/img/proceso.jpeg')}}"  with="80%" alt="">
     <h2 style = "text-align: center"><b>¡BIENVENIDOS AL COLEGIO FINLANDES JUAN PABLO II! </b><br> </h2>
     <br><br>
-</div>
+</div> --}}
 
 
 
 
 {{-- Modal visualizador busqueda--}}
 
-@component('themes.bootstrap.components.modal-large', 
+{{-- @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-doc',
         'title' => 'Descargar Documento CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2022',
@@ -122,13 +122,13 @@
     @slot('footer')
 
     @endslot 
-@endcomponent 
+@endcomponent  --}}
 
 
 
 
 {{-- Modal visualizador busqueda--}}
-
+{{-- 
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-pagare',
@@ -143,11 +143,11 @@
     @slot('footer')
 
     @endslot 
-@endcomponent 
+@endcomponent  --}}
 
 
 
-{{-- Modal visualizador busqueda--}}
+{{-- Modal visualizador busqueda
 
 @component('themes.bootstrap.components.modal-large', 
     [
@@ -165,10 +165,10 @@
     @slot('footer')
 
     @endslot 
-@endcomponent 
+@endcomponent  --}}
 
 
-@component('themes.bootstrap.components.modal-large', 
+{{-- @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-manual',
         'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
@@ -184,4 +184,4 @@
     @slot('footer')
 
     @endslot 
-@endcomponent
+@endcomponent --}}
