@@ -135,6 +135,8 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo->vc_barrio = $request['vc_barrio'];
         $modulo->vc_zona = $request['vc_zona'];
         $modulo->vc_telefono = $request['vc_telefono'];
+        $modulo->vc_apartamento = $request['vc_apartamento'];
+        $modulo->vc_torre = $request['vc_torre'];
         $modulo->i_fk_id_eps = $request['i_fk_id_eps'];
         $modulo->vc_ips = $request['vc_ips'];
         $modulo->vc_ars = $request['vc_ars'];

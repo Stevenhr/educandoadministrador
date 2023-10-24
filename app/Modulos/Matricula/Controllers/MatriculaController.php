@@ -46,7 +46,7 @@ class MatriculaController  extends Controller {
             $cod_metricula = $this->matriculaRepository->obtenerMisMatriculaCodigo($cod_metricula2);
            
         }
-        $matricula = ($cod_metricula>1)?$this->matriculaRepository->obtener($cod_metricula):null;
+        $matricula = ($cod_metricula>=1)?$this->matriculaRepository->obtener($cod_metricula):null;
         
 
         $id =Auth::id();

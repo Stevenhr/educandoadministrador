@@ -78,7 +78,7 @@ class MatriculaRepository implements MatriculaInterface
 	{
 		$matriculas = Matricula::with('grados','entrevista')
 					  ->where('i_fk_id_user',$id)
-					  ->where('vc_year',Configuracion::VIGENCIA_ACTUAL)
+					  ->where('vc_year',Configuracion::VIGENCIA_POSTERIOR)
 					  ->orderBy('i_pk_id', 'DESC')
 					  ->get();
 
@@ -354,6 +354,8 @@ class MatriculaRepository implements MatriculaInterface
 											$user->i_fk_eps = $data->matriculaDatos->i_fk_id_eps; 
 											$user->i_fk_area = Configuracion::AREA_ESTUDIANTE; 
 											$user->vc_telefono = $data->matriculaDatos->vc_telefono; 
+											$user->vc_torre = $data->matriculaDatos->vc_torre; 
+											$user->vc_apartamento = $data->matriculaDatos->vc_apartamento; 
 											$user->vc_celular = $data->matriculaDatos->vc_telefono; 
 											$user->vc_direccion = $data->matriculaDatos->vc_direccion; 
 											$user->password = bcrypt($data->matriculaDatos->vc_num_documento); 

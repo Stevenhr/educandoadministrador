@@ -30,7 +30,7 @@ class ParametroRepository implements ParametroInterface{
 	    	return $parametro->fill($data)->save(); 
 		}catch(\Exception $e){
 			echo $e->getMessage(); 
-			dd($e);
+			//($e);
 			return 0;
 		}    			 	
     }

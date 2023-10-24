@@ -301,7 +301,8 @@
                     @endforeach
       
                 }else{
-                  
+                     //dd($pregunta->opciones);
+                    
                     var bloque ='<div id="pregunta'+{{$pregunta->i_pk_id}}+'">'+
                       '<div align="center">'+
                           '<div class="mt-element-card ">'+
@@ -334,11 +335,11 @@
                                                     
                                                     '<div class="radio">'+
                                                         '<label>'+
-                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" value="1" required> Verdadero&nbsp&nbsp'+
+                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" value="1" required> Verdadero&nbsp&nbsp'+
                                                         '</label>'+
 
                                                         '<label>'+
-                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{$pregunta->opciones->first()->i_pk_id}}+'" value="0"> Falso'+
+                                                          '<input type="radio"  name="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" id="radio-'+{{$pregunta->i_pk_id}}+'#'+{{ ($pregunta->opciones) ? $pregunta->opciones->first()->i_pk_id : dd($pregunta)}}+'" value="0"> Falso'+
                                                         '</label>'+
                                                       '</div>'+
                                           

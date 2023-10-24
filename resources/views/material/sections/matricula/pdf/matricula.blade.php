@@ -467,7 +467,7 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="12" style="background:#d9fbe5; width: 20%; height: 20pt; text-align: center; font-weight: bold;"> 3. INFORMACIÓN ADICIONAL</td>
             </tr>
             <tr style="    background: cornsilk;  font-size:14">
-              <td  Colspan="12" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">3.1 Discapacidad o Capacidades Excepcionales (Anexar soporte médico – especialista):</td>
+              <td  Colspan="12" style="width: 20%; height: 20pt; text-align: left; font-weight: bold;">3.1 Discapacidad o Capacidades Excepcionales: </td>
             </tr>
 
             <tr>
