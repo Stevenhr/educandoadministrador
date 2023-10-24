@@ -616,6 +616,7 @@ class ReporteFinancieroController extends Controller
 	{
 		$vigencias = [
 			'2023' => 2023,
+			'2024' => 2024,
 		];
 
 		$data=[
