@@ -18,9 +18,13 @@ use App\Modulos\GruposAcademicos\GrupoAcademico;
 use Yajra\DataTables\DataTables;
 use App\Modulos\Matricula\Matricula;
 use educando\usuario\ParametroDetalles;
+use App\Modulos\Parametrizable\ParametroDetalles as ParametroDetalles2;
 use Illuminate\Support\Facades\DB;
 use PDF;
 use Illuminate\Support\Carbon;
+use  App\Modulos\Trabajo\Trabajo;
+use App\Modulos\Nota\Nota;
+
 class GruposAcademicosController extends Controller
 {
     protected $parametroRepository;
@@ -55,6 +59,7 @@ class GruposAcademicosController extends Controller
     public function store(Request $request){}
 
     public function show(Request $request){
+        
         $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])
         ->where('vc_year',$request['i_year'])
         ->where('deleted_at', null)
@@ -321,5 +326,236 @@ class GruposAcademicosController extends Controller
 
 
          }
+
+         public function indexCambioEstudiantesGrupos()
+        {
+            
+            $data =[
+                'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+                'estudiantes'=>null,
+            ];
+        
+            return view('material.sections.grupos-academicos.indexCambioEstudianteGrupo',$data);
+            
+        }
+
+        public function mostrarEstudianesGrupos(Request $request){
+
+            $grupos=GrupoAcademico::where('i_fk_grado',$request['i_grados'])
+            ->where('vc_year',$request['i_year'])
+            ->where('deleted_at', null)
+            ->pluck('vc_grupo','i_pk_id');
+          
+            $estudiantes = $this->matriculaRepository->obtenerEstudianteConGrupo($request['i_year'],$request['i_grados'], ['matriculaDatos']);
+            
+            $data =[
+                'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+                'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+                'estudiantes'=>$estudiantes,
+                'grupos'=>$grupos->toArray(),
+                'vigenciaSelec'=>  ParametroDetalles::find($request['i_year'])->vc_parametro_detalle,
+                'gradoSelec'=>  ParametroDetalles::find($request['i_grados'])->vc_parametro_detalle,
+            ];
+    
+    
+            return view('material.sections.grupos-academicos.indexCambioEstudianteGrupo',$data);
+    
+        }
+
+        public function cambiar_grupo(Request $request)
+        {
+            
+            $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+            $now = new \DateTime();
+            $usuarios_id = explode(",", $request['id_usuario']);
+            
+            if($request['id_usuario'] === null){
+                $mensajes = [
+                    'message'=>'No se puede realizar la operacion',
+                    'title'=>'No selecciono ningun usuario para asignar grupo',
+                    'type'=>'error'
+                        ];
+                return $mensajes;
+                //return response()->json(["mensaje" => "No selecciono ningun usuario para asignar grupo"], 200);
+            }else{
+
+                $periodos = $this->parametrosRepository->obtenerParametro(Configuracion::PERIODO);
+                
+                foreach ($usuarios_id as $key => $id) {
+
+                    $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $id)->where('deleted_at' , null)->first();
+                    $grupo = GrupoAcademico::find($grupousuarios->i_fk_id_grupo);
+                    
+                    if($grupo->asignaturas)
+                    foreach ($grupo->asignaturas as $key => $asignatura) {
+                        # code...
+                        if($periodos)
+                        foreach ($periodos as $key2 => $periodo) {
+                            # code...
+
+                            $periodoi_interno = ParametroDetalles2::with('modulos')->find($key2);
+                            $modulos = $periodoi_interno->modulos->pluck('i_pk_id')->toArray();
+                            
+                                    $promedioNota = 0;
+                                    $trabaConEvidencia = Trabajo::with('notas')
+                                                                ->whereIn('i_fk_id_modulo',$modulos)
+                                                                ->where('i_fk_id_asignatura' , $asignatura->i_pk_id)
+                                                                ->where('i_fk_id_grupo',$grupousuarios->i_fk_id_grupo)
+                                                                ->where('i_nivelacion',1)
+                                                                ->get();
+                                                                
+                                    $array_trabajo_evidencia = [];
+                                    if(count($trabaConEvidencia)>0 ){
+
+                                        foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                            $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
+
+                                            if (in_array($id, $js_estudiantes_nivelacion)) {
+                                                array_push($array_trabajo_evidencia, $trabajo);
+                                            }
+                                        }
+                                    }
+
+                                    if(count($array_trabajo_evidencia)>0){
+
+                                
+                                            foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$id)->first();
+                                                if($nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                    $nota->i_calificacion = 2;
+
+                                                    $sumaNota += $nota->i_calificacion;
+                                                    $numeroNota++;
+                                                    
+                                                }
+                                                
+                                            }
+
+                                        
+                                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  'P.N';                        
+                                            
+                                    }
+                                    
+                                    
+                            if($modulos)
+                            foreach ($modulos as $key => $idmodulo) {
+                                # code...
+                                
+                               
+
+                                $tip = ParametroDetalles2::where('i_fk_id_parametro',Estado::TIPO_TRABAJO)->get();
+                                $groupedTipoTrabajo = $tip->groupBy('vc_codigo_interno');
+
+                                foreach ($groupedTipoTrabajo as $key => $group) {
+                                    # code...                                    
+                                    
+                                    
+                                    if($promedioNota>0){
+                                        
+                                        $trabajos =Trabajo::with('notas')
+                                        ->where('i_fk_id_grupo' , $request['i_fk_grupo'])
+                                        ->where('i_fk_id_asignatura' , $asignatura->i_pk_id)
+                                        ->where('i_fk_id_modulo' , $idmodulo)
+                                        ->whereIn('i_fk_id_tipo' , $group->pluck('i_pk_id')->toArray())
+                                        ->get();
+
+                                        foreach ($trabajos as $key => $value) {
+                                            # code...
+                                            $nota = new Nota;
+                                            $nota->i_fk_id_trabajo = $value->i_pk_id;
+                                            $nota->i_fk_id_usu_estudiante = $id;
+                                            $nota->tx_observacion= 'Migración de notas de grupo a otro grupo';
+                                            $nota->dt_fecha_entrega= now();
+                                            $nota->i_calificacion= $promedioNota;
+                                            $nota->save();
+                                        }
+                                    
+                                    }else{
+
+                                        $trabajos =Trabajo::with('notas')
+                                        ->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)
+                                        ->where('i_fk_id_asignatura' , $asignatura->i_pk_id)
+                                        ->where('i_fk_id_modulo' , $idmodulo)
+                                        ->whereIn('i_fk_id_tipo' , $group->pluck('i_pk_id')->toArray())
+                                        ->where('i_nivelacion',0)
+                                        ->get();
+                                        $sumaNota = 0;
+                                        $numeroNota= 0;
+                                        $promedioNota2 = 0;   
+
+                                        foreach($trabajos  as $key =>  $trabajo){
+                                                
+                                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$id)->first();
+                                            
+                                                if($nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                    $nota->i_calificacion = 2;
+
+                                                    $sumaNota += $nota->i_calificacion;
+                                                    $numeroNota++;
+                                                    
+                                                }
+
+                                                
+                                                if(!$nota){
+                                                    $sumaNota += 2;
+                                                    $numeroNota++;
+                                                }
+
+                                        }
+                                        $promedioNota2 = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) :  0;    
+
+                                        if($promedioNota2)
+                                        {
+                                            $trabajos =Trabajo::with('notas')
+                                            ->where('i_fk_id_grupo' , $request['i_fk_grupo'])
+                                            ->where('i_fk_id_asignatura' , $asignatura->i_pk_id)
+                                            ->where('i_fk_id_modulo' , $idmodulo)
+                                            ->whereIn('i_fk_id_tipo' , $group->pluck('i_pk_id')->toArray())
+                                            ->get();
+
+                                            foreach ($trabajos as $key => $value) {
+                                                # code...
+                                                $nota = new Nota;
+                                                $nota->i_fk_id_trabajo = $value->i_pk_id;
+                                                $nota->i_fk_id_usu_estudiante = $id;
+                                                $nota->tx_observacion= 'Migración de notas de grupo a otro grupo';
+                                                $nota->dt_fecha_entrega= now();
+                                                $nota->i_calificacion= $promedioNota2;
+                                                $nota->save();
+                                            }
+                                        }
+                                    
+                                    }
+                                    
+                                    
+                                }
+                               
+                                
+                               
+                            }
+                        }
+                        
+                    }
+                    
+
+                }
+
+                $mensajes = [
+                    'message'=>'Exito en la operacion',
+                    'title'=>'Grupo asignado correctamente',
+                    'type'=>'success'
+                ];
+
+                return $mensajes;
+            //return response()->json(["mensaje" => "Grupo asignado correctamente"], 200); 
+            }
+            
+        }
 
 }
