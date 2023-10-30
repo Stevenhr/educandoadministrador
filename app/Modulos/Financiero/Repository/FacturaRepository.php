@@ -104,7 +104,7 @@ class FacturaRepository implements FacturaInterface
         $factura->i_fk_id_tipo = $tipoPago;
         $factura->i_estado = isset($request['i_estado']) ? $request['i_estado'] : '1';
         $factura->i_fk_id_modo = $modoPago;
-        $factura->i_vigencia = Configuracion::VIGENCIA_ACTUAL_NUM;
+        $factura->i_vigencia = $request['i_vigencia_fact']; //Configuracion::VIGENCIA_ACTUAL_NUM;
 
         $factura->save();
         
