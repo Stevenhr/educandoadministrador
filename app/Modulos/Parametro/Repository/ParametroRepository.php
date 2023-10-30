@@ -149,4 +149,6 @@ class ParametroRepository implements ParametroInterface{
         return ParametroDetalles::where('i_fk_id_parametro',$parametro)
                 ->orderBy('i_pk_id', 'DESC')->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
     }
+
+	
 }
