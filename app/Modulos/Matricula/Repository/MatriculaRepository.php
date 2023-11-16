@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Modulos\Usuario\User;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\Matricula\Entrevista;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 
 class MatriculaRepository implements MatriculaInterface
 {
@@ -404,7 +405,7 @@ class MatriculaRepository implements MatriculaInterface
 		if (count($relaciones))
             $data->load($relaciones);
 		$select =[];
-	
+		
 		foreach ($data as $key => $matricula) {
 
 			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
@@ -588,5 +589,63 @@ class MatriculaRepository implements MatriculaInterface
 		$entrevista = Entrevista::where('i_pk_id', $request['idEntrevista'])->first();
 		return $entrevista;
     }
+
+	public function obtenerEstudianteConGrupo($vigencia, $grado, $relaciones = [])
+	{
+		// dd($vigencia);
+		$aprobacionMatricula = Configuracion::APROBADOMATRICULA;
+		$data = Matricula::where('vc_grado',$grado)
+				->where('vc_year',$vigencia)
+				->where('i_estado', $aprobacionMatricula)
+				->with('matriculaDatos')->get();
+		
+		// $vigenciaLit = ParametroDetalles::find($vigencia)->vc_parametro_detalle;
+
+		if (count($relaciones))
+            $data->load($relaciones);
+		$select =[];
+		
+		foreach ($data as $key => $matricula) {
+
+			$student= User::where('id',$matricula->i_fk_user_estudiante)->first();
+			
+			if($student!=null){
+				$grupousuarios=DB::table('tbl_grupo_usuario')
+							   ->where('i_fk_id_usuario' , $student->id)
+							   ->where('deleted_at', null)
+							   ->where('i_vigengia', $vigencia)  
+							   ->first();
+							   
+					if(  $grupousuarios != null){
+						$grupo = GrupoAcademico::find($grupousuarios->i_fk_id_grupo);
+						
+						$select[] = [
+
+							'id'   =>  $student['id'],
+							'name' =>  $student['FullApellidos'],
+							'grupo'=>  $grupousuarios->i_fk_id_grupo,
+							'vc_grupo'=>  $grupo->vc_grupo
+							
+
+			        	];
+					}else{
+						$select[] = [
+
+							'id'   =>  $student['id'],
+							'name' =>  $student['FullApellidos'],
+							'grupo'=>  null,
+							'vc_grupo'=>  'No registra'
+							
+
+			        	];
+					}
+			}
+			
+		}
+
+		$sortedSelect = collect($select)->sortByDesc('grupo')->values()->all();
+		
+		return $sortedSelect;
+	}
 	
 }

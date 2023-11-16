@@ -77,3 +77,25 @@ Route::group(['middleware' => 'auth'], function(){
 
 
 }); 
+
+
+Route::group(['prefix' => 'gestion', 'middleware' => 'auth'], function(){
+
+    $controller = "\\App\\Modulos\\GruposAcademicos\\Controllers\\";
+
+    Route::get('/cambio-estudiante-grupo', [
+        'uses' => $controller.'GruposAcademicosController@indexCambioEstudiantesGrupos',
+        'as' => 'cambio_estudiante_grupos'
+    ]);
+
+    Route::post('/store-tipo-actividad', [
+        'as' => 'estudiantes.show.grupo',
+        'uses' => $controller.'GruposAcademicosController@mostrarEstudianesGrupos'
+    ]);
+
+    Route::post('/cambiar-grupo', [
+        'as' => 'cambiar_grupo',
+        'uses' => $controller.'GruposAcademicosController@cambiar_grupo'
+    ]);
+
+}); 

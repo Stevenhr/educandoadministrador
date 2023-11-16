@@ -500,9 +500,9 @@ class AsignaturaController extends Controller
                 
               
                 if( isset($request->modulo) )
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignaturaModulo($request->grupo,$request->asignatura, $request->modulo,['notas']);
+                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignaturaModulo($request->grupo,$request->asignatura, $request->modulo,['notas','modulo','tipo']);
                 else
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
+                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas','modulo','tipo']);
 
                 $trabajosModulos = collect([]);
                 $modulosperiodo = ParametroDetalles::where('i_fk_id_padre',$request->periodo)->get();
@@ -515,21 +515,7 @@ class AsignaturaController extends Controller
                 }
 
 
-                $convenhtml = '<table class="table table-bordered table-sm">
-                <thead>
-                  <tr>
-                    <th scope="col">Id</th>
-                    <th scope="col">Fecha Creación</th>
-                    <th scope="col">Fecha Limite</th>
-                    <th scope="col">Módulo</th>
-                    <th scope="col">Tipo</th>
-                    <th scope="col">Tarea</th>
-                    <th scope="col">Evidencia</th>
-                    <th scope="col">Nivelación</th>
-                    <th scope="col">Descripción</th>
-                  </tr>
-                </thead>
-                <tbody>';
+                
 
                 if($request->modulo){
                     $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
@@ -548,44 +534,221 @@ class AsignaturaController extends Controller
 
                 $columnas = [];
 
+                $SERpromedioPonderado = Configuracion::SER_PONDERADO;
+                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
+                $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+
                 if($trabajos){
 
                     $cont=1;
-                    foreach ($trabajos as $key => $value) {
-
-                        $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
-                        $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
-    
-                        $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                    $convenhtml = '';
+                    $porcentajeTotalPeriodo = 0;
+                    $sumatoriaMod = 0;
+                    foreach ($trabajos->groupBy('i_fk_id_modulo') as $key => $trabajosModulo) {
                         
+                        $modulo_nom = ($trabajosModulo) ? $trabajosModulo[0]->modulo->vc_parametro_detalle : '';
+                        $convenhtml =$convenhtml.'<br><b>'.strtoupper($modulo_nom).':</b> <br><table class="table table-bordered table-sm">
+                            <thead>
+                            <tr>
+                                <th scope="col">Id</th>
+                                <th scope="col">Nota</th>
+                                <th scope="col">Fecha Creación</th>
+                                <th scope="col">Fecha Limite</th>
+                                <th scope="col">Módulo</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Tarea</th>
+                                <th scope="col">Evidencia</th>
+                                <th scope="col">Nivelación</th>
+                                <th scope="col">Descripción</th>
+                            </tr>
+                            </thead>
+                            <tbody>';
                         # code...
 
-                        if($cont==1)
-                        $columnas  [] = [
-                            "data" => "".$titulos[0]['title'],
-                        ];
+                        $sumaNota = 0;
+                        $numeroNota = 0;                      
+                        $promedioNota = 0;   
+
+                        $SERsumaNota = 0;
+                        $SERnumeroNota = 0;                      
+                        $SERpromedioNota = 0;           
+
+                        $SABsumaNota = 0;
+                        $SABnumeroNota = 0;                      
+                        $SABpromedioNota = 0;  
+
+                        $SAHsumaNota = 0;
+                        $SAHnumeroNota = 0;                      
+                        $SAHpromedioNota = 0;
+
+                        foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
+                            
+                            //dd($value->tipo->vc_codigo_interno);
+                            $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
+                            $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
+    
+                            $nota = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last(): 'n.p' ;
+                            
+
+                            if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                $nota->i_calificacion = 2;
+
+                                $sumaNota += $nota->i_calificacion;
+                                $numeroNota++;
+
+                                if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+
+                                    $SERsumaNota += $nota->i_calificacion;
+                                    $SERnumeroNota++;
+                               
+                                }
 
                         
-                        $titulos [] = [
-                            "title"=> ''.$value->i_pk_id, 
-                            "targets"=> $cont,
-                            "js_estudiantes_nivelacion" => $value->js_estudiantes_nivelacion,
-                            "i_nivelacion"=> ''.$value->i_nivelacion
-                        ];
+                                if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                    $SABsumaNota += $nota->i_calificacion;
+                                    $SABnumeroNota++;
+                                }
 
-                       
-                        
-                        $columnas  [] = [
-                            "data" => "".$value->i_pk_id,
-                        ];
+                                if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                    $SAHsumaNota += $nota->i_calificacion;
+                                    $SAHnumeroNota++;
+                                }
+                                
+                            }
 
-                        $cont++;
+                            if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                $SERsumaNota += 2;
+                                $SERnumeroNota++;
+                            }
+
+                            if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                $SABsumaNota += 2;
+                                $SABnumeroNota++;
+                            }
+                            if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                $SAHsumaNota += 2;
+                                $SAHnumeroNota++;
+                            }
+
+                            $calificacion = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()->i_calificacion: 'n.p' ;
+                            $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
+
+                            $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.' </b></td><td style="background: '. $colorDeFondo .'" ><b>'.$calificacion.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                            
+                            # code...
+    
+                            if($cont==1)
+                            $columnas  [] = [
+                                "data" => "".$titulos[0]['title'],
+                            ];
+    
+                            
+                            $titulos [] = [
+                                "title"=> ''.$value->i_pk_id, 
+                                "targets"=> $cont,
+                                "js_estudiantes_nivelacion" => $value->js_estudiantes_nivelacion,
+                                "i_nivelacion"=> ''.$value->i_nivelacion
+                            ];
+    
+                           
+                            
+                            $columnas  [] = [
+                                "data" => "".$value->i_pk_id,
+                            ];
+    
+                            $cont++;
+                            
+                        }
+
+                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
                         
+                        $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                        $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
+                        $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
+
+                        $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
+                        $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
+                        $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+                        $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+
+                        $convenhtml =$convenhtml.'</tbody></table>';
+                        $convenhtml =$convenhtml.'<div class="row number-stats margin-bottom-30">
+                                                    <div class="col-md-3 col-sm-3 col-xs-3">
+                                                        <div class="stat-center">
+                                                            <div class="stat-chart">
+                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
+                                                                <div id="sparkline_bar"></div>
+                                                            </div>
+                                                            <div class="stat-number">
+                                                                <div class="title"> SSer  (30%)</div>
+                                                                <div class="number"> '.$porcentajeSSer.'% </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xs-3">
+                                                        <div class="stat-center">
+                                                            <div class="stat-chart">
+                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
+                                                                <div id="sparkline_bar2"></div>
+                                                            </div>
+                                                            <div class="stat-number">
+                                                                <div class="title"> SSa (40%)</div>
+                                                                <div class="number"> '.$porcentajeSSab.'% </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xs-3">
+                                                        <div class="stat-center">
+                                                            <div class="stat-chart">
+                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
+                                                                <div id="sparkline_bar2"></div>
+                                                            </div>
+                                                            <div class="stat-number">
+                                                                <div class="title"> SH  (30%)</div>
+                                                                <div class="number"> '.$porcentajeSah.'% </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-3 col-sm-3 col-xs-3">
+                                                        <div class="stat-center">
+                                                            <div class="stat-chart">
+                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
+                                                                <div id="sparkline_bar2"></div>
+                                                            </div>
+                                                            <div class="stat-number">
+                                                                <div class="title"> <b>TOTAL '.strtoupper($modulo_nom).'.</b></div>
+                                                                <div class="number"> <b>'.$porcentajeTotal.'%</b> </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                              
+                                                </div><hr>';
+                                                $sumatoriaMod++;
+                                                $porcentajeTotalPeriodo += $porcentajeTotal;
                     }
+                    $porcentajeTotalPeriodo = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
+
+                    $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
                     
+                                                <div class="col-md-6 col-sm-6 col-xs-6">
+                                                    <div class="stat-left">
+                                                        <div class="stat-chart">
+                                                            <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
+                                                            <div id="sparkline_bar2"></div>
+                                                        </div>
+                                                        <div class="stat-number  text-light-success bg-success">
+                                                            <div class="title text-success"> <b>PORCENTAJE PERIODO</b></div>
+                                                            <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 2).'%</b> </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                
+                                            </div><hr>';
                 }
 
-                $convenhtml =$convenhtml.'</tbody></table>';
 
 
                 $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
