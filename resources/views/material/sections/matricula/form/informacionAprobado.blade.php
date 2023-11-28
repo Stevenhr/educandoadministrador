@@ -57,7 +57,7 @@
     <br>
 </div> 
 
-{{-- <div class="col-md-12"><hr></div> 
+<div class="col-md-12"><hr></div> 
 <div class="col-md-1 text-center"></div>
 <div class="col-md-2 text-center">
     <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>HOJA DE MATRICULA</b</H3>
@@ -69,7 +69,7 @@
     <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>CONTRATO DE MATRICULA</b></H3>
 </div>
 <div class="col-md-3 text-center">
-    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2023</b></H3>
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2024</b></H3>
 </div>
 <div class="col-md-1 text-center"></div>
 <div class="col-md-12"></div>
@@ -82,15 +82,15 @@
     {!! Form::close() !!}
 </div> 
 <div class="col-md-2 text-center">
-    <a href="{{asset('assets/documentos/F-GAM-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES 2023.pdf')}}" download="{{asset('assets/documentos/F-GAM-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.pdf')}}" download="{{asset('assets/documentos/F-GAM-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 <div class="col-md-2 text-center">
-    <a href="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAD-001 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2024.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 
 
 <div class="col-md-3 text-center">
-    <a href="{{asset('assets/documentos/F-GAM-03 NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2023_1.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAM-03 NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2024.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 
 <div class="col-xs-12" style = "text-align: center">
@@ -100,14 +100,14 @@
     <img src="{{asset('assets/global/img/proceso.jpeg')}}"  with="80%" alt="">
     <h2 style = "text-align: center"><b>¡BIENVENIDOS AL COLEGIO FINLANDES JUAN PABLO II! </b><br> </h2>
     <br><br>
-</div> --}}
+</div> 
 
 
 
 
 {{-- Modal visualizador busqueda--}}
 
-{{-- @component('themes.bootstrap.components.modal-large', 
+@component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-doc',
         'title' => 'Descargar Documento CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2022',
@@ -116,19 +116,18 @@
     ])
     @slot('body')  
      
-            <embed src="{{asset('assets/documentos/CONTRATO 2022.pdf')}}" type="application/pdf" width="100%" height="600px" /> 
+            <embed src="{{asset('assets/documentos/F-GAD-001 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2024')}}" type="application/pdf" width="100%" height="600px" /> 
             
     @endslot 
     @slot('footer')
 
     @endslot 
-@endcomponent  --}}
-
-
+@endcomponent 
 
 
 {{-- Modal visualizador busqueda--}}
-{{-- 
+
+
 @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-pagare',
@@ -137,17 +136,15 @@
         'icon'=>'icon-settings font-green-haze'
     ])
     @slot('body')  
-       <embed src="{{asset('assets/documentos/CONTRATO 2022 FINLANDES.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
+       <embed src="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
        
     @endslot 
     @slot('footer')
 
     @endslot 
-@endcomponent  --}}
+@endcomponent  
 
 
-
-{{-- Modal visualizador busqueda
 
 @component('themes.bootstrap.components.modal-large', 
     [
@@ -165,10 +162,10 @@
     @slot('footer')
 
     @endslot 
-@endcomponent  --}}
+@endcomponent  
 
 
-{{-- @component('themes.bootstrap.components.modal-large', 
+@component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-manual',
         'title' => 'Visualización Documento MANUAL DE CONVIVENCIA',
@@ -184,4 +181,4 @@
     @slot('footer')
 
     @endslot 
-@endcomponent --}}
+@endcomponent 
