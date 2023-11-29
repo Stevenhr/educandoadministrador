@@ -243,7 +243,7 @@
 
 
                     <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/admisiones2024.png"  width="80%" alt="">
+                        <img src="assets/global/img/ADMIN.png"  width="80%" alt="">
                         <br> <br>
                         <br> 
                         <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn-primary" target="_blank" >GO TO WEB SITE</a>

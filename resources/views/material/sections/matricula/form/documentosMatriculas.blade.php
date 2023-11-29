@@ -233,7 +233,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">3. Carnet de vacunas </label>
+                <label class="control-label col-md-3">3. Carnet de vacunas (Preescolar, 1, 2 y 3) </label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -278,7 +278,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">4.	Certificado médico.</label>
+                <label class="control-label col-md-3">4. Certificado médico <strong>(Documentos médicos de relevancia)</strong>.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -365,7 +365,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">6.	Certificado laboral del acudiente financiero quien firma el contrato de matrícula.</label>
+                <label class="control-label col-md-3">6.	Certificado laboral del acudiente financiero quien firma el contrato de matrícula y/o declaracion de renta.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -407,7 +407,7 @@
 
 
 
-        <div class="col-md-12">
+        {{-- <div class="col-md-12">
             <div class="form-group">
                 <label class="control-label col-md-3">7.	Recibo público del lugar de residencia.</label>
                 <div class="col-md-6">
@@ -492,7 +492,7 @@
                     </form>
                 </div>
             </div>
-        </div>
+        </div> --}}
 
 
         
@@ -506,7 +506,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">9. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
+                <label class="control-label col-md-3">7. Paz y salvo por todo concepto otorgado por el colegio de procedencia.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -549,7 +549,7 @@
 
         <div class="col-md-12">
             <div class="form-group">
-                <label class="control-label col-md-3">10.	Boletín de aprobación del último año escolar.</label>
+                <label class="control-label col-md-3">8.	Boletín de aprobación del último año escolar.</label>
                 <div class="col-md-6">
                   
                     <form method="POST" enctype="multipart/form-data" class="upload_formulario" action="javascript:void(0)"  >
@@ -591,7 +591,7 @@
 
 
 
-        <div class="col-md-12">
+        {{-- <div class="col-md-12">
             <div class="form-group">
                 <label class="control-label col-md-3">11.	Certificado retiro simat</label>
                 <div class="col-md-6">
@@ -674,11 +674,12 @@
                     </form>
                 </div>
             </div>
-        </div>
+        </div> --}}
         
         <div class="col-md-12">
-            <h1><b>Nota:</b> El Contrato de matricula y el pagare se activará, cuando el área de admisiones haya generado la  aprobación de toda la documentación adjuntada en el sistema.  </h1>
+            <h1 style="color: blue;"><b>Nota:</b> El Contrato de Matrícula y el Pagaré serán activados una vez que el área de admisiones haya aprobado toda la documentación adjunta en el sistema.</h1>
         </div>
+        
        
         
     </div> 
