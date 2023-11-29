@@ -260,6 +260,17 @@
                         <br><br>
                         <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger" target="_blank">GO TO PAY</a>
                     </div>
+               
+
+                 <div class="col-md-12"></div>
+
+                 <div class="col-md-4">
+                    <form action="https://wa.me/3103895542" method="get" target="_blank">
+                        <button type="submit" class="form-control btn btn-warning">Chatea con nosotros en WhatsApp</button>
+                    </form>
+                </div>
+                
+
                 </div>
             @endcomponent    
 
