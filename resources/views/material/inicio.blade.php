@@ -25,6 +25,8 @@
     <!-- Modal Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
 @endpush
 
 <?php use Illuminate\Support\Facades\Crypt;
@@ -263,10 +265,12 @@
                
 
                  <div class="col-md-12"></div>
+                <div class="col-md-8"></div>
+        
 
-                 <div class="col-md-4">
+                <div class="col-md-4">
                     <form action="https://wa.me/3103895542" method="get" target="_blank">
-                        <button type="submit" class="form-control btn btn-warning">Chatea con nosotros en WhatsApp</button>
+                        <button type="submit" class="form-control btn btn-warning animate__animated animate__bounce">Chatea con nosotros en WhatsApp</button>
                     </form>
                 </div>
                 

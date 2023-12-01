@@ -82,7 +82,7 @@
     {!! Form::close() !!}
 </div> 
 <div class="col-md-2 text-center">
-    <a href="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.pdf')}}" download="{{asset('assets/documentos/F-GAM-02 PAGARE-Y-CARTA-DE-INSTRUCCIONES 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.docx.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 <div class="col-md-2 text-center">
     <a href="{{asset('assets/documentos/F-GAD-001 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2024.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
@@ -136,7 +136,7 @@
         'icon'=>'icon-settings font-green-haze'
     ])
     @slot('body')  
-       <embed src="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
+       <embed src="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.docx.pdf')}}" type="application/pdf" width="100%" height="600px" />  -->
        
     @endslot 
     @slot('footer')
