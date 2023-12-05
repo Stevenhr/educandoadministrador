@@ -90,6 +90,7 @@
                                             <th>Acudiente</th>
                                             <th>No Celular</th>
                                             <th>Estudiante</th>
+                                            <th>Id Estudiante</th>
                                             <th>Codigo Matrícula</th>
                                             <th>Grado</th>
                                             <th>Vigencia</th>
@@ -111,6 +112,7 @@
                                             <th>Acudiente</th>
                                             <th>No Celular</th>
                                             <th>Estudiante</th>
+                                            <th>Id Estudiante</th>
                                             <th>Codigo Matrícula</th>
                                             <th>Grado</th>
                                             <th>Vigencia</th>
@@ -163,6 +165,7 @@
                                                         <td>{{$registro->usuario->fullname}}</td>
                                                         <td>{{$registro->usuario->vc_celular}}</td>
                                                         <td>{{($registro->vc_nombre_estudiante)?$registro->vc_nombre_estudiante:'No Registra'}}</td>
+                                                        <td>{{($registro->vc_numero_documento)?$registro->vc_numero_documento:'No Registra'}}</td>
                                                         <td>{{$registro->vc_codigo_matricula}}</td>                                                            
                                                         <td>{{$registro->grados->vc_parametro_detalle}}</td>                                                           
                                                         <td>{{$registro->vigencia->vc_parametro_detalle}}</td>                                                          
