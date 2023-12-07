@@ -17,7 +17,7 @@ class InformePresupuestalController extends Controller
     {
     	$id_usuario=auth()->user()->id;
 
-    	$matriculas = Matricula::where('vc_year',Configuracion::VIGENCIA_ACTUAL)->where('i_fk_id_user',$id_usuario)->get();
+    	$matriculas = Matricula::where('vc_year',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_fk_id_user',$id_usuario)->get();
         
         foreach ($matriculas as $key => $matricula) {
 
