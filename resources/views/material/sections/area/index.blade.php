@@ -272,8 +272,23 @@ $(document).ready(function() {
             
             
         });
+
+        $('#tbl_gestor').delegate('a[data-target="#editar_area"]', 'click', function (e) {
+            e.preventDefault();
+                let idEstado = $(this).data('gra');
+                console.log(idEstado);
+                $.get(
+                            "{{ url('/obtenerGestionAreas') }}"+'/' + idEstado, function (data) {
+                console.log(data);
+              console.log(data.area.i_vigencia);
+              $('#vc_nombre').val(data.area.vc_nombre);
+              $('#vc_descripcion').val(data.area.vc_descripcion);
+              $('#i_vigencia').val(data.area.i_vigencia);
+              $('#i_estado').val(data.area.i_estado);
+            });
+
+        });
         
- 
       $('#tbl_gestor').delegate('a[data-target="#eliminar_area"]', 'click', function (e) {
                 e.preventDefault();
                 let idEstado = $(this).data('gram');
@@ -282,7 +297,7 @@ $(document).ready(function() {
                     title: "¿Seguro de eliminar esta Area?",
                     type: "warning",
                     showCancelButton: true,
-                    confirmButtonColor: "#E11414",
+                    confirmButtonColor: "#E11414",  
                     confirmButtonCancel: "#2AE114",
                     cancelButtonText: "Cancelar",
                     confirmButtonText: "Eliminar"
@@ -291,6 +306,7 @@ $(document).ready(function() {
                         $.get(
                             "{{ url('/eliminarGestionAreas') }}"+'/' + idEstado
                         ).done(function (data) {
+                            console.log(data);
                             //console.log(data.mensaje);
                             if(data.mensaje === 'Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el'){
                                 actualizarTablaGestor();

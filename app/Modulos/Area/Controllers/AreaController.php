@@ -93,7 +93,8 @@ class AreaController extends Controller
             'usuario'=>$id_usuario,
         ];
 
-        return view("material.sections.area.index",$data);
+        return response()->json($data);
+
     }
 
     public function update(Request $request, $id){

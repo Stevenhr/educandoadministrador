@@ -94,12 +94,12 @@ class AreaRepository implements AreaInterface{
                 })
                 ->addColumn('editar', function ($row) {
                     $acciones = '
-                    <a class="edit-modal btn btn-info fa fa-pencil" href="'.url('/obtenerGestionAreas'.'/'.$row->i_pk_id) .'"></a>';
+                    <a class="edit-modal btn btn-info fa fa-pencil"href=""data-gra="' . $row->i_pk_id . '" data-target="#editar_area"></a>';
                     return $acciones;
                 })
                 ->addColumn('eliminar', function ($row) {
                     $acciones = '
-                    <a role="button" href="" data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_area" ></a>';
+                    <a role="button" href=""data-gram="' . $row->i_pk_id . '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_area" ></a>';
                     return $acciones;
                 })
                 ->addColumn('i_estado', function ($row) {
