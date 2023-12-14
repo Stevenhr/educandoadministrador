@@ -703,6 +703,7 @@ class ReporteFinancieroController extends Controller
 						$sheet->cell('F'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue($factura['valor']);
 						});
+						
 	
 					});
 					$item++;
@@ -774,6 +775,9 @@ class ReporteFinancieroController extends Controller
 							$cell->setValue($concepto);
 						});
 						$sheet->cell('L'.$incremantal, function($cell) use ($factura) {
+							$cell->setValue($factura->tx_observacion);
+						});
+						$sheet->cell('M'.$incremantal, function($cell) use ($factura) {
 							$cell->setValue($factura->i_valor);
 						});
 	
@@ -782,6 +786,7 @@ class ReporteFinancieroController extends Controller
 					$incremantal++;
 	
 				}
+				// dd($factura);
 	
 			})->export('xlsx');
 			
