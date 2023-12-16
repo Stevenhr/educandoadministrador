@@ -35,13 +35,11 @@ class Asignatura extends Model
         return $this->belongsToMany(config('usuarios.modelo_user'), 'tbl_asignatura_docente_grupo', 'i_fk_id_asignatura','i_fk_id_docente')->whereNull('tbl_asignatura_docente_grupo.deleted_at')->withPivot('deleted_at','created_at','i_fk_id_grupo','i_ihs','i_porcentaje','i_fk_id_usu_accion');
         
     }
-
     public function areas()
     {
         return $this->belongsToMany(config('modelos.parametroDetalles'), 'tbl_dimensiones_areas_asignaturas', 'i_fk_id_asignatura','i_fk_id_area')
                     ->withPivot('deleted_at','created_at');
-        
-    }
+            }
 
     public function dimensiones()
     {

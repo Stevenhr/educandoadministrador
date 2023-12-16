@@ -39,16 +39,9 @@
         </div>
     </div>
      <div class="portlet-body form"> 
-     @if(isset($asignatura))
-            {!!Form::model($asignatura,['route'=>['save_asignatura',$asignatura->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-asignatura'])!!} 
-        @else
-            {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('crear_asignatura')]) }}
-        @endif              
-
-        @include('material.sections.area.form.formularioAre')
-        {{ Form::close() }}
+    
    
-
+     @include('material.sections.area.form.formularioAre')
              
         
         <div class="tab-pane" id="portlet_tab2">
@@ -56,11 +49,11 @@
                 <div class="portlet-title">
                     <div class="caption font-green">
                         <i class="icon-settings font-green"></i>
-                        <span class="caption-subject bold uppercase"> Consulta de asignaturas</span>
+                        <span class="caption-subject bold uppercase"> Consulta de Areas</span>
                     </div>
                 </div>
                 <div class="portlet-body form"> 
-                 
+                @include('material.sections.area.form.tablaGestorArea')
                       
                 </div>
                 
