@@ -245,22 +245,26 @@
 
 
                     <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/ADMIN.png"  width="80%" alt="">
+                        <img src="assets/global/img/return.png"  width="90%" alt="">
                         <br> <br>
                         <br> 
-                        <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn-primary" target="_blank" >GO TO WEB SITE</a>
+                        <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn btn-primary animate__animated animate__bounce" target="_blank" >GO TO WEB SITE</a>
 
                     </div>
                     <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/paso-a-paso.png" width="80%" alt="">
+                        <img src="assets/global/img/ROBOTICA-1024x791.png" width="90%" alt="">
                         <br><br>
-                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSeaoLps4L8KrEV9RenPDq1lRmXtQcgeUiJcA-oVKb28pmCDGQ/viewform" class="form-control btn btn-success " target="_blank">PRE INSCRIPTION</a>
+                        <br><br>
+                            <form action="https://wa.me/3103895542" method="get" target="_blank">
+                                <button type="submit" class="form-control btn btn-warning animate__animated animate__bounce">Chatea con nosotros en WhatsApp</button>
+                            </form>
+                       
                     </div>
                     
                     <div class="col-md-4">
                         <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
                         <br><br>
-                        <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger" target="_blank">GO TO PAY</a>
+                        <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger animate__animated animate__bounce" target="_blank">GO TO PAY</a>
                     </div>
                
 
@@ -268,11 +272,7 @@
                 <div class="col-md-8"></div>
         
 
-                <div class="col-md-4">
-                    <form action="https://wa.me/3103895542" method="get" target="_blank">
-                        <button type="submit" class="form-control btn btn-warning animate__animated animate__bounce">Chatea con nosotros en WhatsApp</button>
-                    </form>
-                </div>
+               
                 
 
                 </div>
