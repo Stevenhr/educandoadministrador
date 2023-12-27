@@ -1,6 +1,5 @@
 @extends('material.layouts.dashboard')
 
-
 @push('styles')
 <!-- Datatables Styles -->
     <link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
@@ -39,10 +38,18 @@
         </div>
     </div>
      <div class="portlet-body form"> 
-    
-   
-     @include('material.sections.area.form.formularioAre')
-             
+     @if(isset($area))
+
+     {!!Form::model($area,['route'=>['save_area',$area->i_pk_id],'method'=>'PUT','role'=>'form','id'=>'form-editar-area'])!!} 
+        @else
+            {{ Form::open(['role' => 'form','id' => 'form-crear-concepto-gasto', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('crear_area')]) }}
+        @endif              
+
+        @include('material.sections.area.form.formularioAre')
+        
+        {{ Form::close() }}
+
+
         
         <div class="tab-pane" id="portlet_tab2">
             <div class="portlet light">
@@ -53,7 +60,15 @@
                     </div>
                 </div>
                 <div class="portlet-body form"> 
+                @if($areas->count()) 
                 @include('material.sections.area.form.tablaGestorArea')
+              
+                 @else
+                 <h6>Lo sentimos no existen registros que mostrar</h6>
+                 @endif
+                 
+                
+
                       
                 </div>
                 
@@ -102,4 +117,167 @@
     <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
     <script src="{{ asset('js/actividad/actividad.js?v=2019-08-17') }}" type="text/javascript"></script> 
 @endpush
+
+
+
+@push('functions')
+
+<script> 
+var vURL = null;
+$(document).ready(function() {
+    //vURL = $('#main').data('url');
+
+
+    actualizarTablaGestor();
+
+     function actualizarTablaGestor() {
+                
+            var usuario = $('#i_fk_id_user').val();
+                $('#tbl_gestor').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    responsive: true,
+                    "destroy": true,
+                    language: {
+                        "sProcessing": '<i class="fa fa-spinner fa-spin fa-3x fa-fw"></i> <span class="sr-only">Procesando...</span>',
+                        "sLengthMenu": "Mostrar _MENU_ registros",
+                        "sZeroRecords": "No se encontraron resultados",
+                        "sEmptyTable": "Ningún dato disponible en esta tabla",
+                        "sInfo": "Mostrando registros del _START_ al _END_ de un total de _TOTAL_ registros",
+                        "sInfoEmpty": "Mostrando registros del 0 al 0 de un total de 0 registros",
+                        "sInfoFiltered": "(filtrado de un total de _MAX_ registros)",
+                        "sInfoPostFix": "",
+                        "sSearch": "Buscar:",
+                        "sUrl": "",
+                        "sInfoThousands": ",",
+                        "sLoadingRecords": "Cargando...",
+                        "oPaginate": {
+                            "sFirst": "Primero",
+                            "sLast": "Último",
+                            "sNext": "Siguiente",
+                            "sPrevious": "Anterior"
+                        },
+                        "oAria": {
+                            "sSortAscending": ": Activar para ordenar la columna de manera ascendente",
+                            "sSortDescending": ": Activar para ordenar la columna de manera descendente"
+                        }
+                    },
+                    "ajax": {
+                        "url": '{{ route('obtener_tabla_areas') }}',
+                        "type": 'POST',
+                        "data": {'i_fk_id_user': usuario}
+                    },
+                    
+                    columns: [
+                        {data: 'i_pk_id', name: 'i_pk_id'},
+                        {data: 'area', name: 'area'},
+                        {data: 'descripcion', name: 'descripcion'},
+                        {data: 'vigencia', name: 'vigencia'},
+                        {data: 'editar', name: 'editar', orderable: false, searchable: false},
+                        {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
+                        {data: 'i_estado', name: 'i_estado'},
+                    ],
+                });
+            }
+     @if (session('message')) 
+        swal({
+            title: "{{ session('title') }}",
+            text: "{{ session('message') }}",
+            buttonsStyling: false,
+            confirmButtonClass: "btn btn-success",
+            type: "{{ session('type') }}",
+        });
+    @endif  
+    //$('#tbl_gestor').DataTable();
+   
+    
+ 
+     $("#i_descuento").blur(function () {
+            var value = $(this).val();
+            
+            if(value>0){
+                var suma= Number(value);
+                var value2 =$("#i_valor").val();
+                var porcentaje=suma/100; 
+                var valor_parcial=value2*porcentaje;
+                var valor_descuento=value2-valor_parcial;
+                var label = 'El valor con '+suma+'%'+' de descuento es: $ '+valor_descuento;
+                $( "#label" ).text(label); 
+            }
+            
+            
+        });
+        
+ 
+      $('#tbl_gestor').delegate('a[data-target="#eliminar_area"]', 'click', function (e) {
+                e.preventDefault();
+                let idEstado = $(this).data('gram');
+                console.log(idEstado);
+                swal({
+                    title: "¿Seguro de eliminar esta Area?",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#E11414",
+                    confirmButtonCancel: "#2AE114",
+                    cancelButtonText: "Cancelar",
+                    confirmButtonText: "Eliminar"
+                }, function (isConfirm) {
+                    if (isConfirm) {
+                        $.get(
+                            "{{ url('/eliminarGestionAreas') }}"+'/' + idEstado
+                        ).done(function (data) {
+                            //console.log(data.mensaje);
+                            if(data.mensaje === 'Lo sentimos no se puede eliminar el siguiente concepto ya que tiene pagos enlazados a el'){
+                                actualizarTablaGestor();
+                             toastr.info(data.mensaje);
+
+                            }else{
+
+                                 var id =$("#i_pk_id").val(); 
+                                   if(id === '0'){
+                                     actualizarTablaGestor();
+                                     //toastr.info(data.mensaje);
+                                       swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
+                                   }else{
+                                   actualizarTablaGestor();            
+                                    //toastr.info(data.mensaje);
+                                    swal({
+                                        title:  data.title,
+                                        text: data.message ,
+                                        buttonsStyling: false,
+                                        confirmButtonClass: "btn btn-success",
+                                        type: data.type,
+                                        });
+
+                                        function redireccion() {
+                                           location.href="{{ url('/areas')}}";
+                                        }
+
+                                    setInterval(redireccion, 2000);
+                                   }  
+                            }
+                           
+                          
+
+
+                        });
+                    }
+                });
+
+            });
+ 
+
+});
+
+</script>
+
+@endpush
+
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Modulos\Asignatura\Controllers;
+namespace App\Modulos\Area\Controllers;
 
 use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
@@ -20,8 +20,8 @@ use Illuminate\Support\Facades\DB;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use PDF;
 use Illuminate\Support\Carbon;
-use App\Modulos\Asignatura\Repository\AsignaturaInterface;
-use App\Modulos\Asignatura\Asignatura;
+use App\Modulos\Area\Repository\AreaInterface;
+use App\Modulos\Area\Area;
 use App\Modulos\Estado\Estado;
 use Illuminate\Support\Facades\Crypt;
 use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
@@ -30,18 +30,18 @@ use Illuminate\Support\Facades\Auth;
 use  App\Modulos\Trabajo\Trabajo;
 use  App\Modulos\Docente\Desarrollo;
 
-class AsignaturaController extends Controller
+class AreaController extends Controller
 {
     protected $parametroRepository;
     protected $gruposAcademicosRepository;
-    protected $AsignaturaRepository;
+    protected $areaRepository;
     protected $usuarioRepository;
     protected $trabajoRepository;
     protected $notaRepository;
 
-    public function __construct(TrabajoInterface $trabajoRepository,NotaInterface $notaRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AsignaturaInterface $asignaturaRepository){
+    public function __construct(TrabajoInterface $trabajoRepository,NotaInterface $notaRepository, ParametroDetalleRepository $configuracion, UsuarioInterface $usuarioRepository, GruposAcademicosInterface $gruposAcademicosRepository, AreaInterface $areaRepository){
         $this->parametrosRepository=$configuracion;
-        $this->asignaturaRepository = $asignaturaRepository;
+        $this->areaRepository = $areaRepository;
         $this->gruposAcademicosRepository = $gruposAcademicosRepository;
         $this->usuarioRepository = $usuarioRepository;
         $this->trabajoRepository = $trabajoRepository;
@@ -51,29 +51,29 @@ class AsignaturaController extends Controller
     public function index()
     {
         $id_usuario=auth()->user()->id;
-        $asignaturas = Asignatura::with(['areas'])->get();
+        $areas = Area::get();
 
         $data = [
-            'asignaturas'=>$asignaturas,
+            'areas'=>$areas,
             'vigencia' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'areas'    => $this->parametrosRepository->obtenerParametro(Configuracion::AREAS_ACADEMICAS),
             'usuario'=>$id_usuario,
-
+          
         ]; 
-        
-        return view("material.sections.asignatura.index",$data);
+       
+        $now=Carbon::now();
+        return view("material.sections.area.index",$data);
     }
 
-    public function crearAsignatura(Request $request)
+    public function crearArea(Request $request)
     {
-        if ($this->asignaturaRepository->crear($request->all())) {
+        if ($this->areaRepository->crear($request->all())) {
             $mensajes = [
                 'message'=>'Datos creados correctamente.',
                 'title'=>'Éxito',
                 'type'=>'success'
             ];
 
-            return redirect('/asignaturas')->with($mensajes);
+            return redirect('/areas')->with($mensajes);
         } else {
             $mensajes = [
                 'message'=>'No se pudo completar tu solicitud.',
@@ -82,7 +82,7 @@ class AsignaturaController extends Controller
             ];
 
 
-            return redirect('/asignaturas')->with($mensajes)->withInput();
+            return redirect('/areas')->with($mensajes)->withInput();
         }
     }
 
@@ -90,44 +90,43 @@ class AsignaturaController extends Controller
 
     public function edit($id){
 
-        $asignatura = $this->asignaturaRepository->obtener($id, ['areas']);
-        $asignaturas = Asignatura::with(['areas'])->get();
+        $area = $this->areaRepository->obtener($id);
+        $areas = Area::get();
         $id_usuario=auth()->user()->id;
 
         $data = [
-            'asignaturas'=>$asignaturas,
-            'asignatura'=>$asignatura,
+            'areas'=>$areas,
+            'area'=>$area,
             'vigencia' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'areas'    => $this->parametrosRepository->obtenerParametro(Configuracion::AREAS_ACADEMICAS),
             'usuario'=>$id_usuario,
         ];
 
-        return view("material.sections.asignatura.index",$data);
+        return view("material.sections.area.index",$data);
     }
 
     public function update(Request $request, $id){
 
-        if ($this->asignaturaRepository->actualizar($request->all() , $id)) {
+        if ($this->areaRepository->actualizar($request->all() , $id)) {
             $mensajes = [
                 'message'=>'Datos actualizados correctamente.',
                 'title'=>'¡Bien hecho!',
                 'type'=>'success'
             ];
-            return redirect('/asignaturas')->with($mensajes);
+            return redirect('/areas')->with($mensajes);
         } else {
             $mensajes = [
                 'message'=>'No se pudo completar tu solicitud.',
                 'title'=>'Lo sentimos',
                 'type'=>'error'
             ];
-            return redirect('/asignaturas')->with($mensajes)->withInput();
+            return redirect('/areas')->with($mensajes)->withInput();
         }
 
     }
 
     public function destroy($id){
         
-        if ($this->asignaturaRepository->eliminar($id)) {
+        if ($this->areaRepository->eliminar($id)) {
             $mensajes = [
                 'message'=>'Exito en la operacion',
                 'title'=>'Datos eliminados correctamente',
@@ -149,236 +148,18 @@ class AsignaturaController extends Controller
 
     public function show(Request $request){}
 
-     public function inicio_vinculacion(){
-        $asignaturas=Asignatura::where('i_pk_id','!=',Configuracion::ID_DESCANSO)
-                                ->where('i_pk_id', '!=', Configuracion::ID_NA)
-                                ->get();
-        //dd($asignaturas);
 
-
-         $data = [
-            'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
-        ]; 
-        
-        return view("material.sections.asignatura.vinculacionAsignaturaGrado.indexVinculacionAsignaturas" , $data);
+    public function obtener_tabla_areas(Request $request)
+    {
+        return $this->areaRepository->obtenerTablaAreas($request);
     }
 
-    public function obtener_tabla(Request $request){
-        return $this->asignaturaRepository->obtenerTablaAsignaturas($request);
-    }
-
-    public function asignar_asignatura(Request $request){
-
-        
-         $now = new \DateTime();
-        $asignaturas_id = explode(",", $request['id_asignaturas']);
-        if($request['id_asignaturas'] === null){
-            $mensajes = [
-                'message'=>'No se puede realizar la operacion',
-                'title'=>'No selecciono ninguna asignatura para asignar al grado',
-                'type'=>'error'
-                     ];
-            return $mensajes;
-        }else{
-        foreach ($asignaturas_id as $key => $id) {
-               $asignaturas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , $request['id_grado'])->where('i_fk_id_asignatura',$id)->where('deleted_at' , null)->first();
-                if($asignaturas != null){
-                   DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , $request['id_grado'])->where('i_fk_id_asignatura',$id)->update(["deleted_at" => $now]); 
-                }
-               
-                
-                 DB::table('tbl_grados_asignatura')->insert([
-                        'i_fk_id_grado' => intval($request['id_grado']),
-                        'i_fk_id_asignatura'=>intval($id),
-                        'created_at'=>$now,
-                        'updated_at'=>$now
-                    ]);
-
-         }
-         $mensajes = [
-                'message'=>'Exito en la operacion',
-                'title'=>'Asignaturas asignadas correctamente',
-                'type'=>'success'
-                     ];
-
-            return $mensajes;
-        }
-    }
-
-
-    public function eliminar_asignatura_grado($idGrado , $idAsignatura){
-
-               
-                $asignaturas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado ))->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->first();
-                $asignaGrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->first();
-                
-                if($asignaGrupo != null)
-                    $asignaturas=null;
-                //dd($asignaturas);
-                if($asignaturas != null){
-                   if(DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado))->where('i_fk_id_asignatura',intval($idAsignatura))->update(["deleted_at" => new \DateTime()]))
-                   {
-                     $mensajes = [
-                     'message'=>'Exito en la operacion',
-                        'title'=>'Asignatura eliminada  del grado',
-                        'type'=>'success'
-                             ];
-
-                    return $mensajes;
-
-                   }else{
-                    $mensajes = [
-                    'message'=>'Ocurrio un problema al eliminar la asignatura del grado',
-                    'title'=>'Lo sentimos',
-                    'type'=>'error'
-                     ];
-                    
-                    return $mensajes;
-
-                   }
-                }else{
-                    $mensajes = [
-                        'message'=>'No se puede eliminar la asignatura del Grado, ya que tiene grupos enlazados',
-                        'title'=>'Lo sentimos',
-                        'type'=>'error'
-                    ];
-                        
-                        return $mensajes;
-                }
-
-    }
-
-
-        public function inicio_vinculacion_docente(){
-            $data = [
-                'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-                'grados' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
-                'docentes' => $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray(),
-            ]; 
-            return view("material.sections.asignatura.vinvulacionAsignaturaDocente.vinvulacionAsignaturaDocente" , $data);
-        }
-
-        public function api_grupos(Request $request)
-        {
-            return  $this->gruposAcademicosRepository->obtenerGrupo($request);
-        }
-
-        public function obtener_tabla_asignaturas_grupo(Request $request){
-            return $this->asignaturaRepository->obtenerTablaAsignaturasGrupoDocente($request);
-        }
-
-        public function asignar_asignaturas_docente_grupo(Request $request){
-            return $this->asignaturaRepository->asignarDocenteAsignaturagrupo($request);
-       }
-
-        public function obtener_tabla_asignaturas_areas(Request $request)
-        {
-            return $this->asignaturaRepository->obtenerTablaAsignaturasAreas($request);
-        }
-
-        public function eliminarAsignatura($id)
-        {
-            
-        }
-        public function eliminarAsignaturaDocente($id)
-        {
-            return $this->asignaturaRepository->eliminarAsignaturaDocente($id);
-            
-        }
-        public function inicio_mis_asignaturas_p1(){
-            return $this->numTrabajosPeriodo(Configuracion::PERIODO_1);          
-        }
-        public function inicio_mis_asignaturas_p2(){
-            return $this->numTrabajosPeriodo(Configuracion::PERIODO_2);          
-        }
-        public function inicio_mis_asignaturas_p3(){
-            return $this->numTrabajosPeriodo(Configuracion::PERIODO_3);          
-        }
-        public function inicio_mis_asignaturas_p4(){
-            return $this->numTrabajosPeriodo(Configuracion::PERIODO_4);          
-        }
-
-
-      private function numTrabajosPeriodo($numperiodo){
-
-        $id_usuario=auth()->user()->id;
-        $estudiante = User::where('id' ,$id_usuario )->first(['id','vc_primer_apellido','vc_segundo_apellido','name']);
-            
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->where('i_vigengia' , Configuracion::VIGENCIA_ACTUAL)->first(['i_fk_id_grupo']);
-        $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',$numperiodo)->get()->pluck('i_pk_id')->toArray();
-        
-        $elementos =0;
-        if($grupousuarios != null){
-             $grupo=GrupoAcademico::where('i_pk_id' , $grupousuarios->i_fk_id_grupo)->first(['i_pk_id','vc_grupo']);
-             $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_estado_temp',0)->where('deleted_at' , null)->get();
-            
-             foreach ($asignaturadocentegrupo as $key => $asignaturagrupo) {
-
-                    $asignaturagrupo->asignatura = Asignatura::where('i_pk_id' ,$asignaturagrupo->i_fk_id_asignatura )->first(['i_pk_id', 'vc_nombre', 'vc_color']);
-                    $asignaturagrupo->docente    = User::where('id' , $asignaturagrupo->i_fk_id_docente)->first(['name', 'vc_primer_apellido', 'vc_perfil_pic']);
-
-                    if($asignaturagrupo->asignatura != null){
-                        $asignaturagrupo->trabajos = $asignaturagrupo->asignatura->trabajos->where('i_fk_id_grupo' , $grupousuarios->i_fk_id_grupo)->where('i_evidencia' , 1)->where('i_estado' , 1)->whereIn('i_fk_id_modulo',$periodo1Mod);
-                        
-                                $idPendeintes = '0';
-                                $contNotas=0;
-                                $idModulo = '0';
-                                $contNivela = 0;
-
-                                if(count($asignaturagrupo->trabajos)>0){
-                                    
-                                    foreach ($asignaturagrupo->trabajos as $key => $trabajo) {
-                                        $numTrabajos = $trabajo->notas->where('i_fk_id_usu_estudiante' , $id_usuario);
-                                    
-                                        # code...
-                                        $numTra = count($numTrabajos);
-                                        if($numTra>0){
-                                            $contNotas += 1;
-                                        }
-                                        else{
-                                            if($trabajo->i_nivelacion == 0){
-                                                $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
-
-                                            }else{
-                                                $arrayNivel = json_decode($trabajo->js_estudiantes_nivelacion);
-                                                if(in_array($id_usuario, $arrayNivel)){
-                                                    $idPendeintes = $idPendeintes.",".$trabajo->i_pk_id;
-                                                    $contNivela ++;
-                                                }
-                                            }
-
-                                        }
-
-                                    }
-                                }
-                             
-                                $asignaturagrupo->trabajos_pendientes =$asignaturagrupo->trabajos->where('i_nivelacion',0)->count()-$contNotas+$contNivela;
-
-                                
-                                $asignaturagrupo->trabajos_pendientes_id = $idPendeintes;
-                    }
-
-             }
-
-
-        }
-        
-
-        $data =[
-            'estudiante'=>$estudiante,
-            'grupo'=>isset($grupo) ?$grupo->vc_grupo:'',
-            'asignaturas'=>isset($asignaturadocentegrupo) ? $asignaturadocentegrupo : null,
-            'periodos' => ParametroDetalles::with('modulos')->find($numperiodo),
-        ];
-        
-        // dd($asignaturadocentegrupo);
     
-       
-        return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
+ 
 
-      }
+     
 
-       public function paginateCollection($collection, $perPage, $pageName = 'page', $fragment = null)
+              public function paginateCollection($collection, $perPage, $pageName = 'page', $fragment = null)
             {
                 $currentPage = \Illuminate\Pagination\LengthAwarePaginator::resolveCurrentPage($pageName);
                 $currentPageItems = $collection->slice(($currentPage - 1) * $perPage, $perPage);
@@ -399,342 +180,17 @@ class AsignaturaController extends Controller
 
                 return $paginator;
             }
-        
-            public function trabajos_estudiante(Request $request){
-    
-                $id_usuario=Auth::id();
+       public function obtenerAñoActual()
+            {
+                // Usa Carbon para obtener el año actual
+                $añoActual = Carbon::now()->year;
 
-                $separada =[];
-                if($request->idPendientes)
-                $separada = explode(',', $request->idPendientes);
-                $notificaiones = $this->notaRepository->observacionesNotificacion($request->grupo,$request->asignatura,$id_usuario);
                 
-                $data =[
-                    'trabajos'=> $this->trabajoRepository->misTrabajos($request->grupo, $request->asignatura, $id_usuario, $request->idperiodo)->groupBy('i_fk_id_modulo'),
-                    'pendientes'=> $this->trabajoRepository->obtenerVarios($separada),
-                    'grupo' => GrupoAcademico::find($request->grupo),
-                    'asignatura' => Asignatura::find($request->asignatura),
-                    'id_usuario' => $id_usuario,
-                    'notificaiones' => $notificaiones,
-                    'periodo' => Configuracion::getPeriodoId($request->idperiodo),
-                ];
-              
-                return view("material.sections.asignatura.trabajos.index_trabajos", $data );
-            }
-
-
-            public function guardar_trabajo_solucion(Request $request){
             
-                if($request['id_nota']==0){
-                    $data = $this->notaRepository->crear($request->all());
-                }else{
-                    //dd($request->all());
-                    $data = $this->notaRepository->actualizar($request->all(),$request['id_nota']);
-                }
-               
-                return $data ;
+                // Puedes devolver directamente el año o hacer algo más con él si es necesario
+                return view ('material.sections.area.index')->with(compact('añoActual'));
+            
             }
-
-
-            public function asignatura_nota(Request $request)
-            {
-                
-                $id =Auth::id();
-                $id_grupo = $request->id_grupo;
-                $id_grado = $request->id_grado;
-                $id_periodo = $request->id_periodo;
-                $id_modulo  = $request->id_modulo;
-
-                $grado = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id, $id_grupo ) {
-                    $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
-                },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->find($id_grado);
-                
-                    
-                
-                $filtered_collection =[];
-                $filtered_collection = $grado->grupo->unique()->filter(function($item)
-                                    {
-                                        if(count($item->docentes)>0)
-                                        {
-                                            return $item;
-                                        }
-                                    });
-                 
-                $data = [
-                    'grupo'=>$filtered_collection->first(),
-                    'docente'=>$id,
-                    'estudiante'=>'',
-                    'periodo'=>ParametroDetalles::find($id_periodo),
-                    'modulo' =>ParametroDetalles::find($id_modulo),
-                ];
-                
-                return view("material.sections.asignatura.notas.index_notas", $data );
-            }
-
-            public function asignatura_nota_estudiante(Request $request)
-            {
-                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
-                $id =Auth::id();
-                $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
-                    $query->wherePivot('i_estado_temp',0);
-                }])->find($id);
-                
-                $data = [
-                    //'grupo'=>$estudiante->grupo_estudiante->last(),
-                    'grupo'=>$estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first(),
-                    'docente'=>'',
-                    'estudiante'=>$id,
-                    'datosestudiante'=>$estudiante,
-                    'periodo1'=>ParametroDetalles::find(Configuracion::PERIODO_1),
-                    'periodo2'=>ParametroDetalles::find(Configuracion::PERIODO_2),
-                    'periodo3'=>ParametroDetalles::find(Configuracion::PERIODO_3),
-                    'periodo4'=>ParametroDetalles::find(Configuracion::PERIODO_4),
-                
-                ];
-                
-                return view("material.sections.asignatura.notas.index_notas_estudiante", $data );
-            }
-
-
-            public function mostrar_notas_asignatura(Request $request){
-                
-              
-                if( isset($request->modulo) )
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignaturaModulo($request->grupo,$request->asignatura, $request->modulo,['notas']);
-                else
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas']);
-
-                $trabajosModulos = collect([]);
-                $modulosperiodo = ParametroDetalles::where('i_fk_id_padre',$request->periodo)->get();
-                foreach ($modulosperiodo as $key => $modulo) {
-                   $trabajosTemp =  $trabajos->where('i_fk_id_modulo',$modulo->i_pk_id);
-                   foreach ($trabajosTemp as $key => $trabajoTemp) {
-                      $trabajosModulos->push($trabajoTemp);
-                   }
-                   
-                }
-
-
-                $convenhtml = '<table class="table table-bordered table-sm">
-                <thead>
-                  <tr>
-                    <th scope="col">Id</th>
-                    <th scope="col">Fecha Creación</th>
-                    <th scope="col">Fecha Limite</th>
-                    <th scope="col">Módulo</th>
-                    <th scope="col">Tipo</th>
-                    <th scope="col">Tarea</th>
-                    <th scope="col">Evidencia</th>
-                    <th scope="col">Nivelación</th>
-                    <th scope="col">Descripción</th>
-                  </tr>
-                </thead>
-                <tbody>';
-
-                if($request->modulo){
-                    $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
-                }else if ($trabajosModulos->count()) {
-                   $trabajos = $trabajosModulos;
-                }else{
-                    $trabajos = collect([]);
-                }            
-
-
-                $titulos = [];
-                $titulos [] = [
-                    "title"=> 'Estudiante', 
-                    "targets"=> 0
-                ];
-
-                $columnas = [];
-
-                if($trabajos){
-
-                    $cont=1;
-                    foreach ($trabajos as $key => $value) {
-
-                        $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
-                        $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
-    
-                        $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
-                        
-                        # code...
-
-                        if($cont==1)
-                        $columnas  [] = [
-                            "data" => "".$titulos[0]['title'],
-                        ];
-
-                        
-                        $titulos [] = [
-                            "title"=> ''.$value->i_pk_id, 
-                            "targets"=> $cont,
-                            "js_estudiantes_nivelacion" => $value->js_estudiantes_nivelacion,
-                            "i_nivelacion"=> ''.$value->i_nivelacion
-                        ];
-
-                       
-                        
-                        $columnas  [] = [
-                            "data" => "".$value->i_pk_id,
-                        ];
-
-                        $cont++;
-                        
-                    }
-                    
-                }
-
-                $convenhtml =$convenhtml.'</tbody></table>';
-
-
-                $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
-                $estdiantes = [];
-
-
-                if($request->estudiante)
-                $datas =  $grupo->usuarios->where('id',$request->estudiante);
-                else
-                $datas = $grupo->usuarios->sortBy('id');
-
-                foreach ($datas  as $key => $estudiante) {
-                    # code...
-                    
-                    
-                    foreach ($titulos as $key => $titulo) {
-                        # code...
-                        
-                        if($key>0){
-                            $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
-                            
-                            if($nota != null){
-                              $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ,($request['periodo'])? $request['periodo'] : '' ];
-                             $datos_string = implode(",", $datosAEnviar);
-                            }else{
-                                $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '',($request['periodo'])? $request['periodo'] : ''   ];
-                             $datos_string = implode(",", $datosAEnviar);
-                            }
-
-                            //dd($titulo['title']);
-                            if($nota){
-                                if($nota->i_estado_aplicacion == 1){
-                                    $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
-                                }else{
-
-                                    if($request->estudiante){
-
-                                        $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
-                                        ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
-    
-                                        :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
-                                    
-                                    } else {
-
-                                        if($nota->i_calificacion!='')
-                                            $estdian[''.$titulo['title']] ='<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="'.$nota->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                        else
-                                            $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                    }
-
-                                }
-
-                            }else{
-                                
-                                if($titulo['i_nivelacion'] == 1){
-
-                                    $js_estudiantes_nivelacion = json_decode($titulo['js_estudiantes_nivelacion']);
-                                    
-                                    $array_trabajo_evidencia = [];
-                                    if($js_estudiantes_nivelacion)
-                                    if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
-                                        array_push($array_trabajo_evidencia, $titulo);
-                                    }
-                                    if(count($array_trabajo_evidencia)>0   )
-                                    $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                    else
-                                    $estdian[''.$titulo['title']]= '<a href="" class="bg-yellow-mint bg-font-yellow-mint"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.a</a>';
-
-                                }else{
-
-                                    $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-
-                                    if($request->estudiante){
-
-                                        $estdian[''.$titulo['title']]= '<a  href="" data-datos="" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.p</a>';
-
-                                    } else {
-                                        $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                    }
-                                }
-
-                            }
-                            
-                          
-                        }
-                        else{
-                            $estdian [''.$titulo['title']] = ''.$estudiante->FullApellidos;
-                        }
-                            
-                    }
-
-                    $estdiantes [] =$estdian;
-                }
-               
-                $data = [
-                    'titulos'=> $titulos,
-                    'datos'=> $estdiantes,
-                    'columnas'=> $columnas,
-                    'convenhtml'=>$convenhtml,
-                ];
-              
-                return response()->json($data) ;
-            }
-
-            public function mis_contenidos(Request $request)
-            {
-                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
-                $id =Auth::id();
-
-                $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
-                    $query->wherePivot('i_estado_temp',0);
-                }])->find($id);
-
-                $grupo = $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first();
-                
-                $data = [
-                    'grupo'=> $grupo,
-                ];
-                
-                return view("material.sections.contenido.index_contenido", $data );
-            }
-
-            public function data_contenidos(Request $request)
-            {
-
-                $contenidos = Desarrollo::where('i_fk_id_grupo', $request->id_grupo)->get();
-
-                return Datatables::of($contenidos->sortByDesc('i_pk_id'))
-                ->addColumn('id', function ($row) {
-                    return $row->i_pk_id;
-                })->addColumn('fecha', function ($row) {
-                    return $row->dt_fecha;
-                })->addColumn('descripcion', function ($row) {
-                    return $row->vc_descripcion;
-                })->addColumn('usuario', function ($row) {
-                    return $row->usuario->full_name;
-                })->addColumn('contenido', function ($row) {
-                    
-                    $url = route('ver_archivo', [ 'archivo' => (isset($row->vc_evidencia) )? $row->vc_evidencia:'', 'disk' => 'desarrolloActividades' ]);
-
-                    return  '<a role="button" id="div_formulario_recibo"  href="'.$url.'" class="btn green btn-xs" target="_blank">
-                                <i class="glyphicon glyphicon-circle-arrow-down"></i> 
-                            </a>';
-
-                })
-                ->rawColumns(['contenido'])->make(true);
-            }
-
-          
-
-
-}
+            
+        
+        }

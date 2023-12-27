@@ -235,6 +235,7 @@ return [
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
        SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+       App\Modulos\Area\Providers\AreaServiceProvider::class,
 
 
         /*

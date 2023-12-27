@@ -38,7 +38,19 @@
 
             </div>
         </div>
+        <div class="col-md-3">
+            <div class="form-group form-md-line-input has-success"> 
+                <label for="form_control_1">Vigencia</label>
 
+                {!!Form::select('i_vigencia',$vigencia,null,[
+                    'class'=>'selectpicker form-control',
+                    'data-live-search'=>'true',
+                    'id'=>'i_vigencia',                                
+                    'data-live-search'=>'true',
+                    'required'=>'true',
+                    'placeholder'=>'Seleccione la vigencia'])!!}
+            </div>
+        </div>
       
 
        
@@ -65,7 +77,7 @@
             <div class="form-actions noborder">
                 {{ Form::submit('Guardar', [
                     'class' => 'btn btn-block green', 
-                    'id' => 'crear-asignatura']) }}
+                    'id' => 'crear-area']) }}
             </div>
         </div>
     </div>   
