@@ -67,22 +67,14 @@ class AreaController extends Controller
     public function crearArea(Request $request)
     {
         if ($this->areaRepository->crear($request->all())) {
-            $mensajes = [
-                'message'=>'Datos creados correctamente.',
-                'title'=>'Éxito',
-                'type'=>'success'
-            ];
+          
+            
 
-            return redirect('/areas')->with($mensajes);
+            return redirect('/areas');
         } else {
-            $mensajes = [
-                'message'=>'No se pudo completar tu solicitud.',
-                'title'=>'Lo sentimos',
-                'type'=>'error'
-            ];
 
 
-            return redirect('/areas')->with($mensajes)->withInput();
+            return redirect('/areas')->withInput();
         }
     }
 

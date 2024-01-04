@@ -43,7 +43,7 @@
                 <label for="form_control_1">Vigencia</label>
 
                 {!!Form::select('i_vigencia',$vigencia,null,[
-                    'class'=>'selectpicker form-control',
+                    'class'=>' form-control',
                     'data-live-search'=>'true',
                     'id'=>'i_vigencia',                                
                     'data-live-search'=>'true',

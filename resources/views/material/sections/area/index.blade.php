@@ -126,7 +126,72 @@
 var vURL = null;
 $(document).ready(function() {
     //vURL = $('#main').data('url');
+            $('#form-crear-concepto-gasto').submit(function(e) {
 
+                e.preventDefault();
+                var ruta = ' {{ route('crear_area') }}';
+               
+                $.post(
+                ruta,
+                $(this).serialize(),
+                function(data){
+                    console.log(data.errors);
+                    if(data.status == 'error')
+                    {
+                        validador(data.errors);
+                        swal("Error Campos Obligatorios!", "Verifique los campos vacíos en color rojo.!", "error")
+                        
+                    } 
+                    else 
+                    {
+                        validador(data.errors);
+                        swal("Buen trabajo!", "Registro del Area con éxito!", "success")
+                       actualizarTablaGestor();
+                       document.getElementById("form-crear-concepto-gasto").reset();
+                      document.getElementById('i_vigencia').selectedIndex =-1;
+             
+
+                    }
+                
+                }
+                );
+
+                });
+                var validador = function(data)
+        {
+
+            $('#form-crear-concepto-gasto .form-group').removeClass('has-error');
+            $('#form-crear-concepto-gasto .form-group').addClass('has-info');
+            
+            for (var error in data){
+            var selector = '';
+                if (typeof data[error] !== 'function') {
+                    switch(error)
+                    {
+
+                        case 'vc_nombre':
+                        case 'vc_descripcion':
+
+                            selector = 'input';
+                        break;
+                              
+
+                     
+                        case 'i_vigencia':
+                     
+                            selector = 'select';
+                        break;
+
+
+                        case 'i_estado':
+                            selector = 'input[type=checkbox]';
+                        break;
+                    }
+                    $('#form-crear-concepto-gasto  '+selector+'[name="'+error+'"]').closest('.form-group').removeClass('has-info');
+                    $('#form-crear-concepto-gasto '+selector+'[name="'+error+'"]').closest('.form-group').addClass('has-error');
+                }
+            }
+        }
 
     actualizarTablaGestor();
 
@@ -255,12 +320,7 @@ $(document).ready(function() {
                                         confirmButtonClass: "btn btn-success",
                                         type: data.type,
                                         });
-
-                                        function redireccion() {
-                                           location.href="{{ url('/areas')}}";
-                                        }
-
-                                    setInterval(redireccion, 2000);
+                                        
                                    }  
                             }
                            
@@ -275,6 +335,7 @@ $(document).ready(function() {
  
 
 });
+
 
 </script>
 
