@@ -280,7 +280,7 @@
 
             
 
-            {{-- LISTAS DE UTILES 
+            
                 <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
@@ -314,13 +314,13 @@
                             
                         </div> 
                         <div class="col-md-2 text-center">
-                            <H3> NORMAS NUC 2023</H3><br>               
+                            <H3> NORMAS NUC </H3><br>               
                                 <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a> 
                         </div> 
                     </div>     
                  @endcomponent  
               
-            </div> --}}
+            </div>
 
         @endif
     </div>
@@ -352,7 +352,7 @@
         ])
         @slot('body')  
         
-                <img src="{{asset('assets/global/img/preescolar.jpeg')}}"  width="100%" alt="">
+                <img src="{{asset('assets/global/img/ListaDeUtiles2024Preescolar.png')}}"  width="100%" alt="">
                
         @endslot 
         @slot('footer')
@@ -369,7 +369,7 @@
         ])
         @slot('body')  
         
-             <img src="{{asset('assets/global/img/primaria.jpeg')}}"  width="100%" alt="">
+             <img src="{{asset('assets/global/img/ListaDeUtilesPrimaria.png')}}"  width="100%" alt="">
         @endslot 
         @slot('footer')
 
@@ -385,7 +385,7 @@
         ])
         @slot('body')  
         
-             <img src="{{asset('assets/global/img/basica.jpeg')}}"  width="100%" alt="">     
+             <img src="{{asset('assets/global/img/secundariaLista.png')}}"  width="100%" alt="">     
             
         @endslot 
         @slot('footer')
@@ -403,7 +403,7 @@
     
     @slot('body')  
     
-            <img src="{{asset('assets/global/img/media.jpeg')}}"  width="100%" alt="">
+            <img src="{{asset('assets/global/img/mediaLista.png')}}"  width="100%" alt="">
     @endslot 
     @slot('footer')
 
