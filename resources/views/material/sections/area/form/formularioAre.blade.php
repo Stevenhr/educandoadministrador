@@ -8,6 +8,8 @@
                 
                  <div class="input-icon">
                     <label for="form_control_1">Nombre Area</label>
+                
+                <input type="hidden" class="form-control" value="0" name="i_id_area"  id ="i_id_area">
                 {!!Form::text('vc_nombre', null,[
                     'class'=>'form-control',
                     'id'=>'vc_nombre', 

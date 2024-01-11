@@ -66,15 +66,32 @@ class AreaController extends Controller
 
     public function crearArea(Request $request)
     {
-        if ($this->areaRepository->crear($request->all())) {
-          
+        
+        $id=$request->i_id_area;
+
+        if($id == 0)
+        {
+     
+            if ($this->areaRepository->crear($request->all())) {
             
+                
+                return redirect('/areas');
+            } else {
 
-            return redirect('/areas');
-        } else {
+
+                return redirect('/areas')->withInput();
+            }
+        }else
+        {
+            if ($this->areaRepository->actualizar($request, $id)) {
+            
+                
+                return redirect('/areas');
+            } else {
 
 
-            return redirect('/areas')->withInput();
+                return redirect('/areas')->withInput();
+            }
         }
     }
 

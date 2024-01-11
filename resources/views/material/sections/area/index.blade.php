@@ -125,6 +125,8 @@
 <script> 
 var vURL = null;
 $(document).ready(function() {
+
+    
     //vURL = $('#main').data('url');
             $('#form-crear-concepto-gasto').submit(function(e) {
 
@@ -285,6 +287,10 @@ $(document).ready(function() {
               $('#vc_descripcion').val(data.area.vc_descripcion);
               $('#i_vigencia').val(data.area.i_vigencia);
               $('#i_estado').val(data.area.i_estado);
+              $('#i_id_area').val(data.area.i_pk_id);
+              
+   
+
             });
 
         });
