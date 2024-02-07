@@ -90,7 +90,7 @@
                                             <th>Nombre del estudiante</th>
                                             <th>Tipo de documento</th>
                                             <th>Codigo de matricula</th>
-                                            <th>Foto</th>
+                                            {{-- <th>Foto</th> --}}
                                             <th>Nombre de acudiente</th>
                                             <th>N celular</th>
                                             <th>Email</th>
@@ -107,7 +107,7 @@
                                             <th>Nombre del estudiante</th>
                                             <th>Tipo de documento</th>
                                             <th>Codigo de matricula</th>
-                                            <th>Foto</th>
+                                            {{-- <th>Foto</th> --}}
                                             <th>Nombre de acudiente</th>
                                             <th>N celular</th>
                                             <th>Email</th>
@@ -273,7 +273,7 @@ $(document).ready(function() {
                         {data: 'nombre_estudiante', name: 'nombre_estudiante'},
                         {data: 'tipo_documento', name: 'tipo_documento'},
                         {data: 'codigo_matricula', name: 'codigo_matricula'},
-                        {data: 'foto_estudiante', name: 'foto_estudiante'},
+                        
                         {data: 'nombre_acudiente', name: 'nombre_acudiente'},
                         {data: 'n_celular', name: 'n_celular'},
                         {data: 'email', name: 'email'},
