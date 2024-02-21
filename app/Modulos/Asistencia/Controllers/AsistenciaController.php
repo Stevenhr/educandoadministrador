@@ -52,7 +52,7 @@ class AsistenciaController extends Controller
     public function inicio_inasistencias_estudiante()
     {
         $id_estudiante=auth()->user()->id;
-		$vigenci = Configuracion::VIGENCIA_ACTUAL;
+		$vigenci = Configuracion::VIGENCIA_ACTUAL_NEW;
         $inasistencias= Asistencia::wherehas('grupo',function($query) use($vigenci){
             $query->where('vc_year',$vigenci);
         })->where('i_fk_id_estudiante' ,$id_estudiante )->where('deleted_at', null)->get();
@@ -62,7 +62,7 @@ class AsistenciaController extends Controller
 
             foreach ($inasistencias as $key => $inasistencia) {
 
-				if($inasistencia->grupo->vc_year == Configuracion::VIGENCIA_ACTUAL ){ 
+				if($inasistencia->grupo->vc_year == Configuracion::VIGENCIA_ACTUAL_NEW ){ 
 
 					setlocale(LC_TIME,'es_ES');
 					$meses = array("Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre");

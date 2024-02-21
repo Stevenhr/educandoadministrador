@@ -33,7 +33,7 @@ class EvalucionController extends Controller
         $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
         $grupos =collect([]);
 
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
 
         foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
             $grupos->push(GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->where('vc_year',$vigenciaActual)->first());

@@ -49,7 +49,7 @@ class DocenteController  extends Controller {
                 'grupo' => function($query) use ($id) {
                     $query->whereHas('docentes', function ($query)  use ($id){ 
                         $query->with('asignaturas')->where('i_fk_id_docente', $id);
-                    })->where('i_pk_id' ,'>' , 0)->where('vc_year' , Configuracion::VIGENCIA_ACTUAL);
+                    })->where('i_pk_id' ,'>' , 0)->where('vc_year' , Configuracion::VIGENCIA_ACTUAL_NEW);
                 }
                 /*'grupo.docentes' => function($query) use ($id) {
                     $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
@@ -406,7 +406,7 @@ class DocenteController  extends Controller {
     {
 
         $idDocente=auth()->user()->id;
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
         
         $docenteGrupos = User::with(['grupos' => function($query) use ($vigenciaActual) {
             $query->where('vc_year', $vigenciaActual);

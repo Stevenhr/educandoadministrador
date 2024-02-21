@@ -37,7 +37,7 @@ class ObservadorController  extends Controller {
 	public function index(){
 
 
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
         $id_docente=auth()->user()->id;
         $docenteGrupos = User::with(['grupos'=> function ($q) use ($vigenciaActual){
             return $q->where('vc_year', $vigenciaActual);

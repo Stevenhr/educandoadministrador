@@ -151,7 +151,7 @@ class BoletinController extends Controller
 
         //foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
 
-        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL)->first();
+        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL_NEW)->first();
 
         foreach($matriculaVigencia->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){    
             if($matriculaVigencia->grados->vc_codigo_interno == 'inicial'){
@@ -242,7 +242,7 @@ class BoletinController extends Controller
 
         //foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
 
-        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL)->first();
+        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL_NEW)->first();
         
         foreach($matriculaVigencia->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){    
 
@@ -1160,7 +1160,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
                         //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
@@ -1502,11 +1502,11 @@ class BoletinController extends Controller
                     $promedioTotalAsignatura = 0; 
 
                 
-                $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL)->first();
+                $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL_NEW)->first();
             
                 if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
         
-                    foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
 
 
                         //if($asignatura->vc_nombre !="Comportamiento"){
@@ -1861,7 +1861,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
                         //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;
@@ -2214,7 +2214,7 @@ class BoletinController extends Controller
 
                 
                 if(isset($estudiante->matriculaEstudiante->grados)){ 
-                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_estado','>=',1) as $asignatura){ 
+                    foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
                         //if($asignatura->vc_nombre !="Comportamiento"){
 
                                     $sumaNota = 0;

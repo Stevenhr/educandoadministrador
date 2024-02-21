@@ -103,7 +103,7 @@ class AsignaturaRepository implements AsignaturaInterface{
     	//$asignaturas=Asignatura::where('deleted_at','2020-07-09')->get();
     	$asignaturas=Asignatura::where('i_pk_id', '!=', Configuracion::ID_DESCANSO)
                                  ->where('i_pk_id', '!=', Configuracion::ID_NA)
-                                 ->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL)
+                                 ->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL_NEW)
                                  ->where('i_estado', 1)
                                  ->get();
         // dd($asignaturas);

@@ -150,7 +150,7 @@ class GruposAcademicosController extends Controller
     }
     public function asignar_grupo(Request $request)
     {
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
         $now = new \DateTime();
         $usuarios_id = explode(",", $request['id_usuario']);
         
@@ -244,7 +244,7 @@ class GruposAcademicosController extends Controller
                     return $mensajes;
                    // return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
                    } 
-                }
+                }Z
                
 
 
@@ -290,7 +290,7 @@ class GruposAcademicosController extends Controller
                     
                 }
                 if($listado->count()){
-                        $fecha=Carbon::now()->toDateString();;
+                        $fecha=Carbdon::now()->toDateString();;
                          $grado=$listado->first()->grado->vc_parametro_detalle;
                         $grupo=$listado->first()->grupo->vc_grupo;
                          $directorCurso=$listado->first()->director_curso->name.' '
@@ -367,7 +367,7 @@ class GruposAcademicosController extends Controller
         public function cambiar_grupo(Request $request)
         {
             
-            $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+            $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
             $now = new \DateTime();
             $usuarios_id = explode(",", $request['id_usuario']);
             
