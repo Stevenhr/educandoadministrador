@@ -244,7 +244,7 @@ class GruposAcademicosController extends Controller
                     return $mensajes;
                    // return response()->json(["mensaje" => "Ocurrio un problema al eliminar al estudiante del grupo"], 200);
                    } 
-                }Z
+                }
                
 
 
