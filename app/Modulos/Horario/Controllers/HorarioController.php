@@ -38,7 +38,7 @@ class HorarioController  extends Controller {
     {
 
         $id_usuario=auth()->user()->id;
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
         $asignaturas = Asignatura::where('deleted_at' , null)->where('i_vigencia', $vigenciaActual)->pluck('vc_nombre', 'i_pk_id')->toArray();
         $horarios = Horario::where('deleted_at',null)->get();
        
@@ -148,7 +148,7 @@ class HorarioController  extends Controller {
     public function miHorario(){
 
         $id_usuario = auth()->user()->id;
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
         $estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
         // dd($estudiante->grupo_estudiante->where('vc_year', $vigenciaActual));
         $data = [

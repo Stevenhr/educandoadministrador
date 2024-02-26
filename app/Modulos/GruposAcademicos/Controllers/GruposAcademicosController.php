@@ -290,7 +290,7 @@ class GruposAcademicosController extends Controller
                     
                 }
                 if($listado->count()){
-                        $fecha=Carbdon::now()->toDateString();;
+                        $fecha=Carbon::now()->toDateString();;
                          $grado=$listado->first()->grado->vc_parametro_detalle;
                         $grupo=$listado->first()->grupo->vc_grupo;
                          $directorCurso=$listado->first()->director_curso->name.' '

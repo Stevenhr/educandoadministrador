@@ -135,7 +135,7 @@ class HorarioRepository implements HorarioInterface
 	public function obtenerTablaMiHorario(){
         
         $id_usuario = auth()->user()->id;
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
 		$estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
         
         $horarios = ($estudiante->grupo_estudiante->isEmpty() ? $horarios = collect([]) : Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first()->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->get());

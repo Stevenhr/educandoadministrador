@@ -304,7 +304,7 @@ class AsignaturaController extends Controller
         $id_usuario=auth()->user()->id;
         $estudiante = User::where('id' ,$id_usuario )->first(['id','vc_primer_apellido','vc_segundo_apellido','name']);
             
-        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->where('i_vigengia' , Configuracion::VIGENCIA_ACTUAL)->first(['i_fk_id_grupo']);
+        $grupousuarios=DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario' , $estudiante->id)->where('deleted_at' , null)->where('i_vigengia' , Configuracion::VIGENCIA_ACTUAL_NEW)->first(['i_fk_id_grupo']);
         $periodo1Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',$numperiodo)->get()->pluck('i_pk_id')->toArray();
         
         $elementos =0;
@@ -473,7 +473,7 @@ class AsignaturaController extends Controller
 
             public function asignatura_nota_estudiante(Request $request)
             {
-                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
                 $id =Auth::id();
                 $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
                     $query->wherePivot('i_estado_temp',0);
@@ -855,9 +855,9 @@ class AsignaturaController extends Controller
 
             public function mis_contenidos(Request $request)
             {
-                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+                $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
                 $id =Auth::id();
-
+dd(  $vigenciaActual);
                 $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
                     $query->wherePivot('i_estado_temp',0);
                 }])->find($id);

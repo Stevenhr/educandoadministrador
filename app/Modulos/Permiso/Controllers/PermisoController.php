@@ -76,7 +76,7 @@ class PermisoController extends Controller
 
     	$date_act=date('l', strtotime($request->fecha));
 		$listado = $this->busqueda_por_dia($date_act ,  $grupo->i_pk_id , $asignaturas);*/
-		$vigenciaActual = Configuracion::VIGENCIA_ACTUAL;
+		$vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
 
 		$listado = Asignatura::where('i_pk_id','!=',Configuracion::ID_DESCANSO)
 								->where('i_pk_id', '!=', Configuracion::ID_NA)
@@ -133,7 +133,7 @@ class PermisoController extends Controller
 				    $permiso->i_fk_id_tipo_permiso =intval($request['tipoPermiso']);
 				    $permiso->dt_fecha_permiso =$request['fecha'];
 				    $permiso->vc_descripcion =$request['descripcion'];
-					$permiso->i_vigencia = Configuracion::VIGENCIA_ACTUAL;
+					$permiso->i_vigencia = Configuracion::VIGENCIA_ACTUAL_NEW;
 					
 				    if ($permiso->save()) {
 		              $mensajes = [
@@ -257,7 +257,7 @@ class PermisoController extends Controller
         $solicitudesPermiso=Permiso::where('i_fk_id_docente' ,auth()->user()->id )
 		 							->where('deleted_at', null)
 									->where('i_aprobado', 1)
-									->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL)
+									->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL_NEW)
 									->orderBy('dt_fecha_permiso', 'DESC')
 									->with('estudiante' ,'asignatura' , 'modulo' , 'tipoPermiso')->get();
 
