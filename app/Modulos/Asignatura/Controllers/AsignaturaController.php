@@ -857,7 +857,7 @@ class AsignaturaController extends Controller
             {
                 $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
                 $id =Auth::id();
-dd(  $vigenciaActual);
+// dd(  $vigenciaActual);
                 $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
                     $query->wherePivot('i_estado_temp',0);
                 }])->find($id);
