@@ -43,8 +43,36 @@ class TrabajoController  extends Controller {
 
 	public function index()
     {
-    }
+         $id =Auth::id();
+          $grados = ParametroDetalles::has('grupo')->with(
+            [
+                'grupo' => function($query) use ($id) {
+                    $query->whereHas('docentes', function ($query)  use ($id){ 
+                        $query->with('asignaturas')->where('i_fk_id_docente', $id);
+                    })->where('i_pk_id' ,'>' , 0)->where('vc_year' , Configuracion::VIGENCIA_ACTUAL);
+                }
+                /*'grupo.docentes' => function($query) use ($id) {
+                    $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id);
+                },'grupo.asignaturas'*/
+            
+            ])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
+
+        $data = [];
     
+        
+        $mod = $this->parametrosRepository->obtenerParametro(Estado::MODULOS);
+        ksort($mod);
+        $tip = $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO);
+        ksort($tip);
+        $data = [
+            'grados'=>$grados,
+            'modulos'=> $mod,
+            'docente'=> $id,
+            'tipo_trabajo'   =>   $tip,
+        ];
+        return view("material.sections.trabajos _general.creacionTrabajosForm",$data);
+    }
+
     public function guardar_trabajo(Request $request )
     {
         $messages = [
