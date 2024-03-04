@@ -30,7 +30,7 @@
         use App\Modulos\Configuracion\Configuracion;
         @endphp
 
-        @foreach($grupo->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL) as $key => $asignatura)
+        @foreach($grupo->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW) as $key => $asignatura)
             @if($docente)
                 @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <li>
