@@ -1029,7 +1029,7 @@ class BoletinController extends Controller
     public function actualizar_notas_puesto_job_P1(Request $request){
         $date = date("H:i:00");
 
-        $periodo_conf = Configuracion::PERIODO_3;
+        $periodo_conf = Configuracion::PERIODO_1;
 
         $var = 0;
         
@@ -1038,91 +1038,91 @@ class BoletinController extends Controller
             case '21:00:00':
                 $var = 68;
                 break;
-            case '23:10:00':
+            case '21:20:00':
                 $var = 69;
                 break;
-            case '23:20:00':
+            case '21:40:00':
                 $var = 70;
                 break;
-            case '23:30:00':
+            case '21:50:00':
                 $var = 71;
                 break;
-            case '23:40:00':
+            case '22:00:00':
                 $var = 72;
                 break;
-            case '23:50:00':
+            case '23:00:00':
                 $var = 73;
                 break;
-            case '00:00:00':
+            case '23:20:00':
                 $var = 74;
                 break;
-            case '00:10:00':
+            case '23:40:00':
                 $var = 75;
                 break;
-            case '00:20:00':
+            case '00:00:00':
                 $var = 76;
                 break;
-            case '00:30:00':
+            case '00:20:00':
                 $var = 77;
                 break;
             case '00:40:00':
                 $var = 78;
                 break;
-            case '00:50:00':
+            case '00:60:00':
                 $var = 79;
                 break;
             case '01:00:00':
                 $var = 80;
                 break;
-            case '01:10:00':
+            case '01:20:00':
                 $var = 81;
                 break;
-            case '01:20:00':
+            case '01:40:00':
                 $var = 82;
                 break;
-            case '01:30:00':
+            case '02:00:00':
                 $var = 83;
                 break;
-            case '01:40:00':
+            case '02:20:00':
                 $var = 84;
                 break;
-            case '01:50:00':
+            case '02:40:00':
                 $var = 85;
                 break;
-            case '02:00:00':
+            case '03:00:00':
                 $var = 86;
                 break;
-            case '02:10:00':
+            case '03:20:00':
                 $var = 87;
                 break;
-            case '02:20:00':
+            case '03:40:00':
                 $var = 88;
                 break;
-            case '02:30:00':
+            case '04:00:00':
                 $var = 89;
                 break;
-            case '02:40:00':
+            case '04:20:00':
                 $var = 90;
                 break;
-            case '02:50:00':
+            case '04:40:00':
                 $var = 91;
                 break;
-            case '03:00:00':
+            case '05:00:00':
                 $var = 92;
                 break;
-            case '03:10:00':
+            case '05:20:00':
                 $var = 93;
                 break;
-            case '03:20:00':
+            case '05:40:00':
                 $var = 94;
                 break;
-            case '03:30:00':
+            case '06:20:00':
                 $var = 95;
                 break;
-            case '03:40:00':
+            case '06:40:00':
                 $var = 96;
                 break;
-            case '03:50:00':
+            case '07:00:00':
                 $var = 98;
                 break;
           
@@ -1364,7 +1364,7 @@ class BoletinController extends Controller
     public function actualizar_notas_puesto_job_P3(Request $request){
         $date = date("H:i:00");
 
-        $periodo_conf = Configuracion::PERIODO_1;
+        $periodo_conf = Configuracion::PERIODO_3;
 
         $var = 0;
         
