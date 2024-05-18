@@ -605,9 +605,10 @@ class ReporteController extends Controller
                     $sheet->cell($celda.'7', function($cell) use ($trabajo){
                         $cell->setValue($trabajo->i_pk_id);                
                      });
+                     
                     $sheet->cell($celda.'6', function($cell) use ($trabajo){
                         $tipo = ParametroDetalles::where('i_pk_id',$trabajo->i_fk_id_tipo)->first(['i_pk_id', 'vc_parametro_detalle' , 'vc_codigo_interno']);
-                        $cell->setValue( ($tipo != null) ? $tipo->vc_codigo_interno :''  );                
+                        $cell->setValue( ($tipo != null) ? $tipo->vc_parametro_detalle :''  );  
                      });
 
                      $nota = $this->notaRepository->get_nota($trabajo->i_pk_id,$estudiante->id);
@@ -621,7 +622,7 @@ class ReporteController extends Controller
                                  }else{
                                     $sheet->cell($celda.$row, function($cell) use ($nota){
                                     $cell->setFontColor('#DE1714');
-                                     $cell->setValue('2.0');              
+                                     $cell->setValue('null');              
                                   });
 
                                     $notaParaPromedio = 2.0;
@@ -631,7 +632,7 @@ class ReporteController extends Controller
                              
                                 $sheet->cell($celda.$row, function($cell) use ($nota){
                                     $cell->setFontColor('#DE1714');
-                                     $cell->setValue('2.0');              
+                                     $cell->setValue('null');              
                                   });
                                 $notaParaPromedio = 2.0;
                             }
