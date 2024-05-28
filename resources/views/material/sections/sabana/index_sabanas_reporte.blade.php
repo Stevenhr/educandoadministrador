@@ -615,9 +615,43 @@
 
                     
                 });
-                      
+            });
 
 
+            $(document).on('blur', '.califica_nota_sin_evidencia', function(e) {
+                var trabajo = $(this).data('trabajo');
+                var estudiante = $(this).data('estudiante');
+                var calificacion = $(this).val();
+
+                if (calificacion === "" || calificacion === null || calificacion <= 5) {
+                    fetch('{{ route('guardar_nota_sin_evidencia') }}', {
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        },
+                        method: 'POST',
+                        body: JSON.stringify({ 'trabajo': trabajo, 'calificacion': calificacion, 'estudiante': estudiante })
+                    })
+                    .then((response) => {
+                        if (!response.ok) {
+                            return response.json().then(err => { throw err; });
+                        }
+                        return response.json();
+                    })
+                    .then(function(data) {
+                        document.getElementById(data.i_fk_id_usu_estudiante + "_label").style.display = "block";
+                        setTimeout(function() {
+                            document.getElementById(data.i_fk_id_usu_estudiante + "_label").style.display = "none";
+                        }, 2000);
+                    })
+                    .catch(function(error) {
+                        console.log('Error:', error); // Aquí se muestra el error en la consola
+                        $('#modal_lista_evidencia').modal('hide');
+                        swal("Error!", "Error de conexión de internet: " + JSON.stringify(error), "error");
+                    });
+                } else {
+                    $(this).val("");
+                }
             });
 
 
