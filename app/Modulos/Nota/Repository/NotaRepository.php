@@ -310,8 +310,7 @@ class NotaRepository implements NotaInterface
 			fclose($file);
 	
 			// Devolver la ruta pública del archivo CSV
-			$fileUrl = \Storage::disk('csv_reports')->url($filename);
-			return response()->json(['file_path' => $fileUrl]);
+			return $path;
 	}
 	
 
