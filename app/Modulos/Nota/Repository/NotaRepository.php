@@ -259,41 +259,61 @@ class NotaRepository implements NotaInterface
 		return $nota;
 	}
 
-
-	public function getReporteNotasConsolidadoVigencia($year)
+	
+	public function getReporteNotasConsolidadoVigencia($vigencia)
     {
-        $results = DB::table('tbl_notas')
-            ->join('tbl_trabajos', 'tbl_notas.i_fk_id_trabajo', '=', 'tbl_trabajos.i_pk_id')
-            ->join('tbl_grupos', 'tbl_trabajos.i_fk_id_grupo', '=', 'tbl_grupos.i_pk_id')
-            ->join('tbl_asignaturas', 'tbl_trabajos.i_fk_id_asignatura', '=', 'tbl_asignaturas.i_pk_id')
-            ->join('tbl_users', 'tbl_notas.i_fk_id_usu_estudiante', '=', 'tbl_users.id')
-            ->join('tbl_parametros_detalles as detalle1', 'tbl_trabajos.i_fk_id_modulo', '=', 'detalle1.i_pk_id')
-            ->join('tbl_parametros_detalles as detalle2', 'tbl_grupos.i_fk_grado', '=', 'detalle2.i_pk_id')
-            ->join('tbl_parametros_detalles as detalle3', 'tbl_trabajos.i_fk_id_tipo', '=', 'detalle3.i_pk_id')
-            ->join('tbl_parametros_detalles as detalle4', 'detalle1.i_fk_id_padre', '=', 'detalle4.i_pk_id')
-            ->select(
-                'detalle2.vc_parametro_detalle as Grado',
-                'tbl_grupos.vc_grupo as Grupo',
-                'tbl_asignaturas.vc_nombre as Asignatura',
-                'detalle4.vc_parametro_detalle as Periodo',
-                'detalle1.vc_parametro_detalle as Módulo',
-                'detalle3.vc_parametro_detalle as TipoSaber',
-                'detalle3.vc_codigo_interno as Saber',
-                'tbl_trabajos.i_pk_id as IdTrabajo',
-                'tbl_trabajos.vc_tarea as Trabajo',
-                'tbl_trabajos.tx_observacion as Descripción',
-                'tbl_notas.i_pk_id as id_nota',
-                DB::raw('COALESCE(tbl_notas.i_calificacion, 2::numeric) as Nota'),
-                'tbl_users.i_cedula as NumIdentificación',
-                'tbl_users.name as Nombre',
-                'tbl_users.vc_segundo_nombre as SegundoNombre',
-                'tbl_users.vc_primer_apellido as Apellido'
-            )
-            ->where('tbl_grupos.vc_year', '=', $year)
-            ->get();
+			$results = DB::table('tbl_notas')
+				->join('tbl_trabajos', 'tbl_notas.i_fk_id_trabajo', '=', 'tbl_trabajos.i_pk_id')
+				->join('tbl_grupos', 'tbl_trabajos.i_fk_id_grupo', '=', 'tbl_grupos.i_pk_id')
+				->join('tbl_asignaturas', 'tbl_trabajos.i_fk_id_asignatura', '=', 'tbl_asignaturas.i_pk_id')
+				->join('tbl_users', 'tbl_notas.i_fk_id_usu_estudiante', '=', 'tbl_users.id')
+				->join('tbl_parametros_detalles as detalle1', 'tbl_trabajos.i_fk_id_modulo', '=', 'detalle1.i_pk_id')
+				->join('tbl_parametros_detalles as detalle2', 'tbl_grupos.i_fk_grado', '=', 'detalle2.i_pk_id')
+				->join('tbl_parametros_detalles as detalle3', 'tbl_trabajos.i_fk_id_tipo', '=', 'detalle3.i_pk_id')
+				->join('tbl_parametros_detalles as detalle4', 'detalle1.i_fk_id_padre', '=', 'detalle4.i_pk_id')
+				->select(
+					'detalle2.vc_parametro_detalle as Grado',
+					'tbl_grupos.vc_grupo as Grupo',
+					'tbl_asignaturas.vc_nombre as Asignatura',
+					'detalle4.vc_parametro_detalle as Periodo',
+					'detalle1.vc_parametro_detalle as Módulo',
+					'detalle3.vc_parametro_detalle as TipoSaber',
+					'detalle3.vc_codigo_interno as Saber',
+					'tbl_trabajos.i_pk_id as IdTrabajo',
+					'tbl_trabajos.vc_tarea as Trabajo',
+					'tbl_trabajos.tx_observacion as Descripción',
+					'tbl_notas.i_pk_id as id_nota',
+					DB::raw('COALESCE(tbl_notas.i_calificacion, 2::numeric) as Nota'),
+					'tbl_users.i_cedula as NumIdentificación',
+					'tbl_users.name as Nombre',
+					'tbl_users.vc_segundo_nombre as SegundoNombre',
+					'tbl_users.vc_primer_apellido as Apellido'
+				)
+				->where('tbl_grupos.vc_year', '=', $vigencia)
+				->get();
 
-        return response()->json($results);
-    }
+			$filename = "reporte_notas_{$vigencia}.csv";
+			$path = storage_path("app/public/assets/csv_reports/{$filename}");
+	
+			// Crear el archivo CSV en el disco 'csv_reports'
+			$file = fopen($path, 'w');
+			// Escribir los encabezados
+			fputcsv($file, [
+				'Grado', 'Grupo', 'Asignatura', 'Periodo', 'Módulo', 'TipoSaber',
+				'Saber', 'IdTrabajo', 'Trabajo', 'Descripción', 'id_nota', 'Nota',
+				'NumIdentificación', 'Nombre', 'SegundoNombre', 'Apellido'
+			]);
+			// Escribir los datos
+			foreach ($results as $result) {
+				fputcsv($file, (array) $result);
+			}
+			fclose($file);
+	
+			// Devolver la ruta pública del archivo CSV
+			$fileUrl = \Storage::disk('csv_reports')->url($filename);
+			return response()->json(['file_path' => $fileUrl]);
+	}
+	
 
 	
 }

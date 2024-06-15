@@ -233,11 +233,19 @@ return [
             'url' => env('APP_URL').'/storage/assets/observador/',
             'visibility' => 'public',
         ],
+        'csv_reports' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/assets/csv_reports'),
+            'url' => env('APP_URL').'/educandoadministrador/storage/assets/csv_reports',
+            'visibility' => 'public',
+        ],
 
     ],
     'links' => [
         public_path('storage') => storage_path('app/public'),
         public_path('observador') => storage_path('app/public/assets/observador'),
     ],
+
+   
 
 ];
