@@ -69,6 +69,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapBoletinRoutes();
         $this->mapEvaluacionRoutes();
         $this->mapApiTrabajoRoutes();
+        $this->mapApiNotasRoutes();
 
 
         //
@@ -307,5 +308,13 @@ class RouteServiceProvider extends ServiceProvider
              ->middleware('api')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/apiRest/trabajo.php'));
+    }
+
+    protected function mapApiNotasRoutes()
+    {
+        Route::prefix('api')
+             ->middleware('api')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/apiRest/notas.php'));
     }
 }
