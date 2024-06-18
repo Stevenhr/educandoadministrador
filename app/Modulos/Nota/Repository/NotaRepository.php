@@ -290,27 +290,9 @@ class NotaRepository implements NotaInterface
 					'tbl_users.vc_primer_apellido as Apellido'
 				)
 				->where('tbl_grupos.vc_year', '=', $vigencia)
-				->get();
+				->paginate(200); // Ajusta el número 15 al número de registros por página que desees
 
-			$filename = "reporte_notas_{$vigencia}.csv";
-			$path = storage_path("app/public/assets/csv_reports/{$filename}");
-	
-			// Crear el archivo CSV en el disco 'csv_reports'
-			$file = fopen($path, 'w');
-			// Escribir los encabezados
-			fputcsv($file, [
-				'Grado', 'Grupo', 'Asignatura', 'Periodo', 'Módulo', 'TipoSaber',
-				'Saber', 'IdTrabajo', 'Trabajo', 'Descripción', 'id_nota', 'Nota',
-				'NumIdentificación', 'Nombre', 'SegundoNombre', 'Apellido'
-			]);
-			// Escribir los datos
-			foreach ($results as $result) {
-				fputcsv($file, (array) $result);
-			}
-			fclose($file);
-	
-			// Devolver la ruta pública del archivo CSV
-			return $path;
+    	return $results;
 	}
 	
 
