@@ -290,7 +290,7 @@ class NotaRepository implements NotaInterface
 					'tbl_users.vc_primer_apellido as Apellido'
 				)
 				->where('tbl_grupos.vc_year', '=', $vigencia)
-				->paginate(200); // Ajusta el número 15 al número de registros por página que desees
+				->paginate(1000); // Ajusta el número 15 al número de registros por página que desees
 
     	return $results;
 	}
