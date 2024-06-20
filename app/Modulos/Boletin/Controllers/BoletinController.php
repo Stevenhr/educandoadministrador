@@ -513,7 +513,7 @@ class BoletinController extends Controller
                                             if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                 if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                $nota->i_calificacion = 2;
+                                                $nota->i_calificacion = 1;
 
                                                 $sumaNota += $nota->i_calificacion;
                                                 $numeroNota++;
@@ -537,7 +537,7 @@ class BoletinController extends Controller
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 2;
+                                                    $nota->i_calificacion = 1;
 
                                                     $sumaNota += $nota->i_calificacion;
                                                     $numeroNota++;
@@ -761,7 +761,7 @@ class BoletinController extends Controller
                                             if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                 if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                $nota->i_calificacion = 2;
+                                                $nota->i_calificacion = 1;
 
                                                 $sumaNota += $nota->i_calificacion;
                                                 $numeroNota++;
@@ -803,7 +803,7 @@ class BoletinController extends Controller
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 2;
+                                                    $nota->i_calificacion = 1;
 
                                                     $sumaNota += $nota->i_calificacion;
                                                     $numeroNota++;
@@ -1201,7 +1201,7 @@ class BoletinController extends Controller
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 2;
+                                                    $nota->i_calificacion = 1;
 
                                                     $sumaNota += $nota->i_calificacion;
                                                     $numeroNota++;
@@ -1226,7 +1226,7 @@ class BoletinController extends Controller
                                                     if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                        $nota->i_calificacion = 2;
+                                                        $nota->i_calificacion = 1;
 
                                                         $sumaNota += $nota->i_calificacion;
                                                         $numeroNota++;
@@ -1548,7 +1548,7 @@ class BoletinController extends Controller
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 2;
+                                                    $nota->i_calificacion = 1;
 
                                                     $sumaNota += $nota->i_calificacion;
                                                     $numeroNota++;
@@ -1573,7 +1573,7 @@ class BoletinController extends Controller
                                                     if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                        $nota->i_calificacion = 2;
+                                                        $nota->i_calificacion = 1;
 
                                                         $sumaNota += $nota->i_calificacion;
                                                         $numeroNota++;
@@ -1901,7 +1901,7 @@ class BoletinController extends Controller
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 2;
+                                                    $nota->i_calificacion = 1;
 
                                                     $sumaNota += $nota->i_calificacion;
                                                     $numeroNota++;
@@ -1926,7 +1926,7 @@ class BoletinController extends Controller
                                                     if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                        $nota->i_calificacion = 2;
+                                                        $nota->i_calificacion = 1;
 
                                                         $sumaNota += $nota->i_calificacion;
                                                         $numeroNota++;
@@ -2254,7 +2254,7 @@ class BoletinController extends Controller
                                                 if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 2;
+                                                    $nota->i_calificacion = 1;
 
                                                     $sumaNota += $nota->i_calificacion;
                                                     $numeroNota++;
@@ -2279,7 +2279,7 @@ class BoletinController extends Controller
                                                     if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                        $nota->i_calificacion = 2;
+                                                        $nota->i_calificacion = 1;
 
                                                         $sumaNota += $nota->i_calificacion;
                                                         $numeroNota++;
