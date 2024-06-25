@@ -1,27 +1,7 @@
-{{--
-|--------------------------------------------------------------------------
-| Extends
-|--------------------------------------------------------------------------
-|
-| Hereda los estilos y srcipts de la de la plantilla original.
-| Es la base para todas las páginas que se deseen crear.
-|
---}}
 @extends('material.layouts.dashboard')
 
-{{--
-|--------------------------------------------------------------------------
-| Styles
-|--------------------------------------------------------------------------
-|
-| Inyecta CSS requerido ya sea por un JS o para un elemento específico
-|
-| @push('styles')
-|
-| @endpush
---}}
 @push('styles')
-    <link href="{{-- asset('assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.css') --}}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-daterangepicker/daterangepicker.min.css')}}" rel="stylesheet" type="text/css" />
     <!-- Modal Styles -->
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
@@ -33,47 +13,11 @@
 ?>
 
 
-{{--
-|--------------------------------------------------------------------------
-| Page Title
-|--------------------------------------------------------------------------
-|
-| Inyecta el título a la sección del contenido de página.
-| Recibe texto o variables de los controladores
-| Sin embargo, también se puede usar de la siguiente forma
-|
-| @section('page-title', $miVariable)
-| @section('page-title', 'Título')
-|
-|
---}}
+
 @section('page-title', 'EDUCANDO')
-{{--
-|--------------------------------------------------------------------------
-| Page Description
-|--------------------------------------------------------------------------
-|
-| Inyecta una breve descripción a la sección del contenido de página.
-| Recibe texto o variables de los controladores o se puede dejar sin datos
-| Sin embargo, también se puede usar de la siguiente forma
-|
-| @section('page-description', $miVariable)
-| @section('page-description', 'Título')
---}}
+
 
 @section('page-description', 'Colegio Finlandes Juan Pablo II')
-
-{{--
-|--------------------------------------------------------------------------
-| Content
-|--------------------------------------------------------------------------
-|
-| Inyecta el contenido HTML que se usará en la página
-|
-| @section('content')
-
-| @endsection
---}}
 
 
 @section('content')
@@ -131,6 +75,17 @@
                                 <div class="mt-card-btn ">
                                 <h3 class=" bg-after-green-meadow  ">GRADES QUERY</h3>                           
                                 <a href="http://finlandesjp.educandoparaunfuturo.com/asignatura-nota-estudiante" class="btn btn-success">Query </a>  
+                                </div>
+                            </div>
+                            
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="mt-card-avatar " style="width: 17rem;">
+                                <img src="{{asset('assets/global/img/5358797.png') }}" class="card-img-top" width="93%" alt="">
+                                <div class="mt-card-btn ">
+                                <h3 class=" bg-after-green-meadow  ">REPORT CARD</h3>                           
+                                <a href="http://finlandesjp.educandoparaunfuturo.com/comunicado/mis-comunicados" class="btn btn-danger">Query </a>  
                                 </div>
                             </div>
                             
