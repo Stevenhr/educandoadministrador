@@ -43,7 +43,69 @@
 
                 <div class="row">
                  
+                        <div class="col-md-6">
+                            <div class="form-group form-md-line-input has-success">
+                                    <label for="form_control_1">Asignatura</label>
+                                    {!! Form::select('asignaturas', $asignaturas, null, [
+                                        'class' => 'selectpicker form-control',
+                                        'data-live-search' => 'true',
+                                        'data-size' => "5",
+                                        'data-actions-box' => 'true',
+                                        'required' => 'true',
+                                        'placeholder' => 'Seleccione la asignatura'
+                                    ]) !!}
+                                    <span class="help-block"></span>
+                                </div>
+                         </div>
+
+                <div class="col-md-3">
+                    <div class="form-group form-md-line-input has-success"> 
+                        <label for="form_control_1">Grado</label>
+
+                                {!! Form::select('grado', [
+                                    'Prejardin' => 'Prejardín',
+                                    'Jardin' => 'Jardín',
+                                    'Transicion' => 'Transición',
+                                    'Primero' => 'Primero',
+                                    'Segundo' => 'Segundo',
+                                    'Tercero' => 'Tercero',
+                                    'Cuarto' => 'Cuarto',
+                                    'Quinto' => 'Quinto',
+                                    'Sexto' => 'Sexto',
+                                    'Septimo' => 'Séptimo',
+                                    'Octavo' => 'Octavo',
+                                    'Noveno' => 'Noveno',
+                                    'Decimo' => 'Décimo',
+                                    'Undecimo' => 'Undécimo'
+                                ], null, [
+                                    'class' => 'selectpicker form-control',
+                                    'data-live-search' => 'true',
+                                    'id' => 'grado',            
+                                    'data-size' => "5",
+                                    'data-actions-box' => 'true',                    
+                                    'required' => 'true',
+                                    'placeholder' => 'Seleccione el grado'
+                                ]) !!}
+                        <span class="help-block"></span> 
+                    </div>
+                </div>
                 
+                <div class="col-md-3">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Módulo</label>
+
+                            {!!Form::select('modulos',$modulos,null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'modulos',            
+                                'data-size'=>"5",
+                                'data-actions-box'=>'true',                    
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione el módulo'])!!}
+                                <span class="help-block"></span> 
+                        </div>
+                    </div>
+
                     <div class="col-md-6">
                         <div class="form-group form-md-line-input has-success"> 
                             
@@ -60,28 +122,8 @@
                             </div>
                         </div>
                     </div>
-
-                    
-
-                  
-                    <div class="col-md-3">
-                        <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Módulo</label>
-
-                            {!!Form::select('i_modulo',$modulos,null,[
-                                'class'=>'selectpicker form-control',
-                                'data-live-search'=>'true',
-                                'id'=>'i_modulo',            
-                                'data-size'=>"5",
-                                'data-actions-box'=>'true',                    
-                                'required'=>'true',
-                                'placeholder'=>'Seleccione el módulo'])!!}
-                                <span class="help-block"></span> 
-                        </div>
-                    </div>
-
-
-                    <div class="col-md-12">
+                           
+                    <div class="col-md-6">
                         <div class="form-group form-md-line-input has-success"> 
                             
                             <div class="input-icon">
@@ -150,12 +192,12 @@
                             <div class="input-icon">
                                 <br>
                                 <label for="form_control_1">Fecha Entrega</label>
+                                {!!Form::date('dt_fecha_entrega', null,[
+                                    'class'=>'form-control',
+                                    'id'=>'fecha_inicio', 
+                                    'required'=>'true', 
+                                    'placeholder'=>'Seleccione la fecha de entrega'])!!}
                                 
-                                {!!Form::text('dt_fecha_entrega', null,[
-                                'class'=>'form-control datepicker',
-                                'readonly'=>'readonly',
-                                 'required'=>'true', 
-                                'placeholder'=>'Fecha de entrega'])!!}
 
                                 <span class="help-block"></span> 
                                 <i class="fa fa-file-text-o"></i>
@@ -163,10 +205,10 @@
                         </div>
                     </div>
 
-                   
 
 
-                    <div class="col-md-12">
+
+                    <div class="col-md-6">
                        
                             <div class="fileinput fileinput-new" data-provides="fileinput">
                                 <div class="input-group input-large">
@@ -184,40 +226,12 @@
                             </div>
                     </div>
 
-                    <div class="col-md-2">
-                        <div class="form-group form-md-line-input has-success"> 
-                            <div class="input-icon">
-                                <br>
-                                    <div class="md-checkbox-list">
-                                        <div class="md-checkbox">
-                                            <input type="checkbox" id="nivelacion" name="nivelacion" class="md-check" value="0" >
-                                            <label for="nivelacion">
-                                                <span></span>
-                                                <span class="check"></span>
-                                                <span class="box"></span> Nivelación</label>
-                                        </div>
-                                    
-                                    </div>
-                            </div>
-                        </div>
-                    </div>
 
                     <div id="selector_estudiantes" class="col-md-10">
                         <input type="hidden" id="id_grupo_temp" name="id_grupo_temp" value="0">
                         <input type="hidden" id="id_asignatura_temp" name="id_asignatura_temp" value="0">
 
-                            <div class="form-group form-md-line-input has-success"> 
-                                <label for="form_control_1">Estudiantes para nivelación</label>
-                                     {!!Form::select('estudiantes[]',[],null,[
-                                         'class'=>'selectpicker form-control',
-                                         'data-live-search'=>'true',
-                                         'id'=>'estudiantes', 
-                                         'title'=>'Seleccione los estudiantes',                               
-                                         'data-live-search'=>'true',
-                                         'required'=>'true',
-                                         'multiple'=>'true',
-                                                    ])!!}
-                            </div>
+                        
                         
                     </div>
 
@@ -278,33 +292,7 @@
 
 @push('functions')
 <script>
-    $(document).ready(function () {
-        $('#form-trabajo').submit(function (event) {
-            event.preventDefault(); // Evita que el formulario se envíe de forma predeterminada
-
-            $.ajax({
-                type: "POST",
-                url: "{{ route('guardar_trabajo') }}",
-                data: $(this).serialize(),
-                success: function (response) {
-                    if (response.status === 'error') {
-                        // Muestra los mensajes de error al lado de cada campo
-                        var errors = response.errors;
-                        $.each(errors, function (field, message) {
-                            // Agrega el mensaje de error al elemento HTML correspondiente
-                            $('#' + field).siblings('.help-block').html(message);
-                            $('#' + field).closest('.form-group').addClass('has-error');
-                        });
-                    } else {
-                        // Éxito, puedes hacer algo si es necesario
-                    }
-                },
-                error: function (xhr, status, error) {
-                    // Maneja el error de la solicitud AJAX
-                    console.error(error);
-                }
-            });
-        });
-    });
+    console.log($data);
+   
 </script>
 @endpush

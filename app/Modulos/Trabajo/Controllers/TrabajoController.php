@@ -23,6 +23,7 @@ use Yajra\DataTables\DataTables;
 use  App\Modulos\Trabajo\Trabajo;
 use Validator;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Modulos\Asignatura\Asignatura;
 
 class TrabajoController  extends Controller {
 
@@ -58,16 +59,22 @@ class TrabajoController  extends Controller {
             ])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->get();
 
         $data = [];
-    
-        
+        $modu=ParametroDetalles::whereHas('modulos', function($query) {
+            $query->where('i_fk_id_parametro', 30);
+        })->pluck('vc_parametro_detalle')->toArray();
+     
         $mod = $this->parametrosRepository->obtenerParametro(Estado::MODULOS);
         ksort($mod);
         $tip = $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO);
         ksort($tip);
+        $asignaturas = Asignatura::where('i_estado', 1)->pluck('vc_nombre')->toArray();
+        sort($asignaturas);
+
         $data = [
             'grados'=>$grados,
             'modulos'=> $mod,
             'docente'=> $id,
+            'asignaturas'=>$asignaturas,
             'tipo_trabajo'   =>   $tip,
         ];
         return view("material.sections.trabajos _general.creacionTrabajosForm",$data);

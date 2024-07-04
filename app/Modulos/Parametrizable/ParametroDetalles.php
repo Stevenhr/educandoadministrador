@@ -20,7 +20,7 @@ class ParametroDetalles extends ParametroDetallesM
 
     public function modulos()
     {
-        return $this->hasMany(config('modelos.parametroDetalles'), 'i_fk_id_padre', 'i_pk_id');
+        return $this->hasMany(config('modelos.parametroDetalles'), 'i_fk_id_padre', 'i_pk_id','i_fk_id_parametro');
     }
 
 }
