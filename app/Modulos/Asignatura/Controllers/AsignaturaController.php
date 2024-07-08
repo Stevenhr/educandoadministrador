@@ -814,7 +814,11 @@ class AsignaturaController extends Controller
                                         array_push($array_trabajo_evidencia, $titulo);
                                     }
                                     if(count($array_trabajo_evidencia)>0   )
-                                    $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                        if($request->estudiante){
+                                            $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                        } else {
+                                            $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                        }
                                     else
                                     $estdian[''.$titulo['title']]= '<a href="" class="bg-yellow-mint bg-font-yellow-mint"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.a</a>';
 
