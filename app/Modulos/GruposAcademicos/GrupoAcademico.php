@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class GrupoAcademico extends Model
 {
     use SoftDeletes;
-    protected $table = ' ';
+    protected $table = 'tbl_grupos';
     protected $primaryKey= 'i_pk_id';
     protected $dates = ['deleted_at'];
 

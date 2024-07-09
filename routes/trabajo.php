@@ -3,8 +3,15 @@
 // Gestor de Trabajo
 Route::group(['namespace' => '\Modulos\Trabajo\Controllers', 'prefix' => 'trabajo' ], function (){
 
-    Route::resource('trabajos', 'TrabajoController');
-        
+    Route::get('/trabajos', [
+        'uses' =>'TrabajoController@index',
+        'as' => 'trabajos_index'
+    ]);
+
+    Route::get('/trabajos/paremetros', [
+        'uses' =>'TrabajoController@obtener_Parametros',
+        'as' => 'trabajos_obtener'
+    ]);
     Route::post('/guardar-trabajo', [
         'uses' => 'TrabajoController@guardar_trabajo',
         'as' => 'guardar_trabajo'

@@ -62,30 +62,14 @@
                     <div class="form-group form-md-line-input has-success"> 
                         <label for="form_control_1">Grado</label>
 
-                                {!! Form::select('grado', [
-                                    'Prejardin' => 'Prejardín',
-                                    'Jardin' => 'Jardín',
-                                    'Transicion' => 'Transición',
-                                    'Primero' => 'Primero',
-                                    'Segundo' => 'Segundo',
-                                    'Tercero' => 'Tercero',
-                                    'Cuarto' => 'Cuarto',
-                                    'Quinto' => 'Quinto',
-                                    'Sexto' => 'Sexto',
-                                    'Septimo' => 'Séptimo',
-                                    'Octavo' => 'Octavo',
-                                    'Noveno' => 'Noveno',
-                                    'Decimo' => 'Décimo',
-                                    'Undecimo' => 'Undécimo'
-                                ], null, [
+                                {!! Form::select('grado',$gradosm,null,[
                                     'class' => 'selectpicker form-control',
                                     'data-live-search' => 'true',
                                     'id' => 'grado',            
                                     'data-size' => "5",
                                     'data-actions-box' => 'true',                    
                                     'required' => 'true',
-                                    'placeholder' => 'Seleccione el grado'
-                                ]) !!}
+                                    'placeholder' => 'Seleccione el grado']) !!}
                         <span class="help-block"></span> 
                     </div>
                 </div>
@@ -97,7 +81,7 @@
                             {!!Form::select('modulos',$modulos,null,[
                                 'class'=>'selectpicker form-control',
                                 'data-live-search'=>'true',
-                                'id'=>'modulos',            
+                                'id'=>'i_modulo',            
                                 'data-size'=>"5",
                                 'data-actions-box'=>'true',                    
                                 'required'=>'true',
@@ -227,14 +211,7 @@
                     </div>
 
 
-                    <div id="selector_estudiantes" class="col-md-10">
-                        <input type="hidden" id="id_grupo_temp" name="id_grupo_temp" value="0">
-                        <input type="hidden" id="id_asignatura_temp" name="id_asignatura_temp" value="0">
-
-                        
-                        
-                    </div>
-
+               
 
                 </div>
                 
@@ -292,7 +269,20 @@
 
 @push('functions')
 <script>
-    console.log($data);
+      $(document).ready(function() {
+            $.ajax({
+                url: '{{ route("trabajos_obtener") }}',
+                method: 'GET',
+                dataType: 'json'
+            })
+            .done(function(data) {
+                console.log(data);
+                
+            })
+            .fail(function(jqXHR, textStatus, errorThrown) {
+                console.error('Error: ' + textStatus, errorThrown);
+            });
+        });
    
 </script>
 @endpush
