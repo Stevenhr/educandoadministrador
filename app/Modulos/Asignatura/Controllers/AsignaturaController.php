@@ -743,8 +743,7 @@ class AsignaturaController extends Controller
                                                         </div>
                                                         <div class="stat-number  text-light-success bg-success">
                                                             <div class="title text-success"> <b>PORCENTAJE PERIODO</b></div>
-                                                            <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 2).'</b> </div>
-                                                            
+                                                            <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 1).'</b> </div>
                                                         </div>
                                                     </div>
                                                 </div>
