@@ -672,7 +672,8 @@ class AsignaturaController extends Controller
                         $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
                         $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
                         $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                        $porcentajeTotal= $porcentajeTotal*5/100;
+                        $porcentajeTotal = $porcentajeTotal * 5 / 100;
+                        $porcentajeTotal = round($porcentajeTotal, 1);
 
                         $convenhtml =$convenhtml.'</tbody></table>';
                         $convenhtml =$convenhtml.'<div class="row number-stats margin-bottom-30">
@@ -743,6 +744,7 @@ class AsignaturaController extends Controller
                                                         <div class="stat-number  text-light-success bg-success">
                                                             <div class="title text-success"> <b>PORCENTAJE PERIODO</b></div>
                                                             <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 2).'</b> </div>
+                                                            
                                                         </div>
                                                     </div>
                                                 </div>
