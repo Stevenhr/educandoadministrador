@@ -282,7 +282,32 @@
             .fail(function(jqXHR, textStatus, errorThrown) {
                 console.error('Error: ' + textStatus, errorThrown);
             });
+        
+        $('#crear-concepto').on('click', function(e) {
+            e.preventDefault();
+
+            $.ajax({
+                url: '{{ route('guardar_trabajo') }}',
+                method: 'POST',
+                data: new FormData($('#form-trabajo')[0]),
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    alert(response.message);
+                },
+                error: function(xhr) {
+                    var errors = xhr.responseJSON.errors;
+                    var errorMessage = '';
+                    $.each(errors, function(key, value) {
+                        errorMessage += value[0] + '\n';
+                    });
+                    alert(errorMessage);
+                }
+            });
         });
+   
+        });
+        
    
 </script>
 @endpush
