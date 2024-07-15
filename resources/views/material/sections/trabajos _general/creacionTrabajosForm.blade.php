@@ -49,6 +49,7 @@
                                     {!! Form::select('asignaturas', $asignaturas, null, [
                                         'class' => 'selectpicker form-control',
                                         'data-live-search' => 'true',
+                                        'id' => 'i_asignaturas',
                                         'data-size' => "5",
                                         'data-actions-box' => 'true',
                                         'required' => 'true',
@@ -65,7 +66,7 @@
                                 {!! Form::select('grado',$gradosm,null,[
                                     'class' => 'selectpicker form-control',
                                     'data-live-search' => 'true',
-                                    'id' => 'grado',            
+                                    'id' => 'i_grado',            
                                     'data-size' => "5",
                                     'data-actions-box' => 'true',                    
                                     'required' => 'true',
@@ -78,7 +79,7 @@
                         <div class="form-group form-md-line-input has-success"> 
                             <label for="form_control_1">Módulo</label>
 
-                            {!!Form::select('modulos',$modulos,null,[
+                            {!!Form::select('i_modulo',$modulos,null,[
                                 'class'=>'selectpicker form-control',
                                 'data-live-search'=>'true',
                                 'id'=>'i_modulo',            
@@ -269,45 +270,45 @@
 
 @push('functions')
 <script>
-      $(document).ready(function() {
-            $.ajax({
-                url: '{{ route("trabajos_obtener") }}',
-                method: 'GET',
-                dataType: 'json'
-            })
-            .done(function(data) {
-                console.log(data);
-                
-            })
-            .fail(function(jqXHR, textStatus, errorThrown) {
-                console.error('Error: ' + textStatus, errorThrown);
-            });
-        
-        $('#crear-concepto').on('click', function(e) {
-            e.preventDefault();
+    $(document).ready(function() {
+        $('#i_asignaturas').on('change', function() {
+            var asignaturaSeleccionada = $(this).val();
+            $('#form_id_asignatura').val(asignaturaSeleccionada);
+        });
 
-            $.ajax({
-                url: '{{ route('guardar_trabajo') }}',
-                method: 'POST',
-                data: new FormData($('#form-trabajo')[0]),
-                contentType: false,
-                processData: false,
-                success: function(response) {
-                    alert(response.message);
-                },
-                error: function(xhr) {
-                    var errors = xhr.responseJSON.errors;
-                    var errorMessage = '';
-                    $.each(errors, function(key, value) {
-                        errorMessage += value[0] + '\n';
-                    });
-                    alert(errorMessage);
-                }
+        $.ajax({
+            url: '{{ route("trabajos_obtener") }}',
+            method: 'GET',
+            dataType: 'json'
+        })
+        .done(function(data) {
+            console.log(data.grupos); // Verifica que 'grupos' sea el dato correcto que esperas
+
+            $('#i_grado').on('change', function() {
+                var gradoSeleccionado = $(this).val();
+                var gruposCoincidentes = []; 
+                // Recorrer los grupos obtenidos
+                $.each(data.grupos, function(i, grupo) {
+                    if(grupo.i_fk_grado==gradoSeleccionado){
+                 
+                    console.log('ID del grado del grupo:', grupo.i_pk_id);
+                    gruposCoincidentes.push(grupo.i_pk_id); 
+                    
+                    }
+                    
+                });
+                console.log(gruposCoincidentes);
+                $.each(gruposCoincidentes, function(i, grupos) {
+                $('#form_id_grupo').val(grupos);
             });
+            });
+            
+          
+        })
+        .fail(function(jqXHR, textStatus, errorThrown) {
+            console.error('Error: ' + textStatus, errorThrown);
         });
-   
-        });
-        
-   
+    });
 </script>
+
 @endpush

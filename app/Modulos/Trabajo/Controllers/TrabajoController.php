@@ -68,13 +68,13 @@ class TrabajoController  extends Controller {
         ksort($mod);
         $tip = $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO);
         ksort($tip);
-        $asignaturas = Asignatura::where('i_estado', 1)->pluck('vc_nombre')->toArray();
-        sort($asignaturas);
+        $asignaturas = Asignatura::where('i_estado', 1)->pluck('vc_nombre','i_pk_id')->toArray();
+        ksort($asignaturas);
 
         $data = [
             'gradosm'=>$gra,
             'grados'=>$grados,
-            'modulos'=> $modu,
+            'modulos'=> $mod,
             'docente'=> $id,
             'asignaturas'=>$asignaturas,
             'tipo_trabajo'   =>   $tip,
@@ -84,9 +84,10 @@ class TrabajoController  extends Controller {
             public function obtener_Parametros()
             {
                 $id = Auth::id();
-                
-
-                $grupos=GrupoAcademico::where('i_estado', 1)->pluck('vc_grupo','i_pk_id')->toArray();
+               
+            $grupos = GrupoAcademico::where('i_estado', 1)
+            ->orderBy('vc_grupo')
+            ->get(['i_pk_id', 'vc_grupo', 'i_fk_grado'])->toArray();
                 ksort($grupos);
                 $gra = $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS);
                 ksort($gra);
@@ -94,7 +95,7 @@ class TrabajoController  extends Controller {
                 ksort($mod);
                 $tip = $this->parametrosRepository->obtenerParametro(Estado::TIPO_TRABAJO);
                 ksort($tip);
-                $asignaturas = Asignatura::where('i_estado', 1)->pluck('vc_nombre')->toArray();
+                $asignaturas = Asignatura::where('i_estado', 1)->pluck('vc_nombre','i_pk_id')->toArray();
                 ksort($asignaturas);
 
                 $data = [
@@ -130,7 +131,7 @@ class TrabajoController  extends Controller {
 				'i_fk_id_tipo' => 'required',
 				'dt_fecha_entrega' => 'required',
         	],$messages);
-            dd($request->all());
+           // dd($request->all());
 
         if ($validator->fails())
             return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
@@ -166,61 +167,7 @@ class TrabajoController  extends Controller {
             }
         }
     }
-    public function guardarTrabajoPorGrupoYGrado(Request $request)
-    {
-        // Definir mensajes de validación personalizados
-        $messages = [
-            'vc_tema.required' => 'El campo tema es obligatorio.',
-            'vc_titulo.required' => 'El campo título es obligatorio.',
-            'tx_descripcion.required' => 'El campo descripción es obligatorio.',
-            'i_fk_id_tipo.required' => 'El campo tipo es obligatorio.',
-            'dt_fecha_entrega.required' => 'El campo fecha de entrega es obligatorio.',
-            'grados.required' => 'Debe seleccionar al menos un grado.',
-            'grupos.required' => 'Debe seleccionar al menos un grupo.',
-        ];
-
-        // Validar los datos recibidos del formulario
-        $validator = Validator::make($request->all(), [
-            'vc_tema' => 'required',
-            'vc_titulo' => 'required',
-            'tx_descripcion' => 'required',
-            'i_fk_id_tipo' => 'required',
-            'dt_fecha_entrega' => 'required',
-            'grados' => 'required|array',
-            'grupos' => 'required|array',
-        ], $messages);
-
-        // Si la validación falla, retornar los errores
-        if ($validator->fails()) {
-            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 400);
-        }
-
-        // Recorrer los grados y grupos seleccionados para guardar el trabajo
-        foreach ($request->grados as $grado_id) {
-            foreach ($request->grupos as $grupo_id) {
-                // Crear una nueva instancia de Trabajo con los datos del formulario
-                $trabajo = new Trabajo();
-                $trabajo->fill([
-                    'vc_tema' => $request->vc_tema,
-                    'vc_titulo' => $request->vc_titulo,
-                    'tx_descripcion' => $request->tx_descripcion,
-                    'i_fk_id_tipo' => $request->i_fk_id_tipo,
-                    'dt_fecha_entrega' => $request->dt_fecha_entrega,
-                    'grado_id' => $grado_id,
-                    'grupo_id' => $grupo_id,
-                ]);
-                
-                // Guardar el trabajo en la base de datos
-                $trabajo->save();
-            }
-        }
-
-        // Respuesta JSON indicando éxito
-        return response()->json([
-            'title' => '¡Datos guardados!',
-            'message' => 'Los datos se han guardado correctamente en todos los grupos y grados seleccionados.',
-        ]);
-    }
+    
 
     public function delete_trabajo(Request $request, $id)
     {
