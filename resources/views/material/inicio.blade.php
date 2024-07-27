@@ -84,7 +84,7 @@
 
                         <div class="col-md-2">
                             <div class="mt-card-avatar " style="width: 17rem;">
-                                <img src="{{asset('assets/global/img/OLIMPIADAS.png') }}" class="card-img-top" width="100%" alt="...">
+                                <img src="{{asset('assets/global/img/olimpic2.png') }}" class="card-img-top" width="100%" alt="...">
                                 <div class="mt-card-btn ">
                                 <h3 class=" ">OLIMPIC GAMES</h3>
                                 <br>
