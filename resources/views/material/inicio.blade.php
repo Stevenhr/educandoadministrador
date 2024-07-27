@@ -40,26 +40,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-2">
-                            <div class="mt-card-content  " style="width: 18rem;">
-                                <img src="{{asset('assets/global/img/Horario-01.jpg') }}" class="card-img-top" width="100%" alt="...">
-                                <div class="mt-card-btn ">
-                                <h3 class="pmd-card-title-text ">MY SCHEDULE</h3>
-                                <br>
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/horario/mi-horario" class="btn btn-primary  ">Go to TimeTable</a>  
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-md-2">
-                            <div class="mt-card-avatar " style="width: 17rem;">
-                                <img src="{{asset('assets/global/img/observador-01.jpg') }}" class="card-img-top" width="100%" alt="...">
-                                <div class="mt-card-btn ">
-                                <h3 class=" ">OBSERVER</h3>
-                                <br>
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/observador/anotaciones-estudiantes" class="btn btn-danger   ">View Observer</a>  
-                                </div>
-                            </div>
-                        </div>
+                        
                         <div class="col-md-2">
                             <div class="mt-card-avatar " style="width: 17rem;">
                                 <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
@@ -90,20 +71,40 @@
                             </div>
                             
                         </div>
+                        <div class="col-md-2">
+                            <div class="mt-card-content" style="width: 18rem;">
+                                <img src="{{asset('assets/global/img/CUADRITO STEAM.png') }}" class="card-img-top" width="100%" alt="...">
+                                <div class="mt-card-btn">
+                                    <h3 class="pmd-card-title-text">LEARNING PLAY</h3>
+                                    <br>
+                                    <a href="https://colegiofinlandesjuanpablosegundo.com/steam" class="btn btn-primary" target="_blank">LEARNING PLAY</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-2">
+                            <div class="mt-card-avatar " style="width: 17rem;">
+                                <img src="{{asset('assets/global/img/OLIMPIADAS.png') }}" class="card-img-top" width="100%" alt="...">
+                                <div class="mt-card-btn ">
+                                <h3 class=" ">OLIMPIC GAMES</h3>
+                                <br>
+                                <a href="https://colegiofinlandesjuanpablosegundo.com/olimpiadas-3/" class="btn btn-danger"target="_blank">10th Edition</a>  
+                                </div>
+                            </div>
+                        </div>
                         
                     </div>
                 
                 @endcomponent  
 
-                <div class="col-12">
-                    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
-                
-                    <div class="embed-responsive embed-responsive-16by9">
-                        <iframe class="embed-responsive-item" src="https://calendar.google.com/calendar/embed?src=calidad.colfinlandes%40gmail.com&ctz=UTC" style="border: 0;" scrolling="no"></iframe>
-                    </div>
+                {{-- <div class="col-12">
+                    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'News'])
+                    
+                    
                 
                     @endcomponent
                 </div>
+                 --}}
                 
                 
             </div>
