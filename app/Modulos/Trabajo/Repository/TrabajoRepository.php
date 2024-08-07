@@ -24,6 +24,11 @@ class TrabajoRepository implements TrabajoInterface
 		return $this->procesar($modulo, $data);
 	}
 
+    public function crearGeneral($data)
+	{
+		$modulo = new Trabajo;
+		return $this->procesarDatos($modulo, $data);
+	}
     public function dataTable($relaciones=[])
     {
 
@@ -176,7 +181,62 @@ class TrabajoRepository implements TrabajoInterface
 		            
         return $modelo;
     }
+    private function procesarDatos($modelo, $request)
+	{
+		$i_fk_grado= $request['form_id_grado'];
+        $grupos = GrupoAcademico::where('i_estado', 1)
+        ->orderBy('vc_grupo')
+        ->get(['i_pk_id', 'vc_grupo', 'i_fk_grado'])->toArray();
+            ksort($grupos);
+            $grupos_filtrados = [];
+            foreach ($grupos as $grupo) {
+                if ($grupo['i_fk_grado'] == $i_fk_grado) {
+                    $grupos_filtrados[] = $grupo;
+                
+                }
+            }
+          foreach ($grupos_filtrados as $grupo_filtrado) {
+            
+            $modelo3 = new Trabajo(); 
+                $modelo3->i_fk_id_grupo = $grupo_filtrado['i_pk_id'];
 
+      //  $modelo->i_fk_id_grupo = $request['form_id_grupo'];
+        $modelo3->i_fk_id_asignatura= $request['form_id_asignatura'];
+        $modelo3->i_fk_id_tema= $request['vc_tema'];
+        $modelo3->i_fk_id_usu_accion= Auth::id();
+        $modelo3->vc_tarea= $request['vc_titulo'];
+        $modelo3->tx_observacion= $request['tx_descripcion'];
+        $modelo3->dt_fecha_entrega= $request['dt_fecha_entrega'];
+        $modelo3->i_fk_id_tipo= $request['i_fk_id_tipo'];
+        $modelo3->i_fk_id_modulo= $request['i_modulo'];
+        $modelo3->i_evidencia = (isset($request['evidencia'])) ? 1 : 0;
+        $modelo3->i_estado = 1;
+        $modelo3->i_nivelacion=isset($request['nivelacion']) ? $request['nivelacion'] : 0;
+
+       
+        if(isset($request['nivelacion']) && $request['nivelacion'] == 1){
+         $modelo3->js_estudiantes_nivelacion =json_encode($request['estudiantes']);
+        }
+
+        if(isset($request['documento'])){
+	        $file = $request['documento'];
+            $nombre = $this->generateRandomString(20, $modelo3->i_pk_id )."_tarea.".$file->clientExtension();
+                
+                $oldfileexists = \Storage::disk('trabajos')->exists($modelo3->tx_documento);
+            
+                if($oldfileexists){
+                    \Storage::disk('trabajos')->delete( $modelo3->tx_documento );
+                } 
+
+	        $modelo3->tx_documento=$nombre;
+            \Storage::disk('trabajos')->put($nombre,  \File::get($file));
+        }
+    
+    
+		$modelo3->save();
+          }
+        return $modelo;
+    }
     public function misTrabajos($idGrupo, $idAsignatura, $id, $periodo)
 	{
         

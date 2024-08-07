@@ -38,7 +38,7 @@
         </div>
     </div>
      <div class="portlet-body form">
-     {!! Form::open(['role' => 'form', 'id' => 'form-trabajo', 'novalidate' => 'novalidate', 'method' => 'POST', 'enctype'=>'multipart/form-data', 'url' => route('guardar_trabajo') ]) !!} 
+     {!! Form::open(['role' => 'form', 'id' => 'form-trabajo', 'novalidate' => 'novalidate', 'method' => 'POST', 'enctype'=>'multipart/form-data', 'url' => route('guardar_trabajo_general') ]) !!} 
 <div class="form-body">
 
                 <div class="row">
@@ -219,7 +219,7 @@
                
                 <div class="row">
                     <input type="hidden" class="form-control" value="0" name="i_id_trabajo"       id ="i_id_trabajo">
-                    <input type="hidden" class="form-control" value="0" name="form_id_grupo"      id ="form_id_grupo">
+                    <input type="hidden" class="form-control" value="0" name="form_id_grado"      id ="form_id_grado">
                     <input type="hidden" class="form-control" value="0" name="form_id_asignatura" id ="form_id_asignatura">
         
                     <div class="col-md-12 form-group form-md-line-input has-success">
@@ -286,27 +286,40 @@
 
             $('#i_grado').on('change', function() {
                 var gradoSeleccionado = $(this).val();
-                var gruposCoincidentes = []; 
-                // Recorrer los grupos obtenidos
-                $.each(data.grupos, function(i, grupo) {
-                    if(grupo.i_fk_grado==gradoSeleccionado){
-                 
-                    console.log('ID del grado del grupo:', grupo.i_pk_id);
-                    gruposCoincidentes.push(grupo.i_pk_id); 
-                    
-                    }
-                    
-                });
-                console.log(gruposCoincidentes);
-                $.each(gruposCoincidentes, function(i, grupos) {
-                $('#form_id_grupo').val(grupos);
-            });
+                $('#form_id_grado').val(gradoSeleccionado);
+                
             });
             
           
         })
         .fail(function(jqXHR, textStatus, errorThrown) {
             console.error('Error: ' + textStatus, errorThrown);
+        });
+        $('#form-trabajo').on('submit', function(event) {
+            event.preventDefault(); // Evitar el envío normal del formulario
+            
+            $.ajax({
+                url: $(this).attr('action'),
+                method: $(this).attr('method'),
+                data: new FormData(this),
+                contentType: false,
+                processData: false,
+                success: function(response) {
+                    if (response.title === '¡Bien hecho!') {
+                        toastr.success(response.message, response.title);
+                    } else {
+                        toastr.error(response.message, response.title);
+                    }
+
+                    // Recargar la página después de mostrar el mensaje
+                    setTimeout(function() {
+                        location.reload();
+                    }, 2000); // Espera 2 segundos para permitir que la notificación sea visible
+                },
+                error: function(xhr) {
+                    toastr.error('Ocurrió un error al procesar la solicitud.', 'Error');
+                }
+            });
         });
     });
 </script>

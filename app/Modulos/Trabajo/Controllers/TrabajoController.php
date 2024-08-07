@@ -168,7 +168,64 @@ class TrabajoController  extends Controller {
         }
     }
     
+    public function guardar_trabajo_general(Request $request )
+    {
+        $messages = [
+		    
+		    'vc_tema.required'      => 'El campo tema se encuentra vacio.',
+		    'i_modulo.required'      => 'El campo modulo se encuentra vacio.',
+		    'vc_titulo.required'      => 'El campo titulo se encuentra vacio.',
+		    'tx_descripcion.required'      => 'El campo descripción se encuentra vacio.',
+		    'i_fk_id_tipo.required'      => 'El campo tipo se encuentra vacio.',
+		    'dt_fecha_entrega.required'      => 'El campo fecha se encuentra vacio.',
+		];
 
+		$validator = Validator::make($request->all(),
+		    [
+			
+				'vc_tema' => 'required',
+				'i_modulo' => 'required',
+				'vc_titulo' => 'required',
+				'tx_descripcion' => 'required',
+				'i_fk_id_tipo' => 'required',
+				'dt_fecha_entrega' => 'required',
+        	],$messages);
+         //  dd($request->all());
+
+        if ($validator->fails())
+            return response()->json(array('status' => 'error', 'errors' => $validator->errors()));
+        
+
+        if($request['i_id_trabajo']==0){
+            if ($this->trabajoRepository->crearGeneral($request->all()))
+            {
+                return response()->json([
+                    'title'     => '¡Bien hecho!',
+                    'message'   => 'Datos creados correctamente.',
+                ], 200);
+            } else {
+                return response()->json([
+                    'title'     => 'Lo sentimos',
+                    'message'   => 'No se pudo completar tu solicitud.',
+                ], 200);
+            }
+        }else{
+            //dd($request->all());
+            if ($this->trabajoRepository->actualizar($request->all(), $request->i_id_trabajo))
+            {
+                return response()->json([
+                    'title'     => '¡Bien hecho!',
+                    'message'   => 'Datos actualizados correctamente.',
+                ], 200);
+            } else {
+                
+                return response()->json([
+                    'title'     => 'Lo sentimos',
+                    'message'   => 'No se pudo Eliminar, ya que la matricula tiene datos registrados',
+                ], 200);
+            }
+        }
+    }
     public function delete_trabajo(Request $request, $id)
     {
 
