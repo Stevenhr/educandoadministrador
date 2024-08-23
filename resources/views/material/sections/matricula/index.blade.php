@@ -193,11 +193,9 @@
                         <li>
                             <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional && $matriculaDatosAdicionalBandera==true  ) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADICIONAL </b> </a>
                         </li>
+
                         <li>
-                            <a href="#tab_1_1_4" data-toggle="tab" style="@if($matriculaDatosDocumentos) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos) fa-check success @else fa-remove @endif"></i>  PASO 4. DOCUMENTOS </b> </a>
-                        </li>
-                        <li>
-                            <a href="#tab_1_1_5" id="tab_1_1_5_5" data-toggle="tab" style="@if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && (count($matriculaDatosAcademicos)>0) && $matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos && $matriculaDatos &&  (count($matriculaDatosAcademicos)>0)  && $matriculaDatosAdicional)  fa-check success @else fa-remove @endif"></i>  PASO 5. ENVIAR MATRICULA </b> </a>
+                            <a href="#tab_1_1_4" id="tab_1_1_4_4" data-toggle="tab" style="@if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && (count($matriculaDatosAcademicos)>0) && $matriculaDatosAdicional) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosDocumentos && $matriculaDatos &&  (count($matriculaDatosAcademicos)>0)  && $matriculaDatosAdicional)  fa-check success @else fa-remove @endif"></i>  PASO 4. ENVIAR MATRICULA </b> </a>
                         </li>
                     </ul>
                     <div class="tab-content">
@@ -218,23 +216,19 @@
                                 @include('material.sections.matricula.form.informacionAdicional')
                             </div>
                         </div>
+
                         <div class="tab-pane" id="tab_1_1_4">
-                            <div  class="row">
-                                @include('material.sections.matricula.form.documentosMatriculas')
-                            </div>
-                        </div>
-                        <div class="tab-pane" id="tab_1_1_5">
                             <div  class="row">
                                 <div class="col-md-4"></div> 
                                 <div class="col-md-4 text-center">
                                     <H3><b>ENVIAR A REVISIÓN</b></H3>
-                                    <h5>Después de ingresar todos los datos del paso 1,2,3 y 4, y que este seguro que toda la información este cargada correctamente en el sistema por favor de clic en enviar a revisión. <b> Muchas Gracias!!. </b></h5>
+                                    <h5>Después de ingresar todos los datos del paso 1,2 y 3, y que este seguro que toda la información este cargada correctamente en el sistema por favor de clic en enviar a revisión. <b> Muchas Gracias!!. </b></h5>
 
                                     <br><br>
                                     {!! Form::open(['role' => 'form', 'id' => 'form-enviar-matricula', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
                                         @php 
                                         $activar ="disabled";
-                                        if($matriculaDatosDocumentos && isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional && ($matricula['i_entrevista']==0 || $matricula['i_entrevista']==2)) 
+                                        if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional && ($matricula['i_entrevista']==0 || $matricula['i_entrevista']==2)) 
                                             $activar="";
 
                                         @endphp
@@ -243,7 +237,7 @@
                                         
                                     {!! Form::close() !!}
                                     <br>
-                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,3,4 contenga información. </h6>
+                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,3 contenga información. </h6>
                                 </div> 
                                 <div class="col-md-4"></div> 
                             </div>

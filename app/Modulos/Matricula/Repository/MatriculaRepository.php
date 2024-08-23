@@ -385,7 +385,7 @@ class MatriculaRepository implements MatriculaInterface
 	public function envioRevision($id)
 	{
 		$modulo = Matricula::find($id);
-		$modulo->i_estado=2;
+		$modulo->i_estado=5;
 		$modulo->save();
 
 		return $modulo;
