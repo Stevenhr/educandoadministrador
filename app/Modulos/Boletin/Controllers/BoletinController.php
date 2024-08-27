@@ -28,6 +28,7 @@ use App\Modulos\Insignia\Insignia;
 use App\Modulos\Trabajo\ViewTrabajoNota;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Asistencia\Asistencia;
+use App\Modulos\Asignatura\Asignatura;
 
 class BoletinController extends Controller
 {
@@ -47,10 +48,12 @@ class BoletinController extends Controller
     }
     
     public function index(){
+            
 
         $data =[
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+
         ];
 
         return view('material.sections.boletin.index_boletin', $data);
@@ -426,15 +429,24 @@ class BoletinController extends Controller
 
 
     public function index_puesto(){
-        
+
+        $asignaturas = Asignatura::where('i_estado', 1)->pluck('vc_nombre','i_pk_id')->toArray();
+        ksort($asignaturas);
+        $grupos = GrupoAcademico::where('i_estado', 1)
+        ->orderBy('vc_grupo')
+        ->get(['i_pk_id', 'vc_grupo', 'i_fk_grado'])->toArray();
+         ksort($grupos);
+
         $data =[
+            'asignaturas'=>$asignaturas,
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
             'periodos'=>$this->parametrosRepository->obtenerParametro(Configuracion::PERIODO),
+            'grupos'=>$grupos,
         ];
-
+      
         return view('material.sections.puestos.index', $data);
-
+       
     }
 
     public function actualizar_notas_puesto(Request $request) {
@@ -681,6 +693,8 @@ class BoletinController extends Controller
     public function actualizar_notas_estudiante(Request $request) {
         
         $estudiantes =[];
+        $asignaturaSeleccionada = $request->asignaturas;
+       
         
         $periodo = ParametroDetalles::with('modulos')->find($request->periodo);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
@@ -696,10 +710,105 @@ class BoletinController extends Controller
             
             if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
 
+                if(is_null($asignaturaSeleccionada)) {
                 foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
+                                $numeroNota = 0;                      
+                                $promedioNota = 0;   
+
+                                $SERsumaNota = 0;
+                                $SERnumeroNota = 0;                      
+                                $SERpromedioNota = 0;           
+
+                                $SABsumaNota = 0;
+                                $SABnumeroNota = 0;                      
+                                $SABpromedioNota = 0;  
+
+                                $SAHsumaNota = 0;
+                                $SAHnumeroNota = 0;                      
+                                $SAHpromedioNota = 0;
+                                
+                                $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
+                                                        ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
+                   
+                                // if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
+
+                                //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+
+                                //     foreach ($gruposusuario as $key => $grupo) {
+                                //         if ($grupo->deleted_at != null) {
+                                //             $grupoAnt = $grupo->i_fk_id_grupo;
+                                //         }
+                                //     }
+                                    
+                                //     if ($trabaConEvidencia->count() == 0) {
+                                //         $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',1);
+                                //     }
+                                // }
+                                                
+                                $array_trabajo_evidencia = [];
+                                if(count($trabaConEvidencia)>0){
+
+                                    foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                        $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
+
+                                        if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                            array_push($array_trabajo_evidencia, $trabajo);
+                                        }
+                                    }
+                                }
+
+                               
+
+                                $SERpromedioPonderado = Configuracion::SER_PONDERADO;
+                                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
+                                $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+
+                                
+                                if(count($array_trabajo_evidencia)>0){
+
+                                    
+                                        foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+    
+                                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                            if($nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                $nota->i_calificacion = 1;
+
+                                                $sumaNota += $nota->i_calificacion;
+                                                $numeroNota++;
+                                                
+                                            }
+                                            
+                                        }
+
+                                    
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
+                                        $SERpromedioNota = $promedioNota;                      
+                                        $SABpromedioNota = $promedioNota;                      
+                                        $SAHpromedioNota = $promedioNota;
+                                }
+                                else{
+
+                                //     if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
+
+                                //         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+                                        
+                                //         foreach ($gruposusuario as $key => $grupo) {
+                                //             if ($grupo->deleted_at != null) {
+                                //                 $grupoAnt = $grupo->i_fk_id_grupo;
+                                //             }
+                                //         }
+                                        
+                                //         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
+
+                                //    }else{
+
+                                       $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
+                                        $sumaNota = 0;
                                 $numeroNota = 0;                      
                                 $promedioNota = 0;   
 
@@ -776,23 +885,6 @@ class BoletinController extends Controller
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
                                 }
-                                else{
-
-                                //     if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
-
-                                //         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
-                                        
-                                //         foreach ($gruposusuario as $key => $grupo) {
-                                //             if ($grupo->deleted_at != null) {
-                                //                 $grupoAnt = $grupo->i_fk_id_grupo;
-                                //             }
-                                //         }
-                                        
-                                //         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
-
-                                //    }else{
-
-                                       $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
 
                                 //    }
                                         
@@ -890,7 +982,281 @@ class BoletinController extends Controller
                     //}
 
                 }
+            }else{
+                $asignatura = $asignaturaSeleccionada; 
+           
+                    //if($asignatura->vc_nombre !="Comportamiento"){
+
+                                $sumaNota = 0;
+                                $numeroNota = 0;                      
+                                $promedioNota = 0;   
+
+                                $SERsumaNota = 0;
+                                $SERnumeroNota = 0;                      
+                                $SERpromedioNota = 0;           
+
+                                $SABsumaNota = 0;
+                                $SABnumeroNota = 0;                      
+                                $SABpromedioNota = 0;  
+
+                                $SAHsumaNota = 0;
+                                $SAHnumeroNota = 0;                      
+                                $SAHpromedioNota = 0;
+                                
+                                $trabaConEvidencia = $asignaturaSeleccionada->trabajos->whereIn('i_fk_id_modulo',$modulos)
+                                                        ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
+                                
+                                // if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
+
+                                //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+
+                                //     foreach ($gruposusuario as $key => $grupo) {
+                                //         if ($grupo->deleted_at != null) {
+                                //             $grupoAnt = $grupo->i_fk_id_grupo;
+                                //         }
+                                //     }
+                                    
+                                //     if ($trabaConEvidencia->count() == 0) {
+                                //         $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',1);
+                                //     }
+                                // }
+                                                
+                                $array_trabajo_evidencia = [];
+                                if(count($trabaConEvidencia)>0){
+
+                                    foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                        $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
+
+                                        if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                            array_push($array_trabajo_evidencia, $trabajo);
+                                        }
+                                    }
+                                }
+
+                               
+
+                                $SERpromedioPonderado = Configuracion::SER_PONDERADO;
+                                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
+                                $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+
+                                
+                                if(count($array_trabajo_evidencia)>0){
+
+                                    
+                                        foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+    
+                                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                            if($nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                $nota->i_calificacion = 1;
+
+                                                $sumaNota += $nota->i_calificacion;
+                                                $numeroNota++;
+                                                
+                                            }
+                                            
+                                        }
+
+                                    
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
+                                        $SERpromedioNota = $promedioNota;                      
+                                        $SABpromedioNota = $promedioNota;                      
+                                        $SAHpromedioNota = $promedioNota;
+                                }
+                                else{
+
+                                //     if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
+
+                                //         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+                                        
+                                //         foreach ($gruposusuario as $key => $grupo) {
+                                //             if ($grupo->deleted_at != null) {
+                                //                 $grupoAnt = $grupo->i_fk_id_grupo;
+                                //             }
+                                //         }
+                                        
+                                //         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
+
+                                //    }else{
+
+                                       $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
+                                        $sumaNota = 0;
+                                $numeroNota = 0;                      
+                                $promedioNota = 0;   
+
+                                $SERsumaNota = 0;
+                                $SERnumeroNota = 0;                      
+                                $SERpromedioNota = 0;           
+
+                                $SABsumaNota = 0;
+                                $SABnumeroNota = 0;                      
+                                $SABpromedioNota = 0;  
+
+                                $SAHsumaNota = 0;
+                                $SAHnumeroNota = 0;                      
+                                $SAHpromedioNota = 0;
+                                
+                                $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
+                                                        ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
+                                
+                                // if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
+
+                                //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+
+                                //     foreach ($gruposusuario as $key => $grupo) {
+                                //         if ($grupo->deleted_at != null) {
+                                //             $grupoAnt = $grupo->i_fk_id_grupo;
+                                //         }
+                                //     }
+                                    
+                                //     if ($trabaConEvidencia->count() == 0) {
+                                //         $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',1);
+                                //     }
+                                // }
+                                                
+                                $array_trabajo_evidencia = [];
+                                if(count($trabaConEvidencia)>0){
+
+                                    foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                        $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
+
+                                        if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                            array_push($array_trabajo_evidencia, $trabajo);
+                                        }
+                                    }
+                                }
+
+                               
+
+                                $SERpromedioPonderado = Configuracion::SER_PONDERADO;
+                                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
+                                $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+
+                                
+                                if(count($array_trabajo_evidencia)>0){
+
+                                    
+                                        foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+    
+                                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                            if($nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                $nota->i_calificacion = 1;
+
+                                                $sumaNota += $nota->i_calificacion;
+                                                $numeroNota++;
+                                                
+                                            }
+                                            
+                                        }
+
+                                    
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
+                                        $SERpromedioNota = $promedioNota;                      
+                                        $SABpromedioNota = $promedioNota;                      
+                                        $SAHpromedioNota = $promedioNota;
+                                }
+
+                                //    }
+                                        
+                                        foreach($trabajos  as $key =>  $trabajo){
+                                                
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+
+                                                if($nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                    $nota->i_calificacion = 1;
+
+                                                    $sumaNota += $nota->i_calificacion;
+                                                    $numeroNota++;
+
+                                                    if($trabajo->tipo->vc_codigo_interno == "SSer"){
+                                                        $SERsumaNota += $nota->i_calificacion;
+                                                        $SERnumeroNota++;
+                                                    }
+
+                                                    if($trabajo->tipo->vc_codigo_interno == "SSa"){
+                                                        $SABsumaNota += $nota->i_calificacion;
+                                                        $SABnumeroNota++;
+                                                    }
+
+                                                    if($trabajo->tipo->vc_codigo_interno == "SH"){
+                                                        $SAHsumaNota += $nota->i_calificacion;
+                                                        $SAHnumeroNota++;
+                                                    }
+                                                    
+                                                }
+
+                                                
+                                                if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                    $SERsumaNota += 2;
+                                                    $SERnumeroNota++;
+                                                }
+
+                                                if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                    $SABsumaNota += 2;
+                                                    $SABnumeroNota++;
+                                                }
+                                                if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                    $SAHsumaNota += 2;
+                                                    $SAHnumeroNota++;
+                                                }
+
+                                        }
+
+                                       
+                                    
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
+                                        $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                                        $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
+                                        $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
+                                }
+                                
+                                
+
+                                if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
+                                    $promedioAsignatura = 3.3;
+                                else{
+                                    $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
+                                    $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
+                                    $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+                                    $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+                                    $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
+                                }
+
+                                
+                                $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $request->grupo)->first(); 
+                                $ina = count($estudiante->asistencias->where('i_fk_id_asignatura',$asignatura->i_pk_id));
+
+                                if(is_numeric($promedioAsignatura)){
+                                    $sumaTotalAsignatura += $promedioAsignatura;
+                                    $numeroTotalAsignatura++;
+                                }
+                                //if(!isset($ihs->pivot))
+                            
+                              
+                                
+                                $array_promedios[] = [
+                                    'id_asignatura' =>$asignatura->i_pk_id,
+                                    'asignatura' =>$asignatura->vc_nombre,
+                                    'promedio' =>$promedioAsignatura,
+                                    'ser' =>($SERpromedioNota>0) ? $SERpromedioNota : "N/A",
+                                    'saber' =>($SABpromedioNota>0) ? $SABpromedioNota : "N/A",
+                                    'saberh' =>($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A",
+                                    'ihs' =>$ihs->pivot->i_ihs,
+                                    'ina' =>$ina,
+                                ];
+
+                               
+
+                    //}
+
                 
+            }
+           
                 #if($numeroTotalAsignatura==0){
                  #   dd($estudiante->matriculaEstudiante->grados);
                 #}

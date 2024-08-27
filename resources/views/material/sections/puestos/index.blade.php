@@ -97,8 +97,22 @@
                                                     'required'=>'true',    
                                                 ])!!}
                                             </div>
-                                        </div>
+                                         </div>
 
+                                        <div class="col-md-3">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Asignatura (*)</label>
+                                                {!! Form::select('asignatura', $asignaturas, null, [
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'asignatura', 
+                                                    'title'=>'Seleccione una asignaturas.',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',   
+                                                ])!!}
+                                            </div>
+                                        </div>
+                                        </div>
                                     <div class="row">
                                         
                                         <div class="col-md-6 form-group form-md-line-input has-success">
@@ -356,7 +370,7 @@
                 "ajax": {
                     "url": '{{ route('obtener_tabla_puesto') }}',
                     "type": 'GET',
-                    "data": {'val_grupo': idGrupo, 'val_vigencia': idVigencia, 'val_periodo': idPeriodo}
+                    "data": {'val_grupo': idGrupo, 'val_vigencia': idVigencia, 'val_periodo': idPeriodo,}
                 },
                 columns: [
                     {data: 'puesto', name: 'puesto', orderable: false, searchable: false},
@@ -417,15 +431,16 @@
     $(document).on('click','.refrescar_notas',function(e){
         console.log('bien');
         $(this).attr('disabled','disabled');
-        
+        var asignaturaSeleccionada = $("#asignatura").val();
         var datos = {
         'estudiante' : $(this).data('estudiante'),
         'periodo' : $(this).data('periodo'),
         'grupo' : $(this).data('grupo'),
         'grado' : $(this).data('grado'),
         'vigencia' : $(this).data('vigencia'),
+        'asignaturas': asignaturaSeleccionada,
         };
-
+        console.log(datos);
         $.post(
             '{{ route('actualizar_notas_estudiante') }}',
             datos,
@@ -439,7 +454,7 @@
                     $('.refrescar_notas').prop("disabled", false);
                     swal({
                         title: `¡Bien!`,
-                        html: `Estudiante actualziado`,
+                        html: `Estudiante actualiziado`,
                         type: `success`,
                         showConfirmButton: false,
                         timer: 3000                         
