@@ -52,10 +52,12 @@ $imagen_foto="";
      </div> 
      <div class="col-md-3">
          <div class="form-group form-md-line-input has-info">
-             {!!Form::select('i_fk_municipio', $municipio_expedi , ($matriculaDatos)?$matriculaDatos->i_fk_municipio:null,['class'=>'form-control selectpicker','data-live-search'=>'true','id'=>'i_fk_municipio','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
+             {!!Form::select('i_fk_municipio', $municipio_expedi, ($matriculaDatos)?$matriculaDatos->i_fk_municipio:null,['class'=>'form-control selectpicker','data-live-search'=>'true','id'=>'i_fk_municipio','title'=>'Seleccione la municipio','data-size'=>'7'])!!}                                
              <label for="i_fk_municipio">Municipio Expedición(*)</label>
              <span class="help-block"></span>
-         </div>                                   
+         </div>      
+        
+                             
      </div>                                                   
  </div>
 
