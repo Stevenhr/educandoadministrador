@@ -216,7 +216,7 @@ class MatriculaController  extends Controller {
             'revision'=>true,
             
         ];
-        // dd($data);
+        
     
         return view('material.sections.matricula.index',$data);
     }
