@@ -92,7 +92,7 @@ class MatriculaRepository implements MatriculaInterface
 	public function obtenerMiUltimaMatriculas($matricula_id, $vc_numero_documento, $relaciones = [])
 	{
 		$matriculas = Matricula::with('grados','entrevista')
-					  ->where('i_fk_id_','<>',$matricula_id)
+					  ->where('i_pk_id','<>',$matricula_id)
 					  ->where('vc_numero_documento',$vc_numero_documento)
 					  ->orderBy('i_pk_id', 'DESC')
 					  ->first();
