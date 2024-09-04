@@ -243,7 +243,7 @@
                                         if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional && ($matricula['i_entrevista']==0 || $matricula['i_entrevista']==2)) 
                                             $activar="";
                                         
-                                        if($matriculaDatosAdicionalBandera==false  &&  $matriculaDatosBandera==false)
+                                        if(!$matriculaDatosBandera  &&  !$matriculaDatosAdicionalBandera)
                                         $activar="disabled";
 
                                         @endphp
