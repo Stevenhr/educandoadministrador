@@ -89,6 +89,20 @@ class MatriculaRepository implements MatriculaInterface
 		return $matriculas;
 	}
 
+	public function obtenerMiUltimaMatriculas($matricula_id, $vc_numero_documento, $relaciones = [])
+	{
+		$matriculas = Matricula::with('grados','entrevista')
+					  ->where('i_fk_id_','<>',$matricula_id)
+					  ->where('vc_numero_documento',$vc_numero_documento)
+					  ->orderBy('i_pk_id', 'DESC')
+					  ->first();
+
+		if (count($relaciones))
+            $matriculas->load($relaciones);
+
+		return $matriculas;
+	}
+
 	public function obtenerMisMatriculaCodigo($id, $relaciones = [])
 	{
 		$matriculas = Matricula::where('vc_codigo_matricula',$id)->first();

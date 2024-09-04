@@ -66,7 +66,7 @@ class MatriculaController  extends Controller {
         
         if(!$datosMatricula   && $matricula){
 
-            $matriculasPasadas = $this->matriculaRepository->obtenerMisMatriculas($id)->where('vc_numero_documento',$matricula->vc_numero_documento)->firstWhere('i_pk_id', '!=', $cod_metricula);
+            $matriculasPasadas = $this->matriculaRepository->obtenerMiUltimaMatriculas($matricula->i_pk_id, $matricula->vc_numero_documento);
             if($matriculasPasadas){
                 $datosMatriculaPasda = $this->matriculaDatosRepository->obtenerPorMatricula($matriculasPasadas->i_pk_id);
             }
@@ -80,7 +80,7 @@ class MatriculaController  extends Controller {
         
         if(count($matriculaDatosAcademicos)==0   && $matricula){
 
-            $matriculasPasadas = $this->matriculaRepository->obtenerMisMatriculas($id)->where('vc_numero_documento',$matricula->vc_numero_documento)->firstWhere('i_pk_id', '!=', $cod_metricula);
+            $matriculasPasadas = $this->matriculaRepository->obtenerMiUltimaMatriculas($matricula->i_pk_id, $matricula->vc_numero_documento);
             if($matriculasPasadas){
                 $matriculaDatosAcademicosPasada =  $this->matriculaDatosRepository->obtenerPorMatriculaAcademica($matriculasPasadas->i_pk_id,['grados']) ;
             }
@@ -89,7 +89,7 @@ class MatriculaController  extends Controller {
 
         if(!$matriculaDatosAdicional   &&  $matricula){
 
-            $matriculasPasadas = $this->matriculaRepository->obtenerMisMatriculas($id)->where('vc_numero_documento',$matricula->vc_numero_documento)->firstWhere('i_pk_id', '!=', $cod_metricula);
+            $matriculasPasadas = $this->matriculaRepository->obtenerMiUltimaMatriculas($matricula->i_pk_id, $matricula->vc_numero_documento);
             if($matriculasPasadas){
                 $matriculaDatosAdicionalPasada =  $this->matriculaDatosRepository->obtenerPorMatriculaAdicional($matriculasPasadas->i_pk_id) ;
                 $municipio_exp_1    =  ($matriculaDatosAdicionalPasada)? $this->parametrosRepository->obtenerPorPadre( $matriculaDatosAdicionalPasada->i_fk_departamento_f1)->pluck('vc_parametro_detalle', 'i_pk_id')->toArray():[];
