@@ -98,7 +98,6 @@
                                             <th>Paso I <br>Datos del estudiante </th>
                                             <th>Paso II <br>Datos académicos </th>
                                             <th>Paso III <br>Datos adicionales </th>
-                                            <th>Paso IV <br>Documentos </th>
                                             <th>Estado</th>
                                             <th>Observación</th>
                                             <th>Ver Matrícula</th>
@@ -120,7 +119,6 @@
                                             <th>Paso I <br>Datos del estudiante </th>
                                             <th>Paso II <br>Datos académicos </th>
                                             <th>Paso III <br>Datos adicionales </th>
-                                            <th>Paso IV <br>Documentos </th>
                                             <th>Estado</th>
                                             <th>Observación</th>
                                             <th>Ver Matrícula</th>
@@ -162,6 +160,7 @@
                                                                 </small>
                                                             </div>
                                                         </td>
+                                                      
                                                         <td>{{$registro->usuario->fullname}}</td>
                                                         <td>{{$registro->usuario->vc_celular}}</td>
                                                         <td>{{($registro->vc_nombre_estudiante)?$registro->vc_nombre_estudiante:'No Registra'}}</td>
@@ -173,7 +172,7 @@
                                                         <td>{!!($registro->matriculaDatos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td>{!!(count($registro->matriculaDatosAcademicos)>0)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
                                                         <td>{!!($registro->matriculaDatosAdicionales)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  
-                                                        <td>{!!($registro->matriculaDatosDocumentos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td> 
+                                                        {{-- <td>{!!($registro->matriculaDatosDocumentos)?Estado::toStringRegistro(1):Estado::toStringRegistro(0)!!}</td>  --}}
                                                         <td class="text-center">
                                                             <div>
                                                                 <small> 
