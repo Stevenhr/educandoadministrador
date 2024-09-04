@@ -120,7 +120,7 @@
             
         @elseif($matriculaDatosAcademicosPasada)
             @php
-                $matriculaDatosAcademicos = $matriculaDatosAcademicosPasada;
+                //$matriculaDatosAcademicos = $matriculaDatosAcademicosPasada;
             @endphp
         @endif
 
@@ -185,7 +185,13 @@
                 <div class="tabbable-custom nav-justified"  id="tabs">
                     <ul class="nav nav-tabs nav-justified">
                         <li class="active" >
-                            <a href="#tab_1_1_1" data-toggle="tab" style="@if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosBandera==true) background: #e9f9eb; @endif"> <b>  <i class="fa @if(isset($matriculaDatos->vc_num_documento)) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE</b> </a>
+                            <a href="#tab_1_1_1" data-toggle="tab" style="@if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosBandera==true) background: #e9f9eb; @endif"> <b>  <i class="fa @if(isset($matriculaDatos->vc_num_documento)) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE 
+                            @if (!$matriculaDatosAdicionalBandera)
+                                <div class="alert alert-warning">
+                                    Valide datos pregarados y Guarde.
+                                </div>
+                            @endif
+                            </b> </a>
                         </li>
                         <li>
                             <a href="#tab_1_1_2" data-toggle="tab" style="@if(count($matriculaDatosAcademicos)>0  && $matriculaDatosAcademicosBandera==true ) background: #e9f9eb; @endif"> <b> <i class="fa @if(count($matriculaDatosAcademicos)>0) fa-check success @else fa-remove @endif"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>
@@ -230,14 +236,19 @@
                                         $activar ="disabled";
                                         if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional && ($matricula['i_entrevista']==0 || $matricula['i_entrevista']==2)) 
                                             $activar="";
+                                        
+                                        if($matriculaDatosAdicionalBandera==false  &&  $matriculaDatosBandera==false)
+                                        $activar="disabled";
 
                                         @endphp
                                         <input type="hidden" name="id_matricula_revision" id="id_matricula_revision" value="{{$matricula['i_pk_id']}}">
                                         {{ Form::submit('Enviar Datos a Revisión', ['class' => 'form-control btn green','id' => 'enviar', $activar]) }}
+
+
                                         
                                     {!! Form::close() !!}
                                     <br>
-                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,3 contenga información. </h6>
+                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,3 contenga información y esten en color verde estado validado. </h6>
                                 </div> 
                                 <div class="col-md-4"></div> 
                             </div>
