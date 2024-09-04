@@ -243,7 +243,7 @@
                                         if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosAdicional && ($matricula['i_entrevista']==0 || $matricula['i_entrevista']==2)) 
                                             $activar="";
                                         
-                                        if(!$matriculaDatosBandera  &&  !$matriculaDatosAdicionalBandera)
+                                        if(!$matriculaDatosBandera  ||  !$matriculaDatosAdicionalBandera)
                                         $activar="disabled";
 
                                         @endphp
@@ -254,7 +254,7 @@
                                         
                                     {!! Form::close() !!}
                                     <br>
-                                    <h6>Recuerde que el botón solo se activa cuando los pasos 1,3 contenga información y esten en color verde estado validado. </h6>
+                                    <h6>Recuerde que el botón se activará únicamente cuando los pasos 1, 2 y 3 contengan información y el color del título dentro de su caja sea verde, indicando que han sido validados.. </h6>
                                 </div> 
                                 <div class="col-md-4"></div> 
                             </div>
