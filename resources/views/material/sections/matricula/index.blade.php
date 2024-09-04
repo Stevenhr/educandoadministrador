@@ -186,7 +186,7 @@
                     <ul class="nav nav-tabs nav-justified">
                         <li class="active" >
                             <a href="#tab_1_1_1" data-toggle="tab" style="@if(isset($matriculaDatos->vc_num_documento) && $matriculaDatosBandera==true) background: #e9f9eb; @endif"> <b>  <i class="fa @if(isset($matriculaDatos->vc_num_documento)) fa-check success @else fa-remove @endif" ></i>  PASO 1.  DATOS DEL ESTUDIANTE 
-                            @if (!$matriculaDatosAdicionalBandera)
+                            @if (!$matriculaDatosBandera)
                                 <div class="alert alert-warning">
                                     Valide datos pregarados y Guarde.
                                 </div>
@@ -197,7 +197,13 @@
                             <a href="#tab_1_1_2" data-toggle="tab" style="@if(count($matriculaDatosAcademicos)>0  && $matriculaDatosAcademicosBandera==true ) background: #e9f9eb; @endif"> <b> <i class="fa @if(count($matriculaDatosAcademicos)>0) fa-check success @else fa-remove @endif"></i>   PASO 2.  HISTORIA ACADÉMICA</b></a>
                         </li>
                         <li>
-                            <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional && $matriculaDatosAdicionalBandera==true  ) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADICIONAL </b> </a>
+                            <a href="#tab_1_1_3" data-toggle="tab" style="@if($matriculaDatosAdicional && $matriculaDatosAdicionalBandera==true  ) background: #e9f9eb; @endif"> <b> <i class="fa @if($matriculaDatosAdicional) fa-check success @else fa-remove @endif"></i>  PASO 3.  INFORMACIÓN ADICIONAL 
+                            @if (!$matriculaDatosAdicionalBandera)
+                                <div class="alert alert-warning">
+                                    Valide datos pregarados y Guarde.
+                                </div>
+                            @endif
+                            </b> </a>
                         </li>
 
                         <li>
