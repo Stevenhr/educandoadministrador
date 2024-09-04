@@ -60,7 +60,7 @@
                                 {!! Field::hidden('id', 0, ['id' => 'i_pk_id']) !!}
 
                                 {!! Field::select('i_usuario', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario','label' => 'Usuario acudiente académico','data-live-search'=>'true',]) !!}                          
-                                {!! Field::select('i_usuario_financiero', $usuarios ,[ 'class'=>'form-control pmd-select2','id' => 'i_usuario_financiero','label' => 'Usuario acudiente financiero','data-live-search'=>'true',]) !!}                          
+                                
 
                                 <h4><b>Datos Estudiante :</b></h4><br><br>
 
@@ -149,7 +149,6 @@
             'i_name':  {  required: true },
             'i_tipo':  {  required: true },
             'i_number':  {  required: true },
-            'i_usuario_financiero':  {  required: true },
             'i_entrevista':{required: true},
         };
         var validateMessage = {};
@@ -204,7 +203,7 @@
             $('#i_pk_id').val($(this).data('id'));
 
             $('#i_usuario').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombre')).trigger('change');
-            $('#i_usuario_financiero').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idnombrefinan')).trigger('change');
+            
 
             $('#i_grados').select2({width: null, placeholder: "Seleccionar", data: [{id: '', text: 'Seleccionar'},]}).val($(this).data('idgrado')).trigger('change');
 
@@ -232,7 +231,6 @@
                     data.append('_method', 'PUT')
                     data.append("i_pk_id", $('#i_pk_id').val());
                     data.append("i_usuario", $('#i_usuario').val());
-                    data.append("i_usuario_financiero", $('#i_usuario_financiero').val());
                     data.append("i_grados", $('#i_grados').val());
                     data.append("i_year", $('#i_year').val());
                     data.append("vc_codigo_matricula", $('#vc_codigo_matricula').val());
@@ -277,7 +275,6 @@
 
                 data.append("i_pk_id", $('#i_pk_id').val());
                 data.append("i_usuario", $('#i_usuario').val());
-                data.append("i_usuario_financiero", $('#i_usuario_financiero').val());
                 data.append("i_grados", $('#i_grados').val());
                 data.append("i_year", $('#i_year').val());
                 data.append("i_estado", $('#i_estado').val());

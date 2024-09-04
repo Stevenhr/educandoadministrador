@@ -168,7 +168,7 @@ class MatriculaRepository implements MatriculaInterface
 		{
 			
 			$modulo->i_fk_id_user = $request['i_usuario'];
-			$modulo->i_fk_id_user_acud_financiero = $request['i_usuario_financiero'];
+			$modulo->i_fk_id_user_acud_financiero = $request['i_usuario'];
 			$modulo->vc_grado = $request['i_grados'];
 			$modulo->vc_year = $request['i_year'];
 			$modulo->i_id_user_action = Auth::user()->id;
@@ -189,7 +189,7 @@ class MatriculaRepository implements MatriculaInterface
 		if ($identificar == 1) { //Creacion de vinculacion de matricula
 			
 			$modulo->i_fk_id_user = $request['i_usuario'];
-			$modulo->i_fk_id_user_acud_financiero = $request['i_usuario_financiero'];
+			$modulo->i_fk_id_user_acud_financiero = $request['i_usuario'];
 			$modulo->vc_grado = $request['i_grados'];
 			$modulo->vc_year = $request['i_year'];
 			$modulo->i_id_user_action = Auth::user()->id;
@@ -206,7 +206,7 @@ class MatriculaRepository implements MatriculaInterface
 		}
 		//Editar la vinculacion de matricula
 		$modulo->i_fk_id_user = $request['i_usuario'];
-		$modulo->i_fk_id_user_acud_financiero = $request['i_usuario_financiero'];
+		$modulo->i_fk_id_user_acud_financiero = $request['i_usuario'];
         $modulo->vc_grado = $request['i_grados'];
 		$modulo->vc_year = $request['i_year'];
 		$modulo->i_id_user_action = Auth::user()->id;
