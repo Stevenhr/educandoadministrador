@@ -234,7 +234,7 @@
                                 <div class="col-md-4"></div> 
                                 <div class="col-md-4 text-center">
                                     <H3><b>ENVIAR A REVISIÓN</b></H3>
-                                    <h5>Después de ingresar todos los datos del paso 1,2 y 3, y que este seguro que toda la información este cargada correctamente en el sistema por favor de clic en enviar a revisión. <b> Muchas Gracias!!. </b></h5>
+                                    <h5>Una vez hayas completado los pasos 1, 2 y 3, y te asegures de que toda la información esté correctamente cargada en el sistema, por favor haz clic en 'Enviar a revisión'. <b> ¡Gracias! </b></h5>
 
                                     <br><br>
                                     {!! Form::open(['role' => 'form', 'id' => 'form-enviar-matricula', 'novalidate', 'method' => 'POST', 'url' => route('datosmatricula.store')]) !!}
