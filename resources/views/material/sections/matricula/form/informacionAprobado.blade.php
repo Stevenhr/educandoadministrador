@@ -82,15 +82,15 @@
     {!! Form::close() !!}
 </div> 
 <div class="col-md-2 text-center">
-    <a href="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2024.docx.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAD-002 PAGARÉ DE GARANTÍA PARA CONTRATO DE PRESTACIÓN DE SERVICIO DE EDUCACIÓN AÑO LECTIVO 2025.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 <div class="col-md-2 text-center">
-    <a href="{{asset('assets/documentos/F-GAD-001 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2024.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAD-001 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2025.pdf')}}" download="{{asset('assets/documentos/F-GAM-01 CONTRATO CIVIL CONTRACTUAL DE COOPERACION EDUCATIVA 2023.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 
 
 <div class="col-md-3 text-center">
-    <a href="{{asset('assets/documentos/F-GAM-03 NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2024.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
+    <a href="{{asset('assets/documentos/F-GAM-03 NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2025.pdf')}}" class="form-control btn green-meadow"> Descargar</a>
 </div>
 
 <div class="col-xs-12" style = "text-align: center">
