@@ -119,7 +119,7 @@ class FacturaController extends Controller {
     public function busquedaEstudiante(Request $request)
     {
         $usuarios = null;
-
+        
         if(isset($request->i_num_acudiente) && !empty($request->i_num_acudiente))
         $usuarios = [$this->usuarioRepository->obtenerUsuarioPorCedula($request->i_num_acudiente)];
 
@@ -152,8 +152,6 @@ class FacturaController extends Controller {
             
             $usuarios = $this->usuarioRepository->obtenerUsuarioPorCedulas($idsAcudientes);
         }
-
-        
         
         $data = [];
         if($usuarios){

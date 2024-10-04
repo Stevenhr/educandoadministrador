@@ -271,6 +271,9 @@ class Configuracion
             case 2024:
                 $id_anualizacion=2661;
                 break;
+            case 2025:
+                $id_anualizacion=2673;
+                break;
             default:
                 $id_anualizacion=0;
                 break;
