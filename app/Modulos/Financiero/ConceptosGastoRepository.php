@@ -360,6 +360,7 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 	}
 
     public function obtenerProductoVigencia($vigencia){
+        
         $producto = ConceptosGasto::where('i_vigencia',Configuracion::get_vigencia($vigencia))->where('i_estado', Estado::ACTIVO)->where('deleted_at', null)->get();
         $select = [];
 
@@ -368,7 +369,7 @@ class ConceptosGastoRepository implements ConceptosGastoInterface
 				$select[] = [
                     'id'    => $registro->vc_concepto,
                     'text'  => $registro->vc_concepto
-				];		
+				];
 			}
 			$result = array_unique($select, SORT_REGULAR);
 		}
