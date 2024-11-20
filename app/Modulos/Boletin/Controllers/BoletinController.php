@@ -587,12 +587,13 @@ class BoletinController extends Controller
                                 
                                 
 
-                                if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
-                                    if($request->val_periodo==2577)
-                                    dd($estudiante->id);
-                                    
+                                if($SERpromedioNota == 'P.N' ){ // si la nota de nivelacion esta pendiente
+                                    if($request->val_periodo==2577){
+                                        dd($estudiante->id);
+                                    }
                                     $promedioAsignatura = 3.3;
-                                else{
+
+                                }else{
                                     $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
                                     $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
                                     $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
