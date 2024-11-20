@@ -484,8 +484,7 @@ class BoletinController extends Controller
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
                                                         ->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',1);
                               
-                                if($request->val_periodo==2577)
-                                dd($trabaConEvidencia);
+                                
                                                         
                                 $array_trabajo_evidencia = [];
                                 if(count($trabaConEvidencia)>0 ){
@@ -589,6 +588,9 @@ class BoletinController extends Controller
                                 
 
                                 if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
+                                    if($request->val_periodo==2577)
+                                    dd($estudiante->id);
+                                    
                                     $promedioAsignatura = 3.3;
                                 else{
                                     $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
