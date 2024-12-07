@@ -201,7 +201,7 @@
 
 
                     <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/return.png"  width="90%" alt="">
+                        <img src="assets/global/img/publicida_matricula.png"  width="90%" alt="">
                         <br> <br>
                         <br> 
                         <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn btn-primary animate__animated animate__bounce" target="_blank" >GO TO WEB SITE</a>

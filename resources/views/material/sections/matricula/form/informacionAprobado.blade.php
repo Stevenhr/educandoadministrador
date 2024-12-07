@@ -97,7 +97,7 @@
     <br><br>
     <h3 style = "text-align: center"><b>¡RECUERDE PARA FINALIZAR PROCESO! </b><br> </h3>
     <h4 style = "text-align: center">Recuerde que debe descargar e imprimir los archivos que se generan de los 3 botones de color verde y hacer llegar estos documentos firmados a la oficina de secretaria en la institución. </h4>
-    <img src="{{asset('assets/global/img/proceso.jpeg')}}"  with="80%" alt="">
+    <img src="{{asset('assets/global/img/colegio finlandes juan pablo ii.png')}}"  with="80%" alt="">
     <h2 style = "text-align: center"><b>¡BIENVENIDOS AL COLEGIO FINLANDES JUAN PABLO II! </b><br> </h2>
     <br><br>
 </div> 
