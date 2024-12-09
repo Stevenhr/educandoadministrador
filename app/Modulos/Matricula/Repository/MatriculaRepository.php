@@ -143,6 +143,21 @@ class MatriculaRepository implements MatriculaInterface
 
 	public function crearVinculacion($data)
 	{
+
+		// Validación previa
+		$matriculaExistente = Matricula::where('i_fk_id_user', $data['i_usuario'])
+        ->where('vc_year', $data['i_year'])
+        ->where('vc_grado', $data['i_grados'])
+        ->where('vc_numero_documento', $data['i_number'])
+        ->first();
+
+		if ($matriculaExistente) {
+			return response()->json([
+				'status' => false,
+				'message' => 'El estudiante ya tiene una matrícula registrada en este grado y año.'
+			], 400);
+		}
+
 		$modulo = new Matricula;
 		$identificar = 1;
 		return $this->procesarVinculacion($modulo, $data, $identificar);
