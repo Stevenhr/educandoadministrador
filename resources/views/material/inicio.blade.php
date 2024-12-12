@@ -208,7 +208,7 @@
 
                     </div>
                     <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/ROBOTICA-1024x791.png" width="90%" alt="">
+                        <img src="assets/global/img/Yellow Black.png" width="90%" alt="">
                         <br><br>
                         <br><br>
                             <form action="https://wa.me/3103895542" method="get" target="_blank">
