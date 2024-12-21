@@ -240,7 +240,7 @@
                 <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
-                    <div class="row" >
+                    <div class="row d-none" >
                         <div class="col-md-1 "></div>        
                         <div class="col-md-2 text-center">
                             <H3> LISTA DE UTILES PREESCOLAR</H3>
