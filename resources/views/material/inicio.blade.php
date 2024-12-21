@@ -6,7 +6,7 @@
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
-
+    
 @endpush
 
 <?php use Illuminate\Support\Facades\Crypt;
@@ -240,7 +240,7 @@
                 <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
-                    <div class="row d-none" >
+                    <div class="row d-none" style="display: none;">
                         <div class="col-md-1 "></div>        
                         <div class="col-md-2 text-center">
                             <H3> LISTA DE UTILES PREESCOLAR</H3>
@@ -274,7 +274,7 @@
                                 <a href="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" download="{{asset('assets/documentos/Normas NUC 2023.pdf')}}" class="form-control btn-primary "> Descargar</a> 
                         </div> 
                     </div>     
-                 @endcomponent  
+                @endcomponent  
               
             </div>
 
