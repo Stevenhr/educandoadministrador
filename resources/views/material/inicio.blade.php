@@ -303,7 +303,7 @@
         [
             'id' => 'modal-visualizador-preescolar',
             'title' => 'LISTA DE UTILES PREESCOLAR',
-            'class'=>'modalParametro',
+            'class'=>'modalParametro d-none',
             'icon'=>'icon-settings font-green-haze'
         ])
         @slot('body')  
@@ -320,7 +320,7 @@
         [
             'id' => 'modal-visualizador-primaria',
             'title' => 'LISTA DE UTILES PRIMARIA',
-            'class'=>'modalParametro',
+            'class'=>'modalParametro d-none',
             'icon'=>'icon-settings font-green-haze'
         ])
         @slot('body')  
@@ -336,7 +336,7 @@
         [
             'id' => 'modal-visualizador-secundaria',
             'title' => 'LISTA DE UTILES SECUNDARIA',
-            'class'=>'modalParametro',
+            'class'=>'modalParametro d-none',
             'icon'=>'icon-settings font-green-haze'
         ])
         @slot('body')  
@@ -353,7 +353,7 @@
     [
         'id' => 'modal-visualizador-media',
         'title' => 'LISTA DE UTILES MEDIA',
-        'class'=>'modalParametro',
+        'class'=>'modalParametro d-none',
         'icon'=>'icon-settings font-green-haze'
     ])
     
