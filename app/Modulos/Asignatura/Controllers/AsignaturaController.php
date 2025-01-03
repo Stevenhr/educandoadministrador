@@ -446,10 +446,10 @@ class AsignaturaController extends Controller
                 $id_modulo  = $request->id_modulo;
 
                 $grado = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id, $id_grupo ) {
-                    $query->with('asignaturas.trabajos')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
+                    $query->with('asignaturas')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
                 },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->find($id_grado);
                 
-                    
+                    //dd($grado);
                 
                 $filtered_collection =[];
                 $filtered_collection = $grado->grupo->unique()->filter(function($item)
@@ -499,31 +499,22 @@ class AsignaturaController extends Controller
             public function mostrar_notas_asignatura(Request $request){
                 
               
-                if( isset($request->modulo) )
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignaturaModulo($request->grupo,$request->asignatura, $request->modulo,['notas','modulo','tipo']);
-                else
-                $trabajos =  $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo,$request->asignatura,['notas','modulo','tipo']);
+                $trabajos = isset($request->modulo) 
+                ? $this->trabajoRepository->obtenerPorGrupoAsignaturaModulo($request->grupo, $request->asignatura, $request->modulo, ['notas','modulo','tipo']) 
+                : $this->trabajoRepository->obtenerPorGrupoAsignatura($request->grupo, $request->asignatura, ['notas','modulo','tipo']);
 
                 $trabajosModulos = collect([]);
                 $modulosperiodo = ParametroDetalles::where('i_fk_id_padre',$request->periodo)->get();
-                foreach ($modulosperiodo as $key => $modulo) {
-                   $trabajosTemp =  $trabajos->where('i_fk_id_modulo',$modulo->i_pk_id);
-                   foreach ($trabajosTemp as $key => $trabajoTemp) {
-                      $trabajosModulos->push($trabajoTemp);
-                   }
-                   
-                }
+                $trabajosModulos = $modulosperiodo->flatMap(function ($modulo) use ($trabajos) {
+                    return $trabajos->where('i_fk_id_modulo', $modulo->i_pk_id);
+                });
 
 
                 
 
-                if($request->modulo){
-                    $trabajos =  $trabajos->where('i_fk_id_modulo',$request->modulo);
-                }else if ($trabajosModulos->count()) {
-                   $trabajos = $trabajosModulos;
-                }else{
-                    $trabajos = collect([]);
-                }            
+                $trabajos = $request->modulo 
+                ? $trabajos->where('i_fk_id_modulo', $request->modulo) 
+                : ($trabajosModulos->isNotEmpty() ? $trabajosModulos : collect([]));         
 
 
                 $titulos = [];
@@ -537,16 +528,17 @@ class AsignaturaController extends Controller
                 $SERpromedioPonderado = Configuracion::SER_PONDERADO;
                 $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
                 $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
-
+                
                 if($trabajos){
 
                     $cont=1;
                     $convenhtml = '';
                     $porcentajeTotalPeriodo = 0;
                     $sumatoriaMod = 0;
-                    foreach ($trabajos->groupBy('i_fk_id_modulo') as $key => $trabajosModulo) {
+
+                    foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
                         
-                        $modulo_nom = ($trabajosModulo) ? $trabajosModulo[0]->modulo->vc_parametro_detalle : '';
+                        $modulo_nom = $trabajosModulo->first()->modulo->vc_parametro_detalle ?? '';
                         $convenhtml =$convenhtml.'<br><b>'.strtoupper($modulo_nom).':</b> <br><table class="table table-bordered table-sm">
                             <thead>
                             <tr>
@@ -598,22 +590,17 @@ class AsignaturaController extends Controller
                                 $sumaNota += $nota->i_calificacion;
                                 $numeroNota++;
 
-                                if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
-
-                                    $SERsumaNota += $nota->i_calificacion;
-                                    $SERnumeroNota++;
                                
-                                }
-
-                        
-                                if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
-                                    $SABsumaNota += $nota->i_calificacion;
-                                    $SABnumeroNota++;
-                                }
-
-                                if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
-                                    $SAHsumaNota += $nota->i_calificacion;
-                                    $SAHnumeroNota++;
+                                $mapping = [
+                                    'SSer' => [&$SERsumaNota, &$SERnumeroNota],
+                                    'SSa'  => [&$SABsumaNota, &$SABnumeroNota],
+                                    'SH'   => [&$SAHsumaNota, &$SAHnumeroNota],
+                                ];
+                                
+                                if (isset($mapping[$value->tipo->vc_codigo_interno])) {
+                                    [$sum, $count] = $mapping[$value->tipo->vc_codigo_interno];
+                                    $sum += $nota->i_calificacion;
+                                    $count++;
                                 }
                                 
                             }
@@ -762,6 +749,9 @@ class AsignaturaController extends Controller
                 else
                 $datas = $grupo->usuarios->sortBy('id');
 
+                $notas = $this->notaRepository->get_notas_por_grupo($request->grupo, $request->asignatura, $request->modulo, $request->periodo);
+                $notasPorUsuario = $notas->groupBy('i_fk_id_usu_estudiante');
+
                 foreach ($datas  as $key => $estudiante) {
                     # code...
                     
@@ -770,7 +760,14 @@ class AsignaturaController extends Controller
                         # code...
                         
                         if($key>0){
-                            $nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
+                            
+                            if (isset($notasPorUsuario[$estudiante->id])) {
+                                $nota = $notasPorUsuario[$estudiante->id]->first();
+                            } else {
+                                $nota = null; // Manejo del caso en que no existe
+                            }
+                           
+                            //$nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
                             
                             if($nota != null){
                               $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ,($request['periodo'])? $request['periodo'] : '' ];
@@ -779,7 +776,7 @@ class AsignaturaController extends Controller
                                 $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '',($request['periodo'])? $request['periodo'] : ''   ];
                              $datos_string = implode(",", $datosAEnviar);
                             }
-
+                           
                             //dd($titulo['title']);
                             if($nota){
                                 if($nota->i_estado_aplicacion == 1){
@@ -802,6 +799,7 @@ class AsignaturaController extends Controller
                                     }
 
                                 }
+                                
 
                             }else{
                                 
