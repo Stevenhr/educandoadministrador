@@ -763,6 +763,14 @@ class AsignaturaController extends Controller
                             
                             if (isset($notasPorUsuario[$estudiante->id])) {
                                 $nota = $notasPorUsuario[$estudiante->id]->first();
+                                // Filtrar por i_fk_id_trabajo dentro del grupo del estudiante
+                                $notasFiltradas = $notasPorUsuario[$estudiante->id]->filter(function ($nota) use ($titulo) {
+                                    return $nota->i_fk_id_trabajo == $titulo['title'];
+                                });
+
+                                // Tomar la primera nota filtrada, si existe
+                                $nota = $notasFiltradas->first();
+
                             } else {
                                 $nota = null; // Manejo del caso en que no existe
                             }
@@ -777,7 +785,7 @@ class AsignaturaController extends Controller
                              $datos_string = implode(",", $datosAEnviar);
                             }
                            
-                            //dd($titulo['title']);
+                            
                             if($nota){
                                 if($nota->i_estado_aplicacion == 1){
                                     $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';

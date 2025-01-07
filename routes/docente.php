@@ -28,6 +28,11 @@ Route::group(['namespace' => '\Modulos\Docente\Controllers', 'prefix' => 'docent
         'as' => 'guardar_nota_sin_evidencia'
     ]);
 
+    Route::post('/guardar-notas-bulk', [
+        'uses' => 'DocenteController@guardarNotasBulk',
+        'as' => 'guardar_notas_bulk'
+    ]);
+
     Route::post('/guardar-observacion', [
         'uses' => 'DocenteController@guardar_observacion',
         'as' => 'guardar_observacion'

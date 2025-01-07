@@ -379,6 +379,23 @@ class DocenteController  extends Controller {
             return $nota;
     }
 
+    public function guardarNotasBulk(Request $request)
+    {
+        $notas = $request->input('notas');
+//dd($notas);
+        foreach ($notas as $nota) {
+            Nota::updateOrCreate(
+                [
+                    'i_fk_id_trabajo' => $nota['trabajo'],
+                    'i_fk_id_usu_estudiante' => $nota['estudiante']
+                ],
+                ['i_calificacion' => $nota['calificacion']]
+            );
+        }
+
+        return response()->json(['message' => 'Notas guardadas correctamente']);
+    }
+
 
     public function guardar_observacion_sin_evidencia(Request $request )
     {

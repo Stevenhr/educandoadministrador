@@ -14,8 +14,23 @@
 
     @include('material.partials.head')
 
+<!-- Datatables Styles -->
+<link href="{{ asset('assets/global/plugins/datatables/datatables.min.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/datatables/plugins/bootstrap/datatables.bootstrap.css') }}" rel="stylesheet" type="text/css" />
+<!-- Modal Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal-bs3patch.css') }}" rel="stylesheet" type="text/css" />
+    <link href="{{ asset('assets/global/plugins/bootstrap-modal/css/bootstrap-modal.css') }}" rel="stylesheet" type="text/css" />
+
+<!-- Toaster Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-toastr/toastr.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- SweetAlert Styles -->
+    <link href="{{ asset('assets/global/plugins/bootstrap-sweetalert/sweetalert.css') }}" rel="stylesheet"
+          type="text/css"/>
+
+
     <link href="{{ asset('assets/layouts/layout2/css/themes/blue.min.css') }}" rel="stylesheet" type="text/css" />
     <link href="{{-- asset('assets/layouts/layout2/css/custom.css') --}}" rel="stylesheet" type="text/css" />
+    
 </head>
 {{-- END HEAD --}}
 {{-- BEGIN BODY --}}
@@ -87,3 +102,4 @@
 </body>
 {{-- END BODY --}}
 </html>
+
