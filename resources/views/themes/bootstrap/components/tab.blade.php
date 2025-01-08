@@ -118,9 +118,12 @@
                 
                 <table class="table cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}'>
                 </table>
+
+                @if($asignatura->pivot->i_fk_id_docente==$docente)
                 <div class="text-center" >
                     <button id="guardar-todas-notas" class="btn btn-primary guardar-todas-notas">Guardar todas las notas</button>
                 </div>
+                @endif
                 <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado <br><b>n.a</b> =  No aplica
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>CONVENCIÓN </b>  </h3><br>
                 

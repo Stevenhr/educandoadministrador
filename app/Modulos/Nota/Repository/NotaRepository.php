@@ -138,12 +138,24 @@ class NotaRepository implements NotaInterface
 		return $nota;
 	}
 
-	public function get_notas_por_grupo($grupo, $asignatura, $modulo, $periodo)
+	public function get_notas_por_grupo($grupo, $asignatura, $modulo, $estudiante)
 	{
-		return Nota::whereHas('trabajo', function ($query) use ($grupo, $asignatura, $modulo) {
-			$query->where('i_fk_id_grupo', $grupo)
-				->where('i_fk_id_asignatura', $asignatura)
-				->where('i_fk_id_modulo', $modulo);
+		return Nota::whereHas('trabajo', function ($query) use ($grupo, $asignatura, $modulo, $estudiante) {
+			if (!is_null($grupo)) {
+				$query->where('i_fk_id_grupo', $grupo);
+			}
+
+			if (!is_null($asignatura)) {
+				$query->where('i_fk_id_asignatura', $asignatura);
+			}
+
+			if (!is_null($modulo)) {
+				$query->where('i_fk_id_modulo', $modulo);
+			}
+
+			if (!is_null($estudiante)) {
+				$query->where('i_fk_id_usu_estudiante', $estudiante);
+			}
 		})->get();
 	}
 

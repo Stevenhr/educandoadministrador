@@ -473,6 +473,7 @@ class AsignaturaController extends Controller
 
             public function asignatura_nota_estudiante(Request $request)
             {
+                
                 $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
                 $id =Auth::id();
                 $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
@@ -572,55 +573,62 @@ class AsignaturaController extends Controller
                         $SAHsumaNota = 0;
                         $SAHnumeroNota = 0;                      
                         $SAHpromedioNota = 0;
-
+                        $calificacion = 'n.a';
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
                             
                             //dd($value->tipo->vc_codigo_interno);
                             $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
                             $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
-    
-                            $nota = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last(): 'n.p' ;
-                            
-
-                            if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
-
-                                if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                $nota->i_calificacion = 1;
-
-                                $sumaNota += $nota->i_calificacion;
-                                $numeroNota++;
-
-                               
-                                $mapping = [
-                                    'SSer' => [&$SERsumaNota, &$SERnumeroNota],
-                                    'SSa'  => [&$SABsumaNota, &$SABnumeroNota],
-                                    'SH'   => [&$SAHsumaNota, &$SAHnumeroNota],
-                                ];
+                            $colorDeFondo = "";
+                            if($request->estudiante){
+                                $nota = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last(): 'n.p' ;
                                 
-                                if (isset($mapping[$value->tipo->vc_codigo_interno])) {
-                                    [$sum, $count] = $mapping[$value->tipo->vc_codigo_interno];
-                                    $sum += $nota->i_calificacion;
-                                    $count++;
+
+                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                    $nota->i_calificacion = 1;
+
+                                    $sumaNota += $nota->i_calificacion;
+                                    $numeroNota++;
+
+                                
+                                    if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                        $SERsumaNota += $nota->i_calificacion;
+                                        $SERnumeroNota++;
+                                    }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                        $SABsumaNota += $nota->i_calificacion;
+                                        $SABnumeroNota++;
+                                    }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                        $SAHsumaNota += $nota->i_calificacion;
+                                        $SAHnumeroNota++;      
+                                    }
+
+                                    
+                                    
                                 }
+
+                            
+                            
+                                if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                    $SERsumaNota += 2;
+                                    $SERnumeroNota++;
+                                    
+                                }
+
+                                if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                    $SABsumaNota += 2;
+                                    $SABnumeroNota++;
                                 
-                            }
+                                }
+                                if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                    $SAHsumaNota += 2;
+                                    $SAHnumeroNota++;
+                                }
 
-                            if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                $SERsumaNota += 2;
-                                $SERnumeroNota++;
+                                $calificacion = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()->i_calificacion: 'n.p' ;
+                                $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
                             }
-
-                            if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                $SABsumaNota += 2;
-                                $SABnumeroNota++;
-                            }
-                            if($value->tipo->vc_codigo_interno == "SH" && !$nota){
-                                $SAHsumaNota += 2;
-                                $SAHnumeroNota++;
-                            }
-
-                            $calificacion = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()->i_calificacion: 'n.p' ;
-                            $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
 
                             $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.' </b></td><td style="background: '. $colorDeFondo .'" ><b>'.$calificacion.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
                             
@@ -649,21 +657,23 @@ class AsignaturaController extends Controller
                             
                         }
 
-                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
-                        
-                        $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
-                        $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
-                        $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
 
-                        $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
-                        $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
-                        $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
-                        $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                        $porcentajeTotal = $porcentajeTotal * 5 / 100;
-                        $porcentajeTotal = round($porcentajeTotal, 1);
+                        if($request->estudiante){
+                            $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
+                            
+                            $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                            $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
+                            $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
 
-                        $convenhtml =$convenhtml.'</tbody></table>';
-                        $convenhtml =$convenhtml.'<div class="row number-stats margin-bottom-30">
+                            $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
+                            $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
+                            $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+                            $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+                            $porcentajeTotal = $porcentajeTotal * 5 / 100;
+                            $porcentajeTotal = round($porcentajeTotal, 1);
+
+                            $convenhtml =$convenhtml.'</tbody></table>';
+                            $convenhtml =$convenhtml.'<div class="row number-stats margin-bottom-30">
                                                     <div class="col-md-3 col-sm-3 col-xs-3">
                                                         <div class="stat-center">
                                                             <div class="stat-chart">
@@ -717,27 +727,30 @@ class AsignaturaController extends Controller
                                                 </div><hr>';
                                                 $sumatoriaMod++;
                                                 $porcentajeTotalPeriodo += $porcentajeTotal;
+                        }
                     }
-                    $porcentajeTotalPeriodo = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
 
-                    $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
-                    
-                                                <div class="col-md-6 col-sm-6 col-xs-6">
-                                                    <div class="stat-left">
-                                                        <div class="stat-chart">
-                                                            <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
-                                                            <div id="sparkline_bar2"></div>
-                                                        </div>
-                                                        <div class="stat-number  text-light-success bg-success">
-                                                            <div class="title text-success"> <b>PORCENTAJE PERIODO</b></div>
-                                                            <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 1).'</b> </div>
+                    if($request->estudiante){
+                        $porcentajeTotalPeriodo = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
+
+                        $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
+                        
+                                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                                        <div class="stat-left">
+                                                            <div class="stat-chart">
+                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
+                                                                <div id="sparkline_bar2"></div>
+                                                            </div>
+                                                            <div class="stat-number  text-light-success bg-success">
+                                                                <div class="title text-success"> <b>PORCENTAJE PERIODO</b></div>
+                                                                <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 1).'</b> </div>
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                
-                                            </div><hr>';
+                                                    
+                                                </div><hr>';
+                    }
                 }
-
 
 
                 $grupo = GrupoAcademico::with('usuarios')->find($request->grupo);
@@ -749,20 +762,21 @@ class AsignaturaController extends Controller
                 else
                 $datas = $grupo->usuarios->sortBy('id');
 
-                $notas = $this->notaRepository->get_notas_por_grupo($request->grupo, $request->asignatura, $request->modulo, $request->periodo);
-                $notasPorUsuario = $notas->groupBy('i_fk_id_usu_estudiante');
 
+                $notas = $this->notaRepository->get_notas_por_grupo($request->grupo, $request->asignatura, $request->modulo, $request->estudiante);
+                $notasPorUsuario = $notas->groupBy('i_fk_id_usu_estudiante');
+                
                 foreach ($datas  as $key => $estudiante) {
                     # code...
                     
                     
                     foreach ($titulos as $key => $titulo) {
                         # code...
-                        
+                        //dd($titulo);
                         if($key>0){
                             
                             if (isset($notasPorUsuario[$estudiante->id])) {
-                                $nota = $notasPorUsuario[$estudiante->id]->first();
+                                //$nota = $notasPorUsuario[$estudiante->id]->first();
                                 // Filtrar por i_fk_id_trabajo dentro del grupo del estudiante
                                 $notasFiltradas = $notasPorUsuario[$estudiante->id]->filter(function ($nota) use ($titulo) {
                                     return $nota->i_fk_id_trabajo == $titulo['title'];
@@ -770,11 +784,12 @@ class AsignaturaController extends Controller
 
                                 // Tomar la primera nota filtrada, si existe
                                 $nota = $notasFiltradas->first();
-
+                                
                             } else {
                                 $nota = null; // Manejo del caso en que no existe
                             }
-                           
+                            
+                          
                             //$nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
                             
                             if($nota != null){
