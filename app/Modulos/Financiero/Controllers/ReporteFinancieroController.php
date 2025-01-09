@@ -1088,7 +1088,7 @@ class ReporteFinancieroController extends Controller
 
 			// Configurar cabeceras del archivo
 			$hoja->setCellValue('B' . $HEADER_ROW, 'Todos');
-			$hoja->setCellValue('D' . $HEADER_ROW, Configuracion::get_anio_vigencia($request['vigencia']);
+			$hoja->setCellValue('D' . $HEADER_ROW, Configuracion::get_anio_vigencia($request['vigencia']));
 			$hoja->setCellValue('F' . $HEADER_ROW, Carbon::now()->format('Y-m-d H:i:s'));
 
 			// Iterar sobre las matrículas
@@ -1126,7 +1126,6 @@ class ReporteFinancieroController extends Controller
 
 
 				foreach ($CONCEPTOS as $concepto => $columnas) {
-					
 					$hoja->setCellValue("{$columnas['valor_columna']}{$fila}", $this->obtenerSumaPorConcepto($matricula, $concepto,$request));
 					$hoja->setCellValue("{$columnas['observacion_columna']}{$fila}", $this->obtenerObservacionesPorConcepto($matricula, $concepto,$request));
 				}
@@ -1142,9 +1141,10 @@ class ReporteFinancieroController extends Controller
 
 	// Función para obtener la suma de valores por concepto
 	function obtenerSumaPorConcepto($matricula, $concepto,$request) {
+		
 		return $matricula->facturas()
 			->whereHas('conceptofacturaPivot', function ($query) use ($concepto) {
-				$query->where('vc_concepto', 'LIKE', "%{$concepto}%");
+				$query->whereRaw('LOWER(vc_concepto) LIKE ?', ['%' . strtolower($concepto) . '%']);
 			})
 			->where('i_fk_id_matricula', $matricula->i_pk_id)
 			->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))
@@ -1157,7 +1157,7 @@ class ReporteFinancieroController extends Controller
 		// Obtener las observaciones directamente desde la base de datos
 		$observaciones = $matricula->facturas()
 			->whereHas('conceptofacturaPivot', function ($query) use ($concepto) {
-				$query->where('vc_concepto', 'LIKE', "%{$concepto}%");
+				$query->whereRaw('LOWER(vc_concepto) LIKE ?', ['%' . strtolower($concepto) . '%']);
 			})
 			->where('i_fk_id_matricula', $matricula->i_pk_id)
 			->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))
