@@ -40,7 +40,7 @@
     </div>
     <div class="col-md-6 form-group form-md-line-input has-info">
         <div class="form-actions noborder">
-                {{ Form::button('Generar Reporte xls anual', ['type' => 'submit', 'class' => 'btn btn-block blue'] )  }}
+                {{ Form::button('Generar Reporte xls anual', ['type' => 'submit', 'class' => 'btn btn-block purple'] )  }}
         </div>
     </div>
 </div>   
