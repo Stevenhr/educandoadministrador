@@ -39,7 +39,7 @@
             @endcomponent
             <div id="tabla" hidden>
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Cartera General', 'color' => 'blue'])
-                    {{ Form::button('<i class="fa fa-plus-circle"></i>Generar Reporte', ['type' => 'submit', 'class' => 'btn btn-xs blue-madison'] )  }}
+                    
                     <div class="col-md-12"><br></div>    
                     <div class="row">
                         <div class="col-xs-12 col-md-12 ">
