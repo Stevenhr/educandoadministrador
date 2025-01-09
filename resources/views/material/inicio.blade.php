@@ -240,7 +240,7 @@
                 <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
-                    <div class="row d-none" style="display: none;">
+                    <div class="row d-none" >
                         <div class="col-md-1 "></div>        
                         <div class="col-md-2 text-center">
                             <H3> LISTA DE UTILES PREESCOLAR</H3>
@@ -300,21 +300,24 @@
     @endcomponent
 
     @component('themes.bootstrap.components.modal-large', 
-        [
-            'id' => 'modal-visualizador-preescolar',
-            'title' => 'LISTA DE UTILES PREESCOLAR',
-            'class'=>'modalParametro d-none',
-            'icon'=>'icon-settings font-green-haze'
-        ])
-        @slot('body')  
-        
-                <img src="{{asset('assets/global/img/ListaDeUtiles2024Preescolar.png')}}"  width="100%" alt="">
-               
-        @endslot 
-        @slot('footer')
+    [
+        'id' => 'modal-visualizador-preescolar',
+        'title' => 'LISTA DE UTILES PREESCOLAR',
+        'class'=>'modalParametro d-none',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    @slot('body')  
+        <iframe 
+            src="{{ asset('assets/global/pdf/Lista de Utiles preescolar 2025.pdf') }}" 
+            width="100%" 
+            height="500px" 
+            style="border: none;">
+        </iframe>
+    @endslot 
+    @slot('footer')
 
-        @endslot 
-    @endcomponent
+    @endslot 
+@endcomponent
 
     @component('themes.bootstrap.components.modal-large', 
         [
@@ -325,7 +328,12 @@
         ])
         @slot('body')  
         
-             <img src="{{asset('assets/global/img/ListaDeUtilesPrimaria.png')}}"  width="100%" alt="">
+        <iframe 
+            src="{{ asset('assets/global/pdf/Lista de Utiles primaria 2025.pdf') }}" 
+            width="100%" 
+            height="500px" 
+            style="border: none;">
+        </iframe>
         @endslot 
         @slot('footer')
 
@@ -341,7 +349,12 @@
         ])
         @slot('body')  
         
-             <img src="{{asset('assets/global/img/secundariaLista.png')}}"  width="100%" alt="">     
+        <iframe 
+            src="{{ asset('assets/global/pdf/Lista de Utiles basica 2025.pdf') }}" 
+            width="100%" 
+            height="500px" 
+            style="border: none;">
+        </iframe>    
             
         @endslot 
         @slot('footer')
@@ -359,7 +372,12 @@
     
     @slot('body')  
     
-            <img src="{{asset('assets/global/img/mediaLista.png')}}"  width="100%" alt="">
+        <iframe 
+            src="{{ asset('assets/global/pdf/Lista de Utiles Media 2025.pdf') }}" 
+            width="100%" 
+            height="500px" 
+            style="border: none;">
+        </iframe>    
     @endslot 
     @slot('footer')
 
