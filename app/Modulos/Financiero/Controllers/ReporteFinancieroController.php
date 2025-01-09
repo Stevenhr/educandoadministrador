@@ -18,6 +18,7 @@ use Illuminate\Support\Carbon;
 use App\Modulos\Financiero\ConceptosGastoInterface;
 use educando\usuario\ParametroDetalles as ParametroDetalle;
 use App\Modulos\Parametrizable\ParametroDetalles;
+use Illuminate\Support\Facades\Config;
 
 class ReporteFinancieroController extends Controller
 {
@@ -1052,447 +1053,101 @@ class ReporteFinancieroController extends Controller
 
 	public function excel_cartera_general(Request $request){
 		
-		$matriculas = Matricula::with('facturas.conceptofactura', 'usuario_financiero', 'estudiante')
+		$matriculas = Matricula::with('facturas', 'usuario_financiero', 'estudiante')
 					->where('vc_year',$request['vigencia'])
 					// ->where('vc_grado',$request['grado'])
 					->whereNull('deleted_at')
 					->where('i_estado', Estado::APROBADO)
 					->get();
 		
+		
 		$doc = public_path('assets/documentos/carteraGeneral2023.xlsx');
+		// Constantes para las cabeceras y columnas
 
+		
+		
 		Excel::load($doc, function($file) use ($matriculas, $request) {
-
+			$HEADER_ROW = 1;
+			$START_ROW = 3;
+			$CONCEPTOS = [
+				'Formulario' => ['valor_columna' => 'E', 'observacion_columna' => 'F'],
+				'Matrícula' => ['valor_columna' => 'G', 'observacion_columna' => 'H'],
+				'Pensión Febrero' => ['valor_columna' => 'I', 'observacion_columna' => 'J'],
+				'Pensión Marzo' => ['valor_columna' => 'K', 'observacion_columna' => 'L'],
+				'Pensión Abril' => ['valor_columna' => 'M', 'observacion_columna' => 'N'],
+				'Pensión Mayo' => ['valor_columna' => 'O', 'observacion_columna' => 'P'],
+				'Pensión Junio' => ['valor_columna' => 'Q', 'observacion_columna' => 'R'],
+				'Pensión Julio' => ['valor_columna' => 'S', 'observacion_columna' => 'T'],
+				'Pensión Agosto' => ['valor_columna' => 'U', 'observacion_columna' => 'V'],
+				'Pensión Septiembre' => ['valor_columna' => 'W', 'observacion_columna' => 'X'],
+				'Pensión Octubre' => ['valor_columna' => 'Y', 'observacion_columna' => 'Z'],
+				'Pensión Noviembre' => ['valor_columna' => 'AA', 'observacion_columna' => 'AB'],
+			];
 			$incremantal = 3;
+			$hoja = $file->getActiveSheet();
 
-			foreach($matriculas as $matricula){
+			// Configurar cabeceras del archivo
+			$hoja->setCellValue('B' . $HEADER_ROW, 'Todos');
+			$hoja->setCellValue('D' . $HEADER_ROW, Config::get('configuracion.i_vigencia'));
+			$hoja->setCellValue('F' . $HEADER_ROW, Carbon::now()->format('Y-m-d H:i:s'));
 
-				$file->sheet(0, function ($sheet) use ($matricula, $incremantal, $request) {
+			// Iterar sobre las matrículas
+			$fila = $START_ROW;
+			foreach ($matriculas as $matricula) {
+				$usuarioFinanciero = $matricula->usuario_financiero;
+				$estudiante = $matricula->estudiante;
+
+				$hoja->setCellValue("A{$fila}", $usuarioFinanciero->i_cedula ?? 'N/A');
+				$hoja->setCellValue("B{$fila}", $usuarioFinanciero->vc_primer_apellido ?? $usuarioFinanciero->name ?? 'N/A');
+				$hoja->setCellValue("C{$fila}", $estudiante->i_cedula ?? 'N/A');
+				$hoja->setCellValue("D{$fila}", $estudiante->vc_primer_apellido ?? $estudiante->name ?? 'N/A');
+
+				foreach ($CONCEPTOS as $concepto => $columnas) {
 					
-					$sheet->cell('B'.'1', function($cell) use ($request) {
-						// $cell->setValue(ParametroDetalles::find($request['grado'])->vc_parametro_detalle);
-						$cell->setValue("Todos");
-					}); 
-					$sheet->cell('D'.'1', function($cell) use ($request) {
-						$cell->setValue(Configuracion::get_anio_vigencia($request['vigencia']));
-					}); 
-					$sheet->cell('F'.'1', function($cell) use ($request) {
-						$cell->setValue(Carbon::now());
-					}); 
-					$sheet->cell('A'.$incremantal, function($cell) use ($matricula) {
-						$cell->setValue($matricula->usuario_financiero->i_cedula);
-					});
-					$sheet->cell('B'.$incremantal, function($cell) use ($matricula) {
-						$cell->setValue($matricula->usuario_financiero->FullApellidos);
-					});
-					$sheet->cell('C'.$incremantal, function($cell) use ($matricula) {
-						$cell->setValue(($matricula->estudiante != null) ? $matricula->estudiante->i_cedula : $matricula->vc_numero_documento);
-					});
-					$sheet->cell('D'.$incremantal, function($cell) use ($matricula) {
-						$cell->setValue(($matricula->estudiante != null) ? $matricula->estudiante->FullApellidos : $matricula->vc_nombre_estudiante);
-					});
-					$sheet->cell('E'.$incremantal, function($cell) use ($matricula, $request) {
+					$hoja->setCellValue("{$columnas['valor_columna']}{$fila}", $this->obtenerSumaPorConcepto($matricula, $concepto,$request));
+					$hoja->setCellValue("{$columnas['observacion_columna']}{$fila}", $this->obtenerObservacionesPorConcepto($matricula, $concepto,$request));
+				}
 
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Formulario'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('F'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Formulario'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('G'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Matricula'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('H'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Matricula'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					//
-					$sheet->cell('I'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Febrero'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('J'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Febrero'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('K'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Marzo'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('L'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Marzo'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('M'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Abril'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('N'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Abril'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('O'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Mayo'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('P'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Mayo'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('Q'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Junio'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('R'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Junio'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('S'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Julio'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('T'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Julio'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('U'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Agosto'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('V'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Agosto'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('W'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Septiembre'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('X'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Septiembre'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('Y'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Octubre'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('Z'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Octubre'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('AA'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$sumaValor = 0;
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Noviembre'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						if ($facturas->count() > 0) {
-							foreach ($facturas as $key => $factura) {
-								$sumaValor += $factura->i_valor;
-							}
-						}else {
-							$sumaValor = 0;
-						}
-						$cell->setValue($sumaValor);
-					});
-					$sheet->cell('AB'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$facturas = Facturas::whereHas('conceptofacturaPivot', function($model) use ($request){
-							$model->where('vc_concepto','like', '%'.'Pensión Noviembre'.'%');
-						})->where('i_fk_id_matricula', $matricula->i_pk_id)->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))->where('deleted_at', null)->get();
-						
-						$observacion='';
-						foreach($facturas as $key => $factura){
-							$observacion = $observacion.'-'.$factura->tx_observacion.'-';
-						}
-					
-						$cell->setValue($observacion);
-
-					});
-					$sheet->cell('AC'.$incremantal, function($cell) use ($matricula, $request) {
-						
-						$conceptos = ConceptosGasto::where('i_grado',$matricula->vc_grado)
-                          ->where('i_vigencia',$matricula->vc_year)
-                          ->where('i_estado',1)
-						  ->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
-                          ->first();
-						
-						$cell->setValue($conceptos->i_valor_descuento);
-					});
-					$sheet->cell('AD'.$incremantal, function($cell) use ($matricula, $request) {
-
-						$conceptos = ConceptosGasto::where('i_grado',$matricula->vc_grado)
-                          ->where('i_vigencia',$matricula->vc_year)
-                          ->where('i_estado',1)
-						  ->where('vc_concepto','like', '%'.'Pensión Febrero'.'%')
-                          ->first();
-						
-						$cell->setValue($conceptos->i_valor);
-
-					});
-
-				});
-				$incremantal++;
+				$fila++;
 			}
+
 
 
 		})->export('xlsx');
 
 	}
+
+	// Función para obtener la suma de valores por concepto
+	function obtenerSumaPorConcepto($matricula, $concepto,$request) {
+		return $matricula->facturas()
+			->whereHas('conceptofacturaPivot', function ($query) use ($concepto) {
+				$query->where('vc_concepto', 'LIKE', "%{$concepto}%");
+			})
+			->where('i_fk_id_matricula', $matricula->i_pk_id)
+			->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))
+			->whereNull('deleted_at')
+			->sum('i_valor') ?? 0;
+	}
+
+	// Función para obtener las observaciones concatenadas por concepto
+	function obtenerObservacionesPorConcepto($matricula, $concepto, $request) {
+		// Obtener las observaciones directamente desde la base de datos
+		$observaciones = $matricula->facturas()
+			->whereHas('conceptofacturaPivot', function ($query) use ($concepto) {
+				$query->where('vc_concepto', 'LIKE', "%{$concepto}%");
+			})
+			->where('i_fk_id_matricula', $matricula->i_pk_id)
+			->where('i_vigencia', Configuracion::get_anio_vigencia($request['vigencia']))
+			->whereNull('deleted_at')
+			->pluck('tx_observacion'); // Cambia 'observaciones' por el nombre correcto de la columna.
+	
+		// Filtrar valores vacíos o nulos y concatenar con ' - '
+		return $observaciones
+			->filter() // Este método es válido porque `pluck()` devuelve una colección.
+			->implode(' - ') ?? '';
+	}
+	
+
+
 
 }
