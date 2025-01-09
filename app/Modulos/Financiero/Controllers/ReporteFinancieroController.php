@@ -1088,7 +1088,7 @@ class ReporteFinancieroController extends Controller
 
 			// Configurar cabeceras del archivo
 			$hoja->setCellValue('B' . $HEADER_ROW, 'Todos');
-			$hoja->setCellValue('D' . $HEADER_ROW, Config::get('configuracion.i_vigencia'));
+			$hoja->setCellValue('D' . $HEADER_ROW, Configuracion::get_anio_vigencia($request['vigencia']);
 			$hoja->setCellValue('F' . $HEADER_ROW, Carbon::now()->format('Y-m-d H:i:s'));
 
 			// Iterar sobre las matrículas
@@ -1097,10 +1097,33 @@ class ReporteFinancieroController extends Controller
 				$usuarioFinanciero = $matricula->usuario_financiero;
 				$estudiante = $matricula->estudiante;
 
-				$hoja->setCellValue("A{$fila}", $usuarioFinanciero->i_cedula ?? 'N/A');
-				$hoja->setCellValue("B{$fila}", $usuarioFinanciero->vc_primer_apellido ?? $usuarioFinanciero->name ?? 'N/A');
-				$hoja->setCellValue("C{$fila}", $estudiante->i_cedula ?? 'N/A');
-				$hoja->setCellValue("D{$fila}", $estudiante->vc_primer_apellido ?? $estudiante->name ?? 'N/A');
+				// Remover puntos del número de cédula
+				$cedulaUsuarioFinanciero = isset($usuarioFinanciero->i_cedula) ? str_replace('.', '', $usuarioFinanciero->i_cedula) : 'N/A';
+				$hoja->setCellValue("A{$fila}", $cedulaUsuarioFinanciero);
+
+				// Construir nombre completo del usuario financiero
+				$nombreCompletoFinanciero = trim(
+					($usuarioFinanciero->name ?? '') . ' ' .
+					($usuarioFinanciero->vc_segundo_nombre ?? '') . ' ' .
+					($usuarioFinanciero->vc_primer_apellido ?? '') . ' ' .
+					($usuarioFinanciero->vc_segundo_apellido ?? '')
+				);
+				$hoja->setCellValue("B{$fila}", $nombreCompletoFinanciero ?: ($usuarioFinanciero->name ?? 'N/A'));
+
+				// Remover puntos del número de cédula del estudiante
+				$cedulaEstudiante = isset($estudiante->i_cedula) ? str_replace('.', '', $estudiante->i_cedula) : 'N/A';
+				$hoja->setCellValue("C{$fila}", $cedulaEstudiante);
+
+				// Construir nombre completo del estudiante
+				$nombreCompletoEstudiante = trim(
+					($estudiante->name ?? '') . ' ' .
+					($estudiante->vc_segundo_nombre ?? '') . ' ' .
+					($estudiante->vc_primer_apellido ?? '') . ' ' .
+					($estudiante->vc_segundo_apellido ?? '')
+				);
+				$hoja->setCellValue("D{$fila}", $nombreCompletoEstudiante ?: ($estudiante->name ?? 'N/A'));
+
+
 
 				foreach ($CONCEPTOS as $concepto => $columnas) {
 					
