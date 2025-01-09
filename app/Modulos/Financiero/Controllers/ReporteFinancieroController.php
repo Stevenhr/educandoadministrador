@@ -1130,6 +1130,10 @@ class ReporteFinancieroController extends Controller
 					$hoja->setCellValue("{$columnas['observacion_columna']}{$fila}", $this->obtenerObservacionesPorConcepto($matricula, $concepto,$request));
 				}
 
+				$estado =  Estado::toString($matricula->i_estado);
+
+				$hoja->setCellValue("AF{$fila}", $estado ?: ($estado ?? 'N/A'));
+
 				$fila++;
 			}
 
