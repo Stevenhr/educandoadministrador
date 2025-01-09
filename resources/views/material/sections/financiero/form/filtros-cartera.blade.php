@@ -30,11 +30,17 @@
 </div>
 
 <div class="row">
-    <div class="col-md-12 form-group form-md-line-input has-info">
+    <div class="col-md-6 form-group form-md-line-input has-info">
         <div class="form-actions noborder">
             {{ Form::button('Buscar', [
                 'class' => 'btn btn-block blue', 
                 'id' => 'busqueda_cartera']) }}
+                
+        </div>
+    </div>
+    <div class="col-md-6 form-group form-md-line-input has-info">
+        <div class="form-actions noborder">
+                {{ Form::button('Generar Reporte xls anual', ['type' => 'submit', 'class' => 'btn btn-block blue'] )  }}
         </div>
     </div>
 </div>   
