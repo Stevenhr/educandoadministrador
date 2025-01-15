@@ -65,9 +65,9 @@
 
         @foreach($grupo->asignaturas->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL_NEW) as $key => $asignatura)
             @if($docente && $asignatura->pivot->i_fk_id_docente == $docente)
-                <li class="nav-item">
+                <li class="nav-item ">
                     <a href="#tab_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}" 
-                       class="nav-link grupo-asignaturas-notas-{{$periodo->i_pk_id}}" 
+                       class="nav-link grupo-asignaturas-notas-{{$periodo->i_pk_id}} item-actualzar" 
                        data-periodo="{{$periodo->i_pk_id}}" 
                        data-modulo="{{$modulo->i_pk_id}}" 
                        data-asign="{{$asignatura->i_pk_id}}" 
@@ -222,6 +222,10 @@ $(document).ready(function() {
                                     tablaDatos = $('#tablaNotas'+asignatura+'_'+periodo).DataTable();
                                 }
                                 else {
+
+                                console.log(data.titulos);
+                                console.log(data.columnas);
+                                console.log(data.datos);
                                     var groupColumn = 0;
                                     let tablaDatos = $('#tablaNotas'+asignatura+'_'+periodo).DataTable({
                                         "pageLength": "50",
@@ -348,6 +352,13 @@ $(document).ready(function() {
                     // Manejar la respuesta del servidor
                     swal("Éxito", "Todas las notas se han guardado correctamente.", "success");
                     notasPendientes = {}; // Limpiar las notas pendientes
+                    
+                    const activeLink = document.querySelector('a.item-actualzar[aria-expanded="true"]');
+
+                    // Verificar si existe el elemento y disparar el clic
+                    if (activeLink) {
+                        activeLink.click();
+                    }
                 })
                 .catch(function(error) {
                     swal("Error!", "Error de conexión de internet: " + error, "error");

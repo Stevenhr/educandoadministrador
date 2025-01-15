@@ -941,7 +941,9 @@ class AsignaturaController extends Controller
                             
                     }
                    
-                    $estdian ['Nota Final'] =$porcentajeTotal;
+                    $colorClase = $porcentajeTotal < 3 ? 'font-red' : 'font-green-jungle'; // Seleccionar clase según la nota
+
+                    $estdian['Nota Final'] = '<span style="color: ' . ($porcentajeTotal < 3 ? 'red' : 'green') . ';" class="' . $colorClase . '">' . $porcentajeTotal . '</span>';
                     
                     $estdiantes [] =$estdian;
                 }
