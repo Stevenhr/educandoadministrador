@@ -50,7 +50,7 @@ class Configuracion
     const ID_ENTREVISTA = 1;
     const VIGENCIA_ACTUAL_NUM = 2023;
     const VIGENCIA_ACTUAL = 2660;
-    const VIGENCIA_ACTUAL_NEW = 2661;
+    const VIGENCIA_ACTUAL_NEW = 2673;
     const VIGENCIA_POSTERIOR = 2673;
     //areas
     const ACUDIENTE = 2472;
