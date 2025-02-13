@@ -75,7 +75,14 @@
                                             // dd($matricula->conceptofactura);
                                         @endphp
                                         @if($matricula->conceptofactura->count())
-                                        @foreach($matricula->conceptofactura->sortBy('vc_concepto') as $concepto)
+
+                                        @php
+                                            $conceptosFiltrados = $matricula->conceptofactura
+                                                ->whereNotNull('i_uniforme') // Filtra solo los que tienen i_uniforme
+                                                ->sortBy('vc_concepto');
+                                        @endphp
+
+                                        @foreach($conceptosFiltrados as $concepto)
                                         
                                         <tr>
                                             <td>{{$concepto->i_pk_id}}</td>
@@ -162,27 +169,29 @@
                                    
                                         @if($matricula->facturas->count())
                                         @foreach($matricula->facturas as $factura)
-                                        <tr>
-                                            <td>{{$factura->i_pk_id}}</td>
-                                            <td>{{$factura->conceptofacturaPivot[0]->vc_concepto}}</td>
-                                            <td>${{number_format($factura->i_valor)}}</td>
-                                            <td>{{$factura->tt_fecha}}</td>
-                                            <td>{{isset($factura->modo) ? $factura->modo->vc_parametro_detalle :'Sin modo de pago' }}</td>
-                                            <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
-                                            <td>{{$factura->tx_observacion}}</td>
-                                            <td>
-                                                @if($factura->i_estado === 1)
-                                                <span class="label label-success">Ok</span>
-                                                @else
-                                                <span class="label label-danger">No Aprobado</span>
-                                                @endif
-                                            </td>
-                                            {{--<td>
-                                                @include('material.sections.perfiles.form.borrar')
-                                            </td>--}}
-                                    
-                                        </tr>
 
+                                            @if($factura->conceptofacturaPivot[0]->i_uniforme != null)
+                                                <tr>
+                                                    <td>{{$factura->i_pk_id}}</td>
+                                                    <td>{{$factura->conceptofacturaPivot[0]->vc_concepto}}</td>
+                                                    <td>${{number_format($factura->i_valor)}}</td>
+                                                    <td>{{$factura->tt_fecha}}</td>
+                                                    <td>{{isset($factura->modo) ? $factura->modo->vc_parametro_detalle :'Sin modo de pago' }}</td>
+                                                    <td>{{isset($factura->tipo) ? $factura->tipo->vc_parametro_detalle :'Sin tipo de pago' }}</td>
+                                                    <td>{{$factura->tx_observacion}}</td>
+                                                    <td>
+                                                        @if($factura->i_estado === 1)
+                                                        <span class="label label-success">Ok</span>
+                                                        @else
+                                                        <span class="label label-danger">No Aprobado</span>
+                                                        @endif
+                                                    </td>
+                                                    {{--<td>
+                                                        @include('material.sections.perfiles.form.borrar')
+                                                    </td>--}}
+                                            
+                                                </tr>
+                                            @else
                                         @endforeach
                                         @else
                                         <tr>
