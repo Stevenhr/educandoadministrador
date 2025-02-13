@@ -77,9 +77,11 @@
                                         @if($matricula->conceptofactura->count())
 
                                         @php
-                                            $conceptosFiltrados = $matricula->conceptofactura
-                                                ->whereNotNull('i_uniforme') // Filtra solo los que tienen i_uniforme
-                                                ->sortBy('vc_concepto');
+                                        $conceptosFiltrados = $matricula->conceptofactura
+                                            ->filter(function ($concepto) {
+                                                return !is_null($concepto->i_uniforme); // Filtra solo los que tienen i_uniforme
+                                            })
+                                            ->sortBy('vc_concepto');
                                         @endphp
 
                                         @foreach($conceptosFiltrados as $concepto)
@@ -192,7 +194,7 @@
                                             
                                                 </tr>
                                             @endif
-                                            
+
                                         @endforeach
                                         @else
                                         <tr>
