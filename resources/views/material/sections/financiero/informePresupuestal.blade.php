@@ -79,7 +79,7 @@
                                         @php
                                         $conceptosFiltrados = $matricula->conceptofactura
                                             ->filter(function ($concepto) {
-                                                return !is_null($concepto->i_uniforme); // Filtra solo los que tienen i_uniforme
+                                                return is_null($concepto->i_uniforme); // Filtra solo los que tienen i_uniforme
                                             })
                                             ->sortBy('vc_concepto');
                                         @endphp
