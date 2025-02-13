@@ -77,11 +77,12 @@
                                         @if($matricula->conceptofactura->count())
 
                                         @php
-                                        $conceptosFiltrados = $matricula->conceptofactura
-                                            ->filter(function ($concepto) {
-                                                return is_null($concepto->i_uniforme); // Filtra solo los que tienen i_uniforme
-                                            })
-                                            ->sortBy('vc_concepto');
+                                        // $conceptosFiltrados = $matricula->conceptofactura
+                                        //     ->filter(function ($concepto) {
+                                        //         return is_null($concepto->i_uniforme); // Filtra solo los que tienen i_uniforme
+                                        //     })
+                                        //     ->sortBy('vc_concepto');
+                                        $conceptosFiltrados = $matricula->conceptofactura->where('i_reporte', 1);
                                         @endphp
 
                                         @foreach($conceptosFiltrados as $concepto)
@@ -156,7 +157,6 @@
                                 <table id="tbl_facturas{{$matricula->i_pk_id}}" class="table table-striped table-bordered" style="width:100%">
                                     <thead>
                                         <tr>
-                                            
                                             <th>N Factura</th>
                                             <th>Concepto</th>
                                             <th>Valor</th>
@@ -165,14 +165,15 @@
                                             <th>Tipo Pago</th>
                                             <th>Observación</th>
                                             <th>Estado</th>
+                                            <th>Recibo</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                    
                                         @if($matricula->facturas->count())
                                         @foreach($matricula->facturas as $factura)
-
-                                            @if($factura->conceptofacturaPivot[0]->i_uniforme != null)
+                        
+                                            @if($factura->conceptofacturaPivot[0]->i_reporte == 1)
                                                 <tr>
                                                     <td>{{$factura->i_pk_id}}</td>
                                                     <td>{{$factura->conceptofacturaPivot[0]->vc_concepto}}</td>
@@ -188,10 +189,11 @@
                                                         <span class="label label-danger">No Aprobado</span>
                                                         @endif
                                                     </td>
-                                                    {{--<td>
-                                                        @include('material.sections.perfiles.form.borrar')
-                                                    </td>--}}
-                                            
+                                                    <td>
+                                                        <a href="{{ route('pdfFactura', ['id' =>  $factura->i_pk_id]) }}" class="btn btn-xs uppercase green-turquoise">
+                                                            <i class="fa fa-file-pdf-o"></i>
+                                                        </a>
+                                                    </td>
                                                 </tr>
                                             @endif
 
@@ -205,12 +207,15 @@
                                     </tbody>
                                     <tfoot>
                                         <tr>
-                                        <th>N Factura</th>
+                                            <th>N Factura</th>
+                                            <th>Concepto</th>
                                             <th>Valor</th>
                                             <th>Fecha</th>
+                                            <th>Modo Pago</th>
                                             <th>Tipo Pago</th>
+                                            <th>Observación</th>
                                             <th>Estado</th>
-
+                                            <th>Recibo</th>
                                         </tr>
                                     </tfoot>
                                 </table>  
