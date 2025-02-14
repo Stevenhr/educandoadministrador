@@ -1,6 +1,6 @@
 {{ Form::open(['role' => 'form','id' => 'createProductos', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}
     
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-2"></div>
         <div class="col-md-8">
             <div class="form-group form-md-line-input has-info">
@@ -20,7 +20,7 @@
             </div>
         </div>
         <div class="col-md-2"></div>
-    </div>
+    </div> --}}
 
     <div class="row">
         <div class="col-md-2"></div>
@@ -35,7 +35,8 @@
                         'class'=>'form-control',
                         'id'=>'vc_producto', 
                         'required'=>'true', 
-                        'placeholder'=>'Escriba el Producto'
+                        'placeholder'=>'Escriba el Producto',
+                        'style' => 'text-transform: uppercase;'
                     ])!!}
                 </div>
             </div>
@@ -44,6 +45,32 @@
     </div>
 
     <div class="row">
+        <div class="col-md-2"></div>
+        <div class="col-md-8">
+            <div class="form-group form-md-line-input has-info">
+                <div class="input-icon"> 
+                    <label for="i_fk_id_tipo">Tipo de Producto (*)</label>
+                    <span class="help-block"></span>
+                    <i class="fa fa-cubes" aria-hidden="true"></i>
+                    {!!Form::select('i_fk_id_tipo',$tipos,null,[
+                        'class'=>'selectpicker form-control',
+                        'data-live-search'=>'true',
+                        'id'=>'i_fk_id_tipo', 
+                        'title'=>'Seleccione el tipo.',                               
+                        'data-live-search'=>'true',
+                        'required'=>'required',
+                        // 'multiple'=>'multiple',
+                        // 'multiple data-actions-box'=>'true',
+                        // 'data-deselect-all-text'=>'Ninguno',
+                        // 'data-select-all-text'=>'Todos',    
+                    ])!!}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-2"></div>
+    </div>
+
+    {{-- <div class="row">
         <div class="col-md-2"></div>
         <div class="col-md-8">
             <div class="form-group form-md-line-input has-info">
@@ -67,9 +94,9 @@
             </div>
         </div>
         <div class="col-md-2"></div>
-    </div>
+    </div> --}}
 
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-2"></div>
         <div class="col-md-8">
             <div class="form-group form-md-line-input has-info">
@@ -109,7 +136,7 @@
             </div>
         </div>
         <div class="col-md-2"></div>
-    </div>
+    </div> --}}
 
     <div class="form-body">
         <input type="hidden" name="i_pk_id" id="i_pk_id" value="0">  

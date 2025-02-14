@@ -11,6 +11,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@inicioProducto',
         'as' => 'productos_gasto'
     ]);
+    Route::get('/relacion-de-productos', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@inicioProductoRelacion',
+        'as' => 'relacion_gasto'
+    ]);
     Route::put('/save/{id}', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@actualizar',
         'as' => 'save_concepto_gasto'
@@ -22,6 +26,10 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
     Route::post('/create/producto', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@crearProducto',
         'as' => 'create_producto_gasto'
+    ]);
+    Route::post('/relacionar/productoVigencia', [
+        'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@relacionarProducto',
+        'as' => 'relacionar_producto_gasto'
     ]);
     Route::post('/obtenerTabla', [
         'uses' => '\App\Modulos\Financiero\Controllers\ConceptosGastoController@data',
@@ -52,6 +60,11 @@ Route::group(['prefix' => 'financiero', 'middleware' => 'auth'], function()
     Route::post('/obtenerTablaProductos', [
         'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@dataTablePro',
         'as' => 'obtenerTablaProductos'
+    ]);
+
+    Route::post('/obtenerTablaProductosRelacion', [
+        'uses' =>'\App\Modulos\Financiero\Controllers\ConceptosGastoController@obtenerTablaProductosRelacion',
+        'as' => 'obtenerTablaProductosRelacion'
     ]);
 
     Route::get('/eliminarProducto/{id}', [

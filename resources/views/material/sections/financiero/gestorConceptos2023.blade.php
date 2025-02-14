@@ -34,7 +34,7 @@
     <div class="col-md-12">
         <div class="row"></div>
         <div class="col-md-12">
-            @include('material.sections.financiero.form.form-filtros-productos')
+            {{-- @include('material.sections.financiero.form.form-filtros-productos') --}}
         </div>
         <div id="tabla">
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Resultados productos, servicios o costos educativos', 'color' => 'green'])
@@ -48,14 +48,15 @@
                         <table class="stripe row-border order-column compact" width="100%" cellspacing="0" id='tbl_productos'>
                             <thead>
                                 <tr>
-                                    <th class="text-center">id</th>
-                                    <th class="text-center">Producto</th>
-                                    <th class="text-center">Grado</th>
+                                    <th>id</th>
+                                    <th>Producto</th>
+                                    <th>Tipo</th>
+                                    {{-- <th class="text-center">Grado</th>
                                     <th class="text-center">Valor Sin Descuento</th>
-                                    <th class="text-center">Valor Con Descuento</th>
-                                    <th class="text-center">Usuario Registro</th>
-                                    <th class="text-center">Vigencia</th>
-                                    <th class="text-center">Acciones</th>
+                                    <th class="text-center">Valor Con Descuento</th> --}}
+                                    {{-- <th class="text-center">Usuario Registro</th> --}}
+                                    {{-- <th class="text-center">Vigencia</th> --}}
+                                    <th>Acciones</th>
                                     
                                 </tr>
                                 </thead>
@@ -64,14 +65,15 @@
                                 </tbody>
                                 <tfoot>
                                 <tr>
-                                    <th class="text-center">id</th>
-                                    <th class="text-center">Producto</th>
-                                    <th class="text-center">Grado</th>
+                                    <th>id</th>
+                                    <th>Producto</th>
+                                    <th>Tipo</th>
+                                    {{-- <th class="text-center">Grado</th>
                                     <th class="text-center">Valor Sin Descuento</th>
-                                    <th class="text-center">Valor Con Descuento</th>
-                                    <th class="text-center">Usuario Registro</th>
-                                    <th class="text-center">Vigencia</th>
-                                    <th class="text-center">Acciones</th>
+                                    <th class="text-center">Valor Con Descuento</th> --}}
+                                    {{-- <th class="text-center">Usuario Registro</th> --}}
+                                    {{-- <th class="text-center">Vigencia</th> --}}
+                                    <th>Acciones</th>
                                 </tr>
                                 </tfoot>
                         </table>
@@ -154,6 +156,8 @@
             });
         @endif
 
+        actualizarTabla();
+
         $(document).on("click",'#busqueda_productos',function(e){
             let idVigencia = $('#vigencia').val();
             let idGrado = $('#grado').val();
@@ -219,8 +223,8 @@
                 });
         });
 
-        function actualizarTabla(idVigencia, idGrado) {
-            
+        function actualizarTabla() {
+            console.log('entre');
             $('#tbl_productos').DataTable({
                 processing: true,
                 serverSide: true,
@@ -253,16 +257,12 @@
                 "ajax": {
                     "url": '{{ route('obtenerTablaProductos') }}',
                     "type": 'POST',
-                    "data": {'idVigencia': idVigencia, 'idGrado': idGrado}
+                    "data": {}
                 },
                 columns: [
                     {data: 'id', name: 'id'},
                     {data: 'producto', name: 'producto'},
-                    {data: 'grado', name: 'grado'}, 
-                    {data: 'valorFull', name: 'valorFull'}, 
-                    {data: 'valor', name: 'valor'},
-                    {data: 'usuario', name: 'usuario'},
-                    {data: 'vigencia', name: 'vigencia'}, 
+                    {data: 'tipo', name: 'tipo'},
                     {data: 'acciones', name: 'acciones', orderable: false, searchable: false},
                 ],
             });
@@ -277,7 +277,7 @@
         $('#tbl_productos').delegate('a[data-target="#eliminarProducto"]', 'click', function (e) {
 
             e.preventDefault();
-            var idProducto = $(this).data('gram');
+            var idProducto = $(this).data('id');
             var idVigencia = $(this).data('vigencia');
             var idGrado = $(this).data('grado');
 
@@ -303,7 +303,7 @@
                                 type: data.type,
                             });
                         }
-                        actualizarTabla(idVigencia, idGrado); 
+                        actualizarTabla(); 
                     });
                 }
             });
@@ -313,23 +313,19 @@
             
             e.preventDefault();
                 
-            var idProducto = $(this).data('gram');
-            var idVigencia = $(this).data('vigencia');
-            var idGrado = $(this).data('grado');
+            var idProducto = $(this).data('id');
+            var idConcepto = $(this).data('concepto');
+            var idTipo = $(this).data('tipo');
 
             $.get(
                 "{{ url('financiero/obtenerProducto') }}" + '/' + idProducto
             ).done(function (data) {
-
-                let valorFull = data.i_valor_descuento.replace(/[.,]/g, "");
-                valorFull = valorFull.slice(0, -2)
-                
                 $('#i_pk_id').val(data.i_pk_id);
-                $('#i_vigencia').select({width: null,}).val(data.i_vigencia).trigger('change');
+                // $('#i_vigencia').select({width: null,}).val(data.i_vigencia).trigger('change');
                 $('#vc_producto').val(data.vc_concepto);
-                $('#i_fk_id_grado').select({width: null,}).val(data.i_grado).trigger('change');
-                $('#i_valor').val(formatNumber(data.i_valor));
-                $('#i_valor_full').val(formatNumber(valorFull));
+                $('#i_fk_id_tipo').select({width: null,}).val(data.i_fk_id_tipo).trigger('change');
+                // $('#i_valor').val(formatNumber(data.i_valor));
+                // $('#i_valor_full').val(formatNumber(valorFull));
                 $(".selectpicker").selectpicker('refresh');
                 $('#create-productos').modal('show');
 

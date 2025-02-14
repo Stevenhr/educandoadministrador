@@ -15,4 +15,5 @@ return array(
   'logro' => 'App\Modulos\Logro\Logro',
   'asistencia' => 'App\Modulos\Asistencia\Asistencia',
   'entrevista' => 'App\Modulos\Matricula\Entrevista',
+  'producto' => 'App\Modulos\Financiero\Producto'
 );

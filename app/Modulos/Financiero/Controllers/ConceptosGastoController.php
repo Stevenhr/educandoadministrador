@@ -15,6 +15,7 @@ use Yajra\DataTables\DataTables;
 use App\Modulos\Financiero\ConceptosFacturas;
 use App\Modulos\Estado\Estado;
 use App\Modulos\Configuracion\Configuracion;
+use App\Modulos\Financiero\Producto;
 
 class ConceptosGastoController extends Controller
 {
@@ -50,11 +51,24 @@ class ConceptosGastoController extends Controller
         return view('material.sections.financiero.gestorConceptos',$data);
     }
 
+    public function inicioProductoRelacion(){
+
+        $data = [
+            'vigencia' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'tallas'   => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_TALLAS),
+            'productos'=> Producto::where('i_estado', Estado::ACTIVO)->WhereNull('deleted_at')->pluck('vc_concepto', 'i_pk_id')->toArray()
+        ]; 
+        
+        return view('material.sections.financiero.gestorRelacionProductoValor',$data);
+    }
+
     public function inicioProducto(){
 
         $data = [
-            'vigencia' =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
-            'grados'   =>   $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS)
+            'vigencia' => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
+            'grados'   => $this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
+            'tipos'    => $this->parametrosRepository->obtenerParametro(Estado::TIPO_CONCEPTO)
         ]; 
 
         return view('material.sections.financiero.gestorConceptos2023',$data);
@@ -118,6 +132,15 @@ class ConceptosGastoController extends Controller
         }
     }
 
+    public function relacionarProducto(Request $request)
+    {
+        if($request['i_pk_id'] == 0){
+            return $this->conceptoRepository->relacionarProducto($request->all());
+        }else{
+            return $this->conceptoRepository->relacionarActulizarProducto($request->all(), $request['i_pk_id']);
+        }
+    }
+
     public function editar($id)
     {
         $concepto = $this->conceptoRepository->obtener($id, []);
@@ -178,6 +201,10 @@ class ConceptosGastoController extends Controller
 
     public function dataTablePro(Request $request){
         return $this->conceptoRepository->dataTablePro($request->all());
+    }
+
+    public function obtenerTablaProductosRelacion(Request $request){
+        return $this->conceptoRepository->obtenerTablaProductosRelacion($request->all());
     }
 
     public function eliminarProducto($id){
