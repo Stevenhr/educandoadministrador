@@ -661,65 +661,71 @@ class AsignaturaController extends Controller
                             $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
                             $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
                             $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
-                            $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
+
+
+                            // Filtrar los valores no nulos y calcular el promedio de los existentes
+                            $valores = array_filter([$porcentajeSSer, $porcentajeSah, $porcentajeSSab], function ($value) {
+                                return $value !== 0;
+                            });
+
+                            $promedioValores = (!empty($valores)) ? array_sum($valores) / count($valores) : 0;
+
+                            // Asignar el promedio a las variables vacías y marcar si fueron promediadas
+                            $porcentajeSSerPromediado = ($porcentajeSSer === 0);
+                            $porcentajeSahPromediado = ($porcentajeSah === 0);
+                            $porcentajeSSabPromediado = ($porcentajeSSab === 0);
+
+                            $porcentajeSSer = $porcentajeSSerPromediado ? $promedioValores : $porcentajeSSer;
+                            $porcentajeSah = $porcentajeSahPromediado ? $promedioValores : $porcentajeSah;
+                            $porcentajeSSab = $porcentajeSSabPromediado ? $promedioValores : $porcentajeSSab;
+
+                            $porcentajeTotal = $porcentajeSSer + $porcentajeSah + $porcentajeSSab;
                             $porcentajeTotal = $porcentajeTotal * 5 / 100;
                             $porcentajeTotal = round($porcentajeTotal, 1);
 
-                            $convenhtml =$convenhtml.'</tbody></table>';
-                            $convenhtml =$convenhtml.'<div class="row number-stats margin-bottom-30">
-                                                    <div class="col-md-3 col-sm-3 col-xs-3">
-                                                        <div class="stat-center">
-                                                            <div class="stat-chart">
-                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
-                                                                <div id="sparkline_bar"></div>
-                                                            </div>
-                                                            <div class="stat-number">
-                                                                <div class="title"> SSer  (30%)</div>
-                                                                <div class="number"> '.$porcentajeSSer.'% </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-3 col-sm-3 col-xs-3">
-                                                        <div class="stat-center">
-                                                            <div class="stat-chart">
-                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
-                                                                <div id="sparkline_bar2"></div>
-                                                            </div>
-                                                            <div class="stat-number">
-                                                                <div class="title"> SSa (40%)</div>
-                                                                <div class="number"> '.$porcentajeSSab.'% </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-3 col-sm-3 col-xs-3">
-                                                        <div class="stat-center">
-                                                            <div class="stat-chart">
-                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
-                                                                <div id="sparkline_bar2"></div>
-                                                            </div>
-                                                            <div class="stat-number">
-                                                                <div class="title"> SH  (30%)</div>
-                                                                <div class="number"> '.$porcentajeSah.'% </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-md-3 col-sm-3 col-xs-3">
-                                                        <div class="stat-center">
-                                                            <div class="stat-chart">
-                                                                <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
-                                                                <div id="sparkline_bar2"></div>
-                                                            </div>
-                                                            <div class="stat-number">
-                                                                <div class="title"> <b>TOTAL '.strtoupper($modulo_nom).'.</b></div>
-                                                                <div class="number"> <b>'.$porcentajeTotal.'</b> </div>
-                                                            </div>
-                                                        </div>
-                                                    </div>
+                            $convenhtml .= '</tbody></table>';
+                            $convenhtml .= '<div class="row number-stats margin-bottom-30">';
 
-                                              
-                                                </div><hr>';
-                                                $sumatoriaMod++;
-                                                $porcentajeTotalPeriodo += $porcentajeTotal;
+                            function generarBloque($titulo, $porcentaje, $promediado) {
+                                $color = $promediado ? 'red' : 'black';
+                                $mensajePromediado = $promediado ? '<div style="font-size: 12px; color: red;">Promediado</div>' : '';
+
+                                return '
+                                <div class="col-md-3 col-sm-3 col-xs-3">
+                                    <div class="stat-center">
+                                        <div class="stat-chart">
+                                            <div id="sparkline_bar"></div>
+                                        </div>
+                                        <div class="stat-number">
+                                            <div class="title"> ' . $titulo . '</div>
+                                            <div class="number" style="color: ' . $color . ';"> ' . $porcentaje . '% </div>
+                                            ' . $mensajePromediado . '
+                                        </div>
+                                    </div>
+                                </div>';
+                            }
+
+                            $convenhtml .= generarBloque("SSer (30%)", $porcentajeSSer, $porcentajeSSerPromediado);
+                            $convenhtml .= generarBloque("SSa (40%)", $porcentajeSSab, $porcentajeSSabPromediado);
+                            $convenhtml .= generarBloque("SH (30%)", $porcentajeSah, $porcentajeSahPromediado);
+
+                            $convenhtml .= '
+                            <div class="col-md-3 col-sm-3 col-xs-3">
+                                <div class="stat-center">
+                                    <div class="stat-chart">
+                                        <div id="sparkline_bar2"></div>
+                                    </div>
+                                    <div class="stat-number">
+                                        <div class="title"> <b>TOTAL ' . strtoupper($modulo_nom) . '.</b></div>
+                                        <div class="number"> <b>' . $porcentajeTotal . '</b> </div>
+                                    </div>
+                                </div>
+                            </div>
+                            </div><hr>';
+
+                            $sumatoriaMod++;
+                            $porcentajeTotalPeriodo += $porcentajeTotal;
+
                         }
                     }
                     
@@ -941,7 +947,7 @@ class AsignaturaController extends Controller
                             
                     }
                    
-                    $colorClase = $porcentajeTotal < 3 ? 'font-red' : 'font-green-jungle'; // Seleccionar clase según la nota
+                    $colorClase = $porcentajeTotal < 3.5 ? 'font-red' : 'font-green-jungle'; // Seleccionar clase según la nota
 
                     $estdian['Nota Final'] = '<span style="color: ' . ($porcentajeTotal < 3 ? 'red' : 'green') . ';" class="' . $colorClase . '">' . $porcentajeTotal . '</span>';
                     
