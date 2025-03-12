@@ -597,6 +597,25 @@ class BoletinController extends Controller
                                     $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
                                     $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
                                     $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+
+
+                                    // Filtrar los valores no nulos y calcular el promedio de los existentes
+                                    $valores = array_filter([$porcentajeSSer, $porcentajeSah, $porcentajeSSab], function ($value) {
+                                        return $value !== 0;
+                                    });
+
+                                    $promedioValores = (!empty($valores)) ? array_sum($valores) / count($valores) : 0;
+
+                                    $porcentajeSSerPromediado = ($porcentajeSSer === 0);
+                                    $porcentajeSahPromediado = ($porcentajeSah === 0);
+                                    $porcentajeSSabPromediado = ($porcentajeSSab === 0);
+
+                                    $porcentajeSSer = $porcentajeSSerPromediado ? $promedioValores : $porcentajeSSer;
+                                    $porcentajeSah = $porcentajeSahPromediado ? $promedioValores : $porcentajeSah;
+                                    $porcentajeSSab = $porcentajeSSabPromediado ? $promedioValores : $porcentajeSSab;
+
+
+
                                     $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
                                     $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
                                 }
@@ -863,6 +882,24 @@ class BoletinController extends Controller
                                     $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
                                     $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
                                     $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+
+
+                                    // Filtrar los valores no nulos y calcular el promedio de los existentes
+                                    $valores = array_filter([$porcentajeSSer, $porcentajeSah, $porcentajeSSab], function ($value) {
+                                        return $value !== 0;
+                                    });
+
+                                    $promedioValores = (!empty($valores)) ? array_sum($valores) / count($valores) : 0;
+
+                                    $porcentajeSSerPromediado = ($porcentajeSSer === 0);
+                                    $porcentajeSahPromediado = ($porcentajeSah === 0);
+                                    $porcentajeSSabPromediado = ($porcentajeSSab === 0);
+
+                                    $porcentajeSSer = $porcentajeSSerPromediado ? $promedioValores : $porcentajeSSer;
+                                    $porcentajeSah = $porcentajeSahPromediado ? $promedioValores : $porcentajeSah;
+                                    $porcentajeSSab = $porcentajeSSabPromediado ? $promedioValores : $porcentajeSSab;
+
+                                    
                                     $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
                                     $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
                                 }
