@@ -688,9 +688,9 @@ class AsignaturaController extends Controller
 
                             
 
-                            $convenhtml .= generar_bloque("SSer (30%)", $porcentajeSSer, $porcentajeSSerPromediado);
-                            $convenhtml .= generar_bloque("SSa (40%)", $porcentajeSSab, $porcentajeSSabPromediado);
-                            $convenhtml .= generar_bloque("SH (30%)", $porcentajeSah, $porcentajeSahPromediado);
+                            $convenhtml .= $this->generar_bloque("SSer (30%)", $porcentajeSSer, $porcentajeSSerPromediado);
+                            $convenhtml .= $this->generar_bloque("SSa (40%)", $porcentajeSSab, $porcentajeSSabPromediado);
+                            $convenhtml .= $this->generar_bloque("SH (30%)", $porcentajeSah, $porcentajeSahPromediado);
 
                             $convenhtml .= '
                             <div class="col-md-3 col-sm-3 col-xs-3">
