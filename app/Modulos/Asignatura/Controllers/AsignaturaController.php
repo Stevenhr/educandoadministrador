@@ -973,7 +973,7 @@ class AsignaturaController extends Controller
             }
 
 
-            function generarBloque($titulo, $porcentaje, $promediado) {
+            public function generarBloque($titulo, $porcentaje, $promediado) {
                 $color = $promediado ? 'red' : 'black';
                 $mensajePromediado = $promediado ? '<div style="font-size: 12px; color: red;">Promediado</div>' : '';
 
@@ -996,7 +996,6 @@ class AsignaturaController extends Controller
             {
                 $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
                 $id =Auth::id();
-// dd(  $vigenciaActual);
                 $estudiante = User::with(['grupo_estudiante.asignaturas'=> function ($query)  {
                     $query->wherePivot('i_estado_temp',0);
                 }])->find($id);
