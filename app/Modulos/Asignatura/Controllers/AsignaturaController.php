@@ -791,6 +791,8 @@ class AsignaturaController extends Controller
                     $SAHpromedioNota = 0;
                     # code...
 
+                    $porcentajeTotal = 0;
+
                     foreach ($titulos as $key => $titulo) {
                         # code...
                         //dd($titulo);
