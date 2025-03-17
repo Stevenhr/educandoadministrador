@@ -688,9 +688,9 @@ class AsignaturaController extends Controller
 
                             
 
-                            $convenhtml .= generarBloque("SSer (30%)", $porcentajeSSer, $porcentajeSSerPromediado);
-                            $convenhtml .= generarBloque("SSa (40%)", $porcentajeSSab, $porcentajeSSabPromediado);
-                            $convenhtml .= generarBloque("SH (30%)", $porcentajeSah, $porcentajeSahPromediado);
+                            $convenhtml .= generar_bloque("SSer (30%)", $porcentajeSSer, $porcentajeSSerPromediado);
+                            $convenhtml .= generar_bloque("SSa (40%)", $porcentajeSSab, $porcentajeSSabPromediado);
+                            $convenhtml .= generar_bloque("SH (30%)", $porcentajeSah, $porcentajeSahPromediado);
 
                             $convenhtml .= '
                             <div class="col-md-3 col-sm-3 col-xs-3">
@@ -973,7 +973,7 @@ class AsignaturaController extends Controller
             }
 
 
-            public function generarBloque($titulo, $porcentaje, $promediado) {
+            public function generar_bloque($titulo, $porcentaje, $promediado) {
                 $color = $promediado ? 'red' : 'black';
                 $mensajePromediado = $promediado ? '<div style="font-size: 12px; color: red;">Promediado</div>' : '';
 
