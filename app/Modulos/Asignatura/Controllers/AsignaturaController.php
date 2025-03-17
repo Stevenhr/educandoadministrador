@@ -686,24 +686,7 @@ class AsignaturaController extends Controller
                             $convenhtml .= '</tbody></table>';
                             $convenhtml .= '<div class="row number-stats margin-bottom-30">';
 
-                            function generarBloque($titulo, $porcentaje, $promediado) {
-                                $color = $promediado ? 'red' : 'black';
-                                $mensajePromediado = $promediado ? '<div style="font-size: 12px; color: red;">Promediado</div>' : '';
-
-                                return '
-                                <div class="col-md-3 col-sm-3 col-xs-3">
-                                    <div class="stat-center">
-                                        <div class="stat-chart">
-                                            <div id="sparkline_bar"></div>
-                                        </div>
-                                        <div class="stat-number">
-                                            <div class="title"> ' . $titulo . '</div>
-                                            <div class="number" style="color: ' . $color . ';"> ' . $porcentaje . '% </div>
-                                            ' . $mensajePromediado . '
-                                        </div>
-                                    </div>
-                                </div>';
-                            }
+                            
 
                             $convenhtml .= generarBloque("SSer (30%)", $porcentajeSSer, $porcentajeSSerPromediado);
                             $convenhtml .= generarBloque("SSa (40%)", $porcentajeSSab, $porcentajeSSabPromediado);
@@ -987,6 +970,26 @@ class AsignaturaController extends Controller
                 ];
               
                 return response()->json($data) ;
+            }
+
+
+            function generarBloque($titulo, $porcentaje, $promediado) {
+                $color = $promediado ? 'red' : 'black';
+                $mensajePromediado = $promediado ? '<div style="font-size: 12px; color: red;">Promediado</div>' : '';
+
+                return '
+                <div class="col-md-3 col-sm-3 col-xs-3">
+                    <div class="stat-center">
+                        <div class="stat-chart">
+                            <div id="sparkline_bar"></div>
+                        </div>
+                        <div class="stat-number">
+                            <div class="title"> ' . $titulo . '</div>
+                            <div class="number" style="color: ' . $color . ';"> ' . $porcentaje . '% </div>
+                            ' . $mensajePromediado . '
+                        </div>
+                    </div>
+                </div>';
             }
 
             public function mis_contenidos(Request $request)
