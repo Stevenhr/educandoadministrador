@@ -97,14 +97,25 @@
                 
                 @endcomponent  
 
-                {{-- <div class="col-12">
-                    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'News'])
+                <div class="col-12">
                     
+                    <div class="col-12">
+                        @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
                     
-                
-                    @endcomponent
+                        <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+                        padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+                        border-radius: 8px; will-change: transform;">
+                         <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                           src="https://www.canva.com/design/DAGhhqZPpGs/w7Za18N8BAvEAhRmxOd9Tw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                         </iframe>
+                       </div>
+                       <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGhhqZPpGs&#x2F;w7Za18N8BAvEAhRmxOd9Tw&#x2F;view?utm_content=DAGhhqZPpGs&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a> COLEGIO FINLANDES JUAN PABLO II
+                    
+                        @endcomponent
+                    </div>
+                                    
                 </div>
-                 --}}
+                
                 
                 
             </div>
@@ -179,9 +190,14 @@
             <div class="col-12">
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
             
-                <div class="embed-responsive embed-responsive-16by9">
-                    <iframe class="embed-responsive-item" src="https://calendar.google.com/calendar/embed?src=calidad.colfinlandes%40gmail.com&ctz=UTC" style="border: 0;" scrolling="no"></iframe>
-                </div>
+                <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+                padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+                border-radius: 8px; will-change: transform;">
+                 <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                   src="https://www.canva.com/design/DAGhhqZPpGs/w7Za18N8BAvEAhRmxOd9Tw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                 </iframe>
+               </div>
+               <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGhhqZPpGs&#x2F;w7Za18N8BAvEAhRmxOd9Tw&#x2F;view?utm_content=DAGhhqZPpGs&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>COLEGIO FINLANDES JUAN PABLO II
             
                 @endcomponent
             </div>
@@ -234,6 +250,21 @@
                 </div>
             @endcomponent    
 
+            <div class="col-12">
+                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
+            
+                <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+                padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
+                border-radius: 8px; will-change: transform;">
+                 <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                   src="https://www.canva.com/design/DAGhhqZPpGs/w7Za18N8BAvEAhRmxOd9Tw/view?embed" allowfullscreen="allowfullscreen" allow="fullscreen">
+                 </iframe>
+               </div>
+               <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGhhqZPpGs&#x2F;w7Za18N8BAvEAhRmxOd9Tw&#x2F;view?utm_content=DAGhhqZPpGs&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>COLEGIO FINLANDES JUAN PABLO II
+            
+                @endcomponent
+            </div>
+
             
 
             
@@ -281,6 +312,8 @@
         @endif
     </div>
 
+    
+
 
     @component('themes.bootstrap.components.modal-large', 
         [
@@ -317,7 +350,7 @@
     @slot('footer')
 
     @endslot 
-@endcomponent
+    @endcomponent
 
     @component('themes.bootstrap.components.modal-large', 
         [
@@ -385,6 +418,8 @@
 
 
 @endcomponent
+
+
 
 @endsection
 
