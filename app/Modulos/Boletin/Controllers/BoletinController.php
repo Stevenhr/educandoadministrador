@@ -1074,14 +1074,14 @@ class BoletinController extends Controller
         $periodo_conf = Configuracion::PERIODO_1;
 
         $var = 0;
-        
+
 
         switch ($date) {
             case '21:00:00':
-                $var = 99;
+                $var = 130;
                 break;
-            case '21:20:00':
-                $var = 100;
+            case '23:10:00':
+                $var = 131;
                 break;
             case '21:40:00':
                 $var = 101;
@@ -1096,75 +1096,83 @@ class BoletinController extends Controller
                 $var = 104;
                 break;
             case '23:20:00':
-                $var = 105;
+                $var = 132;
+                break;
+            case '23:30:00':
+                $var = 133;
                 break;
             case '23:40:00':
-                $var =106;
+                $var = 134;
+                break;
+            case '23:50:00':
+                $var = 135;
                 break;
             case '00:00:00':
-                $var = 107;
+                $var = 136;
+                break;
+            case '00:10:00':
+                $var = 137;
                 break;
             case '00:20:00':
-                $var = 108;
+                $var = 138;
+                break;
+            case '00:30:00':
+                $var = 139;
                 break;
             case '00:40:00':
-                $var = 109;
+                $var = 140;
                 break;
-            case '00:60:00':
-                $var = 110;
+            case '00:50:00':
+                $var = 141;
                 break;
             case '01:00:00':
-                $var = 112;
+                $var = 142;
+                break;
+            case '01:10:00':
+                $var = 143;
                 break;
             case '01:20:00':
-                $var = 113;
+                $var = 144;
+                break;
+            case '01:30:00':
+                $var = 145;
                 break;
             case '01:40:00':
-                $var = 114;
+                $var = 146;
+                break;
+            case '01:50:00':
+                $var = 147;
                 break;
             case '02:00:00':
-                $var = 115;
+                $var = 148;
+                break;
+            case '02:10:00':
+                $var = 149;
                 break;
             case '02:20:00':
-                $var = 116;
+                $var = 150;
+                break;
+            case '02:30:00':
+                $var = 151;
                 break;
             case '02:40:00':
-                $var = 117;
+                $var = 152;
+                break;
+            case '02:50:00':
+                $var = 153;
                 break;
             case '03:00:00':
-                $var = 118;
+                $var = 154;
+                break;
+            case '03:10:00':
+                $var = 155;
                 break;
             case '03:20:00':
-                $var = 119;
+                $var = 156;
                 break;
-            case '03:40:00':
-                $var = 120;
+            case '03:30:00':
+                $var = 157;
                 break;
-            case '04:00:00':
-                $var = 121;
-                break;
-            case '04:20:00':
-                $var = 122;
-                break;
-            case '04:40:00':
-                $var = 123;
-                break;
-            case '05:00:00':
-                $var = 124;
-                break;
-            case '05:20:00':
-                $var = 125;
-                break;
-            case '05:40:00':
-                $var = 126;
-                break;
-            case '06:20:00':
-                $var = 127;
-                break;
-            case '06:40:00':
-                $var = 128;
-                break;
-           
           
 
             default:
