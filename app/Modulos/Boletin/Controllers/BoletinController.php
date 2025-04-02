@@ -1077,19 +1077,19 @@ class BoletinController extends Controller
 
 
         switch ($date) {
-            case '21:00:00':
+            case '22:10:00':
                 $var = 130;
                 break;
-            case '23:10:00':
+            case '22:20:00':
                 $var = 131;
                 break;
-            case '21:40:00':
+            case '22:30:00':
                 $var = 101;
                 break;
-            case '21:50:00':
+            case '22:40:00':
                 $var =102;
                 break;
-            case '22:00:00':
+            case '22:50:00':
                 $var = 103;
                 break;
             case '23:00:00':
