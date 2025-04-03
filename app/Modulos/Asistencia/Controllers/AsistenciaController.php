@@ -31,18 +31,23 @@ class AsistenciaController extends Controller
     public function inicio_asistencia_clase()
     {
         $id_docente=auth()->user()->id;
-        $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
-        $grupos =collect([]);
+        //$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
+		//$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
+        //$grupos =collect([]);
 
-        foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
-            $grupos->push(GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->first());
+        //foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
+            //$grupos->push(GrupoAcademico::where('i_pk_id' , $asignaturaGrupo->i_fk_id_grupo)->first());
 
-        }
+        //}
+
+
+		$grupos = GrupoAcademico::where('estado', 1)->pluck('vc_grupo', 'i_pk_id')->toArray();
 
         $data = [
 
             'docente'=>$id_docente,
-            'grupos'=>$grupos->unique()->pluck('vc_grupo' , 'i_pk_id')->toArray(),
+            'grupos'=>$grupos,
+
             'asignaturas'=>[]
         ]; 
         
