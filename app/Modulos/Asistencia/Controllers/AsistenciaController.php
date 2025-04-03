@@ -41,7 +41,7 @@ class AsistenciaController extends Controller
         //}
 
 
-		$grupos = GrupoAcademico::where('estado', 1)->pluck('vc_grupo', 'i_pk_id')->toArray();
+		$grupos = GrupoAcademico::where('i_estado', 1)->pluck('vc_grupo', 'i_pk_id')->toArray();
 
         $data = [
 
