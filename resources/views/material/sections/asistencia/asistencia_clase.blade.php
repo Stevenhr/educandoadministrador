@@ -81,8 +81,8 @@
                                             <tr>
                                             <th>Estudiante</th>
                                             <th>No asistio</th>
-                                            <th>Justificada</th>
-                                            <th>Observacion</th>
+                                            {{-- <th>Justificada</th> --}}
+                                            {{-- <th>Observacion</th> --}}
                                             <th>Eliminar</th>
                                             </tr>
                                         </thead>
@@ -90,8 +90,8 @@
                                             <tr>
                                             <th>Estudiante</th>
                                             <th>No asistio</th>
-                                            <th>Justificada</th>
-                                            <th>Observacion</th>
+                                            {{-- <th>Justificada</th> --}}
+                                            {{-- <th>Observacion</th> --}}
                                             <th>Eliminar</th>
                                             </tr>
                                         </tfoot>
@@ -268,7 +268,6 @@
 
                  console.log('antes de enviar e:'+$("#id_estudiantes").val());
                  console.log('antes de enviar r:'+$("#id_justificado").val());
-                 console.log('antes de enviar o:'+$("#id_observacion").val());
 
                 var formData = new FormData(document.getElementById('formulario_inasistencia'));
                 $.ajax({
@@ -392,8 +391,8 @@
                         
                         {data: 'estudiante', name: 'estudiante'},
                         {data: 'check', name: 'check', orderable: false, searchable: false},
-                        {data: 'justificacion', name: 'justificacion', orderable: false, searchable: false},
-                        {data: 'observacion', name: 'observacion', orderable: false, searchable: false},
+                        // {data: 'justificacion', name: 'justificacion', orderable: false, searchable: false},
+                        //{data: 'observacion', name: 'observacion', orderable: false, searchable: false},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},                 
                     ],
                 });
@@ -470,8 +469,8 @@
                      });
 
                 $("#id_estudiantes").val(id);
-                $("#id_justificado").val(justificacion);
-                $("#id_observacion").val(observaciones);
+                // $("#id_justificado").val(justificacion);
+                // $("#id_observacion").val(observaciones);
 
             }
 
