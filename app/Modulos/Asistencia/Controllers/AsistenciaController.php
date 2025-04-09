@@ -31,6 +31,8 @@ class AsistenciaController extends Controller
     public function inicio_asistencia_clase()
     {
         $id_docente=auth()->user()->id;
+
+		// dd('docente: '.$id_docente);
         //$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
 		//$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$id_docente)->where('deleted_at' , null)->get();
         //$grupos =collect([]);
@@ -40,9 +42,11 @@ class AsistenciaController extends Controller
 
         //}
 
-
-		$grupos = GrupoAcademico::where('i_estado', 1)->pluck('vc_grupo', 'i_pk_id')->toArray();
-
+		$vigencia = Configuracion::VIGENCIA_ACTUAL_NEW; 
+		$grupos = GrupoAcademico::where('i_estado', 1)
+			->where('vc_year', $vigencia) 
+			->pluck('vc_grupo', 'i_pk_id')
+			->toArray();
         $data = [
 
             'docente'=>$id_docente,
@@ -99,14 +103,33 @@ class AsistenciaController extends Controller
     }
 
 
-    public function obtener_asignaturas_por_grupo($idGrupo, $idDocente){
-    	$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$idDocente)->where('i_fk_id_grupo',$idGrupo)->where('deleted_at' , null)->get();
-    	 $asignaturas = collect([]);
-    	foreach ($asignaturadocentegrupo as $key => $asignaturaGrupo) {
-    		$asignaturas->push(Asignatura::where('i_pk_id' ,$asignaturaGrupo->i_fk_id_asignatura )->first());
-    	}
-    	return response()->json($asignaturas);
-    }
+	public function obtener_asignaturas_por_grupo($idGrupo, $idDocente)
+	{
+		$SUPER_DOCENTE_ID = 2473;
+	
+		if ($idDocente == $SUPER_DOCENTE_ID) {
+			$asignaturadocentegrupo = DB::table('tbl_asignatura_docente_grupo')
+				->where('i_fk_id_grupo', $idGrupo)
+				->whereNull('deleted_at')
+				->get();
+		} else {
+			$asignaturadocentegrupo = DB::table('tbl_asignatura_docente_grupo')
+				->where('i_fk_id_docente', $idDocente)
+				->where('i_fk_id_grupo',   $idGrupo)
+				->whereNull('deleted_at')
+				->get();
+		}
+	
+		$asignaturas = collect([]);
+		foreach ($asignaturadocentegrupo as $fila) {
+			$asignaturas->push(
+				Asignatura::where('i_pk_id', $fila->i_fk_id_asignatura)->first()
+			);
+		}
+	
+		return response()->json($asignaturas);
+	}
+	
 
 
     public function obtener_tabla(Request $request) {
@@ -263,79 +286,58 @@ class AsistenciaController extends Controller
     }
 
 
-    public function busqueda_por_dia($date , $docente , $grupo , $asignatura){
+  public function busqueda_por_dia($date, $docente, $grupo, $asignatura)
+{
+    $SUPER_DOCENTE_ID = 2473;
 
-
-    	switch($date){
-    		case "Monday" :
-    		 $asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$docente)->where('i_fk_id_grupo', $grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('deleted_at' , null)->get();
-    		 $Horario = Horario::where('i_fk_id_grupo' , $asignaturadocentegrupo->first()->i_fk_id_grupo)->where('i_fk_id_asignatura_lun' , $asignaturadocentegrupo->first()->i_fk_id_asignatura )->first();
-
-    		 if($Horario != null){
-
-    		 	return $asignaturadocentegrupo;
-    		 }else{
-
-    		 	$lista = collect([]);
-    		 return $asignaturadocentegrupo;  //antes lista
-    		 	
-    		 }
-    		 break;
-    		case "Tuesday":
-
-    		$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$docente)->where('i_fk_id_grupo', $grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('deleted_at' , null)->get();
-    		 $Horario = Horario::where('i_fk_id_grupo' , $asignaturadocentegrupo->first()->i_fk_id_grupo)->where('i_fk_id_asignatura_mar' , $asignaturadocentegrupo->first()->i_fk_id_asignatura )->first();
-    		 if($Horario != null){
-    		 	return $asignaturadocentegrupo;
-    		 }else{
-    		 	$lista = collect([]);
-    		 return $asignaturadocentegrupo;
-    		 	
-    		 }
-    		 break;
-    		case "Wednesday":
-    		$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$docente)->where('i_fk_id_grupo', $grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('deleted_at' , null)->get();
-    		 $Horario = Horario::where('i_fk_id_grupo' , $asignaturadocentegrupo->first()->i_fk_id_grupo)->where('i_fk_id_asignatura_mier' , $asignaturadocentegrupo->first()->i_fk_id_asignatura )->first();
-    		 if($Horario!= null){
-    		 	return $asignaturadocentegrupo;
-    		 }else{
-    		 	$lista = collect([]);
-    		 return $asignaturadocentegrupo;
-    		 	
-    		 }
-    		 break;
-    		case "Thursday":
-    		$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$docente)->where('i_fk_id_grupo', $grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('deleted_at' , null)->get();
-    		 $Horario = Horario::where('i_fk_id_grupo' , $asignaturadocentegrupo->first()->i_fk_id_grupo)->where('i_fk_id_asignatura_jue' , $asignaturadocentegrupo->first()->i_fk_id_asignatura )->first();
-    		 if($Horario!= null){
-    		 	return $asignaturadocentegrupo;
-    		 }else{
-    		 	$lista = collect([]);
-    		 return $asignaturadocentegrupo;
-    		 	
-    		 }
-    		 break;
-    		case "Friday":
-    		$asignaturadocentegrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_docente',$docente)->where('i_fk_id_grupo', $grupo)->where('i_fk_id_asignatura' ,$asignatura)->where('deleted_at' , null)->get();
-    		 $Horario = Horario::where('i_fk_id_grupo' , $asignaturadocentegrupo->first()->i_fk_id_grupo)->where('i_fk_id_asignatura_vie' , $asignaturadocentegrupo->first()->i_fk_id_asignatura )->first();
-    		 if($Horario!= null){
-    		 	return $asignaturadocentegrupo;
-    		 }else{
-    		 	$lista = collect([]);
-    		 return $asignaturadocentegrupo;
-
-    		 }
-    		 break;
-    		case "Saturday":
-    		 $lista = collect([]);
-    		 return $lista; 
-    		 break;
-    		case "Sunday":
-    		 $lista = collect([]);
-    		 return $lista; 
-    		 break;
-    	}
+    if ($docente == $SUPER_DOCENTE_ID) {
+        return DB::table('tbl_asignatura_docente_grupo')
+            ->where('i_fk_id_grupo', $grupo)
+            ->where('i_fk_id_asignatura', $asignatura)
+            ->whereNull('deleted_at')
+            ->get();
+    } else {
+        return DB::table('tbl_asignatura_docente_grupo')
+            ->where('i_fk_id_docente', $docente)
+            ->where('i_fk_id_grupo', $grupo)
+            ->where('i_fk_id_asignatura', $asignatura)
+            ->whereNull('deleted_at')
+            ->get();
     }
+
+    switch ($date) {
+        case "Monday":
+            $horario = Horario::where('i_fk_id_grupo', $grupo)
+                ->where('i_fk_id_asignatura_lun', $asignatura)
+                ->first();
+            break;
+        case "Tuesday":
+            $horario = Horario::where('i_fk_id_grupo', $grupo)
+                ->where('i_fk_id_asignatura_mar', $asignatura)
+                ->first();
+            break;
+        case "Wednesday":
+            $horario = Horario::where('i_fk_id_grupo', $grupo)
+                ->where('i_fk_id_asignatura_mier', $asignatura)
+                ->first();
+            break;
+        case "Thursday":
+            $horario = Horario::where('i_fk_id_grupo', $grupo)
+                ->where('i_fk_id_asignatura_jue', $asignatura)
+                ->first();
+            break;
+        case "Friday":
+            $horario = Horario::where('i_fk_id_grupo', $grupo)
+                ->where('i_fk_id_asignatura_vie', $asignatura)
+                ->first();
+            break;
+        default:
+            return collect([]);
+    }
+
+    return $horario ? $asignaturadocentegrupo : collect([]);
+}
+
 
 
     public function asignar_inasistencia(Request $request){
