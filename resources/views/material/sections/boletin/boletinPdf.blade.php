@@ -41,6 +41,7 @@
     table {
         border-collapse: collapse;
         border-spacing: 0; 
+        width: 100%;
         
         }
 
@@ -273,10 +274,10 @@
         <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
       </tr> 
 
-      @php
+      {{-- @php
           dd($estudiante->vc_perfil_pic)  ;
       @endphp
-            
+             --}}
       <tr >
         <td  colspan="12" class="col-1 text-center bordered" >   </td>
       </tr> 
@@ -308,9 +309,9 @@
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>P4</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>INA</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>IHS</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>SSER (30%)</b></td>
+        {{-- <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>SSER (30%)</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>SSAB (40%)</b></td>
-        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>SAHA (30%)</b></td>
+        <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>SAHA (30%)</b></td> --}}
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>NOTA</b></td>
         <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO</b></td>
       </tr>
@@ -326,7 +327,7 @@
             @foreach($areasInfo  as $key =>  $area)
                       
                   <tr class="bordered">
-                    <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
+                    <td Colspan="9" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b> ÁREA: {{ $key }}</b></td>                    
                   </tr>
 
                   @php                      
@@ -437,9 +438,9 @@
 
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ina : '' }}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ihs : '' }}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ser : '' }}</b></td>
+                            {{-- <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->ser : '' }}</b></td>
                             <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saber : '' }}</b></td>
-                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saberh : '' }}</b></td>
+                            <td Colspan="1" style="text-align: center; font-weight: bold;"> <b>{{ ($promedioAsignatura) ? $promedioAsignatura->saberh : '' }}</b></td> --}}
                             
 
                             @if($asignatura['nom_asignatura']=="--Comportamiento")
@@ -469,7 +470,7 @@
 
                           <tr class="bordered">
 
-                            <td Colspan="12" style="text-align: left; ">
+                            <td Colspan="9" style="text-align: left; ">
                               <b>Logros</b>
                             </td>
                           </tr>
@@ -479,7 +480,7 @@
                           @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_tipo',$estudiante->i_tipo_inclucion)->sortBy('i_fk_id_modulo')  as $key =>  $logro)
                             <tr class="bordered">
 
-                              <td Colspan="12" style="text-align: left;">
+                              <td Colspan="9" style="text-align: left;">
                                 
                                 @if($periodo->vc_codigo_interno=='1')
                                     @if($logro->i_fk_id_modulo==2525)
@@ -567,7 +568,7 @@
 
                     @if($asignatura['nom_asignatura']!="Comportamiento")
                       <tr class="bordered">
-                        <td Colspan="10" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b>NOTA ÁREA:</b></td>
+                        <td Colspan="7" style="text-align: left; font-weight: bold; text-transform: uppercase; background: #cee8ff;"> <b>NOTA ÁREA:</b></td>
                         
                         <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 11px; background: lightgoldenrodyellow;"> <b>{{ $promedioArea }}</b></td>
                         <td Colspan="1" style="text-align: center; font-weight: bold; font-size: 11px; background: lightgoldenrodyellow;"> <b>{{$estado}}</b></td>
@@ -577,7 +578,7 @@
 
 
                   <tr class="bordered">
-                    <td Colspan="12" style="text-align: left; font-weight: bold; text-transform: uppercase;     background: #e6e6e6; "><br> </td>
+                    <td Colspan="9" style="text-align: left; font-weight: bold; text-transform: uppercase;     background: #e6e6e6; "><br> </td>
                   </tr>
 
                 
@@ -613,8 +614,8 @@
                                     break;
                             }
               @endphp
-        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = {{$promedioTotalArea}}</b></td>  
-        <td Colspan="6" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= {{$estadoFinal}}</b></td>  
+        <td Colspan="5" style="text-align: center; font-weight: bold;"> <b>PROMEDIO DEL ESTUDIANTE = {{$promedioTotalArea}}</b></td>  
+        <td Colspan="4" style="text-align: center; font-weight: bold;"> <b>DESEMPEÑO GLOBAL= {{$estadoFinal}}</b></td>  
         
       </tr>
     </tbody>
