@@ -812,7 +812,7 @@ class BoletinController extends Controller
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last() ;
 
-                                                $consolo[] = $nota;
+                                                $consolo['notas'] = $nota->i_pk_id;
 
                                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
@@ -857,8 +857,7 @@ class BoletinController extends Controller
 
                                         }
 
-                                        if($request->estudiante==3415 && $asignatura->i_pk_id==126 )
-                                        dd($consolo);
+                                        
 
                                        
                                     
@@ -866,6 +865,13 @@ class BoletinController extends Controller
                                         $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
                                         $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
                                         $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
+
+                                        $consolo['SERpromedioNota'] = $SERpromedioNota;
+                                        $consolo['SABpromedioNota'] = $SABpromedioNota;
+                                        $consolo['SAHpromedioNota'] = $SAHpromedioNota;
+
+                                        if($request->estudiante==3415 && $asignatura->i_pk_id==126 )
+                                        //dd($consolo);
                                     
                                 }
                                 
