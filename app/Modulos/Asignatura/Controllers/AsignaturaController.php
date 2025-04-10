@@ -796,6 +796,9 @@ class AsignaturaController extends Controller
                                 } else {
                                     $nota = null; // Manejo del caso en que no existe
                                 }
+
+                                if($estudiante->id==3415)
+                                dd($nota);
                                 
                                 // dd($nota->trabajo);
                                 //$nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);

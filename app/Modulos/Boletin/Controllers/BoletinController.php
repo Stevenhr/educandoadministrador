@@ -804,24 +804,11 @@ class BoletinController extends Controller
                                 }
                                 else{
 
-                                //     if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
 
-                                //         $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
-                                        
-                                //         foreach ($gruposusuario as $key => $grupo) {
-                                //             if ($grupo->deleted_at != null) {
-                                //                 $grupoAnt = $grupo->i_fk_id_grupo;
-                                //             }
-                                //         }
-                                        
-                                //         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo', $grupoAnt)->where('i_nivelacion',0);
-
-                                //    }else{
-
-                                       $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
-
-                                //    }
-                                        
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
+                                        if($request->estudiante==3415)
+                                        dd($trabajos);
+                                    
                                         foreach($trabajos  as $key =>  $trabajo){
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->id)->last() ;
