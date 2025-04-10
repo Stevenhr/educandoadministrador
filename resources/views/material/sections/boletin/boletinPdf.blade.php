@@ -262,17 +262,21 @@
     </thead>
   </table>
 
+  
 
   <table style="width: 100%;">
     <tbody  >
+
+      <tr >
+        <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
+        <br>
+      </tr> 
 
       <tr>
         <td  colspan="12" class="col-1 text-center bordered"  style="font-size: large; font-family: emoji; " >  <br> <b style="font-size: large;">{{$estudiante->FullApellidos}}<b> <br><br></td>
       </tr> 
 
-      <tr >
-        <td  colspan="12" class="col-1 text-center bordered" >   <img width="100px" height="120px" src="{{$estudiante->vc_perfil_pic}}"/> <br><br></td>
-      </tr> 
+      
 
       {{-- @php
           dd($estudiante->vc_perfil_pic)  ;
