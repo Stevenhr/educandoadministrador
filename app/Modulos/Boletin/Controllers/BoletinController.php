@@ -812,7 +812,7 @@ class BoletinController extends Controller
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last() ;
 
-                                                $consolo['notas'] = $nota->i_pk_id;
+                                                $consolo['notas'] = $nota;
 
                                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
