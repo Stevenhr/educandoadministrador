@@ -847,21 +847,24 @@ class BoletinController extends Controller
                                                     }
                                                     
                                                 }
+
+                                                if($nota != null){
                                             
-                                                if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                                    $SERsumaNota += 2;
-                                                    $SERnumeroNota++;
+                                                    if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                        $SERsumaNota += 2;
+                                                        $SERnumeroNota++;
+                                                        
+                                                    }
+                    
+                                                    if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                        $SABsumaNota += 2;
+                                                        $SABnumeroNota++;
                                                     
-                                                }
-                
-                                                if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                                    $SABsumaNota += 2;
-                                                    $SABnumeroNota++;
-                                                
-                                                }
-                                                if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
-                                                    $SAHsumaNota += 2;
-                                                    $SAHnumeroNota++;
+                                                    }
+                                                    if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                        $SAHsumaNota += 2;
+                                                        $SAHnumeroNota++;
+                                                    }
                                                 }
 
                                         }
