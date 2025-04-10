@@ -806,9 +806,9 @@ class BoletinController extends Controller
 
 
                                         $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
-                                        if($request->estudiante==3415)
+                                        if($request->estudiante==3415 && $asignatura->i_pk_id==126 )
                                         dd($trabajos);
-                                    
+
                                         foreach($trabajos  as $key =>  $trabajo){
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->id)->last() ;
