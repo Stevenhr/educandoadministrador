@@ -529,9 +529,60 @@ class BoletinController extends Controller
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
                                 }
-                                else{
+                                else{   
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',0);
+                                        
+                                        $consolo = [];
+                                        foreach($trabajos  as $key =>  $trabajo){
+                                                
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last() ;
+
+                                                $consolo['notas'] = $nota;
+
+                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                    $nota->i_calificacion = 1;
+                
+                                                    $sumaNota += $nota->i_calificacion;
+                                                    $numeroNota++;
+                
+                                                
+                                                    if(strcasecmp($trabajo->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                                        $SERsumaNota += $nota->i_calificacion;
+                                                        $SERnumeroNota++;
+                                                    }else  if(strcasecmp($trabajo->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                                        $SABsumaNota += $nota->i_calificacion;
+                                                        $SABnumeroNota++;
+                                                    }else if(strcasecmp($trabajo->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                                        $SAHsumaNota += $nota->i_calificacion;
+                                                        $SAHnumeroNota++;      
+                                                    }
+                                                    
+                                                }
+
+                                                if($nota != null){
+                                            
+                                                    if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                        $SERsumaNota += 2;
+                                                        $SERnumeroNota++;
+                                                        
+                                                    }
+                    
+                                                    if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                        $SABsumaNota += 2;
+                                                        $SABnumeroNota++;
+                                                    
+                                                    }
+                                                    if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                        $SAHsumaNota += 2;
+                                                        $SAHnumeroNota++;
+                                                    }
+                                                }
+
+                                        }
                                     
-                                        foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
+                                        /*foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                             
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
 
@@ -575,7 +626,7 @@ class BoletinController extends Controller
                                                     $SAHnumeroNota++;
                                                 }
 
-                                        }
+                                        }*/
 
                                        
                                     
