@@ -812,8 +812,10 @@ class BoletinController extends Controller
                                                 
                                                 $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->id)->last() ;
 
+                                                $consolo[] = $nota;
+                                                
                                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
-                                                    $consolo [] = $nota;
+
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                     $nota->i_calificacion = 1;
                 
