@@ -824,7 +824,7 @@ class BoletinController extends Controller
                                         
                                         foreach($trabajos  as $key =>  $trabajo){
                                                 
-                                                $nota = ($trabajo->notas->where('i_fk_id_usu_estudiante',$request->id)->last()) ? $trabajo->notas->where('i_fk_id_usu_estudiante',$request->id)->last(): 'n.p' ;
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$request->id)->last() ;
 
                                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
