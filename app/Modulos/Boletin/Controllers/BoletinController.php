@@ -875,6 +875,7 @@ class BoletinController extends Controller
                                         $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
                                         $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
                                         $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
+                                    
                                 }
                                 
                                 
@@ -901,10 +902,11 @@ class BoletinController extends Controller
                                     $porcentajeSSer = $porcentajeSSerPromediado ? $promedioValores : $porcentajeSSer;
                                     $porcentajeSah = $porcentajeSahPromediado ? $promedioValores : $porcentajeSah;
                                     $porcentajeSSab = $porcentajeSSabPromediado ? $promedioValores : $porcentajeSSab;
+                              
 
-                                    
                                     $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                                    $promedioAsignatura = ($porcentajeTotal>0) ? round(($porcentajeTotal*5)/100,1) : 0;
+                                    $porcentajeTotal = $porcentajeTotal * 5 / 100;
+                                    $promedioAsignatura = round($porcentajeTotal, 1);
                                     
                                 }
 
