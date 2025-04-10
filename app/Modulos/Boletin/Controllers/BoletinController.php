@@ -533,9 +533,9 @@ class BoletinController extends Controller
                                     
                                         foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                             
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
 
-                                                if($nota != null && $nota->i_estado_aplicacion != 1 ){
+                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                     $nota->i_calificacion = 1;
@@ -823,11 +823,10 @@ class BoletinController extends Controller
                                 //    }
                                         
                                         foreach($trabajos  as $key =>  $trabajo){
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
+
+                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
                                                 
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-
-                                                if($nota != null && $nota->i_estado_aplicacion != 1 ){
-
                                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                     $nota->i_calificacion = 1;
 
@@ -1272,11 +1271,10 @@ class BoletinController extends Controller
                                     else{
                                             foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                                 
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
                                                 
-                                                        
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
 
-                                                    if($nota != null && $nota->i_estado_aplicacion != 1 ){
+                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                         $nota->i_calificacion = 1;
@@ -1638,12 +1636,10 @@ class BoletinController extends Controller
                                     }
                                     else{
                                             foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
-                                                
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-                                                
-                                                        
+                                               
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
 
-                                                    if($nota != null && $nota->i_estado_aplicacion != 1 ){
+                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                         $nota->i_calificacion = 1;
@@ -2012,12 +2008,11 @@ class BoletinController extends Controller
                                     }
                                     else{
                                             foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
+                                               
                                                 
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-                                                
-                                                        
+                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
 
-                                                    if($nota != null && $nota->i_estado_aplicacion != 1 ){
+                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                         $nota->i_calificacion = 1;
@@ -2384,11 +2379,9 @@ class BoletinController extends Controller
                                     else{
                                             foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$grupo->i_pk_id)->where('i_nivelacion',0)  as $key =>  $trabajo){
                                                 
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
-                                                
-                                                        
+                                                    $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
 
-                                                    if($nota != null && $nota->i_estado_aplicacion != 1 ){
+                                                    if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                                         if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                                         $nota->i_calificacion = 1;
