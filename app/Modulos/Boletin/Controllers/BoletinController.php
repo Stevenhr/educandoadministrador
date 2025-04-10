@@ -870,7 +870,7 @@ class BoletinController extends Controller
                                         $consolo['SABpromedioNota'] = $SABpromedioNota;
                                         $consolo['SAHpromedioNota'] = $SAHpromedioNota;
 
-                                        if($request->estudiante==3415 && $asignatura->i_pk_id==126 )
+                                        //if($request->estudiante==3415 && $asignatura->i_pk_id==126 )
                                         //dd($consolo);
                                     
                                 }
