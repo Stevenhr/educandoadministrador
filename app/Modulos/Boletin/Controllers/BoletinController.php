@@ -445,7 +445,7 @@ class BoletinController extends Controller
                         ->where('i_fk_id_grupo' , $request->val_grupo)
                         ->where('deleted_at', null)
                         ->get(['i_fk_id_usuario']);
-        
+     
         $periodo = ParametroDetalles::with('modulos')->find($request->val_periodo);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
      
@@ -458,7 +458,7 @@ class BoletinController extends Controller
                 $numeroTotalAsignatura = 0;                      
                 $promedioTotalAsignatura = 0; 
             
-            $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->val_vigencia)->first();
+            /*$matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->val_vigencia)->first();
            
             if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
 
@@ -582,51 +582,6 @@ class BoletinController extends Controller
 
                                         }
                                     
-                                        /*foreach($asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->val_grupo)->where('i_nivelacion',0)  as $key =>  $trabajo){
-                                            
-                                                $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->last();
-
-                                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
-
-                                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                    $nota->i_calificacion = 1;
-
-                                                    $sumaNota += $nota->i_calificacion;
-                                                    $numeroNota++;
-
-                                                    if($trabajo->tipo->vc_codigo_interno == "SSer"){
-                                                        $SERsumaNota += $nota->i_calificacion;
-                                                        $SERnumeroNota++;
-                                                    }
-
-                                                    if($trabajo->tipo->vc_codigo_interno == "SSa"){
-                                                        $SABsumaNota += $nota->i_calificacion;
-                                                        $SABnumeroNota++;
-                                                    }
-
-                                                    if($trabajo->tipo->vc_codigo_interno == "SH"){
-                                                        $SAHsumaNota += $nota->i_calificacion;
-                                                        $SAHnumeroNota++;
-                                                    }
-                                                    
-                                                }
-
-                                                
-                                                if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                                    $SERsumaNota += 2;
-                                                    $SERnumeroNota++;
-                                                }
-
-                                                if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                                    $SABsumaNota += 2;
-                                                    $SABnumeroNota++;
-                                                }
-                                                if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
-                                                    $SAHsumaNota += 2;
-                                                    $SAHnumeroNota++;
-                                                }
-
-                                        }*/
 
                                        
                                     
@@ -706,7 +661,7 @@ class BoletinController extends Controller
                  #   dd($estudiante->matriculaEstudiante->grados);
                 #}
                 $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
-            }
+            }*/
 
 
             //$sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
@@ -727,10 +682,7 @@ class BoletinController extends Controller
                 $consolidado->i_fk_id_grupo     = $request->val_grupo;
                 $consolidado->vc_year           = $request->val_vigencia;
                 $consolidado->i_fk_id_periodo   = $request->val_periodo;
-                $consolidado->tx_notas          = json_encode($array_promedios);
-                $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                $consolidado->d_promedio_comportamiento        = 0;
-                $consolidado->d_promedio_insignias             = 0;
+
                 $consolidado->save();
                 ///dd($consolidado->i_pk_id);
             }else{
