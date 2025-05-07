@@ -688,7 +688,7 @@ class AsignaturaController extends Controller
                             
 
                             $convenhtml .= $this->generar_bloque("SSer (30%)", $porcentajeSSer, $SERoriginal == 0);
-                            $convenhtml .= $this->generar_bloque("SSa (40%)", $porcentajeSSab, $$SABoriginal == 0);
+                            $convenhtml .= $this->generar_bloque("SSa (40%)", $porcentajeSSab, $SABoriginal == 0);
                             $convenhtml .= $this->generar_bloque("SH (30%)", $porcentajeSah, $SAHoriginal == 0);
 
                             $convenhtml .= '
