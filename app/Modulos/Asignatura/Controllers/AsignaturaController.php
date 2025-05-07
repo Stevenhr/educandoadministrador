@@ -855,29 +855,29 @@ class AsignaturaController extends Controller
                                     $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
                                     $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
         
-                                    $porcentajeSSer = ($SERpromedioPonderado>0) ? ($SERpromedioNota * $SERpromedioPonderado)/5: 0;
-                                    $porcentajeSah = ($SAHpromedioPonderado>0) ? ($SAHpromedioNota*$SAHpromedioPonderado)/5  : 0;
-                                    $porcentajeSSab = ($SABpromedioPonderado>0) ?  ($SABpromedioNota*$SABpromedioPonderado)/5 : 0;
+                                    // Guardamos copia para saber si fueron rellenados
+                                    $SERoriginal = $SERpromedioNota;
+                                    $SABoriginal = $SABpromedioNota;
+                                    $SAHoriginal = $SAHpromedioNota;
 
-
-                                    // Filtrar los valores no nulos y calcular el promedio de los existentes
-                                    $valores = array_filter([$porcentajeSSer, $porcentajeSah, $porcentajeSSab], function ($value) {
-                                        return $value !== 0;
+                                    // Calcular promedio base con los que existen
+                                    $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
+                                        return $v > 0;
                                     });
+                                    $promedioBase = !empty($promedios) ? array_sum($promedios) / count($promedios) : 0;
 
-                                    $promedioValores = (!empty($valores)) ? array_sum($valores) / count($valores) : 0;
+                                    // Rellenar los vacíos con el promedio base
+                                    $SERpromedioNota = ($SERpromedioNota > 0) ? $SERpromedioNota : $promedioBase;
+                                    $SABpromedioNota = ($SABpromedioNota > 0) ? $SABpromedioNota : $promedioBase;
+                                    $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
 
-                                    $porcentajeSSerPromediado = ($porcentajeSSer === 0);
-                                    $porcentajeSahPromediado = ($porcentajeSah === 0);
-                                    $porcentajeSSabPromediado = ($porcentajeSSab === 0);
+                                    // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                                    $porcentajeSSer = round($SERpromedioNota * 0.30, 1);
+                                    $porcentajeSSab = round($SABpromedioNota * 0.40, 1);
+                                    $porcentajeSah  = round($SAHpromedioNota * 0.30, 1);
 
-                                    $porcentajeSSer = $porcentajeSSerPromediado ? $promedioValores : $porcentajeSSer;
-                                    $porcentajeSah = $porcentajeSahPromediado ? $promedioValores : $porcentajeSah;
-                                    $porcentajeSSab = $porcentajeSSabPromediado ? $promedioValores : $porcentajeSSab;
-
-                                    $porcentajeTotal = $porcentajeSSer+$porcentajeSah+$porcentajeSSab;
-                                    $porcentajeTotal = $porcentajeTotal * 5 / 100;
-                                    $porcentajeTotal = round($porcentajeTotal, 1);
+                                    // Total final
+                                    $porcentajeTotal = round($porcentajeSSer + $porcentajeSSab + $porcentajeSah, 1);
 
 
                                 if($nota){
