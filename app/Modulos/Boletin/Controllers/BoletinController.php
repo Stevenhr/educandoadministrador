@@ -3056,7 +3056,295 @@ class BoletinController extends Controller
         return $view;
         exit();
     }
-    
+
+
+    public function actualziarNotasEstudianteP1(){
+
+        $periodo_conf = Configuracion::PERIODO_1;
+
+        $var = 0;
+
+
+            $grupousuarios=DB::table('tbl_grupo_usuario')
+                                ->where('i_vigencia' , Configuracion::VIGENCIA_ACTUAL_NEW)
+                                ->where('deleted_at', null)
+                                ->get(['i_fk_id_usuario','i_fk_id_grupo']);
+            
+            $periodo = ParametroDetalles::with('modulos')->find($periodo_conf);
+            $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
+        
+            foreach ($grupousuarios as $key => $value) {
+               
+
+                $estudiantes =[];
+
+                    // id = 2255
+                    $estudiante =User::where('id', $value->i_fk_id_usuario)->first(['id']);
+                    
+                        $array_promedios = [];
+                        $sumaTotalAsignatura = 0;
+                        $numeroTotalAsignatura = 0;                      
+                        $promedioTotalAsignatura = 0; 
+                    
+                    $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL_NEW)->first();
+                    
+                    if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
+        
+                        foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
+                            //if($asignatura->vc_nombre !="Comportamiento"){
+        
+                                        $sumaNota = 0;
+                                        $numeroNota = 0;                      
+                                        $promedioNota = 0;   
+        
+                                        $SERsumaNota = 0;
+                                        $SERnumeroNota = 0;                      
+                                        $SERpromedioNota = 0;           
+        
+                                        $SABsumaNota = 0;
+                                        $SABnumeroNota = 0;                      
+                                        $SABpromedioNota = 0;  
+        
+                                        $SAHsumaNota = 0;
+                                        $SAHnumeroNota = 0;                      
+                                        $SAHpromedioNota = 0;
+                                        
+                                        $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
+                                                                ->where('i_fk_id_grupo',$value->i_fk_id_grupo)->where('i_nivelacion',1);
+        
+                                                        
+                                        $array_trabajo_evidencia = [];
+                                        if(count($trabaConEvidencia)>0){
+        
+                                            foreach($trabaConEvidencia  as $key =>  $trabajo){
+                                                $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
+        
+                                                if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                                    array_push($array_trabajo_evidencia, $trabajo);
+                                                }
+                                            }
+                                        }
+        
+                                       
+        
+                                        $SERpromedioPonderado = Configuracion::SER_PONDERADO;
+                                        $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
+                                        $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+        
+                                        
+                                        if(count($array_trabajo_evidencia)>0){
+        
+                                            
+                                                foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+            
+                                                    $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                                    if($nota != null && $nota->i_estado_aplicacion != 1 ){
+        
+                                                        if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                        $nota->i_calificacion = 1;
+        
+                                                        $sumaNota += $nota->i_calificacion;
+                                                        $numeroNota++;
+                                                        
+                                                    }
+                                                    
+                                                }
+        
+                                            
+                                                $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
+                                                $SERpromedioNota = $promedioNota;                      
+                                                $SABpromedioNota = $promedioNota;                      
+                                                $SAHpromedioNota = $promedioNota;
+                                        }
+                                        else{
+        
+        
+                                                $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$value->i_fk_id_grupo)->where('i_nivelacion',0);
+                                                
+                                                $consolo = [];
+                                                foreach($trabajos  as $key =>  $trabajo){
+                                                        
+                                                        $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$value->i_fk_id_usuario)->last() ;
+        
+                                                        $consolo['notas'] = $nota;
+        
+                                                        if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+        
+                                                            if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                            $nota->i_calificacion = 1;
+                        
+                                                            $sumaNota += $nota->i_calificacion;
+                                                            $numeroNota++;
+                        
+                                                        
+                                                            if(strcasecmp($trabajo->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                                                $SERsumaNota += $nota->i_calificacion;
+                                                                $SERnumeroNota++;
+                                                            }else  if(strcasecmp($trabajo->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                                                $SABsumaNota += $nota->i_calificacion;
+                                                                $SABnumeroNota++;
+                                                            }else if(strcasecmp($trabajo->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                                                $SAHsumaNota += $nota->i_calificacion;
+                                                                $SAHnumeroNota++;      
+                                                            }
+                                                            
+                                                        }
+        
+                                                        if($nota != null){
+                                                    
+                                                            if($trabajo->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                                $SERsumaNota += 2;
+                                                                $SERnumeroNota++;
+                                                                
+                                                            }
+                            
+                                                            if($trabajo->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                                $SABsumaNota += 2;
+                                                                $SABnumeroNota++;
+                                                            
+                                                            }
+                                                            if($trabajo->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                                $SAHsumaNota += 2;
+                                                                $SAHnumeroNota++;
+                                                            }
+                                                        }
+        
+                                                }
+        
+                                                
+        
+                                               
+                                            
+                                                $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;                      
+                                                $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                                                $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
+                                                $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
+        
+                                                $consolo['SERpromedioNota'] = $SERpromedioNota;
+                                                $consolo['SABpromedioNota'] = $SABpromedioNota;
+                                                $consolo['SAHpromedioNota'] = $SAHpromedioNota;
+        
+                                                //if($request->estudiante==3415 && $asignatura->i_pk_id==126 )
+                                                //dd($consolo);
+                                            
+                                        }
+                                        
+                                        
+        
+                                        if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
+                                            $promedioAsignatura = 3.3;
+                                        else{
+                                            // Guardamos copia para saber si fueron rellenados
+                                            $SERoriginal = $SERpromedioNota;
+                                            $SABoriginal = $SABpromedioNota;
+                                            $SAHoriginal = $SAHpromedioNota;
+
+                                            // Calcular promedio base con los que existen
+                                            $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
+                                                return $v > 0;
+                                            });
+                                            $promedioBase = !empty($promedios) ? array_sum($promedios) / count($promedios) : 0;
+
+                                            // Rellenar los vacíos con el promedio base
+                                            $SERpromedioNota = ($SERpromedioNota > 0) ? $SERpromedioNota : $promedioBase;
+                                            $SABpromedioNota = ($SABpromedioNota > 0) ? $SABpromedioNota : $promedioBase;
+                                            $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
+
+                                            // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                                            $porcentajeSSer = round($SERpromedioNota * 0.30, 1);
+                                            $porcentajeSSab = round($SABpromedioNota * 0.40, 1);
+                                            $porcentajeSah  = round($SAHpromedioNota * 0.30, 1);
+
+                                            // Total final
+                                            $porcentajeTotal = round($porcentajeSSer + $porcentajeSSab + $porcentajeSah, 1);
+                                            $promedioAsignatura = round($porcentajeTotal, 1);
+                                            
+                                        }
+        
+                                        
+                                        $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $value->i_fk_id_grupo)->first(); 
+                                        $ina = count($estudiante->asistencias->where('i_fk_id_asignatura',$asignatura->i_pk_id));
+        
+                                        if(is_numeric($promedioAsignatura)){
+                                            $sumaTotalAsignatura += $promedioAsignatura;
+                                            $numeroTotalAsignatura++;
+                                        }
+                                        //if(!isset($ihs->pivot))
+                                    
+                                      
+                                        
+                                        $array_promedios[] = [
+                                            'id_asignatura' =>$asignatura->i_pk_id,
+                                            'asignatura' =>$asignatura->vc_nombre,
+                                            'promedio' =>$promedioAsignatura,
+                                            'ser' =>($SERpromedioNota>0) ? $SERpromedioNota : "N/A",
+                                            'saber' =>($SABpromedioNota>0) ? $SABpromedioNota : "N/A",
+                                            'saberh' =>($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A",
+                                            'ihs' =>$ihs->pivot->i_ihs,
+                                            'ina' =>$ina,
+                                        ];
+        
+                                       
+        
+                            //}
+        
+                        }
+                        
+                        #if($numeroTotalAsignatura==0){
+                         #   dd($estudiante->matriculaEstudiante->grados);
+                        #}
+                        $promedioTotalAsignatura = $sumaTotalAsignatura/$numeroTotalAsignatura;
+                    }
+        
+        
+                    //$sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
+        
+                    $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$value->i_fk_id_estudiante)
+                                                ->where('i_fk_id_grupo',$value->i_fk_id_grupo)
+                                                ->where('vc_year',$request->vigencia)
+                                                ->where('i_fk_id_periodo',$periodo_conf)
+                                                ->first(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
+                   
+                    //$num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
+        
+        
+                    if($consolidado !=null ){
+                      
+                        $consolidado->i_fk_id_estudiante  = $value->i_fk_id_usuario;
+                        $consolidado->i_fk_id_grado     = $request->grado;
+                        $consolidado->i_fk_id_grupo     = $value->i_fk_id_grupo;
+                        $consolidado->vc_year           = Configuracion::VIGENCIA_ACTUAL_NEW;
+                        $consolidado->i_fk_id_periodo   = $periodo_conf;
+                        $consolidado->tx_notas          = json_encode($array_promedios);
+                        $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
+                        $consolidado->d_promedio_comportamiento        = 0;
+                        $consolidado->d_promedio_insignias             = 0;
+                        $consolidado->save();
+                        ///dd($consolidado->i_pk_id);
+                    }else{
+        
+                        $consolidado = new ConsolidadoNotas;
+                        $consolidado->i_fk_id_estudiante  = $estudiante->id;
+                        $consolidado->i_fk_id_grado     = $request->grado;
+                        $consolidado->i_fk_id_grupo     = $request->grupo;
+                        $consolidado->vc_year           = $request->vigencia;
+                        $consolidado->i_fk_id_periodo   = $request->periodo;
+                        $consolidado->tx_notas          = json_encode($array_promedios);
+                        $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
+                        $consolidado->d_promedio_comportamiento        = 0;
+                        $consolidado->d_promedio_insignias             = 0;
+                        $consolidado->save();
+
+                        DB::table('tbl_historial_calificaciones')->insert([
+                            'i_pk_id_estudiante' => $estudiante->id,
+                            't_date' => now(), // o date('Y-m-d H:i:s')
+                        ]);
+                    }
+                
+      
+            }
+        
+    }
 
 
 }
