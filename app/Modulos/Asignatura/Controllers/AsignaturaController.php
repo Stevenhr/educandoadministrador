@@ -975,7 +975,7 @@ class AsignaturaController extends Controller
             }
 
 
-            public function generar_bloque($titulo, $porcentaje, $promediado) {
+            public function generar_bloque($titulo, $nota, $promediado) {
                 $color = $promediado ? 'red' : 'black';
                 $mensajePromediado = $promediado ? '<div style="font-size: 12px; color: red;">Promediado</div>' : '';
 
@@ -986,8 +986,8 @@ class AsignaturaController extends Controller
                             <div id="sparkline_bar"></div>
                         </div>
                         <div class="stat-number">
-                            <div class="title"> ' . $titulo . '</div>
-                            <div class="number" style="color: ' . $color . ';"> ' . $porcentaje . '% </div>
+                            <div class="title">' . $titulo . '</div>
+                            <div class="number" style="color: ' . $color . '; font-size: 20px;">' . number_format($nota, 1) . '</div>
                             ' . $mensajePromediado . '
                         </div>
                     </div>
