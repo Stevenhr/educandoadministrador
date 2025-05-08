@@ -48,8 +48,31 @@ class ObservadorController  extends Controller {
             $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
         }
 
+        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
+        $userId = auth()->id();
+    
+        if ($userId === 4094) {
+            // superusuario: trae todos los grupos de la vigencia
+            $gruposModel = app(config('modelos.gruposAcademicos'))
+                ->where('vc_year', $vigenciaActual)
+                ->get();
+            $grupos = $gruposModel->pluck('vc_grupo', 'i_pk_id')->toArray();
+        } else {
+            // usuario normal: lógica existente
+            $docenteGrupos = User::with(['grupos'=> function ($q) use ($vigenciaActual){
+                $q->where('vc_year', $vigenciaActual);
+            }])->find($userId);
+        
+            $grupos = [];
+            foreach ($docenteGrupos->grupos->unique() as $grupo) {
+                $grupos[$grupo->i_pk_id] = $grupo->vc_grupo;
+            }
+        }
+ 
+
         $data = [
             'docente'=>$id_docente,
+            'docente'=> $userId,
             'grupos'=>$grupos,
         ]; 
         return view('material.sections.observador.index', $data);

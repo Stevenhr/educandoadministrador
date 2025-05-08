@@ -93,6 +93,13 @@ class ObservadorRepository implements ObservadorInterface
 		//dd($request['idEstud']);
 		$observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_grupo', $request['idGrupo'])->where('i_fk_id_estudiante',$request['idEstud'])->get();
        
+		$query = Observador::with('estudiante','grupo');
+		    if (Auth::id() !== 4094) {
+		        // usuario normal: filtra por grupo y estudiante
+		        $query->where('i_fk_id_grupo',     $request['idGrupo'])
+		              ->where('i_fk_id_estudiante',$request['idEstud']);
+		    }
+		    $observaciones = $query->get();
          return Datatables::of($observaciones->sortBy('i_pk_id'))
           
          	->addColumn('grupo', function ($row) {
