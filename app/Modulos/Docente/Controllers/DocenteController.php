@@ -419,31 +419,42 @@ class DocenteController  extends Controller {
 
     }
 
-    public function desarrolloAcademico()
-    {
+   public function desarrolloAcademico()
+{
+    $idDocente=auth()->user()->id;
+    $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
 
-        $idDocente=auth()->user()->id;
-        $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
-        
-        $docenteGrupos = User::with(['grupos' => function($query) use ($vigenciaActual) {
-            $query->where('vc_year', $vigenciaActual);
-        }])->where('id', $idDocente)->where('deleted_at', null)->first();
+    if ($idDocente == 4095) {
+        $gruposQuery = GrupoAcademico::where('vc_year', $vigenciaActual)
+            ->whereNull('deleted_at')
+            ->get();
 
         $grupos = [];
-        foreach ($docenteGrupos->grupos->unique() as $key => $grupo) {
-            $grupos[$grupo->i_pk_id ] =  $grupo->vc_grupo;
-
+        foreach ($gruposQuery as $grupo) {
+            $grupos[$grupo->i_pk_id] = $grupo->vc_grupo;
         }
-
         $data = [
-
             'docente'=>$idDocente,
             'grupos'=>$grupos
-        
-        ]; 
-
+        ];
         return view('material.sections.docente.indexDesarrolloAcademico', $data);
     }
+    // Obtener los grupos del docente
+    $docenteGrupos = User::with(['grupos' => function ($query) use ($vigenciaActual) {
+        $query->where('vc_year', $vigenciaActual);
+    }])->where('id', $idDocente)->whereNull('deleted_at')->first();
+    $grupos = [];
+    if ($docenteGrupos && $docenteGrupos->grupos) {
+        foreach ($docenteGrupos->grupos->unique() as $grupo) {
+            $grupos[$grupo->i_pk_id] = $grupo->vc_grupo;
+        }
+    }
+    $data = [
+        'docente' => $idDocente,
+        'grupos' => $grupos
+    ];
+    return view('material.sections.docente.indexDesarrolloAcademico', $data);
+}
 
     public function createDesarrolloAcademico(Request $request)
     {
