@@ -163,18 +163,111 @@
                                         <span class="help-block"></span> 
                                 </div>
                             </div>
-                            <div class="col-md-12"></div>
+                         
                             <div class="col-md-6">
-                                <div class="form-group form-md-line-input has-success"> 
-                                    <label for="form_control_1">Tipo</label>
-                                    {!!Form::textarea('observacion',null,
-                                    [
-                                        'class'=>'form-control',
-                                        'id'=>'observacion', 
-                                        'required'=>'true', 
-                                        'row'=>'2',
-                                        'style'=> 'margin: 0px 46.5px 0px 0px; width: 522px; height: 126px;',   
-                                    ])!!}
+                                <div class="form-group form-md-line-input has-success">
+                                    <label for="observacion">Tipo de observación</label>
+
+                                    {!! Form::select(
+                                        'observacion',
+                                        [
+                                         // ──────────── BLOQUE 1 ────────────
+                                            '1.1 🚨 Promover o fomentar el desorden'                                  => '1.1 🚨 Promover o fomentar el desorden',
+                                            '1.2 👕 Uso inadecuado del uniforme'                                      => '1.2 👕 Uso inadecuado del uniforme',
+                                            '1.3 ⏰ Presentarse tarde'                                                => '1.3 ⏰ Presentarse tarde',
+                                            '1.4 💬 Mencionar palabras, expresar gestos y actitudes inadecuadas'      => '1.4 💬 Mencionar palabras, expresar gestos y actitudes inadecuadas',
+                                            '1.5 📚 Incumplimiento académico'                                         => '1.5 📚 Incumplimiento académico',
+                                            '1.6 🚷 Interrupciones y/o comportamientos inadecuados'                   => '1.6 🚷 Interrupciones y/o comportamientos inadecuados',
+                                            '1.7 🙅 Acciones de grosería e irrespeto'                                 => '1.7 🙅 Acciones de grosería e irrespeto',
+                                            '1.8 🔨 Utilización inadecuada de materiales de trabajo, dañando bienes'  => '1.8 🔨 Utilización inadecuada de materiales de trabajo, dañando bienes',
+                                            '1.9 📵 Porte y/o uso de objetos distractores (celular, audífonos, otros)' => '1.9 📵 Porte y/o uso de objetos distractores (celular, audífonos, otros)',
+                                            '1.10 🍽 Consumo de alimentos sin autorización'                          => '1.10 🍽 Consumo de alimentos sin autorización',
+                                            '1.11 🧹 No contribuir con el orden y aseo'                               => '1.11 🧹 No contribuir con el orden y aseo',
+                                            '1.12 ❤️ Manifestaciones amorosas'                                        => '1.12 ❤️ Manifestaciones amorosas',
+                                            '1.13 🎩 Inadecuada presentación personal'                                => '1.13 🎩 Inadecuada presentación personal',
+                                            '1.14 📍 Permanecer en lugares no permitidos'                             => '1.14 📍 Permanecer en lugares no permitidos',
+                                            '1.15 🤝 Realizar cualquier tipo de negociación'                          => '1.15 🤝 Realizar cualquier tipo de negociación',
+                                            '1.16 🎮 Jugar en sitios y momentos inapropiados'                         => '1.16 🎮 Jugar en sitios y momentos inapropiados',
+                                            '1.17 🔧 Dar uso inadecuado a los elementos de trabajo'                   => '1.17 🔧 Dar uso inadecuado a los elementos de trabajo',
+                                            '1.18 ⚔️ Generar conflictos con los compañeros'                           => '1.18 ⚔️ Generar conflictos con los compañeros',
+                                            '1.19 ✏️ Rayar su cuerpo'                                                => '1.19 ✏️ Rayar su cuerpo',
+                                            '1.20 🚻 Excluir o señalar por razones de género'                         => '1.20 🚻 Excluir o señalar por razones de género',
+                                            '1.21 ⚖️ Manejo inadecuado de los conflictos'                             => '1.21 ⚖️ Manejo inadecuado de los conflictos',
+                                            '1.22 🏛️ Atentar contra el buen nombre de la comunidad'                   => '1.22 🏛️ Atentar contra el buen nombre de la comunidad',
+                                            '1.23 🔥 Generar enfrentamientos'                                         => '1.23 🔥 Generar enfrentamientos',
+                                            '1.24 🇨🇴 Irrespetar los símbolos patrios y/o institucionales'            => '1.24 🇨🇴 Irrespetar los símbolos patrios y/o institucionales',
+                                            '1.25 👥 Crear y/o pertenecer a grupos en redes sociales'                 => '1.25 👥 Crear y/o pertenecer a grupos en redes sociales',
+                                            '1.26 📦 No portar materiales institucionales'                            => '1.26 📦 No portar materiales institucionales',
+                                            '1.27 🏃 Evadir clases o actividades'                                      => '1.27 🏃 Evadir clases o actividades',
+                                            '1.28 🛑 Acto en contra del mantenimiento'                                => '1.28 🛑 Acto en contra del mantenimiento',
+                                            '1.29 🚲 Usar mecanismos de movilidad (bicicletas, patinetas, etc.)'      => '1.29 🚲 Usar mecanismos de movilidad (bicicletas, patinetas, etc.)',
+                                            '1.30 🏃‍♂️ Correr en lugares no adecuados / porte de elementos ajenos'    => '1.30 🏃‍♂️ Correr en lugares no adecuados / porte de elementos ajenos',
+                                            // ──────────── BLOQUE 2 ────────────
+                                            '2.1 3️⃣ Acumular tres amonestaciones'                                    => '2.1 3️⃣ Acumular tres amonestaciones',
+                                            '2.2 🚌 Promover desórdenes en el transporte escolar'                     => '2.2 🚌 Promover desórdenes en el transporte escolar',
+                                            '2.3 👤 Irrespetar la individualidad de miembros de la Comunidad Educativa'=> '2.3 👤 Irrespetar la individualidad de miembros de la Comunidad Educativa',
+                                            '2.4 🎉 Organizar, realizar y participar en paseos, eventos y salidas'     => '2.4 🎉 Organizar, realizar y participar en paseos, eventos y salidas',
+                                            '2.5 😒 Manifestar indiferencia y grosería ante observaciones'            => '2.5 😒 Manifestar indiferencia y grosería ante observaciones',
+                                            '2.6 👊 Agredir en cualquier forma'                                       => '2.6 👊 Agredir en cualquier forma',
+                                            '2.7 👎 Generar actitudes negativas, de rechazo o exclusión'              => '2.7 👎 Generar actitudes negativas, de rechazo o exclusión',
+                                            '2.8 🎵 Escuchar/publicar música vulgar o violenta'                       => '2.8 🎵 Escuchar/publicar música vulgar o violenta',
+                                            '2.9 🎊 Celebrar inadecuadamente cualquier evento'                        => '2.9 🎊 Celebrar inadecuadamente cualquier evento',
+                                            '2.10 🎲 Participar o realizar cualquier tipo de apuesta o juegos de azar'=> '2.10 🎲 Participar o realizar cualquier tipo de apuesta o juegos de azar',
+                                            '2.11 🙉 Hacer caso omiso de forma reiterativa a los llamados de atención' => '2.11 🙉 Hacer caso omiso de forma reiterativa a los llamados de atención',
+                                            '2.12 🚫 Ausentarse del Colegio sin la debida autorización'               => '2.12 🚫 Ausentarse del Colegio sin la debida autorización',
+                                            '2.13 🚪 Cambiar de transporte o salir con personas no autorizadas'       => '2.13 🚪 Cambiar de transporte o salir con personas no autorizadas',
+                                            '2.14 📸 Fotografiar o filmar con uniforme contenido inadecuado'          => '2.14 📸 Fotografiar o filmar con uniforme contenido inadecuado',
+                                            '2.15 📜 Portar escritos, videos o carteles con material inadecuado'      => '2.15 📜 Portar escritos, videos o carteles con material inadecuado',
+                                            '2.16 🔨 Participar en actos intencionales dañando la planta física'      => '2.16 🔨 Participar en actos intencionales dañando la planta física',
+                                            '2.17 🙅 Asumir actitudes desobligantes y/o de desacato'                  => '2.17 🙅 Asumir actitudes desobligantes y/o de desacato',
+                                            '2.18 🔄 Permanecer con el uniforme en jornada contraria'                 => '2.18 🔄 Permanecer con el uniforme en jornada contraria',
+                                            '2.19 ✂️ Dañar o rayar prendas del uniforme o el cuerpo'                  => '2.19 ✂️ Dañar o rayar prendas del uniforme o el cuerpo',
+                                            '2.20 🚌 Comportamiento indebido en salidas pedagógicas'                  => '2.20 🚌 Comportamiento indebido en salidas pedagógicas',
+                                            '2.21 🏚️ Deteriorar avisos, afiches, carteles o mensajes'                => '2.21 🏚️ Deteriorar avisos, afiches, carteles o mensajes',
+                                            '2.22 ⚠️ Participar en eventos que perjudiquen el buen nombre'            => '2.22 ⚠️ Participar en eventos que perjudiquen el buen nombre',
+                                            '2.23 💨 Arrojar sustancias olorosas o extravagantes'                     => '2.23 💨 Arrojar sustancias olorosas o extravagantes',
+                                            '2.24 🔞 Gestos o comportamientos eróticos dentro de la Institución'      => '2.24 🔞 Gestos o comportamientos eróticos dentro de la Institución',
+                                            '2.25 📢 Crear falsas alarmas tendientes a provocar pánico'               => '2.25 📢 Crear falsas alarmas tendientes a provocar pánico',
+                                            '2.26 🌐 Uso inapropiado de sistemas de comunicación'                     => '2.26 🌐 Uso inapropiado de sistemas de comunicación',
+                                            '2.27 🕍 Irrespeto a símbolos religiosos, patrios o institucionales'       => '2.27 🕍 Irrespeto a símbolos religiosos, patrios o institucionales',
+                                            '2.28 📜 Actos contra la moral, la verdad, la filosofía del Colegio'      => '2.28 📜 Actos contra la moral, la verdad, la filosofía del Colegio',
+                                            '2.29 🚧 Impedir la ejecución del Manual de Convivencia'                 => '2.29 🚧 Impedir la ejecución del Manual de Convivencia',
+                                            '2.30 🔄 Incumplimiento sistemático de las normas'                        => '2.30 🔄 Incumplimiento sistemático de las normas',
+                                            '2.31 🤝 Complicidad para violar el Manual'                               => '2.31 🤝 Complicidad para violar el Manual',
+                                            '2.32 🚫 Desacatar instrucciones, responder inapropiadamente'            => '2.32 🚫 Desacatar instrucciones, responder inapropiadamente',
+                                            '2.33 💪 Imponer poder sobre otras personas'                              => '2.33 💪 Imponer poder sobre otras personas',
+                                            '2.34 💊 Medicar o automedicarse sin autorización'                        => '2.34 💊 Medicar o automedicarse sin autorización',
+                                            '2.35 ⚡ Portar o consumir vapeadores, bebidas energizantes, etc.'         => '2.35 ⚡ Portar o consumir vapeadores, bebidas energizantes, etc.',
+                                            '2.36 🗯️ Escribir letreros o dibujos insultantes'                        => '2.36 🗯️ Escribir letreros o dibujos insultantes',
+                                            '2.37 💼 Incurrir en actos fraudulentos / derechos de autor'              => '2.37 💼 Incurrir en actos fraudulentos / derechos de autor',
+                                            '2.38 🚫 Incumplir compromisos académicos o de convivencia'               => '2.38 🚫 Incumplir compromisos académicos o de convivencia',
+                                            '2.39 🤼 Contacto físico brusco o agresivo no consentido'                => '2.39 🤼 Contacto físico brusco o agresivo no consentido',
+                                            '2.40 🏳️‍🌈 Acoso por homofobia o actitudes sexistas'                      => '2.40 🏳️‍🌈 Acoso por homofobia o actitudes sexistas',
+                                            '2.41 🛡️ Cualquier forma de bullying'                                   => '2.41 🛡️ Cualquier forma de bullying',
+                                            '2.42 ⚠️ Amenazas o maltrato repetitivo y sistemático'                   => '2.42 ⚠️ Amenazas o maltrato repetitivo y sistemático',
+                                            '2.43 👄 Gestos o actos irrespetuosos con connotación sexual'             => '2.43 👄 Gestos o actos irrespetuosos con connotación sexual',
+                                            '2.44 📿 Uso de accesorios no permitidos (piercings, etc.)'               => '2.44 📿 Uso de accesorios no permitidos (piercings, etc.)',
+                                            '2.45 ✉️ Mensajes sexuales ofensivos en espacios públicos'               => '2.45 ✉️ Mensajes sexuales ofensivos en espacios públicos',
+                                            '2.46 🔪 Agresiones reiterativas con contenido sexual'                    => '2.46 🔪 Agresiones reiterativas con contenido sexual',
+                                            '2.47 🌐 Ciberacoso o publicar fotos que afecten a la comunidad'          => '2.47 🌐 Ciberacoso o publicar fotos que afecten a la comunidad',
+                                            '2.48 🤝 Actos que atenten contra la dignidad o principios del Colegio'   => '2.48 🤝 Actos que atenten contra la dignidad o principios del Colegio',
+                                            '2.49 🎯 Juegos que pongan en riesgo la integridad física'                => '2.49 🎯 Juegos que pongan en riesgo la integridad física',
+                                            '2.50 🤐 Actitud pasiva o cómplice ante conductas indebidas'              => '2.50 🤐 Actitud pasiva o cómplice ante conductas indebidas',
+                                            '2.51 🗣️ Burlas, chismes, calumnias o bromas ofensivas'                  => '2.51 🗣️ Burlas, chismes, calumnias o bromas ofensivas',
+                                            '2.52 🏚️ Daño a bienes institucionales o privados'                      => '2.52 🏚️ Daño a bienes institucionales o privados',
+                                            '2.53 🤬 Agredir verbal o físicamente a cualquier persona'               => '2.53 🤬 Agredir verbal o físicamente a cualquier persona',
+                                            '2.54 🗣️ Maltrato o vocabulario desmedido hacia la comunidad'            => '2.54 🗣️ Maltrato o vocabulario desmedido hacia la comunidad',
+                                            '2.55 🚫 Agresiones verbales con contenido discriminatorio'              => '2.55 🚫 Agresiones verbales con contenido discriminatorio',
+                                            '2.56 🛑 Chantaje o intimidación de cualquier índole'                    => '2.56 🛑 Chantaje o intimidación de cualquier índole',
+                                        ],
+                                        null,
+                                        [
+                                            'class'       => 'form-control select2',
+                                            'id'          => 'observacion',
+                                            'required'    => true,
+                                            'placeholder' => 'Seleccione la observación…',
+                                        ]
+                                    ) !!}
                                 </div>
                             </div>
                     

@@ -89,74 +89,85 @@ class ObservadorRepository implements ObservadorInterface
 
 	public function obtenerTabla($request){}
 
-	public function obtenerTablaObservaciones($request){
-		//dd($request['idEstud']);
-		$observaciones = Observador::with('estudiante','grupo')->where('i_fk_id_grupo', $request['idGrupo'])->where('i_fk_id_estudiante',$request['idEstud'])->get();
-       
-		$query = Observador::with('estudiante','grupo');
-		    if (Auth::id() !== 4094) {
-		        // usuario normal: filtra por grupo y estudiante
-		        $query->where('i_fk_id_grupo',     $request['idGrupo'])
-		              ->where('i_fk_id_estudiante',$request['idEstud']);
-		    }
-		    $observaciones = $query->get();
-         return Datatables::of($observaciones->sortBy('i_pk_id'))
-          
-         	->addColumn('grupo', function ($row) {
-                return $row->grupo->vc_grupo;
-            })
-            ->addColumn('estudiante', function ($row) {
-                return $row->estudiante->FullApellidos;
+	public function obtenerTablaObservaciones($request)
+	{
+		$query = Observador::with('estudiante', 'grupo');
+
+		if (Auth::id() !== 4094) {
+			$query->where('i_fk_id_grupo',      $request['idGrupo'])
+				->where('i_fk_id_estudiante', $request['idEstud']);
+		}
+
+		$observaciones = $query->get()->sortBy('i_pk_id');
+
+		return Datatables::of($observaciones)
+			->addColumn('grupo', function ($row) {
+				return optional($row->grupo)->vc_grupo
+					?? 'Sin registro';
+			})
+			->addColumn('estudiante', function ($row) {
+				return optional($row->estudiante)->FullApellidos
+					?? 'Sin registro';
 			})
 			->addColumn('fecha', function ($row) {
 				return $row->dt_fecha_observacion;
-            })
-            ->addColumn('observacion', function ($row) {
+			})
+			->addColumn('observacion', function ($row) {
 				return $row->vc_observacion;
 			})
 			->addColumn('acciones', function ($row) {
 				return $row->vc_acciones;
 			})
 			->addColumn('evidencia', function ($row) {
-
-			   $evidencia =$row->vc_evidencia;
-               $path = url('storage/assets/observador/'.$evidencia);
-
-               $acciones=' <a role="button" href="'.$path.'" data-boton="' .$path . '" id="evidencia" class = "btn purple btn-outline btn-xs" data-target="#visualizacion_acudiente" title="Visualizado" target="_blank" ><i class="fa fa-eye"></i>Ver</a>';
-
-               return $evidencia == null ? 'Sin evidencia' : $acciones;
-
-				// $ruta = route('ver_archivo_observacion',['archivo'=>(isset($row->vc_evidencia)) ? $row->vc_evidencia: '' , 'disk' => 'observador']);
-
-				// return  '<a role="button" id="evidencia"  href="'.$ruta.'" class="btn purple" target="_blank">
-                //                 <i class="fa fa-eye"></i> 
-                //             </a>';
+				if ($row->vc_evidencia) {
+					$path = url('storage/assets/observador/' . $row->vc_evidencia);
+					return '<a role="button"
+							href="' . $path . '"
+							data-boton="' . $path . '"
+							id="evidencia"
+							class="btn purple btn-outline btn-xs"
+							data-target="#visualizacion_acudiente"
+							title="Visualizar"
+							target="_blank"
+							><i class="fa fa-eye"></i> Ver</a>';
+				}
+				return 'Sin evidencia';
 			})
-			// ->addColumn('seguimiento', function ($row) {
-			// 	return $row->vc_seguimiento;
-			// })
-			// ->addColumn('resultado', function ($row) {    
-			// 	return $row->vc_resultado;
-			// })
-			// ->addColumn('descargos', function ($row) {    
-			// 	return isset($row->vc_descargos) ? $row->vc_descargos : 'Sin Registrar';
-			// })
-			// ->addColumn('compromisos', function ($row) {    
-			// 	return isset($row->vc_compromisos) ? $row->vc_compromisos : 'Sin Registrar';
-			// })
 			->addColumn('editar', function ($row) {
-                $acciones ='
-                <a role="button" href="" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id . '"data-fecha="' . $row->dt_fecha_observacion .  '"data-acciones="' . $row->vc_acciones . '"data-observacion="' . $row->vc_observacion . '"data-seguimiento="' . $row->vc_seguimiento . '"data-resultado="' . $row->vc_resultado . '"data-compromisos="' . $row->vc_compromisos . '"data-descargos="' . $row->vc_descargos . '" class="edit-modal btn btn-info fa fa-pencil"  title="Editar" data-toggle="modal" data-target="#editar_observacion" ></a>';
-                return $acciones;
-            })
-            ->addColumn('eliminar', function ($row) {
-                $acciones = '
-                <a role="button" href="" data-gram="' . $row->i_pk_id . '"data-grupo="' . $row->grupo->i_pk_id . '"data-estudiante="' . $row->estudiante->id .  '" class="delete btn btn-danger fa fa-trash"  title="Eliminar" data-toggle="modal" data-target="#eliminar_observacion" ></a>';
-                return $acciones;
-            })
-			->rawColumns(['editar','eliminar','evidencia'])->make(true);
-
+				return '<a role="button"
+						href=""
+						data-gram="' . $row->i_pk_id . '"
+						data-grupo="' . optional($row->grupo)->i_pk_id . '"
+						data-estudiante="' . optional($row->estudiante)->id . '"
+						data-fecha="' . $row->dt_fecha_observacion . '"
+						data-acciones="' . $row->vc_acciones . '"
+						data-observacion="' . $row->vc_observacion . '"
+						data-seguimiento="' . $row->vc_seguimiento . '"
+						data-resultado="' . $row->vc_resultado . '"
+						data-compromisos="' . $row->vc_compromisos . '"
+						data-descargos="' . $row->vc_descargos . '"
+						class="edit-modal btn btn-info fa fa-pencil"
+						title="Editar"
+						data-toggle="modal"
+						data-target="#editar_observacion"
+						></a>';
+			})
+			->addColumn('eliminar', function ($row) {
+				return '<a role="button"
+						href=""
+						data-gram="' . $row->i_pk_id . '"
+						data-grupo="' . optional($row->grupo)->i_pk_id . '"
+						data-estudiante="' . optional($row->estudiante)->id . '"
+						class="delete btn btn-danger fa fa-trash"
+						title="Eliminar"
+						data-toggle="modal"
+						data-target="#eliminar_observacion"
+						></a>';
+			})
+			->rawColumns(['editar', 'eliminar', 'evidencia'])
+			->make(true);
 	}
+
 
 	public function obtenerTablaObservacionesCoor($request){
 		
