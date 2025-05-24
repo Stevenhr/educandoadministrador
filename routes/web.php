@@ -41,6 +41,14 @@ error_reporting(E_ALL);
         return view('secciones.configuracion.inicio', []);
     })->name('configuracion');
 
+
+    Route::get('/test-consolidado/{estudiante}/{grupo}/{vigencia}/{periodo}', function ($estudiante, $grupo, $vigencia, $periodo) {
+        $servicio = new \App\Services\NotasConsolidadorService();
+        $ok = $servicio->procesarEstudiante($estudiante, $grupo, $vigencia, $periodo);
+
+        return response()->json(['status' => $ok ? 'ok' : 'error']);
+    });
+
     
 });
 

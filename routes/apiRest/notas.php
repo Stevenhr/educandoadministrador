@@ -1,5 +1,5 @@
 <?php
-
+use App\EducandoApi\Controllers\NotasApiController;
 
 Route::group(['prefix' => 'educando'], function(){
   
@@ -12,5 +12,12 @@ Route::group(['prefix' => 'educando'], function(){
       'uses' => 'NotasApiController@getReporteNotasConsolidadoVigencia'
     ]);
 
+    Route::get('/consolidado-notas', [
+      'as' => 'api.obtenernotasconsolidadoespecifico',
+      'uses' => 'NotasApiController@getConsolidadoNotaEspecifico'
+    ]);
+
+    
   });  
+
 }); 
