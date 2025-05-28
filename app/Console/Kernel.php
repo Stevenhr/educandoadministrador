@@ -39,8 +39,8 @@ class Kernel extends ConsoleKernel
         // $schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job_P2' ]))->everyMinute();
         //$schedule->call(join('@', [ BoletinController::class, 'actualizar_notas_puesto_job' ]))->everyMinute()->between('21:00', '2:00');
        // $schedule->call('App/Modulos/Boletin/Controllers/BoletinController@prueba_job')->everyMinute()->appendOutputTo(storage_path('logs/inspire.log'));;
-        $schedule->command('notas:consolidar-especifico --vigencia=2024 --periodo=1 --grupo=150')
-             ->dailyAt('23:00')  // todos los días a las 11:00 pm
+        $schedule->command('notas:consolidar-especifico --vigencia=2673 --periodo=2522')
+             ->dailyAt('23:10')  // todos los días a las 11:00 pm
              ->appendOutputTo(storage_path('logs/consolidado-notas.log'));
 
     }
