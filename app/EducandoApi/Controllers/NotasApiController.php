@@ -63,8 +63,7 @@ class NotasApiController extends Controller
     public function getConsolidadoNotaEspecifico (Request $request)
     {
         $request->validate([
-            'vigencia' => 'required|string',
-            'periodo' => 'required|integer',
+            'vigencia' => 'required|string'
         ]);
 
         $grupo = $request->grupo;
@@ -73,11 +72,15 @@ class NotasApiController extends Controller
 
         $query = ConsolidadoNotaEspecifico::with(['estudiante'])
             ->where('vc_year', $vigencia)
-            ->where('i_fk_id_periodo', $periodo);
+
 
             // Solo filtrar por grupo si fue enviado
             if ($grupo) {
                 $query->where('i_fk_id_grupo', $grupo);
+            }
+
+            if ($periodo) {
+                $query->where('i_fk_id_periodo', $periodo);
             }
 
             $consolidado = $query->get()->map(function ($row) {
