@@ -94,6 +94,7 @@ class NotasApiController extends Controller
                     'saber'           =>  (float) $row->d_saber,
                     'saberh'          =>  (float) $row->d_saberh,
                     'promedio'        =>  (float) $row->d_promedio_total,
+                    'periodo'             =>  optional($row->periodo)->vc_parametro_detalle,
                 ];
             });
 

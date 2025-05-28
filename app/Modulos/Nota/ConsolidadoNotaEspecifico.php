@@ -35,4 +35,9 @@ class ConsolidadoNotaEspecifico extends Model
     {
          return $this->belongsTo(config('modelos.asignatura'), 'i_fk_id_asignatura', 'i_pk_id');
     }
+
+    public function periodo()
+    {
+      return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_periodo', 'i_pk_id');
+    }
 }
