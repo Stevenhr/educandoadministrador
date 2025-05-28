@@ -63,7 +63,6 @@ class NotasApiController extends Controller
     public function getConsolidadoNotaEspecifico (Request $request)
     {
         $request->validate([
-            'grupo' => 'required|integer',
             'vigencia' => 'required|string',
             'periodo' => 'required|integer',
         ]);
