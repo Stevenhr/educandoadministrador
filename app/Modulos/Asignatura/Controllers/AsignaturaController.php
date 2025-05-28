@@ -712,7 +712,7 @@ class AsignaturaController extends Controller
                     }
                     
                     $titulos [] = [
-                        "title"=> 'Nota Módulo', 
+                        "title"=> 'Nota Periodo', 
                         "targets"=> $cont, 
                         "js_estudiantes_nivelacion" => '',
                         "i_nivelacion"=> ''
@@ -780,7 +780,7 @@ class AsignaturaController extends Controller
                         //dd($titulo);
                         if($key>0){
 
-                            if($titulo['title'] != 'Nota Módulo') {
+                            if($titulo['title'] != 'Nota Periodo') {
                                 
                                 if (isset($notasPorUsuario[$estudiante->id])) {
                                     //$nota = $notasPorUsuario[$estudiante->id]->first();
