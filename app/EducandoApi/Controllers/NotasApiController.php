@@ -71,7 +71,7 @@ class NotasApiController extends Controller
         $periodo = $request->periodo;
 
         $query = ConsolidadoNotaEspecifico::with(['estudiante'])
-            ->where('vc_year', $vigencia)
+            ->where('vc_year', $vigencia);
 
 
             // Solo filtrar por grupo si fue enviado
