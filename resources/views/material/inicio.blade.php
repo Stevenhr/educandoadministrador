@@ -27,7 +27,7 @@
             <div class="col-xs-12">
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Menú'])
                     <div class="row" >                                                  
-                        <div class="col-md-2">
+                        <div class="col-md-2 hide">
                             <div class="mt-card-content " style="width: 18rem;">
                                 <img src="{{asset('assets/global/img/misAsignaturas.jpg') }}" class="card-img-top" width="100%" alt="...">
                                 <div class="mt-card-btn ">
@@ -71,7 +71,7 @@
                             </div>
                             
                         </div>
-                        <div class="col-md-2">
+                        <div class="col-md-2 hide">
                             <div class="mt-card-content" style="width: 18rem;">
                                 <img src="{{asset('assets/global/img/CUADRITO STEAM.png') }}" class="card-img-top" width="100%" alt="...">
                                 <div class="mt-card-btn">
@@ -82,7 +82,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-2">
+                        <div class="col-md-2 hide">
                             <div class="mt-card-avatar " style="width: 17rem;">
                                 <img src="{{asset('assets/global/img/olimpic2.png') }}" class="card-img-top" width="100%" alt="...">
                                 <div class="mt-card-btn ">
