@@ -622,11 +622,13 @@ class AsignaturaController extends Controller
                                     $SAHnumeroNota++;
                                 }
 
-                                $calificacion = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()->i_calificacion: 'n.p' ;
+                                $calificacion = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()->i_calificacion: 'N/A' ;
                                 $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
+                                if($calificacion=='N/A')
+                                $colorDeFondo = '#e7ecf1';
                             }
 
-                            $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.' </b></td><td style="background: '. $colorDeFondo .'" ><b>'.$calificacion.'</b></td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                            $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.' </b></td><td style="background: '. $colorDeFondo .'" ><b>'.$calificacion.'</b> </td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
                             
                             # code...
     
@@ -675,21 +677,21 @@ class AsignaturaController extends Controller
                             $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
 
                             // Calcular porcentaje ponderado de cada saber (escala sobre 5)
-                            $porcentajeSSer = round($SERpromedioNota * 0.30, 1);
-                            $porcentajeSSab = round($SABpromedioNota * 0.40, 1);
-                            $porcentajeSah  = round($SAHpromedioNota * 0.30, 1);
+                            $porcentajeSSer = $SERpromedioNota * 0.30;
+                            $porcentajeSSab = $SABpromedioNota * 0.40;
+                            $porcentajeSah  = $SAHpromedioNota * 0.30;
 
                             // Total final
-                            $porcentajeTotal = round($porcentajeSSer + $porcentajeSSab + $porcentajeSah, 1);
+                            $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
 
                             $convenhtml .= '</tbody></table>';
                             $convenhtml .= '<div class="row number-stats margin-bottom-30">';
 
                             
 
-                            $convenhtml .= $this->generar_bloque("SSer (30%)", $porcentajeSSer, $SERoriginal == 0);
-                            $convenhtml .= $this->generar_bloque("SSa (40%)", $porcentajeSSab, $SABoriginal == 0);
-                            $convenhtml .= $this->generar_bloque("SH (30%)", $porcentajeSah, $SAHoriginal == 0);
+                            $convenhtml .= $this->generar_bloque("SSer (μ  * 0.30)", $porcentajeSSer, $SERoriginal == 0);
+                            $convenhtml .= $this->generar_bloque("SSa (μ  * 0.40)", $porcentajeSSab, $SABoriginal == 0);
+                            $convenhtml .= $this->generar_bloque("SH (μ  * 0.30)", $porcentajeSah, $SAHoriginal == 0);
 
                             $convenhtml .= '
                             <div class="col-md-3 col-sm-3 col-xs-3">
@@ -699,7 +701,7 @@ class AsignaturaController extends Controller
                                     </div>
                                     <div class="stat-number">
                                         <div class="title"> <b>TOTAL ' . strtoupper($modulo_nom) . '.</b></div>
-                                        <div class="number"> <b>' . number_format($porcentajeTotal, 1) . '</b> </div>
+                                        <div class="number"> <b>' .  number_format($porcentajeTotal, 2) . '</b> </div>
                                     </div>
                                 </div>
                             </div>
@@ -987,7 +989,7 @@ class AsignaturaController extends Controller
                         </div>
                         <div class="stat-number">
                             <div class="title">' . $titulo . '</div>
-                            <div class="number" style="color: ' . $color . '; font-size: 20px;">' . number_format($nota, 1) . '</div>
+                            <div class="number" style="color: ' . $color . '; font-size: 20px;">' . number_format($nota, 2) . '</div>
                             ' . $mensajePromediado . '
                         </div>
                     </div>
