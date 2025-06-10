@@ -775,7 +775,7 @@ class AsignaturaController extends Controller
                     $SAHpromedioNota = 0;
                     # code...
 
-                    $porcentajeTotal = 0;
+                    $porcentajeTotal = number_format($porcentajeTotalPeriodo, 2);
 
                     foreach ($titulos as $key => $titulo) {
                         # code...
@@ -784,33 +784,33 @@ class AsignaturaController extends Controller
 
                             if($titulo['title'] != 'Nota Periodo') {
                                 
-                                if (isset($notasPorUsuario[$estudiante->id])) {
-                                    //$nota = $notasPorUsuario[$estudiante->id]->first();
-                                    // Filtrar por i_fk_id_trabajo dentro del grupo del estudiante
-                                    $notasFiltradas = $notasPorUsuario[$estudiante->id]->filter(function ($nota) use ($titulo) {
-                                        return $nota->i_fk_id_trabajo == $titulo['title'];
-                                    });
+                                    if (isset($notasPorUsuario[$estudiante->id])) {
+                                        //$nota = $notasPorUsuario[$estudiante->id]->first();
+                                        // Filtrar por i_fk_id_trabajo dentro del grupo del estudiante
+                                        $notasFiltradas = $notasPorUsuario[$estudiante->id]->filter(function ($nota) use ($titulo) {
+                                            return $nota->i_fk_id_trabajo == $titulo['title'];
+                                        });
 
-                                    // Tomar la primera nota filtrada, si existe
-                                    $nota = $notasFiltradas->first();
+                                        // Tomar la primera nota filtrada, si existe
+                                        $nota = $notasFiltradas->first();
+                                        
+                                    } else {
+                                        $nota = null; // Manejo del caso en que no existe
+                                    }
+
+                                    //if($estudiante->id==3415)
+                                    //dd($nota);
                                     
-                                } else {
-                                    $nota = null; // Manejo del caso en que no existe
-                                }
-
-                                //if($estudiante->id==3415)
-                                //dd($nota);
-                                
-                                // dd($nota->trabajo);
-                                //$nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
-                                
-                                if($nota != null){
-                                $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ,($request['periodo'])? $request['periodo'] : '' ];
-                                $datos_string = implode(",", $datosAEnviar);
-                                }else{
-                                    $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '',($request['periodo'])? $request['periodo'] : ''   ];
-                                $datos_string = implode(",", $datosAEnviar);
-                                }
+                                    // dd($nota->trabajo);
+                                    //$nota = $this->notaRepository->get_nota($titulo['title'],$estudiante->id);
+                                        
+                                    if($nota != null){
+                                    $datosAEnviar=[$nota->i_pk_id ,($nota->i_calificacion == null) ? 0 : $nota->i_calificacion, $nota->i_estado_aplicacion , $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '' ,($request['periodo'])? $request['periodo'] : '' ];
+                                    $datos_string = implode(",", $datosAEnviar);
+                                    }else{
+                                        $datosAEnviar=[0 ,$titulo['title'], $estudiante->id, $request['grupo'] , $request['asignatura'], ($request['modulo'])? $request['modulo'] : '',($request['periodo'])? $request['periodo'] : ''   ];
+                                    $datos_string = implode(",", $datosAEnviar);
+                                    }
 
                                 
 
@@ -856,7 +856,7 @@ class AsignaturaController extends Controller
                                     $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
                                     $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
                                     $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
-        
+
                                     // Guardamos copia para saber si fueron rellenados
                                     $SERoriginal = $SERpromedioNota;
                                     $SABoriginal = $SABpromedioNota;
@@ -874,12 +874,12 @@ class AsignaturaController extends Controller
                                     $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
 
                                     // Calcular porcentaje ponderado de cada saber (escala sobre 5)
-                                    $porcentajeSSer = round($SERpromedioNota * 0.30, 1);
-                                    $porcentajeSSab = round($SABpromedioNota * 0.40, 1);
-                                    $porcentajeSah  = round($SAHpromedioNota * 0.30, 1);
+                                    $porcentajeSSer = $SERpromedioNota * 0.30;
+                                    $porcentajeSSab = $SABpromedioNota * 0.40;
+                                    $porcentajeSah  = $SAHpromedioNota * 0.30;
 
                                     // Total final
-                                    $porcentajeTotal = round($porcentajeSSer + $porcentajeSSab + $porcentajeSah, 1);
+                                    //$porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
 
 
                                 if($nota){
