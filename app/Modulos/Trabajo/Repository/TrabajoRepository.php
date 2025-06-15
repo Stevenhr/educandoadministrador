@@ -230,6 +230,11 @@ class TrabajoRepository implements TrabajoInterface
 		return $trabajo;
 	}
 
+    public function obtenerPorIdTrabajoArray( $idsTrabajos = [],  $relaciones = []){
+		$trabajo = Trabajo::with($relaciones)->whereIn('i_pk_id',$idsTrabajos)->get();
+		return $trabajo;
+	}
+
 
     public function guardar_permiso_trabajo($request)
 	{

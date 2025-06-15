@@ -777,6 +777,115 @@ class AsignaturaController extends Controller
 
                     $porcentajeTotal = number_format($porcentajeTotalPeriodo, 2);
 
+                    $titulos_id_trabajos = array_values(array_filter(array_map(function($item) {
+                        return is_numeric($item['title']) ? $item['title'] : null;
+                    }, $titulos)));
+                    
+                    $trabajos = $this->trabajoRepository->obtenerPorIdTrabajoArray($titulos_id_trabajos);
+                    $cont=1;
+                    $porcentajeTotalPeriodo = 0;
+                    $sumatoriaMod = 0;
+
+                    foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
+                        $sumaNota = 0;
+                        $numeroNota = 0;                      
+                        $promedioNota = 0;   
+
+                        $SERsumaNota = 0;
+                        $SERnumeroNota = 0;                      
+                        $SERpromedioNota = 0;           
+
+                        $SABsumaNota = 0;
+                        $SABnumeroNota = 0;                      
+                        $SABpromedioNota = 0;  
+
+                        $SAHsumaNota = 0;
+                        $SAHnumeroNota = 0;                      
+                        $SAHpromedioNota = 0;
+                        $calificacion = 'n.a';
+
+                        foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
+                                $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
+                                
+                                
+                                if ($nota && is_object($nota) && $nota->i_estado_aplicacion != 1) {
+
+                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                    $nota->i_calificacion = 1;
+
+                                    $sumaNota += $nota->i_calificacion;
+                                    $numeroNota++;
+
+                                
+                                    if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                        $SERsumaNota += $nota->i_calificacion;
+                                        $SERnumeroNota++;
+                                    }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                        $SABsumaNota += $nota->i_calificacion;
+                                        $SABnumeroNota++;
+                                    }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                        $SAHsumaNota += $nota->i_calificacion;
+                                        $SAHnumeroNota++;      
+                                    }
+                                    
+                                }
+                            
+                                if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                    $SERsumaNota += 2;
+                                    $SERnumeroNota++;
+                                    
+                                }
+
+                                if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                    $SABsumaNota += 2;
+                                    $SABnumeroNota++;
+                                
+                                }
+                                if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                    $SAHsumaNota += 2;
+                                    $SAHnumeroNota++;
+                                }
+                            
+                        }
+
+                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
+                        
+                        $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                        $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
+                        $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
+
+                        // Guardamos copia para saber si fueron rellenados
+                        $SERoriginal = $SERpromedioNota;
+                        $SABoriginal = $SABpromedioNota;
+                        $SAHoriginal = $SAHpromedioNota;
+
+                        // Calcular promedio base con los que existen
+                        $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
+                            return $v > 0;
+                        });
+                        $promedioBase = !empty($promedios) ? array_sum($promedios) / count($promedios) : 0;
+
+                        // Rellenar los vacíos con el promedio base
+                        $SERpromedioNota = ($SERpromedioNota > 0) ? $SERpromedioNota : $promedioBase;
+                        $SABpromedioNota = ($SABpromedioNota > 0) ? $SABpromedioNota : $promedioBase;
+                        $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
+
+                        // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                        $porcentajeSSer = $SERpromedioNota * 0.30;
+                        $porcentajeSSab = $SABpromedioNota * 0.40;
+                        $porcentajeSah  = $SAHpromedioNota * 0.30;
+
+                        // Total final
+                        $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
+                        $sumatoriaMod++;
+                        $porcentajeTotalPeriodo += $porcentajeTotal;
+                        
+                    }
+
+                    $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
+                    $porcentajeTotal = number_format($porcentajeTotal, 2);
+                    //dd($porcentajeTotal);
+
                     foreach ($titulos as $key => $titulo) {
                         # code...
                         //dd($titulo);
@@ -812,136 +921,66 @@ class AsignaturaController extends Controller
                                     $datos_string = implode(",", $datosAEnviar);
                                     }
 
-                                
+                                    if($nota){
 
-                                    if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
-
-                                        if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                        $nota->i_calificacion = 1;
-
-                                        $sumaNota += $nota->i_calificacion;
-                                        $numeroNota++;
-
-                                    
-                                        if(strcasecmp($nota->trabajo->tipo->vc_codigo_interno,  "Sser") == 0 ){
-                                            $SERsumaNota += $nota->i_calificacion;
-                                            $SERnumeroNota++;
-                                        }else  if(strcasecmp($nota->trabajo->tipo->vc_codigo_interno,  "SSa") == 0 ){
-                                            $SABsumaNota += $nota->i_calificacion;
-                                            $SABnumeroNota++;
-                                        }else if(strcasecmp($nota->trabajo->tipo->vc_codigo_interno,  "SH") == 0 ){
-                                            $SAHsumaNota += $nota->i_calificacion;
-                                            $SAHnumeroNota++;      
-                                        }
-                                        
-                                    }
-
-                                    if($nota != null){
-                                        
-                                        if(strcasecmp($trabajos->where('i_pk_id',$titulo['title'])->first()->tipo->vc_codigo_interno,  "Sser") && !$nota){
-                                            $SERsumaNota += 2;
-                                            $SERnumeroNota++;
-                                        }
-
-                                        if(strcasecmp($trabajos->where('i_pk_id',$titulo['title'])->first()->tipo->vc_codigo_interno,  "SSa") && !$nota ){
-                                            $SABsumaNota += 2;
-                                            $SABnumeroNota++;
-                                        }
-                                        if(strcasecmp($trabajos->where('i_pk_id',$titulo['title'])->first()->tipo->vc_codigo_interno,  "SH") && !$nota){
-                                            $SAHsumaNota += 2;
-                                            $SAHnumeroNota++;
-                                        }
-                                    }
-
-                                    $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
-                                    $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
-                                    $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
-
-                                    // Guardamos copia para saber si fueron rellenados
-                                    $SERoriginal = $SERpromedioNota;
-                                    $SABoriginal = $SABpromedioNota;
-                                    $SAHoriginal = $SAHpromedioNota;
-
-                                    // Calcular promedio base con los que existen
-                                    $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
-                                        return $v > 0;
-                                    });
-                                    $promedioBase = !empty($promedios) ? array_sum($promedios) / count($promedios) : 0;
-
-                                    // Rellenar los vacíos con el promedio base
-                                    $SERpromedioNota = ($SERpromedioNota > 0) ? $SERpromedioNota : $promedioBase;
-                                    $SABpromedioNota = ($SABpromedioNota > 0) ? $SABpromedioNota : $promedioBase;
-                                    $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
-
-                                    // Calcular porcentaje ponderado de cada saber (escala sobre 5)
-                                    $porcentajeSSer = $SERpromedioNota * 0.30;
-                                    $porcentajeSSab = $SABpromedioNota * 0.40;
-                                    $porcentajeSah  = $SAHpromedioNota * 0.30;
-
-                                    // Total final
-                                    //$porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
-
-
-                                if($nota){
-
-                                    if($nota->i_estado_aplicacion == 1){
-                                        $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
-                                    }else{
-
-                                        if($request->estudiante){
-
-                                            $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
-                                            ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
-        
-                                            :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
-                                        
-                                        } else {
-
-                                            if($nota->i_calificacion!='')
-                                                $estdian[''.$titulo['title']] ='<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="'.$nota->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                            else
-                                                $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                        }
-
-                                    }
-                                    
-
-                                }else{
-
-                                
-                                        
-                                        
-                                        if($titulo['i_nivelacion'] == 1){
-
-                                            $js_estudiantes_nivelacion = json_decode($titulo['js_estudiantes_nivelacion']);
-                                            
-                                            $array_trabajo_evidencia = [];
-                                            if($js_estudiantes_nivelacion)
-                                            if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
-                                                array_push($array_trabajo_evidencia, $titulo);
-                                            }
-                                            if(count($array_trabajo_evidencia)>0   )
-                                                if($request->estudiante){
-                                                    $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                                } else {
-                                                    $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
-                                                }
-                                            else
-                                            $estdian[''.$titulo['title']]= '<a href="" class="bg-yellow-mint bg-font-yellow-mint"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.a</a>';
-
+                                        if($nota->i_estado_aplicacion == 1){
+                                            $estdian[''.$titulo['title']]= '<a  href=""  class="bg-blue-soft bg-font-blue-soft"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.a</a>';
                                         }else{
-
-                                            //$estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
 
                                             if($request->estudiante){
 
-                                                $estdian[''.$titulo['title']]= '<a  href="" data-datos="" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.p</a>';
-
+                                                $estdian[''.$titulo['title']]= ($nota->i_calificacion!='')
+                                                ?'<a  href="" data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >'.$nota->i_calificacion .'</a>'
+            
+                                                :'<a  href=""  class="bg-yellow-soft bg-font-yellow-soft"  data-datos="' . $datos_string. '" title="" data-toggle="modal" data-target="#editar_nota" >s.c</a>';
+                                            
                                             } else {
-                                                $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+
+                                                if($nota->i_calificacion!='')
+                                                    $estdian[''.$titulo['title']] ='<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="'.$nota->i_calificacion.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                                else
+                                                    $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$nota->i_fk_id_trabajo.'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
                                             }
+
                                         }
-                                }
+                                        
+
+                                    }else{
+
+                                    
+                                            
+                                            
+                                            if($titulo['i_nivelacion'] == 1){
+
+                                                $js_estudiantes_nivelacion = json_decode($titulo['js_estudiantes_nivelacion']);
+                                                
+                                                $array_trabajo_evidencia = [];
+                                                if($js_estudiantes_nivelacion)
+                                                if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                                    array_push($array_trabajo_evidencia, $titulo);
+                                                }
+                                                if(count($array_trabajo_evidencia)>0   )
+                                                    if($request->estudiante){
+                                                        $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                                    } else {
+                                                        $estdian[''.$titulo['title']] = '<a href="" class="bg-red-intense bg-font-red-intense"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.p</a><input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                                    }
+                                                else
+                                                $estdian[''.$titulo['title']]= '<a href="" class="bg-yellow-mint bg-font-yellow-mint"  data-datos="' . $datos_string. '" title="Editar nota" data-toggle="modal" data-target="#editar_nota">n.a</a>';
+
+                                            }else{
+
+                                                //$estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+
+                                                if($request->estudiante){
+
+                                                    $estdian[''.$titulo['title']]= '<a  href="" data-datos="" title="Editar nota" data-toggle="modal" data-target="#editar_nota" >n.p</a>';
+
+                                                } else {
+                                                    $estdian[''.$titulo['title']] = '<input type="number"   step="0.5" min="0" max="5" class=" califica_nota_sin_evidencia red" value="" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$titulo['title'].'"  data-estudiante="'.$estudiante->id.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudiante->id.'_label"> </span> ';
+                                                }
+                                            }
+                                    }
                             }
                             
                             
