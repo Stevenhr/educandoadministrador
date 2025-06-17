@@ -9,6 +9,7 @@ use App\Modulos\Configuracion\Configuracion;
 use App\Modulos\Matricula\Matricula;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
+use App\Services\NotasConsolidadorGeneralService;
 
 class ConsolidarNotas extends Command
 {
@@ -26,14 +27,21 @@ class ConsolidarNotas extends Command
             ->where('i_pk_id', 150)
             ->chunk(100, function ($grupos) {
                 foreach ($grupos as $grupo) {
-                    $this->info("Procesando grupo: {$grupo->id} - {$grupo->vc_nombre}");
+                    $this->info("Procesando grupo: {$grupo->i_pk_id} - {$grupo->vc_grupo}");
 
                     // Aseguramos que la relación esté cargada (si no se hace en el modelo)
                     $grupo->load('usuarios');
 
                     foreach ($grupo->usuarios as $usuario) {
                         // Aquí colocas la lógica que necesitas aplicar a cada estudiante
-                        $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
+                        try {
+                            $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
+                            $resultado = app(NotasConsolidadorGeneralService::class)->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id);
+                            $this->info($resultado);
+                        } catch (\Exception $e) {
+                            $this->error("Error con estudiante {$usuario->id}: " . $e->getMessage());
+                        }
+                        
 
                         // Lógica para consolidar notas...
                         // Por ejemplo: app(NotasConsolidadorService::class)->consolidar($usuario, $grupo);

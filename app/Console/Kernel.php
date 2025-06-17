@@ -49,7 +49,7 @@ class Kernel extends ConsoleKernel
              //->appendOutputTo(storage_path('logs/consolidado-notas.log'));
 
         $schedule->command('notas:consolidar')
-             ->dailyAt('22:00') // Cambia la hora según lo necesites
+             ->dailyAt('22:30') // Cambia la hora según lo necesites
              ->withoutOverlapping()
              ->runInBackground();
         
