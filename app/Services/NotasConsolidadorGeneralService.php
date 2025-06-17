@@ -291,7 +291,7 @@ class NotasConsolidadorGeneralService
                 $consolidado->i_fk_id_periodo   = $periodo_id;
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                $consolidado->d_promedio_comportamiento        = 0;
+                $consolidado->d_promedio_comportamiento        = 6;
                 $consolidado->d_promedio_insignias             = 0;
                 $consolidado->save();
                 ///dd($consolidado->i_pk_id);
@@ -305,7 +305,7 @@ class NotasConsolidadorGeneralService
                 $consolidado->i_fk_id_periodo   = $periodo_id;
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
-                $consolidado->d_promedio_comportamiento        = 0;
+                $consolidado->d_promedio_comportamiento        = 6;
                 $consolidado->d_promedio_insignias             = 0;
                 $consolidado->save();
             }
