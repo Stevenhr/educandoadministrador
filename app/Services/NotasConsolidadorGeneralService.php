@@ -15,26 +15,27 @@ class NotasConsolidadorGeneralService
     public function actualizarNotasEstudiante(int $estudianteId, int $idgrupo) {
         
         $estudiantes =[];
-        $request->estudiante = $estudianteId;
-        $request->grupo = $idgrupo; 
-        $request->vigencia = 2673; 
-        $request->periodo = 2522; //Periodo dos
+        $estudianteId = $estudianteId;
+        $idgrupo = $idgrupo; 
+        $vigencia_id = 2673; 
+        $periodo_id = 2522; //Periodo dos
         
-        $periodo = ParametroDetalles::with('modulos')->find($request->periodo);
+        $periodo = ParametroDetalles::with('modulos')->find($periodo_id);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
             // id = 2255
-            $estudiante =User::where('id', $request->estudiante)->first(['id']);
+            $estudiante =User::where('id', $estudianteId)->first(['id']);
             
                 $array_promedios = [];
                 $sumaTotalAsignatura = 0;
                 $numeroTotalAsignatura = 0;                      
                 $promedioTotalAsignatura = 0; 
             
-            $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->vigencia)->first();
-            
+            $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$vigencia_id)->first();
+            $grado_id = $matriculaVigencia->vc_grado;
+
             if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
 
-                foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
+                foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$vigencia_id)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
@@ -54,11 +55,11 @@ class NotasConsolidadorGeneralService
                                 $SAHpromedioNota = 0;
                                 
                                 $trabaConEvidencia = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)
-                                                        ->where('i_fk_id_grupo',$request->grupo)->where('i_nivelacion',1);
+                                                        ->where('i_fk_id_grupo',$idgrupo)->where('i_nivelacion',1);
                                 
                                 // if ($estudiante->id == 2255 || $estudiante->id == 2189 || $estudiante->id == 551 || $estudiante->id == 1017 || $estudiante->id == 649 || $estudiante->id == 658 || $estudiante->id == 697 || $estudiante->id == 896) {
 
-                                //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $request->vigencia)->get();
+                                //     $gruposusuario = DB::table('tbl_grupo_usuario')->where('i_fk_id_usuario', $estudiante->id)->where('i_vigengia', $vigencia_id)->get();
 
                                 //     foreach ($gruposusuario as $key => $grupo) {
                                 //         if ($grupo->deleted_at != null) {
@@ -117,7 +118,7 @@ class NotasConsolidadorGeneralService
                                 else{
 
 
-                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo);
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$idgrupo);
                                             $cont=1;
                                             $porcentajeTotalPeriodo = 0;
                                             $sumatoriaMod = 0;
@@ -235,7 +236,7 @@ class NotasConsolidadorGeneralService
                                 }
 
                                 
-                                $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $request->grupo)->first(); 
+                                $ihs = $asignatura->docentes()->wherePivot('i_fk_id_grupo', $idgrupo)->first(); 
                                 $ina = count($estudiante->asistencias->where('i_fk_id_asignatura',$asignatura->i_pk_id));
 
                                 if(is_numeric($promedioAsignatura)){
@@ -272,10 +273,10 @@ class NotasConsolidadorGeneralService
 
             //$sedimos=Sedimo::where('i_fk_id_estudiante' , $estudiante->id)->where('deleted_at', null)->get(['d_nota']);
 
-            $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$request->estudiante)
-                                        ->where('i_fk_id_grupo',$request->grupo)
-                                        ->where('vc_year',$request->vigencia)
-                                        ->where('i_fk_id_periodo',$request->periodo)
+            $consolidado = ConsolidadoNotas::where('i_fk_id_estudiante',$estudianteId)
+                                        ->where('i_fk_id_grupo',$idgrupo)
+                                        ->where('vc_year',$vigencia_id)
+                                        ->where('i_fk_id_periodo',$periodo_id)
                                         ->first(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
            
             //$num_insignia   =   Insignia::where('i_fk_id_estudiante', $estudiante->id)->where('deleted_at', null)->get(['i_pk_id']);
@@ -284,10 +285,10 @@ class NotasConsolidadorGeneralService
             if($consolidado !=null ){
               
                 $consolidado->i_fk_id_estudiante  = $estudiante->id;
-                $consolidado->i_fk_id_grado     = $request->grado;
-                $consolidado->i_fk_id_grupo     = $request->grupo;
-                $consolidado->vc_year           = $request->vigencia;
-                $consolidado->i_fk_id_periodo   = $request->periodo;
+                $consolidado->i_fk_id_grado     = $grado_id;
+                $consolidado->i_fk_id_grupo     = $idgrupo;
+                $consolidado->vc_year           = $vigencia_id;
+                $consolidado->i_fk_id_periodo   = $periodo_id;
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
                 $consolidado->d_promedio_comportamiento        = 0;
@@ -298,10 +299,10 @@ class NotasConsolidadorGeneralService
 
                 $consolidado = new ConsolidadoNotas;
                 $consolidado->i_fk_id_estudiante  = $estudiante->id;
-                $consolidado->i_fk_id_grado     = $request->grado;
-                $consolidado->i_fk_id_grupo     = $request->grupo;
-                $consolidado->vc_year           = $request->vigencia;
-                $consolidado->i_fk_id_periodo   = $request->periodo;
+                $consolidado->i_fk_id_grado     = $grado_id;
+                $consolidado->i_fk_id_grupo     = $idgrupo;
+                $consolidado->vc_year           = $vigencia_id;
+                $consolidado->i_fk_id_periodo   = $periodo_id;
                 $consolidado->tx_notas          = json_encode($array_promedios);
                 $consolidado->d_promedio        = round($promedioTotalAsignatura,1);
                 $consolidado->d_promedio_comportamiento        = 0;
