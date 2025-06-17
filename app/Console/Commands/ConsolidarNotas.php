@@ -23,29 +23,28 @@ class ConsolidarNotas extends Command
 
         // Usamos chunk para evitar sobrecargar la memoria
         GrupoAcademico::where('vc_year', 2673)
-            ->where('i_estado', 1)
-            ->where('i_pk_id', 150)
-            ->chunk(100, function ($grupos) {
-                foreach ($grupos as $grupo) {
-                    $this->info("Procesando grupo: {$grupo->i_pk_id} - {$grupo->vc_grupo}");
+        ->where('i_estado', 1)
+        ->get()
+        ->each(function ($grupo) {
+            $this->info("Procesando grupo: {$grupo->i_pk_id} - {$grupo->vc_grupo}");
 
-                    // Aseguramos que la relación esté cargada (si no se hace en el modelo)
-                    $grupo->load('usuarios');
+            // Procesamos los estudiantes en chunks de 100
+            $grupo->usuarios()->chunk(10, function ($usuarios) use ($grupo) {
+                foreach ($usuarios as $usuario) {
+                    try {
+                        $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
 
-                    foreach ($grupo->usuarios as $usuario) {
-                        // Aquí colocas la lógica que necesitas aplicar a cada estudiante
-                       
-                            $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
-                            $resultado = app(NotasConsolidadorGeneralService::class)->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id);
-                            $this->info($resultado);
-                        
-                        
+                        $resultado = app(NotasConsolidadorGeneralService::class)
+                            ->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id);
 
-                        // Lógica para consolidar notas...
-                        // Por ejemplo: app(NotasConsolidadorService::class)->consolidar($usuario, $grupo);
+                        $this->info("   ✔ {$resultado}");
+                    } catch (\Exception $e) {
+                        $this->error("   ✖ Error con estudiante {$usuario->id}: " . $e->getMessage());
+                        \Log::error("Error al procesar estudiante {$usuario->id} en grupo {$grupo->i_pk_id}: " . $e->getMessage());
                     }
                 }
             });
+        });
 
         $this->info("Consolidación de notas completada.");
     }
