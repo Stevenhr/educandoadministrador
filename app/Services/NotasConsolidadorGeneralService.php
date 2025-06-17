@@ -169,18 +169,18 @@ class NotasConsolidadorGeneralService
                                                         
                                                     }
                                                 
-                                                    if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                    if($value->tipo->vc_codigo_interno == "SSer" && !$nota && $nota!=""){
                                                         $SERsumaNota += 2;
                                                         $SERnumeroNota++;
                                                         
                                                     }
 
-                                                    if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                    if($value->tipo->vc_codigo_interno == "SSa" && !$nota && $nota!=""){
                                                         $SABsumaNota += 2;
                                                         $SABnumeroNota++;
                                                     
                                                     }
-                                                    if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                    if($value->tipo->vc_codigo_interno == "SH" && !$nota && $nota!=""){
                                                         $SAHsumaNota += 2;
                                                         $SAHnumeroNota++;
                                                     }

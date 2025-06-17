@@ -536,9 +536,11 @@ class AsignaturaController extends Controller
                     $convenhtml = '';
                     $porcentajeTotalPeriodo = 0;
                     $sumatoriaMod = 0;
+                    $arra = [];
                   
                     foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
-                        
+                        $arra[] = $moduloId ." ". $trabajosModulo->pluck('i_pk_id');
+                       
                         $modulo_nom = $trabajosModulo->first()->modulo->vc_parametro_detalle ?? '';
                         $convenhtml =$convenhtml.'<br><b>'.strtoupper($modulo_nom).':</b> <br><table class="table table-bordered table-sm">
                             <thead>
@@ -591,6 +593,7 @@ class AsignaturaController extends Controller
 
                                     $sumaNota += $nota->i_calificacion;
                                     $numeroNota++;
+                                    $arra[] = $nota->i_calificacion;
 
                                 
                                     if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
@@ -605,6 +608,8 @@ class AsignaturaController extends Controller
                                     }
                                     
                                 }
+
+                                
                             
                                 if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
                                     $SERsumaNota += 2;
@@ -654,6 +659,7 @@ class AsignaturaController extends Controller
 
 
                         if($request->estudiante){
+                            $arra[] = $SERnumeroNota." ".$SABnumeroNota." ".$SAHnumeroNota;
                             $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
                             
                             $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
@@ -680,7 +686,9 @@ class AsignaturaController extends Controller
                             $porcentajeSSer = $SERpromedioNota * 0.30;
                             $porcentajeSSab = $SABpromedioNota * 0.40;
                             $porcentajeSah  = $SAHpromedioNota * 0.30;
-
+                             $arra[] = $porcentajeSSer;
+                             $arra[] = $porcentajeSSab;
+                             $arra[] = $porcentajeSah;
                             // Total final
                             $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
 
@@ -712,7 +720,12 @@ class AsignaturaController extends Controller
 
                         }
                     }
-                    
+
+                    $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
+                    $porcentajeTotal = number_format($porcentajeTotal, 2);
+                    $arra[] = $porcentajeTotal;
+                    //dd($arra);
+                   
                     $titulos [] = [
                         "title"=> 'Nota Periodo', 
                         "targets"=> $cont, 
@@ -775,7 +788,7 @@ class AsignaturaController extends Controller
                     $SAHpromedioNota = 0;
                     # code...
 
-                    $porcentajeTotal = number_format($porcentajeTotalPeriodo, 2);
+                    $porcentajeTotal = 0;
 
                     $titulos_id_trabajos = array_values(array_filter(array_map(function($item) {
                         return is_numeric($item['title']) ? $item['title'] : null;
@@ -786,7 +799,9 @@ class AsignaturaController extends Controller
                     $porcentajeTotalPeriodo = 0;
                     $sumatoriaMod = 0;
 
+                    $arra = [];
                     foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
+                        $arra[] = $moduloId ." ". $trabajosModulo->pluck('i_pk_id');
                         $sumaNota = 0;
                         $numeroNota = 0;                      
                         $promedioNota = 0;   
@@ -806,48 +821,55 @@ class AsignaturaController extends Controller
 
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
                                 $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
-                                
-                                
-                                if ($nota && is_object($nota) && $nota->i_estado_aplicacion != 1) {
+                                 
+                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                     $nota->i_calificacion = 1;
 
                                     $sumaNota += $nota->i_calificacion;
                                     $numeroNota++;
+                                    $arra[] = $nota->i_calificacion;
 
                                 
                                     if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
                                         $SERsumaNota += $nota->i_calificacion;
+                                        $arra[] = " Sser ".$nota->i_calificacion;
                                         $SERnumeroNota++;
                                     }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
                                         $SABsumaNota += $nota->i_calificacion;
+                                        $arra[] = " SSa ".$nota->i_calificacion;
                                         $SABnumeroNota++;
                                     }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
                                         $SAHsumaNota += $nota->i_calificacion;
+                                        $arra[] = " SH ".$nota->i_calificacion;
                                         $SAHnumeroNota++;      
                                     }
                                     
-                                }
+                                }else{
                             
-                                if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                    $SERsumaNota += 2;
-                                    $SERnumeroNota++;
-                                    
-                                }
+                                    if($value->tipo->vc_codigo_interno == "SSer" && !$nota && $nota!=""){
+                                        $SERsumaNota += 2;
+                                        $arra[] = " ullSser ".$SERsumaNota." -".$nota;
+                                        $SERnumeroNota++;
+                                        
+                                    }
 
-                                if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                    $SABsumaNota += 2;
-                                    $SABnumeroNota++;
-                                
-                                }
-                                if($value->tipo->vc_codigo_interno == "SH" && !$nota){
-                                    $SAHsumaNota += 2;
-                                    $SAHnumeroNota++;
+                                    if($value->tipo->vc_codigo_interno == "SSa" && !$nota && $nota!="" ){
+                                        $SABsumaNota += 2;
+                                        $arra[] = " ullSSa ".$SABsumaNota." -".$nota;
+                                        $SABnumeroNota++;
+                                    
+                                    }
+                                    if($value->tipo->vc_codigo_interno == "SH" && !$nota && $nota!=""){
+                                        $SAHsumaNota += 2;
+                                        $arra[] = " ullSH ".$SAHsumaNota." -".$nota;
+                                        $SAHnumeroNota++;
+                                    }
                                 }
                             
                         }
-
+                        $arra[] = $SERnumeroNota." ".$SABnumeroNota." ".$SAHnumeroNota;
                         $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
                         
                         $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
@@ -858,6 +880,10 @@ class AsignaturaController extends Controller
                         $SERoriginal = $SERpromedioNota;
                         $SABoriginal = $SABpromedioNota;
                         $SAHoriginal = $SAHpromedioNota;
+
+                     
+
+                           
 
                         // Calcular promedio base con los que existen
                         $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
@@ -875,16 +901,25 @@ class AsignaturaController extends Controller
                         $porcentajeSSab = $SABpromedioNota * 0.40;
                         $porcentajeSah  = $SAHpromedioNota * 0.30;
 
+                            $arra[] = $porcentajeSSer;
+                            $arra[] = $porcentajeSSab;
+                            $arra[] = $porcentajeSah;
+
+       
+
+
                         // Total final
                         $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
                         $sumatoriaMod++;
                         $porcentajeTotalPeriodo += $porcentajeTotal;
-                        
-                    }
 
+                    }
+                    
                     $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
                     $porcentajeTotal = number_format($porcentajeTotal, 2);
-                    //dd($porcentajeTotal);
+                    $arra[] = $porcentajeTotal;
+                    //dd($arra);
+
 
                     foreach ($titulos as $key => $titulo) {
                         # code...
@@ -994,7 +1029,7 @@ class AsignaturaController extends Controller
                    
                     $colorClase = $porcentajeTotal < 3.5 ? 'font-red' : 'font-green-jungle'; // Seleccionar clase según la nota
 
-                    $estdian['Nota Final'] = '<span style="color: ' . ($porcentajeTotal < 3 ? 'red' : 'green') . ';" class="' . $colorClase . '">' . $porcentajeTotal . '</span>';
+                    $estdian['Nota Final'] = '<span style="color: ' . ($porcentajeTotal < 3 ? 'red' : 'green') . ';" class="' . $colorClase . '">' . $porcentajeTotal.'</span>';
                     
                     $estdiantes [] =$estdian;
                 }
