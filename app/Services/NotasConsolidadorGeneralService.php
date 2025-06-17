@@ -314,6 +314,6 @@ class NotasConsolidadorGeneralService
        
             
         
-        return $estudiantes;
+        return $estudianteId;
     }
 }

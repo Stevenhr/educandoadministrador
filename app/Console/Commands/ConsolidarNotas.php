@@ -34,13 +34,11 @@ class ConsolidarNotas extends Command
 
                     foreach ($grupo->usuarios as $usuario) {
                         // Aquí colocas la lógica que necesitas aplicar a cada estudiante
-                        try {
+                       
                             $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
                             $resultado = app(NotasConsolidadorGeneralService::class)->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id);
                             $this->info($resultado);
-                        } catch (\Exception $e) {
-                            $this->error("Error con estudiante {$usuario->id}: " . $e->getMessage());
-                        }
+                        
                         
 
                         // Lógica para consolidar notas...
