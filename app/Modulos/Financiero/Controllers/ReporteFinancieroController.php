@@ -106,7 +106,7 @@ class ReporteFinancieroController extends Controller
 			$query->whereBetween('tt_fecha', [$request->fechaIni, $request->fechaFin]);
 		}
 
-		return DataTables::eloquent($query)
+		return datatables()->eloquent($query)
 		->addColumn('id', function ($row) {
 			return '<h3>'.'<b>'.$row->i_pk_id.'</b>'.'</h3>';
 		})
