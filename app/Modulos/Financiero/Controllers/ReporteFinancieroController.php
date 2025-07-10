@@ -89,19 +89,24 @@ class ReporteFinancieroController extends Controller
 
 	public function dataTable(Request $request){
 
+		 // Construir consulta con relaciones y condiciones
+		$query = Facturas::with([
+					'matricula.usuario_financiero',
+					'matricula.estudiante',
+					'matricula.grados',
+					'tipo',
+					'conceptofacturaPivot'
+				])
+				->where('i_fk_id_tipo', $request->tipo)
+				->orderBy('i_pk_id');
+
 		if ($request->fechaIni === $request->fechaFin) {
-			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
-					->whereDate('tt_fecha', $request->fechaIni)
-					->where('i_fk_id_tipo', $request->tipo)
-					->get();
-		}else{
-			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
-					->whereBetween('tt_fecha', [$request->fechaIni, $request->fechaFin])
-					->where('i_fk_id_tipo', $request->tipo)
-					->get();
+			$query->whereDate('tt_fecha', $request->fechaIni);
+		} else {
+			$query->whereBetween('tt_fecha', [$request->fechaIni, $request->fechaFin]);
 		}
 
-		return Datatables::of($facturas->sortBy('i_pk_id'))
+		return DataTables::eloquent($query)
 		->addColumn('id', function ($row) {
 			return '<h3>'.'<b>'.$row->i_pk_id.'</b>'.'</h3>';
 		})

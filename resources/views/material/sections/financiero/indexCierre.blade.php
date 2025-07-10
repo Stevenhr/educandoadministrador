@@ -165,7 +165,7 @@
                 scrollX: true,
                 scrollY: 350,
                 retrieve: true,
-                "paging": false,
+                "paging": true,
                 "destroy": true,
                 language: {
                     "lengthMenu": "Ver _MENU_ registros por pagina",
