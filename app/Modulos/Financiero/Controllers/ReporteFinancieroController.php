@@ -700,7 +700,7 @@ class ReporteFinancieroController extends Controller
 			foreach ($facturas as $factura) {
 				foreach ($factura->conceptofacturaPivot as $concepto) {
 					$nombre = $concepto->vc_concepto;
-					$valor = $concepto->i_valor;
+					$valor = $concepto->pivot->i_valor_aplicado;
 
 					if (!isset($totales[$nombre])) {
 						$totales[$nombre] = 0;
