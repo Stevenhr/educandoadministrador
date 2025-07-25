@@ -638,7 +638,7 @@ class ReporteFinancieroController extends Controller
 		
 		if ($request->concepto === Configuracion::REPORTE) {
 			
-			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+			/*$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
 					->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
 					->where('i_vigencia', $request['vigencia'])
 					->where('deleted_at', null)
@@ -663,7 +663,8 @@ class ReporteFinancieroController extends Controller
 					->where('deleted_at', null)
 					->get();
 				$suma = 0;
-				foreach ($facturasConcepto as $key => $value) {
+				foreach ($facturasConcepto as $key => $
+				) {
 					$data[] = [
 						'concepto' => $concepto,
 						'valor' => $value->i_valor
@@ -685,6 +686,35 @@ class ReporteFinancieroController extends Controller
 				}
 				if($repeat==false)
 					$result[] = array('concepto' => $t['concepto'], 'valor' => $t['valor']);
+			}
+			*/
+
+			$facturas = Facturas::with('matricula.usuario_financiero','matricula.estudiante','matricula.grados','tipo','conceptofacturaPivot')
+				->whereBetween('tt_fecha', [$request['fecha_ini'], $request['fecha_fin']])
+				->where('i_vigencia', $request['vigencia'])
+				->whereNull('deleted_at')
+				->get();
+
+			$totales = [];
+
+			foreach ($facturas as $factura) {
+				foreach ($factura->conceptofacturaPivot as $concepto) {
+					$nombre = $concepto->vc_concepto;
+					$valor = $concepto->i_valor;
+
+					if (!isset($totales[$nombre])) {
+						$totales[$nombre] = 0;
+					}
+					$totales[$nombre] += $valor;
+				}
+			}
+
+			$result = [];
+			foreach ($totales as $concepto => $valor) {
+				$result[] = [
+					'concepto' => $concepto,
+					'valor' => $valor
+				];
 			}
 		
 			$doc = public_path('assets/documentos/reporteGeneralConsolidado.xlsx');
