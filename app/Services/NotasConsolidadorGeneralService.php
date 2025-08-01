@@ -114,6 +114,14 @@ class NotasConsolidadorGeneralService
                                         $SERpromedioNota = $promedioNota;                      
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
+
+                                         // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                                        $porcentajeSSer = $SERpromedioNota * 0.30;
+                                        $porcentajeSSab = $SABpromedioNota * 0.40;
+                                        $porcentajeSah  = $SAHpromedioNota * 0.30;
+
+                                        // Total final
+                                        $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
                                 }
                                 else{
 
