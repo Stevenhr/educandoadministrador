@@ -782,7 +782,7 @@ class BoletinController extends Controller
 
                                 
                                 if(count($array_trabajo_evidencia)>0){
-                                        dd($asignatura);
+                                        //dd($asignatura);
                                     
                                         foreach($array_trabajo_evidencia  as $key =>  $trabajo){
     
