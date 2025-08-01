@@ -782,7 +782,7 @@ class BoletinController extends Controller
 
                                 
                                 if(count($array_trabajo_evidencia)>0){
-
+                                        dd($asignatura);
                                     
                                         foreach($array_trabajo_evidencia  as $key =>  $trabajo){
     
@@ -804,6 +804,14 @@ class BoletinController extends Controller
                                         $SERpromedioNota = $promedioNota;                      
                                         $SABpromedioNota = $promedioNota;                      
                                         $SAHpromedioNota = $promedioNota;
+
+                                        // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                                        $porcentajeSSer = $SERpromedioNota * 0.30;
+                                        $porcentajeSSab = $SABpromedioNota * 0.40;
+                                        $porcentajeSah  = $SAHpromedioNota * 0.30;
+
+                                        // Total final
+                                        $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
                                 }
                                 else{
 
