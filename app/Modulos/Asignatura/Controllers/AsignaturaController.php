@@ -536,6 +536,7 @@ class AsignaturaController extends Controller
                     $convenhtml = '';
                     $porcentajeTotalPeriodo = 0;
                     $sumatoriaMod = 0;
+                    $notaNivelacion = 0;
                     $arra = [];
                   
                     foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
@@ -590,6 +591,9 @@ class AsignaturaController extends Controller
 
                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                     $nota->i_calificacion = 1;
+
+                                    if($nivelacion=="Si")
+                                    $notaNivelacion = $nota->i_calificacion;
 
                                     $sumaNota += $nota->i_calificacion;
                                     $numeroNota++;
@@ -748,6 +752,12 @@ class AsignaturaController extends Controller
                                                                 <div class="title text-success"> <b>NOTA PERIODO</b></div>
                                                                 <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 2).'</b> </div>
                                                             </div>
+                                                            @if($notaNivelacion)   
+                                                                <div class="stat-number  text-light-success bg-yellow">
+                                                                    <div class="title text-success"> <b>NOTA NIVELACIÓN</b></div>
+                                                                    <div class="number text-success"> <b>'.number_format($notaNivelacion, 2).'</b> </div>
+                                                                </div>
+                                                            @end
                                                         </div>
                                                     </div>
                                                     
