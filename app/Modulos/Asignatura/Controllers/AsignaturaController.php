@@ -742,7 +742,7 @@ class AsignaturaController extends Controller
 
                         $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
                         
-                                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 center">
                                                         <div class="stat-left">
                                                             <div class="stat-chart">
                                                                 <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
@@ -760,9 +760,10 @@ class AsignaturaController extends Controller
  
                             $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
                         
-                                                    <div class="col-md-12 col-sm-12 col-xs-12">
-                                                        <div class="stat-left center">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12 center">
+                                                        <div class="stat-left ">
                                                         El estudiante presento nivelación, su nota es:
+                                                        <br>
                                                                 <div class="stat-number  text-light-success bg-yellow">
                                                                     <div class="title text-success"> <b>NOTA NIVELACIÓN</b></div>
                                                                     
