@@ -742,7 +742,7 @@ class AsignaturaController extends Controller
 
                         $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
                         
-                                                    <div class="col-md-6 col-sm-6 col-xs-6">
+                                                    <div class="col-md-12 col-sm-12 col-xs-12">
                                                         <div class="stat-left">
                                                             <div class="stat-chart">
                                                                 <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
@@ -752,16 +752,28 @@ class AsignaturaController extends Controller
                                                                 <div class="title text-success"> <b>NOTA PERIODO</b></div>
                                                                 <div class="number text-success"> <b>'.number_format($porcentajeTotalPeriodo, 2).'</b> </div>
                                                             </div>
-                                                            @if($notaNivelacion)   
-                                                                <div class="stat-number  text-light-success bg-yellow">
-                                                                    <div class="title text-success"> <b>NOTA NIVELACIÓN</b></div>
-                                                                    <div class="number text-success"> <b>'.number_format($notaNivelacion, 2).'</b> </div>
-                                                                </div>
-                                                            @end
                                                         </div>
                                                     </div>
                                                     
                                                 </div><hr>';
+                        if($notaNivelacion!=0){
+ 
+                            $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
+                        
+                                                    <div class="col-md-12 col-sm-12 col-xs-12">
+                                                        <div class="stat-left center">
+                                                        El estudiante presento nivelación, su nota es:
+                                                                <div class="stat-number  text-light-success bg-yellow">
+                                                                    <div class="title text-success"> <b>NOTA NIVELACIÓN</b></div>
+                                                                    
+                                                                    <div class="number text-success"> <b>'.number_format($notaNivelacion, 2).'</b> </div>
+                                                                </div>
+                                            
+                                                        </div>
+                                                    </div>
+                                                    
+                                                </div><hr>';
+                        }
                     }
                 }
 
