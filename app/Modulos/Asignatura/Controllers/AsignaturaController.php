@@ -631,7 +631,14 @@ class AsignaturaController extends Controller
                                     $SAHnumeroNota++;
                                 }
 
-                                $calificacion = ($value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()) ? $value->notas->where('i_fk_id_usu_estudiante',$request->estudiante)->last()->i_calificacion: 'N/A' ;
+                                $nota_pp = $value->notas
+                                    ->where('i_fk_id_usu_estudiante', $request->estudiante)
+                                    ->last();
+
+                                $calificacion = ($nota_pp && $nota_pp->i_calificacion !== null)
+                                    ? $nota->i_calificacion
+                                    : 'N/A';
+                                    
                                 $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
                                 if($calificacion=='N/A')
                                 $colorDeFondo = '#e7ecf1';
