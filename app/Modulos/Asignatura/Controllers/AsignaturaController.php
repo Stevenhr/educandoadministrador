@@ -636,9 +636,9 @@ class AsignaturaController extends Controller
                                     ->last();
 
                                 $calificacion = ($nota_pp && $nota_pp->i_calificacion !== null)
-                                    ? $nota->i_calificacion
+                                    ? $nota_pp->i_calificacion
                                     : 'N/A';
-                                    
+
                                 $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
                                 if($calificacion=='N/A')
                                 $colorDeFondo = '#e7ecf1';
