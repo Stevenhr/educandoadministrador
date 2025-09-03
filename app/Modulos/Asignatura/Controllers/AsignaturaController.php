@@ -577,7 +577,7 @@ class AsignaturaController extends Controller
                         $SAHnumeroNota = 0;                      
                         $SAHpromedioNota = 0;
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
-                            $calificacion = 'n.a';
+                            $calificacion = 'N.A';
                             
                             //dd($value->tipo->vc_codigo_interno);
                             $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
@@ -846,13 +846,13 @@ class AsignaturaController extends Controller
                         $SAHsumaNota = 0;
                         $SAHnumeroNota = 0;                      
                         $SAHpromedioNota = 0;
-                        $calificacion = 'n.a';
-
+                        
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
+                                $calificacion = 'N.A';
                                 $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
-                                 
+                                /* 
                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
-
+                                    
                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
                                     $nota->i_calificacion = 1;
 
@@ -895,7 +895,53 @@ class AsignaturaController extends Controller
                                         $arra[] = " ullSH ".$SAHsumaNota." -".$nota;
                                         $SAHnumeroNota++;
                                     }
+                                } */
+
+                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
+                                        $calificacion = 'N.A '.$nota->i_pk_id." - ".$nota->i_calificacion;
+                                    }else{
+                                    
+                                        if($nivelacion=="Si")
+                                        $notaNivelacion = $nota->i_calificacion;
+
+                                        $sumaNota += $nota->i_calificacion;
+                                        $numeroNota++;
+                                        $arra[] = $nota->i_calificacion;
+                                        $calificacion = $nota->i_calificacion;
+                                    
+                                        if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                            $SERsumaNota += $nota->i_calificacion;
+                                            $SERnumeroNota++;
+                                        }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                            $SABsumaNota += $nota->i_calificacion;
+                                            $SABnumeroNota++;
+                                        }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                            $SAHsumaNota += $nota->i_calificacion;
+                                            $SAHnumeroNota++;      
+                                        }
+
+                                        if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                            $SERsumaNota += 2;
+                                            $SERnumeroNota++;
+                                            
+                                        }
+
+                                        if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                            $SABsumaNota += 2;
+                                            $SABnumeroNota++;
+                                        
+                                        }
+                                        if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                            $SAHsumaNota += 2;
+                                            $SAHnumeroNota++;
+                                        }
+                                    }
+                                    
                                 }
+
+                                    
                             
                         }
                         $arra[] = $SERnumeroNota." ".$SABnumeroNota." ".$SAHnumeroNota;
