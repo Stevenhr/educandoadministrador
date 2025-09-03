@@ -576,8 +576,8 @@ class AsignaturaController extends Controller
                         $SAHsumaNota = 0;
                         $SAHnumeroNota = 0;                      
                         $SAHpromedioNota = 0;
-                        $calificacion = 'n.a';
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
+                            $calificacion = 'n.a';
                             
                             //dd($value->tipo->vc_codigo_interno);
                             $evidencia = ($value->i_evidencia) ? "Si" : "No" ;
