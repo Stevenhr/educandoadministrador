@@ -576,7 +576,7 @@ class AsignaturaController extends Controller
                         $SAHsumaNota = 0;
                         $SAHnumeroNota = 0;                      
                         $SAHpromedioNota = 0;
-                        $calificacion = 'N.A';
+                        $calificacion = 'n.a';
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
                             
                             //dd($value->tipo->vc_codigo_interno);
@@ -590,7 +590,7 @@ class AsignaturaController extends Controller
                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
-                                    $calificacion = 'N.A '.$nota->i_pk_id." - ".$nota->i_calificacion;
+                                        $calificacion = 'N.A '.$nota->i_pk_id." - ".$nota->i_calificacion;
                                     }else{
                                     
                                         if($nivelacion=="Si")
@@ -637,7 +637,7 @@ class AsignaturaController extends Controller
                                 $colorDeFondo = '#e7ecf1';
                             }
 
-                            $convenhtml =$convenhtml.'<tr><td><b>'.$value->i_pk_id.' </b></td><td style="background: '. $colorDeFondo .'" ><b>'.$calificacion.'</b> </td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
+                            $convenhtml =$convenhtml.'<tr><td><b> - '.$value->i_pk_id.' </b></td><td style="background: '. $colorDeFondo .'" ><b>'.$calificacion.'</b> </td><td>'.$value->created_at->format('Y-m-d').' </td><td>'.$value->dt_fecha_entrega.' </td> <td>'.$value->modulo->vc_parametro_detalle.'</td><td>'.$value->tipo->vc_parametro_detalle.'</td><td>'.$value->vc_tarea.'</td><td>'.$evidencia.'</td><td>'.$nivelacion.'</td><td>'.$value->tx_observacion.'</td></tr>';
                             
                             # code...
     
