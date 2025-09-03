@@ -576,7 +576,7 @@ class AsignaturaController extends Controller
                         $SAHsumaNota = 0;
                         $SAHnumeroNota = 0;                      
                         $SAHpromedioNota = 0;
-                        $calificacion = 'n.a';
+                        $calificacion = 'N.A';
                         foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
                             
                             //dd($value->tipo->vc_codigo_interno);
@@ -589,55 +589,48 @@ class AsignaturaController extends Controller
 
                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
-                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                    $nota->i_calificacion = 1;
+                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
+                                    $calificacion = 'N.A';
+                                    }else{
+                                    
+                                        if($nivelacion=="Si")
+                                        $notaNivelacion = $nota->i_calificacion;
 
-                                    if($nivelacion=="Si")
-                                    $notaNivelacion = $nota->i_calificacion;
+                                        $sumaNota += $nota->i_calificacion;
+                                        $numeroNota++;
+                                        $arra[] = $nota->i_calificacion;
+                                        $calificacion = $nota->i_calificacion;
+                                    
+                                        if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                            $SERsumaNota += $nota->i_calificacion;
+                                            $SERnumeroNota++;
+                                        }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                            $SABsumaNota += $nota->i_calificacion;
+                                            $SABnumeroNota++;
+                                        }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                            $SAHsumaNota += $nota->i_calificacion;
+                                            $SAHnumeroNota++;      
+                                        }
 
-                                    $sumaNota += $nota->i_calificacion;
-                                    $numeroNota++;
-                                    $arra[] = $nota->i_calificacion;
+                                        if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                            $SERsumaNota += 2;
+                                            $SERnumeroNota++;
+                                            
+                                        }
 
-                                
-                                    if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
-                                        $SERsumaNota += $nota->i_calificacion;
-                                        $SERnumeroNota++;
-                                    }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
-                                        $SABsumaNota += $nota->i_calificacion;
-                                        $SABnumeroNota++;
-                                    }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
-                                        $SAHsumaNota += $nota->i_calificacion;
-                                        $SAHnumeroNota++;      
+                                        if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                            $SABsumaNota += 2;
+                                            $SABnumeroNota++;
+                                        
+                                        }
+                                        if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                            $SAHsumaNota += 2;
+                                            $SAHnumeroNota++;
+                                        }
                                     }
                                     
                                 }
-
                                 
-                            
-                                if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                    $SERsumaNota += 2;
-                                    $SERnumeroNota++;
-                                    
-                                }
-
-                                if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                    $SABsumaNota += 2;
-                                    $SABnumeroNota++;
-                                
-                                }
-                                if($value->tipo->vc_codigo_interno == "SH" && !$nota){
-                                    $SAHsumaNota += 2;
-                                    $SAHnumeroNota++;
-                                }
-
-                                $nota_pp = $value->notas
-                                    ->where('i_fk_id_usu_estudiante', $request->estudiante)
-                                    ->last();
-
-                                $calificacion = ($nota_pp && $nota_pp->i_calificacion !== null)
-                                    ? $nota_pp->i_calificacion
-                                    : 'N/A';
 
                                 $colorDeFondo = $calificacion < 3.5 ? '#ffa2a2' : '#8eff8e';
                                 if($calificacion=='N/A')
@@ -749,7 +742,10 @@ class AsignaturaController extends Controller
 
                         $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
                         
-                                                    <div class="col-md-6 col-sm-6 col-xs-6 center">
+                                                    <div class="col-md-6mostrar_notas_asignatura
+                                                     col-sm-6mostrar_notas_asignatura
+                                                     col-xs-6mostrar_notas_asignatura
+                                                     center">
                                                         <div class="stat-left">
                                                             <div class="stat-chart">
                                                                 <!-- do not line break "sparkline_bar" div. sparkline chart has an issue when the container div has line break -->
@@ -767,7 +763,10 @@ class AsignaturaController extends Controller
  
                             $convenhtml =$convenhtml.'<hr><br><div class="row number-stats margin-bottom-30">
                         
-                                                    <div class="col-md-6 col-sm-6 col-xs-6 center">
+                                                    <div class="col-md-6mostrar_notas_asignatura
+                                                     col-sm-6mostrar_notas_asignatura
+                                                     col-xs-6mostrar_notas_asignatura
+                                                     center">
                                                         <div class="stat-left ">
                                                         El estudiante presento nivelación, su nota es:
                                                         <br>
