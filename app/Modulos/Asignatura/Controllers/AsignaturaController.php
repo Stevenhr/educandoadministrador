@@ -590,7 +590,7 @@ class AsignaturaController extends Controller
                                 if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                     if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
-                                    $calificacion = 'N.A';
+                                    $calificacion = 'N.A '.$nota->i_pk_id." - ".$nota->i_calificacion;
                                     }else{
                                     
                                         if($nivelacion=="Si")
