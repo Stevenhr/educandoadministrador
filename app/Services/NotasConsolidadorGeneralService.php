@@ -18,7 +18,7 @@ class NotasConsolidadorGeneralService
         $estudianteId = $estudianteId;
         $idgrupo = $idgrupo; 
         $vigencia_id = 2673; 
-        $periodo_id = 2522; //Periodo dos
+        $periodo_id = 2521; //Periodo dos
         
         $periodo = ParametroDetalles::with('modulos')->find($periodo_id);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
@@ -155,42 +155,47 @@ class NotasConsolidadorGeneralService
                                                     $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
                                                     
                                                     
-                                                    if ($nota && is_object($nota) && $nota->i_estado_aplicacion != 1) {
-
-                                                        if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                                        $nota->i_calificacion = 1;
-
-                                                        $sumaNota += $nota->i_calificacion;
-                                                        $numeroNota++;
-
+                                                    if ($nota && is_object($nota) && $nota->i_estado_aplicacion != 1) {                                                      
                                                     
-                                                        if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
-                                                            $SERsumaNota += $nota->i_calificacion;
-                                                            $SERnumeroNota++;
-                                                        }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
-                                                            $SABsumaNota += $nota->i_calificacion;
-                                                            $SABnumeroNota++;
-                                                        }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
-                                                            $SAHsumaNota += $nota->i_calificacion;
-                                                            $SAHnumeroNota++;      
+                                                        if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
+                                                            $calificacion = 'N.A';
+                                                        }else{
+                                                        
+                                                            if($nivelacion=="Si")
+                                                            $notaNivelacion = $nota->i_calificacion;
+
+                                                            $sumaNota += $nota->i_calificacion;
+                                                            $numeroNota++;
+                                                            $arra[] = $nota->i_calificacion;
+                                                            $calificacion = $nota->i_calificacion;
+                                                        
+                                                            if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                                                $SERsumaNota += $nota->i_calificacion;
+                                                                $SERnumeroNota++;
+                                                            }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                                                $SABsumaNota += $nota->i_calificacion;
+                                                                $SABnumeroNota++;
+                                                            }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                                                $SAHsumaNota += $nota->i_calificacion;
+                                                                $SAHnumeroNota++;      
+                                                            }
+
+                                                            if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                                $SERsumaNota += 2;
+                                                                $SERnumeroNota++;
+                                                                
+                                                            }
+
+                                                            if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                                $SABsumaNota += 2;
+                                                                $SABnumeroNota++;
+                                                            
+                                                            }
+                                                            if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                                $SAHsumaNota += 2;
+                                                                $SAHnumeroNota++;
+                                                            }
                                                         }
-                                                        
-                                                    }
-                                                
-                                                    if($value->tipo->vc_codigo_interno == "SSer" && !$nota && $nota!=""){
-                                                        $SERsumaNota += 2;
-                                                        $SERnumeroNota++;
-                                                        
-                                                    }
-
-                                                    if($value->tipo->vc_codigo_interno == "SSa" && !$nota && $nota!=""){
-                                                        $SABsumaNota += 2;
-                                                        $SABnumeroNota++;
-                                                    
-                                                    }
-                                                    if($value->tipo->vc_codigo_interno == "SH" && !$nota && $nota!=""){
-                                                        $SAHsumaNota += 2;
-                                                        $SAHnumeroNota++;
                                                     }
                                                 
                                             }
