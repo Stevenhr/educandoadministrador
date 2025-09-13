@@ -153,6 +153,7 @@ class NotasConsolidadorGeneralService
 
                                             foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
                                                     $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
+                                                    $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
                                                     
                                                     
                                                     if ($nota && is_object($nota) && $nota->i_estado_aplicacion != 1) {                                                      
