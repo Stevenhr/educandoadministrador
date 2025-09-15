@@ -18,7 +18,7 @@ class NotasConsolidadorGeneralService
         $estudianteId = $estudianteId;
         $idgrupo = $idgrupo; 
         $vigencia_id = 2673; 
-        $periodo_id = 2522; //Periodo dos
+        $periodo_id = 2521; //Periodo uno
         
         $periodo = ParametroDetalles::with('modulos')->find($periodo_id);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
@@ -153,7 +153,7 @@ class NotasConsolidadorGeneralService
 
                                             foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
                                                     $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
-                                                    $nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
+                                                    //$nivelacion = ($value->i_nivelacion) ? "Si" : "No" ;
                                                     
                                                     
                                                     if ($nota && is_object($nota) && $nota->i_estado_aplicacion != 1) {
