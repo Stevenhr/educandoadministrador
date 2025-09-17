@@ -263,6 +263,11 @@ class AsignaturaController extends Controller
             return  $this->gruposAcademicosRepository->obtenerGrupo($request);
         }
 
+        public function api_asignaturas_grado(Request $request)
+        {
+            return  $this->asignaturaRepository->obtenerAsignaturasGrupo($request->val_grado);
+        }
+
         public function obtener_tabla_asignaturas_grupo(Request $request){
             return $this->asignaturaRepository->obtenerTablaAsignaturasGrupoDocente($request);
         }

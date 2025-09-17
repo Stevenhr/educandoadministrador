@@ -96,6 +96,25 @@ class AsignaturaRepository implements AsignaturaInterface{
         
     }
     public function obtenerTodo($relaciones = []){}
+    
+    
+    public function obtenerAsignaturasGrupo($gradoId){
+
+        $asignaturas = Asignatura::where('i_estado', 1)
+        ->whereHas('grados', function ($q) use ($gradoId) {
+            $q->where('tbl_parametros_detalles.i_pk_id', $gradoId);
+        })->get();
+
+        // Mapear al formato requerido
+        $data = $asignaturas->map(function ($registro) {
+            return [
+                'id'   => $registro->i_pk_id,
+                'text' => $registro->vc_nombre, // o vc_asignatura si esa es la columna real
+            ];
+        });
+
+        return response()->json($data);
+    }
 
 
     public function obtenerTablaAsignaturas($request){

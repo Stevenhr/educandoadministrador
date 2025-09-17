@@ -141,6 +141,24 @@
                                             </div>
                         
                                          </div>
+
+                                         <div class="col-md-3">
+                                            <div class="form-group form-md-line-input has-success"> 
+                                                <label for="form_control_1">Asignatura (*)</label>
+                                               
+
+                                                {!!Form::select('asignatura',[],null,[
+                                                    'class'=>'selectpicker form-control',
+                                                    'data-live-search'=>'true',
+                                                    'id'=>'asignatura', 
+                                                    'title'=>'Seleccione asignatura',                               
+                                                    'data-live-search'=>'true',
+                                                    'required'=>'true',
+                                                 
+                                                    ])!!}
+                                            </div>
+                        
+                                         </div>
                                     
                                    
                                     <div class="row">
@@ -245,7 +263,22 @@
                         $("#grupo").html($options);
                         $(".selectpicker").selectpicker('refresh');  
                     }            
-                    );        
+                    );  
+
+                $.post(
+                    '{{ route('api_asignaturas_grado') }}',
+                    datos,
+                    function(data)
+                    {  
+                        $options = '';
+                        $.each(data, function(index, dato) {
+                            $options += '<option value="' + dato.id + '">' + dato.text + '</option>';
+                        });
+
+                        $("#asignatura").html($options);
+                        $(".selectpicker").selectpicker('refresh');  
+                    }            
+                    );       
             });
 
 

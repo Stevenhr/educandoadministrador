@@ -65,6 +65,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'api_grupos'
     ]);
 
+    Route::post('/obtener-asignaturas-grado', [
+        'uses' => $controller.'AsignaturaController@api_asignaturas_grado',
+        'as' => 'api_asignaturas_grado'
+    ]);
+
     Route::get('/obtener-asignaturas-grupo', [
         'uses' => $controller.'AsignaturaController@obtener_tabla_asignaturas_grupo',
         'as' => 'obtener_tabla_asignaturas_grupo'
