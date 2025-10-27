@@ -32,14 +32,17 @@ class ConsolidarNotas extends Command
             // Procesamos los estudiantes en chunks de 100
             $grupo->usuarios()->chunk(10, function ($usuarios) use ($grupo) {
                 foreach ($usuarios as $usuario) {
-                  
+                    try {
                         $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
 
                         $resultado = app(NotasConsolidadorGeneralService::class)
                             ->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id);
 
                         $this->info("   ✔ {$resultado}");
-                    
+                    } catch (\Exception $e) {
+                        $this->error("   ✖ Error con estudiante {$usuario->id}: " . $e->getMessage());
+                        \Log::error("Error al procesar estudiante {$usuario->id} en grupo {$grupo->i_pk_id}: " . $e->getMessage());
+                    }
                 }
             });
         });
