@@ -828,177 +828,230 @@ class AsignaturaController extends Controller
                         return is_numeric($item['title']) ? $item['title'] : null;
                     }, $titulos)));
                     
-                    $trabajos = $this->trabajoRepository->obtenerPorIdTrabajoArray($titulos_id_trabajos);
-                    $cont=1;
-                    $porcentajeTotalPeriodo = 0;
-                    $sumatoriaMod = 0;
 
-                    $arra = [];
-                    foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
-                        $arra[] = $moduloId ." ". $trabajosModulo->pluck('i_pk_id');
-                        $sumaNota = 0;
-                        $numeroNota = 0;                      
-                        $promedioNota = 0;   
+                    $trabaConEvidencia = $this->trabajoRepository->obtenerPorIdTrabajoArray($titulos_id_trabajos)->where('i_nivelacion',1);
+                             
+                                                
+                    $array_trabajo_evidencia = [];
+                    if(count($trabaConEvidencia)>0){
 
-                        $SERsumaNota = 0;
-                        $SERnumeroNota = 0;                      
-                        $SERpromedioNota = 0;           
+                        foreach($trabaConEvidencia  as $key =>  $trabajo){
+                            $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
 
-                        $SABsumaNota = 0;
-                        $SABnumeroNota = 0;                      
-                        $SABpromedioNota = 0;  
+                            if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                array_push($array_trabajo_evidencia, $trabajo);
+                            }
+                        }
+                    }
 
-                        $SAHsumaNota = 0;
-                        $SAHnumeroNota = 0;                      
-                        $SAHpromedioNota = 0;
-                        
-                        foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
-                                $calificacion = 'N.A';
-                                $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
-                                /* 
-                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+                        if(count($array_trabajo_evidencia)>0){
+
                                     
-                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
-                                    $nota->i_calificacion = 1;
+                                        foreach($array_trabajo_evidencia  as $key =>  $trabajo){
+    
+                                            $nota = $trabajo->notas->where('i_fk_id_usu_estudiante',$estudiante->id)->first();
+                                            if($nota != null && $nota->i_estado_aplicacion != 1 ){
 
-                                    $sumaNota += $nota->i_calificacion;
-                                    $numeroNota++;
-                                    $arra[] = $nota->i_calificacion;
+                                                if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                                $nota->i_calificacion = 1;
 
-                                
-                                    if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
-                                        $SERsumaNota += $nota->i_calificacion;
-                                        $arra[] = " Sser ".$nota->i_calificacion;
-                                        $SERnumeroNota++;
-                                    }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
-                                        $SABsumaNota += $nota->i_calificacion;
-                                        $arra[] = " SSa ".$nota->i_calificacion;
-                                        $SABnumeroNota++;
-                                    }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
-                                        $SAHsumaNota += $nota->i_calificacion;
-                                        $arra[] = " SH ".$nota->i_calificacion;
-                                        $SAHnumeroNota++;      
-                                    }
-                                    
-                                }else{
-                            
-                                    if($value->tipo->vc_codigo_interno == "SSer" && !$nota && $nota!=""){
-                                        $SERsumaNota += 2;
-                                        $arra[] = " ullSser ".$SERsumaNota." -".$nota;
-                                        $SERnumeroNota++;
-                                        
-                                    }
-
-                                    if($value->tipo->vc_codigo_interno == "SSa" && !$nota && $nota!="" ){
-                                        $SABsumaNota += 2;
-                                        $arra[] = " ullSSa ".$SABsumaNota." -".$nota;
-                                        $SABnumeroNota++;
-                                    
-                                    }
-                                    if($value->tipo->vc_codigo_interno == "SH" && !$nota && $nota!=""){
-                                        $SAHsumaNota += 2;
-                                        $arra[] = " ullSH ".$SAHsumaNota." -".$nota;
-                                        $SAHnumeroNota++;
-                                    }
-                                } */
-
-                                if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
-
-                                    if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
-                                        $calificacion = 'N.A';
-                                    }else{
-                                    
-                                        if($nivelacion=="Si")
-                                        $notaNivelacion = $nota->i_calificacion;
-
-                                        $sumaNota += $nota->i_calificacion;
-                                        $numeroNota++;
-                                        $arra[] = $nota->i_calificacion;
-                                        $calificacion = $nota->i_calificacion;
-                                    
-                                        if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
-                                            $SERsumaNota += $nota->i_calificacion;
-                                            $SERnumeroNota++;
-                                        }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
-                                            $SABsumaNota += $nota->i_calificacion;
-                                            $SABnumeroNota++;
-                                        }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
-                                            $SAHsumaNota += $nota->i_calificacion;
-                                            $SAHnumeroNota++;      
-                                        }
-
-                                        if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
-                                            $SERsumaNota += 2;
-                                            $SERnumeroNota++;
+                                                $sumaNota += $nota->i_calificacion;
+                                                $numeroNota++;
+                                                
+                                            }
                                             
                                         }
 
-                                        if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
-                                            $SABsumaNota += 2;
-                                            $SABnumeroNota++;
+                                    
+                                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 'P.N';                      
+                                        $SERpromedioNota = $promedioNota;                      
+                                        $SABpromedioNota = $promedioNota;                      
+                                        $SAHpromedioNota = $promedioNota;
+
+                                         // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                                        if($SERpromedioNota != 'P.N' ){
+                                            $porcentajeSSer = $SERpromedioNota * 0.30;
+                                            $porcentajeSSab = $SABpromedioNota * 0.40;
+                                            $porcentajeSah  = $SAHpromedioNota * 0.30;
+                                        }
+
+                                        // Total final
+                                        $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
+                        }
+                        else
+                        {
+
+                            $trabajos = $this->trabajoRepository->obtenerPorIdTrabajoArray($titulos_id_trabajos)->where('i_nivelacion',0);
+                            $cont=1;
+                            $porcentajeTotalPeriodo = 0;
+                            $sumatoriaMod = 0;
+
+                            $arra = [];
+                            foreach ($trabajos->groupBy('i_fk_id_modulo') as $moduloId => $trabajosModulo) {
+                                $arra[] = $moduloId ." ". $trabajosModulo->pluck('i_pk_id');
+                                $sumaNota = 0;
+                                $numeroNota = 0;                      
+                                $promedioNota = 0;   
+
+                                $SERsumaNota = 0;
+                                $SERnumeroNota = 0;                      
+                                $SERpromedioNota = 0;           
+
+                                $SABsumaNota = 0;
+                                $SABnumeroNota = 0;                      
+                                $SABpromedioNota = 0;  
+
+                                $SAHsumaNota = 0;
+                                $SAHnumeroNota = 0;                      
+                                $SAHpromedioNota = 0;
+                                
+                                foreach ($trabajosModulo->sortBy('i_fk_id_tipo') as $key => $value) {
+                                        $calificacion = 'N.A';
+                                        $nota = $value->notas->where('i_fk_id_usu_estudiante', $estudiante->id)->last();
+                                        /* 
+                                        if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+                                            
+                                            if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 )
+                                            $nota->i_calificacion = 1;
+
+                                            $sumaNota += $nota->i_calificacion;
+                                            $numeroNota++;
+                                            $arra[] = $nota->i_calificacion;
+
                                         
+                                            if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                                $SERsumaNota += $nota->i_calificacion;
+                                                $arra[] = " Sser ".$nota->i_calificacion;
+                                                $SERnumeroNota++;
+                                            }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                                $SABsumaNota += $nota->i_calificacion;
+                                                $arra[] = " SSa ".$nota->i_calificacion;
+                                                $SABnumeroNota++;
+                                            }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                                $SAHsumaNota += $nota->i_calificacion;
+                                                $arra[] = " SH ".$nota->i_calificacion;
+                                                $SAHnumeroNota++;      
+                                            }
+                                            
+                                        }else{
+                                    
+                                            if($value->tipo->vc_codigo_interno == "SSer" && !$nota && $nota!=""){
+                                                $SERsumaNota += 2;
+                                                $arra[] = " ullSser ".$SERsumaNota." -".$nota;
+                                                $SERnumeroNota++;
+                                                
+                                            }
+
+                                            if($value->tipo->vc_codigo_interno == "SSa" && !$nota && $nota!="" ){
+                                                $SABsumaNota += 2;
+                                                $arra[] = " ullSSa ".$SABsumaNota." -".$nota;
+                                                $SABnumeroNota++;
+                                            
+                                            }
+                                            if($value->tipo->vc_codigo_interno == "SH" && !$nota && $nota!=""){
+                                                $SAHsumaNota += 2;
+                                                $arra[] = " ullSH ".$SAHsumaNota." -".$nota;
+                                                $SAHnumeroNota++;
+                                            }
+                                        } */
+
+                                        if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
+
+                                            if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
+                                                $calificacion = 'N.A';
+                                            }else{
+                                            
+                                                if($nivelacion=="Si")
+                                                $notaNivelacion = $nota->i_calificacion;
+
+                                                $sumaNota += $nota->i_calificacion;
+                                                $numeroNota++;
+                                                $arra[] = $nota->i_calificacion;
+                                                $calificacion = $nota->i_calificacion;
+                                            
+                                                if(strcasecmp($value->tipo->vc_codigo_interno,  "Sser") == 0 ){
+                                                    $SERsumaNota += $nota->i_calificacion;
+                                                    $SERnumeroNota++;
+                                                }else  if(strcasecmp($value->tipo->vc_codigo_interno,  "SSa") == 0 ){
+                                                    $SABsumaNota += $nota->i_calificacion;
+                                                    $SABnumeroNota++;
+                                                }else if(strcasecmp($value->tipo->vc_codigo_interno,  "SH") == 0 ){
+                                                    $SAHsumaNota += $nota->i_calificacion;
+                                                    $SAHnumeroNota++;      
+                                                }
+
+                                                if($value->tipo->vc_codigo_interno == "SSer" && !$nota){
+                                                    $SERsumaNota += 2;
+                                                    $SERnumeroNota++;
+                                                    
+                                                }
+
+                                                if($value->tipo->vc_codigo_interno == "SSa" && !$nota ){
+                                                    $SABsumaNota += 2;
+                                                    $SABnumeroNota++;
+                                                
+                                                }
+                                                if($value->tipo->vc_codigo_interno == "SH" && !$nota){
+                                                    $SAHsumaNota += 2;
+                                                    $SAHnumeroNota++;
+                                                }
+                                            }
+                                            
                                         }
-                                        if($value->tipo->vc_codigo_interno == "SH" && !$nota){
-                                            $SAHsumaNota += 2;
-                                            $SAHnumeroNota++;
-                                        }
-                                    }
+
+                                            
                                     
                                 }
+                                $arra[] = $SERnumeroNota." ".$SABnumeroNota." ".$SAHnumeroNota;
+                                $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
+                                
+                                $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
+                                $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
+                                $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
 
-                                    
+                                // Guardamos copia para saber si fueron rellenados
+                                $SERoriginal = $SERpromedioNota;
+                                $SABoriginal = $SABpromedioNota;
+                                $SAHoriginal = $SAHpromedioNota;
+
                             
+
+                                
+
+                                // Calcular promedio base con los que existen
+                                $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
+                                    return $v > 0;
+                                });
+                                $promedioBase = !empty($promedios) ? array_sum($promedios) / count($promedios) : 0;
+
+                                // Rellenar los vacíos con el promedio base
+                                $SERpromedioNota = ($SERpromedioNota > 0) ? $SERpromedioNota : $promedioBase;
+                                $SABpromedioNota = ($SABpromedioNota > 0) ? $SABpromedioNota : $promedioBase;
+                                $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
+
+                                // Calcular porcentaje ponderado de cada saber (escala sobre 5)
+                                $porcentajeSSer = $SERpromedioNota * 0.30;
+                                $porcentajeSSab = $SABpromedioNota * 0.40;
+                                $porcentajeSah  = $SAHpromedioNota * 0.30;
+
+                                    $arra[] = $porcentajeSSer;
+                                    $arra[] = $porcentajeSSab;
+                                    $arra[] = $porcentajeSah;
+
+            
+
+
+                                // Total final
+                                $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
+                                $sumatoriaMod++;
+                                $porcentajeTotalPeriodo += $porcentajeTotal;
+
+                            }
+                            
+                            $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
+                            $porcentajeTotal = number_format($porcentajeTotal, 2);
+                            $arra[] = $porcentajeTotal;
                         }
-                        $arra[] = $SERnumeroNota." ".$SABnumeroNota." ".$SAHnumeroNota;
-                        $promedioNota = ($numeroNota>0) ? round($sumaNota/$numeroNota,1) : 0;     
-                        
-                        $SERpromedioNota = ($SERnumeroNota>0) ? round($SERsumaNota/$SERnumeroNota,1) : 0;                      
-                        $SABpromedioNota = ($SABnumeroNota>0) ? round($SABsumaNota/$SABnumeroNota,1) : 0;                      
-                        $SAHpromedioNota = ($SAHnumeroNota>0) ? round($SAHsumaNota/$SAHnumeroNota,1) : 0;
-
-                        // Guardamos copia para saber si fueron rellenados
-                        $SERoriginal = $SERpromedioNota;
-                        $SABoriginal = $SABpromedioNota;
-                        $SAHoriginal = $SAHpromedioNota;
-
-                     
-
-                           
-
-                        // Calcular promedio base con los que existen
-                        $promedios = array_filter([$SERpromedioNota, $SABpromedioNota, $SAHpromedioNota], function ($v) {
-                            return $v > 0;
-                        });
-                        $promedioBase = !empty($promedios) ? array_sum($promedios) / count($promedios) : 0;
-
-                        // Rellenar los vacíos con el promedio base
-                        $SERpromedioNota = ($SERpromedioNota > 0) ? $SERpromedioNota : $promedioBase;
-                        $SABpromedioNota = ($SABpromedioNota > 0) ? $SABpromedioNota : $promedioBase;
-                        $SAHpromedioNota = ($SAHpromedioNota > 0) ? $SAHpromedioNota : $promedioBase;
-
-                        // Calcular porcentaje ponderado de cada saber (escala sobre 5)
-                        $porcentajeSSer = $SERpromedioNota * 0.30;
-                        $porcentajeSSab = $SABpromedioNota * 0.40;
-                        $porcentajeSah  = $SAHpromedioNota * 0.30;
-
-                            $arra[] = $porcentajeSSer;
-                            $arra[] = $porcentajeSSab;
-                            $arra[] = $porcentajeSah;
-
-       
-
-
-                        // Total final
-                        $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
-                        $sumatoriaMod++;
-                        $porcentajeTotalPeriodo += $porcentajeTotal;
-
-                    }
-                    
-                    $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
-                    $porcentajeTotal = number_format($porcentajeTotal, 2);
-                    $arra[] = $porcentajeTotal;
-                    //dd($arra);
 
 
                     foreach ($titulos as $key => $titulo) {
