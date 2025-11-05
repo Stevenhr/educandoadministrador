@@ -34,6 +34,7 @@
                 <button type="button" class="btn green  btn_anualizacion"   value="2023">  2023 </button>
                 <button type="button" class="btn green  btn_anualizacion"   value="2024">  2024 </button>
                 <button type="button" class="btn green  btn_anualizacion"   value="2025">  2025 </button>
+                <button type="button" class="btn green  btn_anualizacion"   value="2026">  2026 </button>
             </div>
 
             <div class="col-md-4 col-md-offset-4 text-center">
