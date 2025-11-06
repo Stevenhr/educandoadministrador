@@ -30,7 +30,7 @@ class ConsolidarNotas extends Command
             $this->info("Procesando grupo: {$grupo->i_pk_id} - {$grupo->vc_grupo}");
 
             // Procesamos los estudiantes en chunks de 100
-            $grupo->usuarios()->chunk(10, function ($usuarios) use ($grupo) {
+            $grupo->usuarios()->chunk(40, function ($usuarios) use ($grupo) {
                 foreach ($usuarios as $usuario) {
                     try {
                         $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
