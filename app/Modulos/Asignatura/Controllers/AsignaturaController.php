@@ -873,10 +873,13 @@ class AsignaturaController extends Controller
                                             $porcentajeSSer = $SERpromedioNota * 0.30;
                                             $porcentajeSSab = $SABpromedioNota * 0.40;
                                             $porcentajeSah  = $SAHpromedioNota * 0.30;
+
+                                            $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
+                                        }else{
+                                            $porcentajeTotal = 0;
                                         }
 
                                         // Total final
-                                        $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
                         }
                         else
                         {
