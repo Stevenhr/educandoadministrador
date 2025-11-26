@@ -770,8 +770,7 @@ class BoletinController extends Controller
 
                                         if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
                                         
-                                            if($asignatura->vc_nombre =="Technical Drawing")
-                                            dd($estudiante->id." ".$trabajo);
+                                           
 
                                             array_push($array_trabajo_evidencia, $trabajo);
                                         }
@@ -784,7 +783,9 @@ class BoletinController extends Controller
                                 $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
                                 $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
 
-                                
+                                 if($asignatura->vc_nombre =="Technical Drawing")
+                                            dd(count($array_trabajo_evidencia));
+
                                 if(count($array_trabajo_evidencia)>0){
                                         //dd($asignatura);
                                     
