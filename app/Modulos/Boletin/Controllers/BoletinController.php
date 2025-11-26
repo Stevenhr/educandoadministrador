@@ -769,6 +769,7 @@ class BoletinController extends Controller
                                         $js_estudiantes_nivelacion = json_decode($trabajo->js_estudiantes_nivelacion);
 
                                         if (in_array($estudiante->id, $js_estudiantes_nivelacion)) {
+                                            dd($estudiante->id." ".$trabajo);
                                             array_push($array_trabajo_evidencia, $trabajo);
                                         }
                                     }
