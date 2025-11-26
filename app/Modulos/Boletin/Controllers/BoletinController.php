@@ -821,7 +821,8 @@ class BoletinController extends Controller
                                 else{
 
 
-                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_fk_id_grupo',$request->grupo);
+                                        $trabajos = $asignatura->trabajos->whereIn('i_fk_id_modulo',$modulos)->where('i_nivelacion',0)->where('i_fk_id_grupo',$request->grupo);
+                                        
                                             $cont=1;
                                             $porcentajeTotalPeriodo = 0;
                                             $sumatoriaMod = 0;
