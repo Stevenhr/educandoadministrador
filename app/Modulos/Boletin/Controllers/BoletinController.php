@@ -783,8 +783,7 @@ class BoletinController extends Controller
                                 $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
                                 $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
 
-                                 if($asignatura->vc_nombre =="Technical Drawing")
-                                            dd($SERpromedioNota);
+                                 
 
                                 if(count($array_trabajo_evidencia)>0){
                                         //dd($asignatura);
@@ -931,7 +930,8 @@ class BoletinController extends Controller
                                     
                                 }
                                 
-                                
+                                if($asignatura->vc_nombre =="Technical Drawing")
+                                            dd($SERpromedioNota);
 
                                 if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
                                     $promedioAsignatura = 3.3;
