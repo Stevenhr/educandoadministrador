@@ -930,8 +930,8 @@ class BoletinController extends Controller
                                     
                                 }
                                 
-                                if($asignatura->vc_nombre =="Technical Drawing")
-                                            dd($SERpromedioNota);
+                                //if($asignatura->vc_nombre =="Technical Drawing")
+                                  //          dd($SERpromedioNota);
 
                                 if($SERpromedioNota == 'P.N' )// si la nota de nivelacion esta pendiente
                                     $promedioAsignatura = 3.3;
