@@ -784,7 +784,7 @@ class BoletinController extends Controller
                                 $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
 
                                  if($asignatura->vc_nombre =="Technical Drawing")
-                                            dd(count($array_trabajo_evidencia));
+                                            dd($SERpromedioNota);
 
                                 if(count($array_trabajo_evidencia)>0){
                                         //dd($asignatura);
