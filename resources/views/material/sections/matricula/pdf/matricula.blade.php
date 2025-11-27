@@ -269,7 +269,7 @@ use App\Modulos\Configuracion\Configuracion;
               <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">UNICA</td>
             </tr>
             <tr>
-              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO 2025:</td>
+              <td  Colspan="5" style="width: 20%; height: 15pt; text-align: right; font-weight: bold;">GRADO A CURSAR AÑO:</td>
               <td  Colspan="7" style="width: 20%; height: 15pt; text-align: center">{{$data->grados->vc_parametro_detalle}}</td>
             </tr>
             
