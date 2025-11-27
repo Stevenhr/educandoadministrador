@@ -69,7 +69,7 @@
     <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>CONTRATO DE MATRICULA</b></H3>
 </div>
 <div class="col-md-3 text-center">
-    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2025</b></H3>
+    <H3>DESCARGAR, IMPRIMIR Y RADICAR <br> <b>NORMAS BÁSICAS ANTES DE SOLICITAR ADMISIÓN Y MATRÍCULA A LA INSTITUCIÓN 2026</b></H3>
 </div>
 <div class="col-md-1 text-center"></div>
 <div class="col-md-12"></div>
