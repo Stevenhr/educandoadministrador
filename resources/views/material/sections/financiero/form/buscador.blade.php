@@ -82,6 +82,8 @@
                             <input type="radio" name="i_vigencia" class="icheck" data-radio="iradio_square-blue" value="2024"> 2024 </label>
                         <label>
                             <input type="radio" name="i_vigencia" class="icheck" data-radio="iradio_square-blue" value="2025"> 2025 </label>
+                        <label>
+                            <input type="radio" name="i_vigencia" class="icheck" data-radio="iradio_square-blue" value="2026"> 2026 </label>
                     </div>
                 </div>
 
