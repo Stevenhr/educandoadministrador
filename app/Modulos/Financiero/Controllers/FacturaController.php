@@ -135,7 +135,7 @@ class FacturaController extends Controller {
         }
 
         if(isset($request->vc_nombre_estudiante) && !empty($request->vc_nombre_estudiante)){
-            $estudiantess = $this->matriculaDatosRepository->obtenerEstudiantePorNombre(strtoupper($request->vc_nombre_estudiante),['matricula']);
+            $estudiantess = $this->matriculaDatosRepository->obtenerEstudiantePorNombre(strtoupper($request->vc_nombre_estudiante), $request->i_vigencia ,['matricula']);
             $idsAcudientes = [];
             foreach ($estudiantess as $key => $estudi) {
                 //dd($estudi->matricula);

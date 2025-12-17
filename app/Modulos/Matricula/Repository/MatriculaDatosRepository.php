@@ -84,9 +84,15 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
 		return $modulo;
     }
     
-    public function obtenerEstudiantePorNombre($name, $relaciones = [])
+    public function obtenerEstudiantePorNombre($name, $vigencia, $relaciones = [])
 	{
-        $modulo = MatriculaDatos::where(DB::raw("CONCAT(name,' ',vc_segundo_nombre,' ',vc_primer_apellido,' ',vc_segundo_apellido)"), 'LIKE', '%' . $name . '%')->get();		
+        
+        $modulo = MatriculaDatos::where(DB::raw("CONCAT(name,' ',vc_segundo_nombre,' ',vc_primer_apellido,' ',vc_segundo_apellido)"), 'LIKE', '%' . $name . '%')        
+        ->whereHas('matricula', function($q) use ($vigencia)
+        {
+            $q->where('vc_year', $vigencia);
+        
+        })->get();		
         
         if (count($relaciones))
         $modulo->load($relaciones);
