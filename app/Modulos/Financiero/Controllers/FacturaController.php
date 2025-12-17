@@ -128,7 +128,7 @@ class FacturaController extends Controller {
         $usuarios = $this->usuarioRepository->obtenerUsuarioPorNombre(strtoupper($request->vc_nombre_acudiente));
         
         if(isset($request->i_num_estudiante) && !empty($request->i_num_estudiante)){
-            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante, $request->i_vigencia,['matricula']);
+            $estudiante = $this->matriculaDatosRepository->obtenerEstudiantePorDocumento($request->i_num_estudiante,  Configuracion::get_vigencia($request->i_vigencia),['matricula']);
             
             $idAcudiente = $estudiante->matricula->usuario_financiero->i_cedula;
             $usuarios = [$this->usuarioRepository->obtenerUsuarioPorCedula($idAcudiente)];
