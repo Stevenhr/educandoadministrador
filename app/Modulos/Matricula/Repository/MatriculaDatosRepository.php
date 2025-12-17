@@ -90,7 +90,7 @@ class MatriculaDatosRepository implements MatriculaDatosInterface
         $modulo = MatriculaDatos::where(DB::raw("CONCAT(name,' ',vc_segundo_nombre,' ',vc_primer_apellido,' ',vc_segundo_apellido)"), 'LIKE', '%' . $name . '%')        
         ->whereHas('matricula', function($q) use ($vigencia)
         {
-            //$q->where('vc_year', $vigencia);
+            $q->where('vc_year', $vigencia);
         
         })->get();		
         
