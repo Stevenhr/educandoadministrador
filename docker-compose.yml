@@ -34,6 +34,16 @@ services:
     # depends_on indica que se cree primero la bd (servicio 1)
     depends_on:
       - serv-postgres
+      - serv-redis 
+
+  serv-redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - 6379:6379   # solo para debug local
+    networks:
+      laravel_prod_net:
+        ipv4_address: 173.22.105.11
 
 # se confirman los volumenes
 volumes:
