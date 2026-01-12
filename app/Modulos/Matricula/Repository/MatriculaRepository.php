@@ -397,6 +397,7 @@ class MatriculaRepository implements MatriculaInterface
 								$user->tiposPersona()->attach(Configuracion::TIPO_ESTUDIANTE,['i_estado' => 1]);								
 								$data->i_fk_user_estudiante = $user->id;
 
+
 						} catch (Throwable $e) {
 						
 						}
@@ -429,7 +430,7 @@ class MatriculaRepository implements MatriculaInterface
 				->where('i_estado', $aprobacionMatricula)
 				->with('matriculaDatos')->get();
 		
-		// $vigenciaLit = ParametroDetalles::find($vigencia)->vc_parametro_detalle;
+		// $vigenciaLit = ParametroDetalles::find($vigencia)->vc_parameQrCodeServiceProvidertro_detalle;
 
 		if (count($relaciones))
             $data->load($relaciones);
@@ -445,7 +446,7 @@ class MatriculaRepository implements MatriculaInterface
 							   ->where('deleted_at', null)
 							   ->where('i_vigengia', $vigencia)  
 							   ->first();
-							   
+							//dd($grupousuarios);   
 					if(  $grupousuarios === null){
 						
 						$select[] = [
@@ -460,6 +461,7 @@ class MatriculaRepository implements MatriculaInterface
 			
 
 		}
+		//dd($select);
 		return $select;
 	}
 

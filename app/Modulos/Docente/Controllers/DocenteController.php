@@ -24,6 +24,7 @@ use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Nota\Nota;
 use Illuminate\Support\Facades\Storage;
 use App\Modulos\Docente\Desarrollo;
+use App\Jobs\CalcularNotasAsignaturaJob;
 
 class DocenteController  extends Controller {
 
@@ -382,7 +383,8 @@ class DocenteController  extends Controller {
     public function guardarNotasBulk(Request $request)
     {
         $notas = $request->input('notas');
-//dd($notas);
+        $trabajoId = $notas[0]['trabajo'];
+
         foreach ($notas as $nota) {
             Nota::updateOrCreate(
                 [
@@ -392,6 +394,15 @@ class DocenteController  extends Controller {
                 ['i_calificacion' => $nota['calificacion']]
             );
         }
+
+        // 🔥 Obtener contexto desde el trabajo
+        $trabajo = Trabajo::with('modulo')->findOrFail($trabajoId);
+        
+        CalcularNotasAsignaturaJob::dispatch(
+            $trabajo->modulo->i_fk_id_padre, //periodo
+            $trabajo->i_fk_id_grupo,
+            $trabajo->i_fk_id_asignatura
+        )->delay(now()->addSeconds(2));
 
         return response()->json(['message' => 'Notas guardadas correctamente']);
     }
