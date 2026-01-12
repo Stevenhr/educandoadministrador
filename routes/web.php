@@ -5,6 +5,7 @@ session_start();
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
+use App\Http\Controllers\PruebaRedisController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,30 +27,35 @@ error_reporting(E_ALL);
         'as' => 'inicio' 
     ]);       
 
+    Route::get(
+        'prueba/redis/boletin/{estudiante}/{periodo}/{vigencia}',
+        'PruebaRedisController@boletin'
+    );
+
     Route::group(['middleware' => 'auth'], function()
     {
-    Route::get('/', '\App\Modulos\Home\Controllers\HomeController@permiso')->name('permiso');
+        Route::get('/', '\App\Modulos\Home\Controllers\HomeController@permiso')->name('permiso');
 
 
-    Route::get('reporte_uno', [
-        'as' => 'reporte_uno',
-        'uses' => 'HomeController@inicio'
-    ]);
-   
-    Route::get('configuracion', function()
-    {
-        return view('secciones.configuracion.inicio', []);
-    })->name('configuracion');
-
-
-    Route::get('/test-consolidado/{estudiante}/{grupo}/{vigencia}/{periodo}', function ($estudiante, $grupo, $vigencia, $periodo) {
-        $servicio = new \App\Services\NotasConsolidadorService();
-        $ok = $servicio->procesarEstudiante($estudiante, $grupo, $vigencia, $periodo);
-
-        return response()->json(['status' => $ok ? 'ok' : 'error']);
-    });
-
+        Route::get('reporte_uno', [
+            'as' => 'reporte_uno',
+            'uses' => 'HomeController@inicio'
+        ]);
     
-});
+        Route::get('configuracion', function()
+        {
+            return view('secciones.configuracion.inicio', []);
+        })->name('configuracion');
+
+
+        Route::get('/test-consolidado/{estudiante}/{grupo}/{vigencia}/{periodo}', function ($estudiante, $grupo, $vigencia, $periodo) {
+            $servicio = new \App\Services\NotasConsolidadorService();
+            $ok = $servicio->procesarEstudiante($estudiante, $grupo, $vigencia, $periodo);
+
+            return response()->json(['status' => $ok ? 'ok' : 'error']);
+        });
+
+        
+    });
 
 
