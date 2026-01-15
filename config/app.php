@@ -232,10 +232,10 @@ return [
         App\Modulos\Circular\Providers\CircularServiceProvider::class,
         App\Modulos\Logro\Providers\LogroServiceProvider::class,
         App\Modulos\Boletin\Providers\BoletinServiceProvider::class,
-       // App\Modulos\Usuario\Providers\UserServiceProvider::class
-       Barryvdh\DomPDF\ServiceProvider::class,
-       SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
-
+        // App\Modulos\Usuario\Providers\UserServiceProvider::class
+        Barryvdh\DomPDF\ServiceProvider::class,
+        SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+        App\Modulos\Concepto\Providers\ConceptosProvider::class,
 
         /*
          * Application Service Providers...

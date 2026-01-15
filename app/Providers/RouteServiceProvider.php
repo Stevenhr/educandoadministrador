@@ -70,8 +70,7 @@ class RouteServiceProvider extends ServiceProvider
         $this->mapEvaluacionRoutes();
         $this->mapApiTrabajoRoutes();
         $this->mapApiNotasRoutes();
-
-
+        $this->mapConceptoRoutes();
         //
     }
 
@@ -285,6 +284,13 @@ class RouteServiceProvider extends ServiceProvider
         Route::middleware('web')
              ->namespace($this->namespaceApp)
              ->group(base_path('routes/evaluacion.php'));
+    }
+
+    protected function mapConceptoRoutes()
+    {
+        Route::middleware('web')
+             ->namespace($this->namespaceApp)
+             ->group(base_path('routes/concepto.php'));
     }
 
     /**
