@@ -213,7 +213,7 @@
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
             
                 <div class="row">
-                    <div class="col-md-12 " ></div>
+                    {{-- <div class="col-md-12 " ></div>
 
 
                     <div class="col-md-4 text-center">    
@@ -240,20 +240,15 @@
                     </div>
                
 
-                 <div class="col-md-12"></div>
-                <div class="col-md-8"></div>
-        
-
-               
-                
-
+                    <div class="col-md-12"></div>
+                    <div class="col-md-8"></div> --}}
                 </div>
             @endcomponent    
 
             <div class="col-12">
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
             
-                <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
+                {{-- <div style="position: relative; width: 100%; height: 0; padding-top: 56.2500%;
                 padding-bottom: 0; box-shadow: 0 2px 8px 0 rgba(63,69,81,0.16); margin-top: 1.6em; margin-bottom: 0.9em; overflow: hidden;
                 border-radius: 8px; will-change: transform;">
                  <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
@@ -261,7 +256,7 @@
                  </iframe>
                </div>
                <a href="https:&#x2F;&#x2F;www.canva.com&#x2F;design&#x2F;DAGhhqZPpGs&#x2F;w7Za18N8BAvEAhRmxOd9Tw&#x2F;view?utm_content=DAGhhqZPpGs&amp;utm_campaign=designshare&amp;utm_medium=embeds&amp;utm_source=link" target="_blank" rel="noopener"></a>COLEGIO FINLANDES JUAN PABLO II
-            
+                --}}
                 @endcomponent
             </div>
 
@@ -271,8 +266,7 @@
                 <div class="col-xs-12">
 
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Listas de utiles y Normas NUC'])
-                    <div class="row d-none" >
-                        <div class="col-md-1 "></div>        
+                    <div class="row d-none" >        
                         <div class="col-md-2 text-center">
                             <H3> LISTA DE UTILES PREESCOLAR</H3>
                             {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'preescolar']) !!}
@@ -294,9 +288,16 @@
                             
                         </div> 
                         <div class="col-md-2 text-center">
-                            <H3> LISTA DE UTILES MEDIA</H3><br>
+                            <H3> LISTA DE UTILES DÉCIMO</H3><br>
                             {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'media']) !!}
                                 {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn yellow-crusta']) }}
+                            {!! Form::close() !!}
+                            
+                        </div>
+                        <div class="col-md-2 text-center">
+                            <H3> LISTA DE UTILES ONCE</H3><br>
+                            {!! Form::open(['role' => 'form', 'novalidate', 'method' => 'POST', 'url' => '', 'id' => 'once']) !!}
+                                {{ Form::submit('VISUALIZAR', ['class' => 'form-control btn green-meadow']) }}
                             {!! Form::close() !!}
                             
                         </div> 
@@ -341,7 +342,7 @@
     ])
     @slot('body')  
         <iframe 
-            src="{{ asset('assets/global/pdf/Lista de Utiles preescolar 2025.pdf') }}" 
+            src="{{ asset('assets/global/pdf/listaPreescolar.pdf') }}" 
             width="100%" 
             height="500px" 
             style="border: none;">
@@ -362,7 +363,7 @@
         @slot('body')  
         
         <iframe 
-            src="{{ asset('assets/global/pdf/Lista de Utiles primaria 2025.pdf') }}" 
+            src="{{ asset('assets/global/pdf/listaPrimaria.pdf') }}" 
             width="100%" 
             height="500px" 
             style="border: none;">
@@ -383,7 +384,7 @@
         @slot('body')  
         
         <iframe 
-            src="{{ asset('assets/global/pdf/Lista de Utiles basica 2025.pdf') }}" 
+            src="{{ asset('assets/global/pdf/listaBasica.pdf') }}" 
             width="100%" 
             height="500px" 
             style="border: none;">
@@ -398,7 +399,7 @@
     @component('themes.bootstrap.components.modal-large', 
     [
         'id' => 'modal-visualizador-media',
-        'title' => 'LISTA DE UTILES MEDIA',
+        'title' => 'LISTA DE UTILES DÉCIMO',
         'class'=>'modalParametro d-none',
         'icon'=>'icon-settings font-green-haze'
     ])
@@ -406,7 +407,31 @@
     @slot('body')  
     
         <iframe 
-            src="{{ asset('assets/global/pdf/Lista de Utiles Media 2025.pdf') }}" 
+            src="{{ asset('assets/global/pdf/listaDecimo.pdf') }}" 
+            width="100%" 
+            height="500px" 
+            style="border: none;">
+        </iframe>    
+    @endslot 
+    @slot('footer')
+
+    @endslot 
+
+
+@endcomponent
+
+@component('themes.bootstrap.components.modal-large', 
+    [
+        'id' => 'modal-visualizador-once',
+        'title' => 'LISTA DE UTILES ONCE',
+        'class'=>'modalParametro d-none',
+        'icon'=>'icon-settings font-green-haze'
+    ])
+    
+    @slot('body')  
+    
+        <iframe 
+            src="{{ asset('assets/global/pdf/listaOnce.pdf') }}" 
             width="100%" 
             height="500px" 
             style="border: none;">
@@ -515,6 +540,21 @@
     $('#media').submit(function(e) {
             e.preventDefault();
             $('#modal-visualizador-media').modal('show');
+        });
+    </script>
+@endpush
+
+@push('functions')
+
+    <script src="{{-- {{ asset('ruta/del/archivo/js') }} --}}" type="text/javascript"></script>
+    <!-- Modal Scripts -->
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modalmanager.js') }}" type="text/javascript"></script>
+    <script src="{{ asset('assets/global/plugins/bootstrap-modal/js/bootstrap-modal.js') }}" type="text/javascript"></script>
+
+    <script  type="text/javascript">
+    $('#once').submit(function(e) {
+            e.preventDefault();
+            $('#modal-visualizador-once').modal('show');
         });
     </script>
 @endpush
