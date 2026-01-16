@@ -323,7 +323,7 @@ class FacturaController extends Controller {
         $idmatricula = $request->id_matricula;
         $matricula  = $this->matriculaRepository->obtener($idmatricula,['grados','facturas.conceptofactura']);
         $conceptos = $this->conceptoRepository->obtenerVigenciaGradoFac($matricula->vc_grado,$matricula->vc_year,[]);
-        
+
         $array_resultante=[];
         foreach ($matricula->facturas as $key => $factura) {
             $array_resultante= array_merge($array_resultante,$factura->conceptofactura->pluck('i_fk_id_concepto')->toArray());

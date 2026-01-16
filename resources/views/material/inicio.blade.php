@@ -21,8 +21,7 @@
 
 
 @section('content')
-  
-                            
+             
         @if(Auth::user()->tiposPersona[0]->vc_tipo == "ESTUDIANTE" )
             <div class="col-xs-12">
                 @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Menú'])
@@ -211,37 +210,41 @@
         @if(Auth::user()->tiposPersona[0]->vc_tipo == "ACUDIENTE" )
 
             @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Cartelera informativa'])
-            
+                <style>
+                    .img-uniforme {
+                        width: 100%;
+                        height: 700px;
+                        /*object-fit: cover;*/
+                        border-radius: 8px;
+                    }
+                    .col-flex {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        margin-bottom: 20px;
+                    }
+                </style>
                 <div class="row">
-                    {{-- <div class="col-md-12 " ></div>
-
-
-                    <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/publicida_matricula.png"  width="90%" alt="">
-                        <br> <br>
-                        <br> 
-                        <a href="http://colegiofinlandesjuanpablosegundo.com/" class="form-control btn btn-primary animate__animated animate__bounce" target="_blank" >GO TO WEB SITE</a>
-
+                    <div class="col-md-4 text-center col-flex">    
+                        <img src="assets/global/img/formalizacionMatricula.jpeg" class="img-uniforme" alt="Matrícula">
+                        <div class="mt-3">
+                            <a href="http://colegiofinlandesjuanpablosegundo.com/" class="btn btn-primary btn-block animate__animated animate__bounce" target="_blank">GO TO WEB SITE</a>
+                        </div>
                     </div>
-                    <div class="col-md-4 text-center">    
-                        <img src="assets/global/img/Yellow Black.png" width="90%" alt="">
-                        <br><br>
-                        <br><br>
-                            <form action="https://wa.me/3103895542" method="get" target="_blank">
-                                <button type="submit" class="form-control btn btn-warning animate__animated animate__bounce">Chatea con nosotros en WhatsApp</button>
-                            </form>
-                       
+
+                    <div class="col-md-4 text-center col-flex">    
+                        <img src="assets/global/img/atencionPresencial.jpeg" class="img-uniforme" alt="Atención">
+                        <div class="mt-3">
+                            <a href="https://wa.me/3103895542" class="btn btn-warning btn-block animate__animated animate__bounce" target="_blank">Chatea en WhatsApp</a>
+                        </div>
                     </div>
                     
-                    <div class="col-md-4">
-                        <img src="{{asset('assets/global/img/pay.jpeg') }}"    width="100%" alt="" >
-                        <br><br>
-                        <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/pagos-aval/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar&bancaEmpresarial=false&login=temporal" class="form-control btn-danger animate__animated animate__bounce" target="_blank">GO TO PAY</a>
+                    <div class="col-md-4 text-center col-flex">
+                        <img src="{{asset('assets/global/img/horarioAtencion.jpeg') }}" class="img-uniforme" alt="Horario">
+                        <div class="mt-3">
+                            <a href="https://www.avalpaycenter.com/wps/portal/portal-de-pagos/web/banco-avvillas/resultado-busqueda/realizar-pago?idConv=00015032&origen=buscar" class="btn btn-danger btn-block animate__animated animate__bounce" target="_blank">GO TO PAY</a>
+                        </div>
                     </div>
-               
-
-                    <div class="col-md-12"></div>
-                    <div class="col-md-8"></div> --}}
                 </div>
             @endcomponent    
 
