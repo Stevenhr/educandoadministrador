@@ -16,7 +16,7 @@
 </div> 
 
 <div class="col-md-6 text-center">
-    <H3>VISUALIZAR MANUAL DE CONVIVENCIA AÑO 2024</H3>
+    <H3>VISUALIZAR MANUAL DE CONVIVENCIA</H3>
     <br><br>
 </div> 
 
