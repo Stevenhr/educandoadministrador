@@ -27,6 +27,17 @@ class ConceptosRepository implements ConceptosInterface
         return $query->with('items')->get();
     }
 
+    public function listarQuery(array $filtros = [])
+    {
+        $query = $this->concepto->where('activo', true);
+
+        if (!empty($filtros['tipo'])) {
+            $query->where('tipo', $filtros['tipo']);
+        }
+
+        return $query;
+    }
+
     public function obtenerPorId(int $id)
     {
         return $this->concepto->with(['items', 'valores'])->findOrFail($id);
@@ -34,6 +45,7 @@ class ConceptosRepository implements ConceptosInterface
 
     public function crear(array $data)
     {
+        $data['codigo'] = $this->generarCodigo();
         return $this->concepto->create($data);
     }
 
@@ -65,5 +77,17 @@ class ConceptosRepository implements ConceptosInterface
             })
             ->orderByDesc('id')
             ->first();
-    }   
+    }
+
+    private function generarCodigo()
+    {
+        $ultimo = $this->concepto
+            ->orderBy('id', 'desc')
+            ->first();
+
+        $siguiente = $ultimo ? $ultimo->id + 1 : 1;
+
+        return 'CON-' . str_pad($siguiente, 4, '0', STR_PAD_LEFT);
+    }
+
 }

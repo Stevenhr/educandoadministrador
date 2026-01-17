@@ -33,28 +33,21 @@
 @section('content')
 <div class="container-fluid">
 
-    {{-- ENCABEZADO --}}
-    <div class="row mb-3">
-        <div class="col">
-            <h4 class="fw-bold">
-                {{'Gestión de Conceptos'}}
-            </h4>
+    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-cart-plus', 'title' => 'Gestión de Conceptos'])
+        <div class="row">
+            <div class="col-md-12">
+                @include('material.sections.conceptos._form')
+            </div>
         </div>
-    </div>
+    @endcomponent
 
-    {{-- FORMULARIO --}}
-    <div class="row">
-        <div class="col-md-12">
-            @include('material.sections.conceptos._form')
+    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-table', 'title' => 'Lista de Conceptos'])
+        <div class="row">
+            <div class="col-md-12">
+                @include('material.sections.conceptos._tabla')
+            </div>
         </div>
-    </div>
-
-    {{-- TABLA --}}
-    <div class="row mt-4">
-        <div class="col-md-12">
-            @include('material.sections.conceptos._tabla')
-        </div>
-    </div>
+    @endcomponent
 
 </div>
 @endsection
@@ -92,10 +85,32 @@
 
 @push('functions')
 <script>
+    
     window.routesConceptos = {
         datatable: "{{ route('conceptos.datatable') }}",
         eliminar: "{{ route('conceptos.destroy', ':id') }}"
     };
+
+    $(document).ready(function () {
+
+        @if(session('success'))
+            swal({
+                title: "Éxito",
+                text: "{{ session('success') }}",
+                type: "success",
+                timer: 3000,
+                showConfirmButton: false
+            });
+        @endif
+
+        @if(session('error'))
+            swal({
+                title: "Error",
+                text: "{{ session('error') }}",
+                type: "error"
+            });
+        @endif
+    });
 </script>
 
 <script src="{{ asset('js/financiero/conceptos.js') }}"></script>

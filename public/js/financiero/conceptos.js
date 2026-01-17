@@ -14,22 +14,48 @@ $(function () {
         ]
     });
 
-    // ELIMINAR
     $(document).on('click', '.btn-eliminar', function () {
+
         let id = $(this).data('id');
         let url = window.routesConceptos.eliminar.replace(':id', id);
 
-        if (!confirm('¿Desea eliminar este concepto?')) return;
+        swal({
+            title: "¿Está seguro?",
+            text: "Este concepto será eliminado",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#DD6B55",
+            confirmButtonText: "Sí, eliminar",
+            cancelButtonText: "Cancelar",
+            closeOnConfirm: false
+        }, function (confirmado) {
 
-        $.ajax({
-            url: url,
-            type: 'DELETE',
-            data: {
-                _token: $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function () {
-                table.ajax.reload();
-            }
+            if (!confirmado) return;
+
+            $.ajax({
+                url: url,
+                type: 'DELETE',
+                data: {
+                    _token: $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function (response) {
+
+                    swal(
+                        "Eliminado",
+                        response.message,
+                        "success"
+                    );
+
+                    $('#tablaConceptos').DataTable().ajax.reload();
+                },
+                error: function () {
+                    swal(
+                        "Error",
+                        "No se pudo eliminar el concepto",
+                        "error"
+                    );
+                }
+            });
         });
     });
 
