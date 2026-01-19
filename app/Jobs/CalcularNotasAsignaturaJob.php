@@ -9,7 +9,7 @@ use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Cache;
-
+use Illuminate\Support\Facades\Log;
 class CalcularNotasAsignaturaJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
@@ -27,6 +27,12 @@ class CalcularNotasAsignaturaJob implements ShouldQueue
 
     public function handle(CalcularNotasAsignaturaService $service)
     {
+        Log::info('🟢 Job CalcularNotasAsignaturaJob ejecutándose', [
+            'periodo' => $this->periodo,
+            'grupo' => $this->grupo,
+            'asignatura' => $this->asignatura,
+        ]);
+
         $data = $service->ejecutar(
             $this->periodo,
             $this->grupo,

@@ -29,6 +29,7 @@ use App\Modulos\Nota\Interfaces\NotaInterface;
 use Illuminate\Support\Facades\Auth;
 use  App\Modulos\Trabajo\Trabajo;
 use  App\Modulos\Docente\Desarrollo;
+use Illuminate\Support\Facades\Cache;
 
 class AsignaturaController extends Controller
 {
@@ -502,7 +503,7 @@ class AsignaturaController extends Controller
             }
 
 
-            public function mostrar_notas_asignatura(Request $request){
+             public function mostrar_notas_asignatura(Request $request){
                 
               
                 $trabajos = isset($request->modulo) 
@@ -531,9 +532,9 @@ class AsignaturaController extends Controller
 
                 $columnas = [];
 
-                $SERpromedioPonderado = Configuracion::SER_PONDERADO;
-                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
-                $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
+                $SERpromedioPonderado = Configuracion::SER_PONDERADO; // 30
+                $SAHpromedioPonderado = Configuracion::SAH_PONDERADO; // 30
+                $SABpromedioPonderado = Configuracion::SAB_PONDERADO; // 40
                 
                 if($trabajos){
 
@@ -957,7 +958,7 @@ class AsignaturaController extends Controller
                                                 $SAHnumeroNota++;
                                             }
                                         } */
-
+                                        
                                         if(isset($nota) && is_object($nota) && $nota != null && $nota->i_estado_aplicacion != 1 ){
 
                                             if( $nota->i_calificacion==null  || $nota->i_calificacion <= 0 ){
@@ -1185,6 +1186,80 @@ class AsignaturaController extends Controller
               
                 return response()->json($data) ;
             }
+            
+            
+            
+            public function mostrar_notas_asignatura_redis(Request $request)
+            {
+                $key = "notas:periodo:{$request->periodo}:grupo:{$request->grupo}:asignatura:{$request->asignatura}";
+
+                $dataRedis = Cache::get($key);
+
+                if (!$dataRedis) {
+                    return response()->json([
+                        'error' => true,
+                        'message' => 'Notas no disponibles, intente en unos segundos'
+                    ]);
+                }
+
+                $titulos = [];
+                $columnas = [];
+                $datos = [];
+
+                // 🔹 Columna estudiante
+                $titulos[] = ['title' => 'Estudiante', 'targets' => 0];
+                $columnas[] = ['data' => 'estudiante'];
+
+                $colIndex = 1;
+
+                // 🔹 Columnas por trabajo (desde Redis)
+                foreach ($dataRedis['modulos'] as $modulo) {
+                    foreach ($modulo['trabajos'] as $trabajoId => $trabajo) {
+                        $titulos[] = [
+                            'title' => (string) $trabajoId,
+                            'targets' => $colIndex,
+                            'i_nivelacion' => $trabajo['nivelacion']
+                        ];
+
+                        $columnas[] = ['data' => (string) $trabajoId];
+                        $colIndex++;
+                    }
+                }
+
+                // 🔹 Nota final
+                $titulos[] = ['title' => 'Nota Final', 'targets' => $colIndex];
+                $columnas[] = ['data' => 'Nota Final'];
+
+                // 🔹 Filas (estudiantes)
+                foreach ($dataRedis['estudiantes'] as $estudianteId => $estudiante) {
+                    $fila = [];
+                    $fila['estudiante'] = $estudiante['nombre'];
+
+                    foreach ($dataRedis['modulos'] as $moduloId => $modulo) {
+                        foreach ($modulo['trabajos'] as $trabajoId => $trabajo) {
+                            // Aquí SOLO lees la nota ya calculada
+                            $nota = $estudiante['trabajos'][$trabajoId] ?? '';
+                            $fila[(string)$trabajoId] = $nota; // input o texto (frontend decide)
+                        }
+                    }
+
+                    $color = $estudiante['nota_periodo'] < 3.5 ? 'red' : 'green';
+                    $fila['Nota Final'] =
+                        '<span style="color:' . $color . '">' .
+                        number_format($estudiante['nota_periodo'], 2) .
+                        '</span>';
+                    
+                    $datos[] = $fila;
+                }
+
+                return response()->json([
+                    'titulos' => $titulos,
+                    'columnas' => $columnas,
+                    'datos' => $datos,
+                    'convenhtml' => '' // luego lo sacamos también de Redis
+                ]);
+            }
+
 
 
             public function generar_bloque($titulo, $nota, $promediado) {

@@ -469,7 +469,7 @@
                 $('#idconvenciones').html('');
 
                   $.ajax({
-                        url: '{{ route('mostrar_notas_asignatura') }}',
+                        url: '{{ route('mostrar_notas_asignatura_redis') }}',
                         type: 'POST',
                         data: {'asignatura':asignatura, 'grupo':grupo , 'modulo':modulo , 'periodo' : periodo},
                         dataType: "json",
@@ -498,17 +498,15 @@
                              
                         
                                 table = $('#tablaNotasEspecificas').DataTable({
-                                        "pageLength": "50",
-                                        "columns": data.columnas,
-                                        "columnDefs": data.titulos,
-                                        "data": data.datos,
-                                        "scrollX": true,
-                                        "scrollY": 400,
-                                        "paging": false ,
-                                         dom: 'Bfrtip',
-                                        buttons: [
-                                            'copy', 'csv', 'excel', 'pdf'
-                                        ],
+                                        pageLength: 50,
+                                        columns: data.columnas,
+                                        columnDefs: data.titulos,
+                                        data: data.datos,
+                                        scrollX: true,
+                                        scrollY: 400,
+                                        paging: false,
+                                        dom: 'Bfrtip',
+                                        buttons: ['copy', 'csv', 'excel', 'pdf']
                                     });
                                 
                                 $('#idconvenciones').html(data.convenhtml);

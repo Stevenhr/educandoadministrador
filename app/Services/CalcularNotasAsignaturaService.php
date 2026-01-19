@@ -8,7 +8,9 @@ use App\Modulos\Parametrizable\ParametroDetalles;
 
 class CalcularNotasAsignaturaService
 {
-    public function ejecutar(int $periodo, int $grupo, int $asignatura): array
+    protected $registroTrabajos = [];
+
+    public function ejecutar(int $periodo, int $grupo, int $asignatura)
     {
         // 1️⃣ Traer módulos del período
         $modulos = ParametroDetalles::where('i_fk_id_padre', $periodo)->get();
@@ -24,13 +26,14 @@ class CalcularNotasAsignaturaService
         ->where('i_fk_id_asignatura', $asignatura)
         ->get();
 
+        
         // 3️⃣ Estudiantes del grupo
         $grupoModel = GrupoAcademico::with('usuarios')->findOrFail($grupo);
 
         // 4️⃣ Inicializar estructura base
         $data = [
             'meta' => [
-                'grupo' => $grupoModel->vc_nombre ?? '',
+                'grupo' => $grupoModel->vc_grupo ?? '',
                 'asignatura' => $asignatura,
                 'periodo' => $periodo
             ],
@@ -69,10 +72,11 @@ class CalcularNotasAsignaturaService
     /**
      * 🔢 Cálculo completo por estudiante
      */
-    protected function calcularEstudiante($estudiante, $trabajos, $modulos): array
+    protected function calcularEstudiante($estudiante, $trabajos, $modulos)
     {
         $resultado = [
             'nombre' => $estudiante->FullApellidos,
+            'trabajos' => [],
             'modulos' => [],
             'nota_periodo' => 0
         ];
@@ -83,6 +87,18 @@ class CalcularNotasAsignaturaService
         foreach ($modulos as $modulo) {
 
             $trabajosModulo = $trabajos->where('i_fk_id_modulo', $modulo->i_pk_id);
+
+            // 🔹 GUARDAR NOTA POR TRABAJO (AQUÍ)
+            foreach ($trabajosModulo as $trabajo) {
+
+                $nota = $trabajo->notas
+                    ->where('i_fk_id_usu_estudiante', $estudiante->id)
+                    ->where('i_estado_aplicacion', '!=', 1)
+                    ->last();
+
+                $resultado['trabajos'][$trabajo->i_pk_id] =
+                    $nota ? $nota->i_calificacion : null;
+            }
 
             $modData = $this->calcularModulo($estudiante, $trabajosModulo);
 
@@ -104,24 +120,31 @@ class CalcularNotasAsignaturaService
     /**
      * 📊 Cálculo por módulo (SER / SAB / SAH)
      */
-    protected function calcularModulo($estudiante, $trabajosModulo): array
+    protected function calcularModulo($estudiante, $trabajosModulo)
     {
         $tipos = [
             'SSer' => [],
             'SSa'  => [],
             'SH'   => []
         ];
-
+        
+       
+        
         foreach ($trabajosModulo as $trabajo) {
             $nota = $trabajo->notas
                 ->where('i_fk_id_usu_estudiante', $estudiante->id)
                 ->where('i_estado_aplicacion', '!=', 1)
                 ->last();
 
-            if ($nota && $nota->i_calificacion > 0) {
-                $tipos[$trabajo->tipo->vc_codigo_interno][] = $nota->i_calificacion;
+            $calificacion = $nota ? $nota->i_calificacion : null;
+
+            // 🔹 2. Usar nota para promedios (igual que antes)
+            if ($calificacion > 0) {
+                $tipos[$trabajo->tipo->vc_codigo_interno][] = $calificacion;
             }
         }
+
+       
 
         $promedios = [
             'SSer' => $this->promedio($tipos['SSer']),
@@ -153,7 +176,7 @@ class CalcularNotasAsignaturaService
         ];
     }
 
-    protected function promedio(array $valores): float
+    protected function promedio(array $valores)
     {
         return count($valores) > 0
             ? round(array_sum($valores) / count($valores), 2)

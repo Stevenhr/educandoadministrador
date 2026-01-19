@@ -138,4 +138,9 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'mostrar_notas_asignatura'
     ]);
 
+    Route::post('/mostrar-notas-asignatura-redis', [
+        'uses' => $controller.'AsignaturaController@mostrar_notas_asignatura_redis',
+        'as' => 'mostrar_notas_asignatura_redis'
+    ]);
+
 }); 

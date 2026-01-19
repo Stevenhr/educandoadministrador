@@ -234,7 +234,7 @@ return [
         App\Modulos\Boletin\Providers\BoletinServiceProvider::class,
        // App\Modulos\Usuario\Providers\UserServiceProvider::class
        Barryvdh\DomPDF\ServiceProvider::class,
-       SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
+       //SimpleSoftwareIO\QrCode\QrCodeServiceProvider::class,
 
 
         /*
