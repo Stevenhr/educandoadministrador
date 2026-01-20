@@ -30,7 +30,7 @@ use Illuminate\Support\Facades\Auth;
 use  App\Modulos\Trabajo\Trabajo;
 use  App\Modulos\Docente\Desarrollo;
 use Illuminate\Support\Facades\Cache;
-
+use App\Jobs\CalcularNotasAsignaturaJob;
 class AsignaturaController extends Controller
 {
     protected $parametroRepository;
@@ -1192,14 +1192,29 @@ class AsignaturaController extends Controller
             public function mostrar_notas_asignatura_redis(Request $request)
             {
                 $key = "notas:periodo:{$request->periodo}:grupo:{$request->grupo}:asignatura:{$request->asignatura}";
+                $lockKey = "lock:$key";
 
                 $dataRedis = Cache::get($key);
 
                 if (!$dataRedis) {
+                    $lock = Cache::lock($lockKey, 30);
+
+                    if ($lock->get()) {
+                        // 🔥 Disparar cálculo ASÍNCRONO
+                        CalcularNotasAsignaturaJob::dispatch(
+                            $request->periodo,
+                            $request->grupo,
+                            $request->asignatura
+                        )->delay(now()->addSeconds(2));
+                    }
+
+                    // 🟡 Respuesta controlada al frontend
                     return response()->json([
                         'error' => true,
-                        'message' => 'Notas no disponibles, intente en unos segundos'
-                    ]);
+                        'status' => 'processing',
+                        'message' => 'Calculando notas..., por favor espere unos segundos y vuelva a intentar.'
+                    ], 202);
+                   
                 }
 
                 $titulos = [];
@@ -1213,7 +1228,24 @@ class AsignaturaController extends Controller
                 $colIndex = 1;
 
                 // 🔹 Columnas por trabajo (desde Redis)
-                foreach ($dataRedis['modulos'] as $modulo) {
+                if ($request->filled('modulo')) {
+                    // 👉 Solo el módulo enviado
+                    $modulosPeriodo = [
+                        $request->modulo => true
+                    ];
+                } else {
+                    // 👉 Módulos del período
+                    $modulosPeriodo = ParametroDetalles::where('i_fk_id_padre', $request->periodo)
+                        ->pluck('i_pk_id')
+                        ->toArray();
+
+                    $modulosPeriodo = array_flip($modulosPeriodo);
+                }
+
+                foreach ($dataRedis['modulos'] as $moduloId => $modulo) {
+                    if (!isset($modulosPeriodo[$moduloId])) {
+                        continue;
+                    }
                     foreach ($modulo['trabajos'] as $trabajoId => $trabajo) {
                         $titulos[] = [
                             'title' => (string) $trabajoId,
@@ -1236,10 +1268,15 @@ class AsignaturaController extends Controller
                     $fila['estudiante'] = $estudiante['nombre'];
 
                     foreach ($dataRedis['modulos'] as $moduloId => $modulo) {
+
+                        if (!isset($modulosPeriodo[$moduloId])) {
+                            continue;
+                        }
+
                         foreach ($modulo['trabajos'] as $trabajoId => $trabajo) {
                             // Aquí SOLO lees la nota ya calculada
                             $nota = $estudiante['trabajos'][$trabajoId] ?? '';
-                            $fila[(string)$trabajoId] = $nota; // input o texto (frontend decide)
+                            $fila[(string)$trabajoId] = $nota; 
                         }
                     }
 

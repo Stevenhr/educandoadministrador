@@ -47,7 +47,7 @@ class SabanaRepository implements SabanaInterface
         ->orderBy('i_pk_id', 'asc')
         ->pluck('i_pk_id')
         ->toArray();
-        //dd($modperiodos);
+        
         $resumen = $this->resumenAsignaturasPorGrupo($grupo->i_pk_id, $periodo);
        
 
@@ -102,6 +102,7 @@ class SabanaRepository implements SabanaInterface
                     DB::raw('COUNT(*) as total')
                 )
                 ->where('i_fk_id_grupo', $grupoId)
+                ->whereNull('deleted_at')
                 ->whereIn('i_fk_id_modulo', $modulos)
                 ->groupBy('i_fk_id_asignatura', 'i_fk_id_modulo')
                 ->get()

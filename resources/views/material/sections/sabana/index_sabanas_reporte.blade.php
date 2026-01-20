@@ -196,15 +196,9 @@
                                     
             <div class="col-xs-12 col-md-12" id="contenido_evidencia_grupo_asignatur_n">
             
-                 <table class="cell-border compact stripe" width="100%"  id='tablaNotasEspecificas'>
-                 <thead>
-                    <tr>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                        <th></th>
-                    </tr>
-                </thead>
+                <table class="cell-border compact stripe" width="100%"  id='tablaNotasEspecificas'>
+               
+                <tbody></tbody>
                 </table>
                 <b>s.c</b>=  Sin calificar.   <br><b>n.p</b> =  No presentado
                 <br><b>n.a</b> =  No aplica
@@ -437,7 +431,7 @@
 
             }
 
-            var table = $('#tablaNotasEspecificas').DataTable();
+           
 
             $(document).on('click','.ver_notas',function(e){ 
                 e.preventDefault();
@@ -457,65 +451,73 @@
 
             });
 
+            let table = null;
 
+            function actualizarTablaNotasEspecificas(asignatura, grupo, modulo, periodo) {
 
-            function actualizarTablaNotasEspecificas(asignatura , grupo , modulo , periodo){
+                $('#contenido_informacion_grupo_asignatura')
+                    .html('<div class="loader">Loading...</div>');
 
-                $('#contenido_informacion_grupo_asignatura').html('<div class="loader">Loading...</div>');
-                $('#modal_informacion_grupo_asignatura_notas').modal('show'); 
-
-                table.destroy();
-                $('#tablaNotasEspecificas').empty(); // empty in case the columns change
                 $('#idconvenciones').html('');
 
-                  $.ajax({
-                        url: '{{ route('mostrar_notas_asignatura_redis') }}',
-                        type: 'POST',
-                        data: {'asignatura':asignatura, 'grupo':grupo , 'modulo':modulo , 'periodo' : periodo},
-                        dataType: "json",
-                        success: function (data) {
+                // destruir si existe
+                if ($.fn.DataTable.isDataTable('#tablaNotasEspecificas')) {
+                    table.destroy();
+                    $('#tablaNotasEspecificas').empty();
+                }
+
+                $('#modal_informacion_grupo_asignatura_notas').modal('show');
+
+                $.ajax({
+                    url: '{{ route('mostrar_notas_asignatura_redis') }}',
+                    type: 'POST',
+                    data: { asignatura, grupo, modulo, periodo },
+                    dataType: 'json',
+                    success: function (data) {
+
+                        console.log(data);
+
+                        if (data.error === true) {
+                            $('#modal_informacion_grupo_asignatura_notas').modal('hide');
+                            $('#contenido_informacion_grupo_asignatura').html('');
+
+                            swal({
+                                 icon: 'warning',
+                                title:  'Notas no disponibles',
+                                text: data.message ,
+                                buttonsStyling: false,
+                                confirmButtonClass: "btn btn-success",
+                                type: 'error',
+                            });
                             
-                                var datos = [
-                                    { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" },
-                                    { "Codigo": 43447, "Codigo": 43447, "Tipo": "sin-imagen.jpg", "precio": "APORT" }
-                                ]
-
-                                var titulos = [
-                                    { "title": "uno", "targets": 0 },
-
-                                    { "title": "dos", "targets": 1 },
-                                    { "title": "tres", "targets": 2 }
-                                ];
-
-                                var columnas = [
-                                    { "data": "Codigo" },
-                                    { "data": "Codigo" },
-                                    { "data": "Tipo" },
-                                    { "data": "precio" },
-                                ];
-                               
-
-                             
-                        
-                                table = $('#tablaNotasEspecificas').DataTable({
-                                        pageLength: 50,
-                                        columns: data.columnas,
-                                        columnDefs: data.titulos,
-                                        data: data.datos,
-                                        scrollX: true,
-                                        scrollY: 400,
-                                        paging: false,
-                                        dom: 'Bfrtip',
-                                        buttons: ['copy', 'csv', 'excel', 'pdf']
-                                    });
-                                
-                                $('#idconvenciones').html(data.convenhtml);
-                                $('#contenido_informacion_grupo_asignatura').html('');
-                                 
-
+                            return;
                         }
-                    });
+
+                        // 🔥 INICIALIZAR SOLO CUANDO EL MODAL YA ES VISIBLE
+                    
+                                 console.log("Entro1");
+                                 table = $('#tablaNotasEspecificas').DataTable({
+                                    pageLength: 50,
+                                    columns: data.columnas, // title + data
+                                    columnDefs: data.titulos,
+                                    data: data.datos,
+                                    scrollX: true,
+                                    scrollY: 400,
+                                    paging: false,
+                                    autoWidth: false,
+                                    dom: 'Bfrtip',
+                                    buttons: ['copy', 'csv', 'excel', 'pdf']
+                                });
+
+                                table.columns.adjust().draw();
+                        
+
+                        $('#idconvenciones').html(data.convenhtml ?? '');
+                        $('#contenido_informacion_grupo_asignatura').html('');
+                    }
+                });
             }
+
 
 
              $('#tablaNotasEspecificas').delegate('a[data-target="#editar_nota"]', 'click', function (e) {
