@@ -59,4 +59,30 @@ $(function () {
         });
     });
 
+    $(document).on('click', '#btnNuevoItem', function () {
+        console.log('CLICK OK')
+        $('#modalItems').modal('show');
+    });
+
+    $('#parametro_tipo').change(function(){
+        if(!this.value) return;
+
+        $.get(`/parametros/${this.value}/detalles`, function(r){
+            let html='';
+            r.forEach(i=>{
+                html+=`<option value="${i.i_pk_id}">${i.vc_nombre}</option>`;
+            });
+            $('#parametro_detalles').html(html);
+        });
+    });
+
+    $('#guardarItems').click(function(){
+        $.post(window.routesConceptos.asignarItems, 
+        $('#form-asignar-items').serialize(), 
+        function(){
+            $('#modalItems').modal('hide');
+            location.reload();
+        });
+    });
+
 });

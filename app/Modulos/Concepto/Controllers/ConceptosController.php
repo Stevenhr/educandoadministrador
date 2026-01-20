@@ -6,14 +6,21 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\Controller;
 use App\Modulos\Concepto\Interfaces\ConceptosInterface;
 use Yajra\DataTables\DataTables;
+use App\Modulos\Concepto\Concepto;
+use App\Modulos\Concepto\ConceptoItem;
+use App\Modulos\Concepto\ConceptoValor;
+use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Estado\Estado;
 
 class ConceptosController extends Controller
 {
     protected $conceptos;
+    protected $parametroRepository;
 
-    public function __construct(ConceptosInterface $conceptos)
+    public function __construct(ConceptosInterface $conceptos, ParametroDetalleRepository $configuracion)
     {
-        $this->conceptos = $conceptos;
+        $this->conceptos = $conceptos; 
+        $this->parametrosRepository = $configuracion;
     }
 
     public function index()
@@ -83,6 +90,10 @@ class ConceptosController extends Controller
             })
             ->addColumn('acciones', function ($row) {
                 return '
+                    <a href="'.route('conceptos.configurar', $row->id).'" 
+                    class="btn btn-xs btn-warning" title="Configurar">
+                        <i class="fa fa-cogs"></i>
+                    </a>
                     <a href="'.route('conceptos.edit', $row->id).'"
                     class="btn btn-xs btn-primary">
                     <i class="fa fa-edit"></i>
@@ -113,5 +124,39 @@ class ConceptosController extends Controller
             ], 500);
         }
     }
+
+    public function configurar(Concepto $concepto)
+    {
+        
+        $concepto = $concepto->load(['items', 'valores.item']);
+        $items = $this->parametrosRepository->obtenerParametro(Estado::ITEMS);
+        
+        return view('material.sections.conceptos.configurar', compact(
+            'concepto',
+            'items'
+            ));
+    }
+
+    public function asignarItems(Request $request, $conceptoId)
+    {
+        $request->validate([
+            'parametro_detalle_ids' => 'required|array'
+        ]);
+
+        $concepto = $this->conceptos->obtenerPorId($conceptoId);
+
+        $concepto->items()->syncWithoutDetaching($request->parametro_detalle_ids);
+
+        return response()->json(['ok' => true]);
+    }
+
+
+    public function storeItem(Request $request, Concepto $concepto) {}
+    public function updateItem(Request $request, ConceptoItem $item) {}
+    public function destroyItem(ConceptoItem $item) {}
+
+    public function storeValor(Request $request, Concepto $concepto) {}
+    public function updateValor(Request $request, ConceptoValor $valor) {}
+    public function destroyValor(ConceptoValor $valor) {}
 
 }

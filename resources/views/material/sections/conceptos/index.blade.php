@@ -50,6 +50,7 @@
     @endcomponent
 
 </div>
+
 @endsection
 
 @push('functions')
@@ -78,6 +79,7 @@
 <!-- Select2 Script -->
     <script src="{{ asset('assets/global/plugins/select2/js/select2.full.min.js') }}" type="text/javascript"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.0/js/i18n/es.js"></script>
+    <script src="{{ asset('js/financiero/conceptos.js') }}"></script>
 
 <!-- Select picker -->
     <script src="{{ asset('assets/global/plugins/bootstrap-select/js/bootstrap-select.min.js') }}" type="text/javascript"></script>
@@ -113,5 +115,4 @@
     });
 </script>
 
-<script src="{{ asset('js/financiero/conceptos.js') }}"></script>
 @endpush

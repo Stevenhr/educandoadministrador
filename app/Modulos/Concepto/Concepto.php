@@ -7,6 +7,9 @@ use Illuminate\Database\Eloquent\Model;
 class Concepto extends Model
 {
     protected $table = 'conceptos';
+    protected $primaryKey = 'id';
+    public $incrementing = true;
+    protected $keyType = 'int';
 
     protected $fillable = [
         'codigo',
@@ -19,7 +22,14 @@ class Concepto extends Model
 
     public function items()
     {
-        return $this->hasMany(ConceptoItem::class);
+        return $this->belongsToMany(
+            config('modelos.parametroDetalles'),
+            'concepto_parametros',
+            'concepto_id',
+            'parametro_detalle_id',
+            'id',
+            'i_pk_id'
+        )->whereNull('concepto_parametros.deleted_at');
     }
 
     public function valores()

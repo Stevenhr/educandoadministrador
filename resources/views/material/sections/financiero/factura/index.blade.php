@@ -55,7 +55,8 @@
                 'id' => 'modal-busqueda',
                 'title' => 'Visualización Búsqueda',
                 'class'=>'modalParametro',
-                'icon'=>'icon-settings font-green-haze'
+                'icon'=>'icon-settings font-green-haze',
+                'width'=>'90',
             ])
             @slot('body')  
                 {{ Form::open(['role' => 'form','id' => 'form-crear-parametro', 'class'=> 'm-portlet', 'method' => 'POST' , 'url' => route('parametro.store')]) }}                         

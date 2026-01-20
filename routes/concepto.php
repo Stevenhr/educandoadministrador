@@ -31,6 +31,23 @@ Route::group(['prefix' => 'concepto', 'middleware' => 'auth'], function () {
     Route::get('/datatable', 
         'Modulos\Concepto\Controllers\ConceptosController@datatable'
         )->name('conceptos.datatable');
+    
+    Route::get('conceptos/{concepto}/configurar', 
+        'Modulos\Concepto\Controllers\ConceptosController@configurar'
+        )->name('conceptos.configurar');
+
+    Route::post('conceptos/{id}/asignar-items', 
+        'Modulos\Concepto\Controllers\ConceptosController@asignarItems'
+        )->name('conceptos.asignarItems');
+    
+    Route::post('conceptos/{concepto}/items',
+        'Modulos\Concepto\Controllers\ConceptosController@storeItem'
+        )->name('conceptos.items.store');
+
+    Route::post('conceptos/{concepto}/valores', 
+        'Modulos\Concepto\Controllers\ConceptosController@storeValor'
+        )->name('conceptos.valores.store');
+
 });
 
  

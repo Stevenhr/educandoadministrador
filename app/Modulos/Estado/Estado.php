@@ -35,6 +35,7 @@ class Estado
     const CODIGO_MODULO = 30;
     const MODO_PAGO = 35;
     const CODIGO_TALLAS = 37;
+    const ITEMS = 36;
 
 
     //Rolles
