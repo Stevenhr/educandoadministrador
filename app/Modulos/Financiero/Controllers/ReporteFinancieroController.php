@@ -216,6 +216,9 @@ class ReporteFinancieroController extends Controller
 						$cell->setValue($factura->i_valor);
 					});
 					$sheet->cell('M'.$incremantal, function($cell) use ($factura) {
+						$cell->setValue($factura->usuarioAccion->full_name);
+					});
+					$sheet->cell('N'.$incremantal, function($cell) use ($factura) {
 						$cell->setValue($factura->tx_observacion);
 					});
 				});
