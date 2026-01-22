@@ -118,6 +118,11 @@ Route::group(['middleware' => 'auth'], function(){
         'as' => 'asignatura_nota'
     ]);
 
+    Route::get('/asignatura_nota_periodo', [
+        'uses' => $controller.'AsignaturaController@asignatura_nota_periodo',
+        'as' => 'asignatura_nota_periodo'
+    ]);
+
     Route::get('/asignatura-nota-estudiante', [
         'uses' => $controller.'AsignaturaController@asignatura_nota_estudiante',
         'as' => 'asignatura_nota_estudiante'
@@ -136,6 +141,11 @@ Route::group(['middleware' => 'auth'], function(){
     Route::post('/mostrar-notas-asignatura', [
         'uses' => $controller.'AsignaturaController@mostrar_notas_asignatura',
         'as' => 'mostrar_notas_asignatura'
+    ]);
+
+    Route::post('/mostrar-notas-asignatura-periodo-redis', [
+        'uses' => $controller.'AsignaturaController@mostrar_notas_asignatura_redis',
+        'as' => 'mostrar_notas_asignatura_periodo_redis'
     ]);
 
     Route::post('/mostrar-notas-asignatura-redis', [

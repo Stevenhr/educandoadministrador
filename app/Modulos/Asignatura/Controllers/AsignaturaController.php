@@ -477,6 +477,39 @@ class AsignaturaController extends Controller
                 return view("material.sections.asignatura.notas.index_notas", $data );
             }
 
+            public function asignatura_nota_periodo(Request $request)
+            {
+                
+                $id =Auth::id();
+                $id_grupo = $request->id_grupo;
+                $id_grado = $request->id_grado;
+                $id_periodo = $request->id_periodo;
+
+                $grado = ParametroDetalles::has('grupo.docentes')->with(['grupo.docentes' => function($query) use ($id, $id_grupo ) {
+                    $query->with('asignaturas')->where('i_fk_id_docente', $id)->where('i_fk_id_grupo', $id_grupo);
+                },'grupo.asignaturas'])->where('i_fk_id_parametro',Estado::CODIGO_GRADOS)->find($id_grado);
+                
+                    //dd($grado);
+                
+                $filtered_collection =[];
+                $filtered_collection = $grado->grupo->unique()->filter(function($item)
+                                    {
+                                        if(count($item->docentes)>0)
+                                        {
+                                            return $item;
+                                        }
+                                    });
+                 
+                $data = [
+                    'grupo'=>$filtered_collection->first(),
+                    'docente'=>$id,
+                    'estudiante'=>'',
+                    'periodo'=>ParametroDetalles::find($id_periodo)
+                ];
+                
+                return view("material.sections.asignatura.notas.index_notas_periodo", $data );
+            }
+
             public function asignatura_nota_estudiante(Request $request)
             {
                 
@@ -1276,7 +1309,7 @@ class AsignaturaController extends Controller
                         foreach ($modulo['trabajos'] as $trabajoId => $trabajo) {
                             // Aquí SOLO lees la nota ya calculada
                             $nota = $estudiante['trabajos'][$trabajoId] ?? '';
-                            $fila[(string)$trabajoId] = $nota; 
+                            $fila[(string)$trabajoId] ='<input type="number"   step="0.5" min="0" max="5" class="califica_nota_sin_evidencia" value="'.$nota.'" name="form_id_asignatura" id ="form_id_asignatura" data-trabajo="'.$trabajoId.'"  data-estudiante="'.$estudianteId.'" ><span style="display:none" class="glyphicon glyphicon-ok font-green-jungle" id="'.$estudianteId.'_label"> </span> ';
                         }
                     }
 
@@ -1293,7 +1326,7 @@ class AsignaturaController extends Controller
                     'titulos' => $titulos,
                     'columnas' => $columnas,
                     'datos' => $datos,
-                    'convenhtml' => '' // luego lo sacamos también de Redis
+                    'convenhtml' => $dataRedis['convenhtml'] 
                 ]);
             }
 

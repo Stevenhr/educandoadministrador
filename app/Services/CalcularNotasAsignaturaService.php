@@ -38,7 +38,8 @@ class CalcularNotasAsignaturaService
                 'periodo' => $periodo
             ],
             'modulos' => [],
-            'estudiantes' => []
+            'estudiantes' => [],
+            'convenhtml' => ''
         ];
 
         // 5️⃣ Preparar módulos
@@ -55,6 +56,20 @@ class CalcularNotasAsignaturaService
                 'tipo' => $trabajo->tipo->vc_codigo_interno ?? '',
                 'nivelacion' => (bool) $trabajo->i_nivelacion
             ];
+        }
+
+        foreach ($modulos as $modulo) {
+
+            $trabajosModulo = $trabajos->where('i_fk_id_modulo', $modulo->i_pk_id);
+
+            if ($trabajosModulo->isEmpty()) {
+                continue;
+            }
+
+            $data['convenhtml'] .= $this->generarConveniosModulo(
+                $modulo->vc_parametro_detalle,
+                $trabajosModulo
+            );
         }
 
         // 7️⃣ Calcular notas por estudiante
@@ -88,7 +103,6 @@ class CalcularNotasAsignaturaService
 
             $trabajosModulo = $trabajos->where('i_fk_id_modulo', $modulo->i_pk_id);
 
-            // 🔹 GUARDAR NOTA POR TRABAJO (AQUÍ)
             foreach ($trabajosModulo as $trabajo) {
 
                 $nota = $trabajo->notas
@@ -100,7 +114,45 @@ class CalcularNotasAsignaturaService
                     $nota ? $nota->i_calificacion : null;
             }
 
-            $modData = $this->calcularModulo($estudiante, $trabajosModulo);
+            $notaNivelacion = null;
+            // 🔹 GUARDAR NOTA POR TRABAJO (AQUÍ)
+            foreach ($trabajosModulo as $trabajo) {
+
+                if (!$trabajo->i_nivelacion) {
+                    continue;
+                }
+
+                $nota = $trabajo->notas
+                    ->where('i_fk_id_usu_estudiante', $estudiante->id)
+                    ->where('i_estado_aplicacion', '!=', 1)
+                    ->last();
+
+                if ($nota && $nota->i_calificacion > 0) {
+                    $notaNivelacion = $nota->i_calificacion;
+                    break; // 👈 la nivelación manda
+                }
+
+                $resultado['trabajos'][$trabajo->i_pk_id] =
+                    $nota ? $nota->i_calificacion : null;
+            }
+
+            if ($notaNivelacion !== null) {
+
+                $modData = [
+                    'promedios' => [
+                        'SSer' => $notaNivelacion,
+                        'SSa'  => $notaNivelacion,
+                        'SH'   => $notaNivelacion
+                    ],
+                    'nota_modulo' => round($notaNivelacion, 2),
+                    'es_nivelacion' => true 
+                ];
+
+            } else {
+                // 🔹 3. Si no hay nivelación, cálculo normal
+                $modData = $this->calcularModulo($estudiante, $trabajosModulo);
+                $modData['es_nivelacion'] = false;
+            }
 
             $resultado['modulos'][$modulo->i_pk_id] = $modData;
 
@@ -182,4 +234,40 @@ class CalcularNotasAsignaturaService
             ? round(array_sum($valores) / count($valores), 2)
             : 0;
     }
+
+    protected function generarConveniosModulo($moduloNombre, $trabajosModulo): string
+    {
+        $html = '<br><b>' . strtoupper($moduloNombre) . ':</b>';
+        $html .= '<table class="table table-bordered table-sm">';
+        $html .= '
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo</th>
+                    <th>Nivelación</th>
+                    <th>Tarea</th>
+                    <th>Descripción</th>
+                </tr>
+            </thead>
+            <tbody>
+        ';
+
+        foreach ($trabajosModulo as $trabajo) {
+
+            $colorNivelacion = $trabajo->i_nivelacion ? 'background-color: #fff3cd;' : '';
+
+            $html .= '<tr>';
+            $html .= '<td>' . $trabajo->i_pk_id . '</td>';
+            $html .= '<td>' . ($trabajo->tipo->vc_parametro_detalle ?? '') . '</td>';
+            $html .= '<td style="'.$colorNivelacion.'">' . ($trabajo->i_nivelacion ? 'Sí' : 'No') . '</td>';
+            $html .= '<td>' . $trabajo->vc_tarea . '</td>';
+            $html .= '<td>' . $trabajo->tx_observacion . '</td>';
+            $html .= '</tr>';
+        }
+
+        $html .= '</tbody></table>';
+
+        return $html;
+    }
+
 }
