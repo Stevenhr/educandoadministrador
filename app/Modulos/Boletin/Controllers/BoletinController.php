@@ -53,7 +53,7 @@ class BoletinController extends Controller
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
         ];
 
-        return view('material.sections.boletin.pindex_boletin', $data);
+        return view('material.sections.boletin.index_boletin', $data);
 
     }
 
