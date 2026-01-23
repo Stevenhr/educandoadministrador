@@ -255,7 +255,7 @@
         <tr class="bordered">
             <td colspan="2" class="bordered"> 
         
-                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> {{$periodo->vc_parametro_detalle}} 2025 </p>
+                <p class="m-0 p-0  pull-right texto-tabla-8  text-center"> {{$periodo->vc_parametro_detalle}} {{$vigencia}} </p>
 
             </td>
         </tr>

@@ -118,8 +118,6 @@ class GruposAcademicosRepository implements GruposAcademicosInterface{
         $data = GrupoAcademico::with($relaciones)
 			->where('i_fk_grado',$request->val_grado)
             ->where('vc_year',$request->val_vigencia)
-            ->where('deleted_at', null)
-			->where('i_estado','>=',1)
 			->get();
 		
         $select = [];
