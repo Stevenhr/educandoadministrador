@@ -2639,8 +2639,25 @@ class BoletinController extends Controller
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
+
+        $grupo = 0;
+        if($vigencia == Configuracion::VIGENCIA_ACTUAL_NEW){  
+                
+                $grupo = User::find($id)
+                ->grupo_estudiante()
+                ->wherePivot('i_vigengia', $vigencia)
+                ->first();
+                $grupoId = $grupo->i_pk_id;
+        }else{  
+                $grupo = User::find($id)
+                ->grupo_estudiante_todos()
+                ->wherePivot('i_vigengia', $vigencia)
+                ->first();
+                $grupoId = $grupo->i_pk_id;
+        }
+
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
-                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('i_fk_id_grupo',$grupoId)
                         ->where('vc_year',$vigencia)
                         ->where('i_fk_id_periodo','<>',2577)
                         ->when($estudiante->id == 1692, function ($query) {
@@ -2652,8 +2669,15 @@ class BoletinController extends Controller
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
         
         $asignatura_nota = [];
+
+        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$vigencia)->first();
+        $asignaturas = $matriculaVigencia
+        ->grados
+        ->asignaturas()
+        ->whereYear('tbl_grados_asignatura.created_at', Configuracion::get_anio_vigencia($vigencia))
+        ->get();
         
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
+        foreach($asignaturas as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
         
@@ -2846,7 +2870,7 @@ class BoletinController extends Controller
         $data = [
             'estudiante' =>$estudiante,
             'matricula' =>$estudiante->matriculaEstudiante,
-            'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
+            'grupo' =>$grupo,
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
             'inasistencia'=>$inasistencia,
@@ -2893,8 +2917,24 @@ class BoletinController extends Controller
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
+        $grupo = 0;
+        if($vigencia == Configuracion::VIGENCIA_ACTUAL_NEW){  
+                
+                $grupo = User::find($id)
+                ->grupo_estudiante()
+                ->wherePivot('i_vigengia', $vigencia)
+                ->first();
+                $grupoId = $grupo->i_pk_id;
+        }else{  
+                $grupo = User::find($id)
+                ->grupo_estudiante_todos()
+                ->wherePivot('i_vigengia', $vigencia)
+                ->first();
+                $grupoId = $grupo->i_pk_id;
+        }
+
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
-                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('i_fk_id_grupo',$grupoId)
                         ->where('i_fk_id_periodo','<>',2577)
                         ->where('vc_year',$vigencia)
                         ->when($estudiante->id == 1692, function ($query) {
@@ -2907,7 +2947,14 @@ class BoletinController extends Controller
         
         $asignatura_nota = [];
         
-        foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
+        $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$vigencia)->first();
+        $asignaturas = $matriculaVigencia
+        ->grados
+        ->asignaturas()
+        ->whereYear('tbl_grados_asignatura.created_at', Configuracion::get_anio_vigencia($vigencia))
+        ->get();
+
+        foreach($asignaturas as $asignatura){ 
             
             if($estudiante->matriculaEstudiante->grados->vc_codigo_interno == 'inicial'){
         
@@ -3104,7 +3151,7 @@ class BoletinController extends Controller
         $data = [
             'estudiante' =>$estudiante,
             'matricula' =>$estudiante->matriculaEstudiante,
-            'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
+            'grupo' =>$grupo,
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
             'inasistencia'=>$inasistencia,
