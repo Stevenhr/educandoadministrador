@@ -281,6 +281,19 @@
 
             });
 
+            $(document).on("change", "#vigencia", function(event) {
+
+              
+                        // Quitar selección del select grupo
+                        $("#grupo").val('');
+                        $("#grado").val('');
+
+                        // Refrescar bootstrap-select
+                        $("#grupo").selectpicker('refresh');
+                        $("#grado").selectpicker('refresh');
+
+            });
+
 });
 </script>
 @endpush
