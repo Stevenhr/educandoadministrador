@@ -141,20 +141,22 @@ class BoletinController extends Controller
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
-
+        $grupo = 0;
         if($vigencia == Configuracion::VIGENCIA_ACTUAL_NEW){  
-                $grupoId = User::find($id)
+                
+                $grupo = User::find($id)
                 ->grupo_estudiante()
                 ->wherePivot('i_vigengia', $vigencia)
-                ->first()
-                ->i_pk_id;
+                ->first();
+                $grupoId = $grupo->i_pk_id;
         }else{  
-                $grupoId = User::find($id)
+                $grupo = User::find($id)
                 ->grupo_estudiante_todos()
                 ->wherePivot('i_vigengia', $vigencia)
-                ->first()
-                ->i_pk_id;
+                ->first();
+                $grupoId = $grupo->i_pk_id;
         }
+
 
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$grupoId)
@@ -171,7 +173,7 @@ class BoletinController extends Controller
         ->asignaturas()
         ->whereYear('tbl_grados_asignatura.created_at', Configuracion::get_anio_vigencia($vigencia))
         ->get();
-
+        
         foreach($asignaturas as $asignatura){    
             if($matriculaVigencia->grados->vc_codigo_interno == 'inicial'){
         
@@ -207,7 +209,7 @@ class BoletinController extends Controller
         $data = [
             'estudiante' =>$estudiante,
             'matricula' =>$estudiante->matriculaEstudiante()->where('vc_year',$vigencia)->first(),
-            'grupo' =>$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first(),
+            'grupo' =>$grupo,
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
             'vigencia'=>Configuracion::get_anio_vigencia($vigencia),
@@ -228,6 +230,7 @@ class BoletinController extends Controller
             'consolidadoP4' => (count($consolidadoP4)>0) ? $consolidadoP4->first() : null,
             'notasP4' => (count($consolidadoP4)>0) ? collect(json_decode( $consolidadoP4->first()->tx_notas)): null,
         ];
+        
 
         $view =  view('material.sections.boletin.boletinPdf',$data);
         
