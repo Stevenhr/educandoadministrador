@@ -141,11 +141,20 @@ class BoletinController extends Controller
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
-        $grupoId = User::find($id)
-        ->grupo_estudiante()
-        ->wherePivot('i_vigengia', $vigencia)
-        ->first()
-        ->i_pk_id;
+
+        if($vigencia == Configuracion::VIGENCIA_ACTUAL_NEW){  
+                $grupoId = User::find($id)
+                ->grupo_estudiante()
+                ->wherePivot('i_vigengia', $vigencia)
+                ->first()
+                ->i_pk_id;
+        }else{  
+                $grupoId = User::find($id)
+                ->grupo_estudiante_todos()
+                ->wherePivot('i_vigengia', $vigencia)
+                ->first()
+                ->i_pk_id;
+        }
 
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
                         ->where('i_fk_id_grupo',$grupoId)

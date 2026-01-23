@@ -46,6 +46,12 @@ class User extends UserM
         
     }
 
+    public function grupo_estudiante_todos()
+    {
+        return $this->belongsToMany(config('modelos.gruposAcademicos'), 'tbl_grupo_usuario', 'i_fk_id_usuario','i_fk_id_grupo');
+        
+    }
+
     public function tipoDocumento()
     {
         return $this->belongsTo(config('usuarios.modelo_darametrodetalles'), 'i_fk_tipo_documento','i_pk_id');
