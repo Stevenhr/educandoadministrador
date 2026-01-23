@@ -157,8 +157,8 @@ class BoletinController extends Controller
         //foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
 
         $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$vigencia)->first();
-
-        foreach($matriculaVigencia->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){    
+        
+        foreach($matriculaVigencia->grados->asignaturas as $asignatura){    
             if($matriculaVigencia->grados->vc_codigo_interno == 'inicial'){
         
                 $dataAcademico[] = [
