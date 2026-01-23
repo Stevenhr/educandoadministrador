@@ -141,9 +141,14 @@ class BoletinController extends Controller
         $periodo3Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_3)->get()->pluck('i_pk_id')->toArray();
         $periodo4Mod = ParametroDetalles::with('modulos')->where('i_fk_id_padre',Configuracion::PERIODO_4)->get()->pluck('i_pk_id')->toArray();
         
-     
+        $grupoId = User::find($id)
+        ->grupo_estudiante()
+        ->wherePivot('i_vigengia', $vigencia)
+        ->first()
+        ->i_pk_id;
+
         $consolidado =  ConsolidadoNotas::where('i_fk_id_estudiante',$estudiante->id)
-                        ->where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year',$vigencia)->first()->i_pk_id)
+                        ->where('i_fk_id_grupo',$grupoId)
                         ->where('vc_year',$vigencia)
                         ->get(['i_pk_id','i_fk_id_estudiante','i_fk_id_grado','i_fk_id_grupo','vc_year','i_fk_id_periodo','tx_notas','d_promedio','d_promedio_comportamiento','d_promedio_insignias']);
 
@@ -236,7 +241,7 @@ class BoletinController extends Controller
         //dd($estudiante->grupo_estudiante);
         $grupoId = User::find($id)
         ->grupo_estudiante()
-        ->wherePivot('i_vigencia', $vigencia)
+        ->wherePivot('i_vigengia', $vigencia)
         ->first()
         ->i_pk_id;
 
