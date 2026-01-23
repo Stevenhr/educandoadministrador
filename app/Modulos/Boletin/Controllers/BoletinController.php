@@ -157,8 +157,13 @@ class BoletinController extends Controller
         //foreach($estudiante->matriculaEstudiante->grados->asignaturas->where('i_estado','>=',1)->where('i_vigencia',$vigencia) as $asignatura){ 
 
         $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$vigencia)->first();
-        
-        foreach($matriculaVigencia->grados->asignaturas as $asignatura){    
+        $asignaturas = $matriculaVigencia
+        ->grados
+        ->asignaturas()
+        ->whereYear('tbl_grados_asignatura.created_at', Configuracion::get_anio_vigencia($vigencia))
+        ->get();
+
+        foreach($asignaturas as $asignatura){    
             if($matriculaVigencia->grados->vc_codigo_interno == 'inicial'){
         
                 $dataAcademico[] = [
