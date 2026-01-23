@@ -294,7 +294,7 @@
           <tr class="bordered">
               <td colspan="6" rowspan="2" class="col-11 bordered"> 
           
-                  <p class="m-0 p-0  pull-right texto-tabla-12  text-center"> <b>BOLETÍN ACADÉMICO 2025</b><br></p>
+                  <p class="m-0 p-0  pull-right texto-tabla-12  text-center"> <b>BOLETÍN ACADÉMICO {{$vigencia}}</b><br></p>
 
               </td>
               

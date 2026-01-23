@@ -53,7 +53,7 @@ class BoletinController extends Controller
             'years'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_YEAR),
         ];
 
-        return view('material.sections.boletin.index_boletin', $data);
+        return view('material.sections.boletin.pindex_boletin', $data);
 
     }
 
@@ -2873,6 +2873,7 @@ class BoletinController extends Controller
             'grupo' =>$grupo,
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
+            'vigencia'=>Configuracion::get_anio_vigencia($vigencia),
             'inasistencia'=>$inasistencia,
             'observacionBoletin'=>$observacionBoletin,
             'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
@@ -3154,6 +3155,7 @@ class BoletinController extends Controller
             'grupo' =>$grupo,
             'areasInfo'=>$dataAcademico,
             'periodo'=>$periodo,
+            'vigencia'=>Configuracion::get_anio_vigencia($vigencia),
             'inasistencia'=>$inasistencia,
             'observacionBoletin'=>$observacionBoletin,
             'notaComportamiento1' => round($sedimos->whereIn('i_fk_id_modulo',$periodo1Mod)->pluck('d_nota')->avg(),1),
