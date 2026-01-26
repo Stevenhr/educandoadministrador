@@ -47,6 +47,23 @@ Route::group(['prefix' => 'concepto', 'middleware' => 'auth'], function () {
     Route::post('conceptos/{concepto}/valores', 
         'Modulos\Concepto\Controllers\ConceptosController@storeValor'
         )->name('conceptos.valores.store');
+    
+    Route::get('parametros/{tipo}/items', 
+        'Modulos\Concepto\Controllers\ConceptosController@getItemsParametro'
+        )->name('conceptos.parametros');
+    
+    Route::post('conceptos/{concepto}/saveItems',
+        'Modulos\Concepto\Controllers\ConceptosController@guardarItems'
+        )->name('conceptos.items.store');
+    
+    Route::get('conceptos/{concepto}/itemsListar',
+        'Modulos\Concepto\Controllers\ConceptosController@listarItems'
+        )->name('conceptos.items.list');
+
+    Route::delete('conceptos/{concepto}/items/{item}',
+        'Modulos\Concepto\Controllers\ConceptosController@eliminarItem'
+        )->name('conceptos.items.delete');
+
 
 });
 

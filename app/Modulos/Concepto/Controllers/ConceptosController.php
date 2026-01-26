@@ -10,6 +10,7 @@ use App\Modulos\Concepto\Concepto;
 use App\Modulos\Concepto\ConceptoItem;
 use App\Modulos\Concepto\ConceptoValor;
 use educando\usuario\Repository\ParametroDetalleRepository;
+use App\Modulos\Parametro\Repository\ParametroRepository;
 use App\Modulos\Estado\Estado;
 
 class ConceptosController extends Controller
@@ -17,10 +18,11 @@ class ConceptosController extends Controller
     protected $conceptos;
     protected $parametroRepository;
 
-    public function __construct(ConceptosInterface $conceptos, ParametroDetalleRepository $configuracion)
+    public function __construct(ConceptosInterface $conceptos, ParametroDetalleRepository $configuracion, ParametroRepository $parametro)
     {
         $this->conceptos = $conceptos; 
-        $this->parametrosRepository = $configuracion;
+        $this->parametrosRepository = $parametro;
+        $this->parametrosDetallesRepository = $configuracion;
     }
 
     public function index()
@@ -129,11 +131,15 @@ class ConceptosController extends Controller
     {
         
         $concepto = $concepto->load(['items', 'valores.item']);
-        $items = $this->parametrosRepository->obtenerParametro(Estado::ITEMS);
+        $parametros = $this->parametrosRepository->obtenerMultiples([
+            'Tallas',
+            'Meses',
+            'Cursos'
+        ]);
         
         return view('material.sections.conceptos.configurar', compact(
             'concepto',
-            'items'
+            'parametros'
             ));
     }
 
@@ -150,13 +156,49 @@ class ConceptosController extends Controller
         return response()->json(['ok' => true]);
     }
 
+    public function getItemsParametro($tipo)
+    {
+        $items = $this->parametrosDetallesRepository->obtenerParametro($tipo);
+        return response()->json($items);
+    }
 
-    public function storeItem(Request $request, Concepto $concepto) {}
-    public function updateItem(Request $request, ConceptoItem $item) {}
-    public function destroyItem(ConceptoItem $item) {}
+    public function guardarItems(Request $request, $conceptoId)
+    {
 
-    public function storeValor(Request $request, Concepto $concepto) {}
-    public function updateValor(Request $request, ConceptoValor $valor) {}
-    public function destroyValor(ConceptoValor $valor) {}
+        $request->validate([
+            'parametro_detalle_ids' => 'required|array|min:1'
+        ]);
+
+        $concepto = Concepto::findOrFail($conceptoId);
+
+        $concepto->items()->syncWithoutDetaching(
+            $request->parametro_detalle_ids
+        );
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Ítems asignados correctamente'
+        ]);
+    }
+
+    public function listarItems($conceptoId)
+    {
+        $concepto = Concepto::with('items')->findOrFail($conceptoId);
+
+        return response()->json($concepto->items);
+    }
+
+    public function eliminarItem($conceptoId, $itemId)
+    {
+        $concepto = Concepto::findOrFail($conceptoId);
+
+        $concepto->items()->detach($itemId);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Ítem eliminado correctamente'
+        ]);
+    }
+
 
 }

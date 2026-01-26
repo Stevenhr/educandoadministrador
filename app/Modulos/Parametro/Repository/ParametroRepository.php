@@ -150,5 +150,12 @@ class ParametroRepository implements ParametroInterface{
                 ->orderBy('i_pk_id', 'DESC')->pluck('vc_parametro_detalle', 'i_pk_id')->toArray();
     }
 
+	public function obtenerMultiples(array $codigos, $relaciones = [])
+	{
+		return Parametro::with($relaciones)
+			->whereIn('vc_parametro', $codigos)
+			->where('i_estado',1)
+			->get()->pluck('vc_parametro', 'i_pk_id')->toArray();
+	}
 	
 }
