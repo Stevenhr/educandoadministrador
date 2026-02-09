@@ -130,6 +130,7 @@ class AsignaturaRepository implements AsignaturaInterface{
         // $listado = collect([]);
     	foreach ($asignaturas as $key => $asignatura) {
     		$asignatura->grado=$request->idGrado;
+            // ajustar la consulta de la tabla tbl_grados_asignatura y agrergar un where donde valide el año en el campo created_at para que solo traiga las asignaturas asignadas al grado en el año vigente, utiliza now() para obtener el año actual
             $asignaturasasignadas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , $request->idGrado)->where('i_fk_id_asignatura',$asignatura->i_pk_id)->where('deleted_at' , null)->first();
             if($asignaturasasignadas == null){
             	$asignatura->estado=0;
