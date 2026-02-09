@@ -212,15 +212,15 @@ class AsignaturaController extends Controller
                 $asignaturas=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado ))->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->whereYear('created_at', date('Y'))->first();
                 // igual validar que los registros de la tabla tbl_asignatura_doncente_grupo se validen por el campo created_at para traer solo las asignaturas del año vigente y validar que el campo deleted_at sea null para traer solo las asignaturas asignadas al grupo que no han sido eliminadas, luego debo ordenar por el campo i_pk_id
                 $asignaGrupo=DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->whereYear('created_at', date('Y'))->first();
-                dd($asignaGrupo);
-                if($asignaGrupo != null){
+                
+                if($asignaGrupo == null){
 
                     
                    if(DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado))->where('i_fk_id_asignatura',intval($idAsignatura))->update(["deleted_at" => new \DateTime()]))
                    {
 
-                    //eliminar de la tabla tbl_asignatura_docente_grupo donde el campo i_fk_id_asignatura sea igual al id de la asignatura que se esta eliminando y validar que el campo deleted_at sea null para eliminar solo las asignaturas asignadas al grupo que no han sido eliminadas, luego debo ordenar por el campo i_pk_id.
-                    DB::table('tbl_asignatura_docente_grupo')->where('i_fk_id_asignatura',intval($idAsignatura))->where('deleted_at' , null)->whereYear('created_at', date('Y'))->update(["deleted_at" => new \DateTime()]);
+                   
+                    DB::table('tbl_grados_asignatura')->where('i_fk_id_grado' , intval($idGrado ))->where('i_fk_id_asignatura',intval($idAsignatura))->update(["deleted_at" => new \DateTime()]);
 
                      $mensajes = [
                      'message'=>'Exito en la operacion',
