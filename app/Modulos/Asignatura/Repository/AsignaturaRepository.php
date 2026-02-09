@@ -202,8 +202,9 @@ class AsignaturaRepository implements AsignaturaInterface{
         $grupo = GrupoAcademico::with('grado.asignaturas')->where('vc_year',$request->idvigencia)->find($request->idGrupo);
         
         if ($grupo){
+            //asignaturas es una relacion pivote tbl_grados_asignatura debo filtrar por el campo created_at para traer solo las asignaturas del año vigente y validar que el campo deleted_at sea null para traer solo las asignaturas asignadas al grado que no han sido eliminadas, luego debo ordenar por el campo i_pk_id
             $data = $grupo->grado->asignaturas->where('i_vigencia',$request->idvigencia)->filter(function ($value, $key) {
-            return $value->pivot->deleted_at === null;
+            return $value->pivot->deleted_at === null && \Carbon\Carbon::parse($value->pivot->created_at)->year == date('Y');
         });
         }else{
             $data= collect([]);
