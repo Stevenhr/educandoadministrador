@@ -45,8 +45,9 @@ class FacturaController extends Controller {
         $data = [
             'grados'=>$this->parametrosRepository->obtenerParametro(Estado::CODIGO_GRADOS),
             'tipo_pago'=>$this->parametrosRepository->obtenerParametro(Estado::TIPO_PAGO),
-            'select_activo'=>( in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ? true : false ),
+            'select_activo'=>(in_array(auth()->user()->id,Estado::USUARIOS_FACTRURA_APROBDAS) ? true : false ),
             'modos'=>$this->parametrosRepository->obtenerParametro(Estado::MODO_PAGO),
+            'fecha_hoy' => \Carbon\Carbon::now()->format('Y-m-d'),
         ];
 	    return view('material.sections.financiero.factura.index',$data);
 	}

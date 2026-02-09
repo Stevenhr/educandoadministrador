@@ -19,14 +19,26 @@
         <br>
         <div class="form-group form-md-line-input has-info">
             <div class="input-icon">
-                {!!Form::date('dt_fecha', null, 
+                @if($select_activo)
+                    {!! Form::date('dt_fecha', $fecha_hoy, [
+                        'class' => 'form-control',
+                        'id' => 'dt_fecha',
+                        'title' => 'Fecha de factura'
+                    ]) !!}
+                    <label for="dt_fecha">Fecha de factura</label>
+                @else
+                    <input type="hidden" name="dt_fecha" value="{{ $fecha_hoy }}">
+                    <input type="text" class="form-control" value="{{ \Carbon\Carbon::parse($fecha_hoy)->format('d/m/Y') }}" readonly>
+                    <label for="dt_fecha">Fecha de factura</label>
+                @endif
+               {{--  {!!Form::date('dt_fecha', null, 
                 [
                     'class'=>'form-control',
                     'id' => 'dt_fecha',
                     'title'=>'Fecha de factura'
                 ])!!}         
                 <label for="dt_fecha">Fecha de factura</label>
-                <span class="help-block"></span> 
+                <span class="help-block"></span>  --}}
             </div>
         </div>
     </div>
