@@ -1220,7 +1220,7 @@ class AsignaturaController extends Controller
 
                 //$grupo = $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first();
                 $grupo = $estudiante->grupo_estudiante()
-                ->wherePivot('i_vigencia', $vigenciaActual)
+                ->wherePivot('i_vigengia', $vigenciaActual)
                 ->first();
                 
                 $data = [
