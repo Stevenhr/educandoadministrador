@@ -1218,7 +1218,10 @@ class AsignaturaController extends Controller
                     $query->wherePivot('i_estado_temp',0);
                 }])->find($id);
 
-                $grupo = $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first();
+                //$grupo = $estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first();
+                $grupo = $estudiante->grupo_estudiante()
+                ->wherePivot('i_vigencia', $vigenciaActual)
+                ->first();
                 
                 $data = [
                     'grupo'=> $grupo,
