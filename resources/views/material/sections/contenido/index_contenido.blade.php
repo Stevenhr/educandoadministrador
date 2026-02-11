@@ -38,7 +38,7 @@
 
    <div class="row">
       <div class="col-xs-12 col-md-12 ">
-          <h1 class="text-center"><b>{{$grupo->vc_grupo}}<b></h1>
+          <h1 class="text-center"><b>{{$grupo->i_pk_id}} - {{$grupo->vc_grupo}}<b></h1>
 
           <br>
           <table id="tbl_contenido" class="table table-striped table-bordered" style="width:100%">
