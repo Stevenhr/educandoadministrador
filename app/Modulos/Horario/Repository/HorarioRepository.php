@@ -138,7 +138,7 @@ class HorarioRepository implements HorarioInterface
         $vigenciaActual = Configuracion::VIGENCIA_ACTUAL_NEW;
 		$estudiante = User::where('id',$id_usuario)->with('grupo_estudiante')->first();
         
-        $horarios = ($estudiante->grupo_estudiante->isEmpty() ? $horarios = collect([]) : Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante->where('vc_year', $vigenciaActual)->first()->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->get());
+        $horarios = ($estudiante->grupo_estudiante->isEmpty() ? $horarios = collect([]) : Horario::where('i_fk_id_grupo',$estudiante->grupo_estudiante()->wherePivot('i_vigencia', $vigenciaActual)->first()->i_pk_id)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->where('i_vigencia',$vigenciaActual )->get());
 
         return Datatables::of($horarios->sortBy('i_pk_id'))
                 // ->addColumn('i_fk_id_horaIni', function ($row) {
