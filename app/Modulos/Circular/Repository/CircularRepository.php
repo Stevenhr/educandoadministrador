@@ -101,6 +101,8 @@ class CircularRepository implements CircularInterface{
 	}
 
 	public function getCirculares($idTipo){
+
+		$circulares = collect();
 		
 		if($idTipo == Configuracion::TIPO_DOCENTE){
 
