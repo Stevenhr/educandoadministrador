@@ -56,11 +56,12 @@
               <tr>
                   {{-- <th class="text-center">Hora Inicio</th>
                   <th class="text-center">Hora Fin</th> --}}
-                  <th class="text-center">Lunes</th>
-                  <th class="text-center">Martes</th>
-                  <th class="text-center">Miercoles</th>
-                  <th class="text-center">Jueves</th>
-                  <th class="text-center">Viernes</th>
+                  <th class="text-center">Day 1</th>
+                  <th class="text-center">Day 2</th>
+                  <th class="text-center">Day 3</th>
+                  <th class="text-center">Day 4</th>
+                  <th class="text-center">Day 5</th>
+                  <th class="text-center">Day 6</th>
               </tr>
               </thead>
               <tbody >
@@ -70,11 +71,12 @@
               <tr>
                   {{-- <th class="text-center">Hora Inicio</th>
                   <th class="text-center">Hora Fin</th> --}}
-                  <th class="text-center">Lunes</th>
-                  <th class="text-center">Martes</th>
-                  <th class="text-center">Miercoles</th>
+                  <th class="text-center">Day 1</th>
+                  <th class="text-center">Day 2</th>
+                  <th class="text-center">Day 3</th>
                   <th class="text-center">Jueves</th>
-                  <th class="text-center">Viernes</th>
+                  <th class="text-center">Day 5</th>
+                  <th class="text-center">Day 6</th>
               </tr>
               </tfoot>
           </table>
@@ -171,6 +173,7 @@
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},
                         {data: 'i_fk_id_asiJueves', name: 'i_fk_id_asiJueves'},
                         {data: 'i_fk_id_asiViernes', name: 'i_fk_id_asiViernes'},
+                        {data: 'i_fk_id_asignatura_day6', name: 'i_fk_id_asignatura_day6'},
                     ],
                 });
             }
