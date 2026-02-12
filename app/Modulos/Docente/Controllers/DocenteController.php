@@ -458,35 +458,33 @@ class DocenteController  extends Controller {
 
     public function createDesarrolloAcademico(Request $request)
     {
-        
         $desarrollo = new Desarrollo();
 
+        $desarrollo->dt_fecha = $request->fecha;
+        $desarrollo->i_fk_id_grupo = $request->grupo;
+        $desarrollo->vc_descripcion = $request->descripcion;
+        $desarrollo->i_fk_id_docente = $request->id_docente;
+
+        /* ---- Guardar archivo SOLO si existe ---- */
         if ($request->hasFile('evidencia')) {
 
-            $nombre = $this->generateRandomString(20,$request['grupo'] ).".".$request->file('evidencia')->clientExtension();
-			\Storage::disk('desarrolloActividades')->put($nombre, \File::get($request->file('evidencia')));
+            $nombre = $this->generateRandomString(20, $request['grupo']) . "." .
+                    $request->file('evidencia')->clientExtension();
 
-            // $url = Storage::disk('public')->put('/desarrolloActividades',$request->file('evidencia'));
-            
-            $desarrollo->dt_fecha = $request->fecha;
-            $desarrollo->i_fk_id_grupo = $request->grupo;
-            $desarrollo->vc_descripcion = $request->descripcion;
+            \Storage::disk('desarrolloActividades')
+                ->put($nombre, \File::get($request->file('evidencia')));
+
             $desarrollo->vc_evidencia = $nombre;
-            $desarrollo->i_fk_id_docente = $request->id_docente;
-            $desarrollo->save();
-
-            return ($desarrollo);
-            
-        }else{
-
-            $mensajes = [
-				'message'=>'Error',
-				'title'=>'No se ha podido crear el registro',
-				'type'=>'error'
-			];
-	
-			return $mensajes;
+        } else {
+            // Si no viene archivo, guardar null o vacío
+            $desarrollo->vc_evidencia = null;   // o ''
         }
+
+        /* ---- Guardar siempre ---- */
+        $desarrollo->save();
+
+        return $desarrollo;
+
         
     }
 
