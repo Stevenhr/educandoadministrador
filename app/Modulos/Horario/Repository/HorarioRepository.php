@@ -179,7 +179,7 @@ class HorarioRepository implements HorarioInterface
                     $dia6 = '<span style="color:'.$row->asigday6->vc_color.'">'. $row->asigday6->vc_nombre.'</span>';
                     return $dia6;
                 })
-                ->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes'])->make(true);
+                ->rawColumns(['i_fk_id_asiLunes','i_fk_id_asiMartes','i_fk_id_asiMierco','i_fk_id_asiJueves','i_fk_id_asiViernes','i_fk_id_asignatura_day6'])->make(true);
 	}
 
 
