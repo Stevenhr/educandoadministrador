@@ -227,10 +227,10 @@
 
         e.preventDefault();
         
-        if ($("#evidencia").val() === "") {
-            swal("Alerta", "Campos Vacíos, debe completar la información requerida.", "warning");
-            return false;
-        }
+        //if ($("#evidencia").val() === "") {
+            //swal("Alerta", "Campos Vacíos, debe completar la información requerida.", "warning");
+            //return false;
+        //}
 
         var formData = new FormData(document.getElementById('id_form_desarrollo'));
 
