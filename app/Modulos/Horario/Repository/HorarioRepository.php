@@ -10,6 +10,7 @@ use Yajra\DataTables\DataTables;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use App\Modulos\Usuario\User;
+use App\Modulos\GruposAcademicos\GrupoAcademico;
 
 class HorarioRepository implements HorarioInterface
 {
@@ -56,6 +57,7 @@ class HorarioRepository implements HorarioInterface
 		$horario->i_fk_id_asignatura_mier= $request['i_fk_id_asiMierco'];
 		$horario->i_fk_id_asignatura_jue= $request['i_fk_id_asiJueves'];
 		$horario->i_fk_id_asignatura_vie= $request['i_fk_id_asiViernes'];
+		$horario->i_fk_id_asignatura_day6= $request['i_fk_id_day6'];
 		$horario->i_fk_id_hora_ini= null; //$request['i_fk_id_horaIni'];
 		$horario->i_fk_id_hora_fin= null; //$request['i_fk_id_horaFin'];
 		$horario->i_vigencia = $request['id_vigencia'];
@@ -89,8 +91,9 @@ class HorarioRepository implements HorarioInterface
 
 	public function obtenerTabla($request){
 		
-		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->get();
-		
+        $grupo =GrupoAcademico::find($request->idGrupo);
+		$horarios = Horario::where('i_fk_id_grupo',$request->idGrupo)->where('i_vigencia',$grupo->vc_year)->with(['grupo','asiglunes','asigmart','asigmier','asigjuev','asigvier'])->get();
+        
 		return Datatables::of($horarios->sortBy('i_pk_id'))
 			/*->addColumn('i_pk_id', function ($row) {
 				return $row->i_pk_id;
@@ -118,6 +121,11 @@ class HorarioRepository implements HorarioInterface
             })
             ->addColumn('i_fk_id_asiViernes', function ($row) {
                 return $row->asigvier->vc_nombre;
+            })
+            ->addColumn('i_fk_id_asignatura_day6', function ($row) {
+                return isset($row->asigday6->vc_nombre)
+                ? $row->asigday6->vc_nombre
+                : '';
             })
             ->addColumn('eliminar', function ($row) {
                 $acciones = '

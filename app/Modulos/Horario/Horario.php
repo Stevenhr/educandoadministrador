@@ -46,6 +46,11 @@ class Horario extends Model
          return $this->belongsTo(config('modelos.asignatura'),'i_fk_id_asignatura_vie', 'i_pk_id');
     }
 
+    public function asigday6()
+    {
+         return $this->belongsTo(config('modelos.asignatura'),'i_fk_id_asignatura_day6', 'i_pk_id');
+    }
+
     public function horaIni()
     {
          return $this->belongsTo(config('modelos.parametroDetalles'), 'i_fk_id_hora_ini', 'i_pk_id');

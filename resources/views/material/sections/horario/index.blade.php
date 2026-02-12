@@ -159,7 +159,7 @@
         
                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Lunes</label>
+                            <label for="form_control_1">Day 1</label>
         
                             {!!Form::select('i_fk_id_asiLunes',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
                                 'class'=>'selectpicker form-control',
@@ -173,7 +173,7 @@
         
                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Martes</label>
+                            <label for="form_control_1">Day 2</label>
         
                             {!!Form::select('i_fk_id_asiMartes',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
                                 'class'=>'selectpicker form-control',
@@ -187,7 +187,7 @@
         
                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Miercoles</label>
+                            <label for="form_control_1">Day 3</label>
         
                             {!!Form::select('i_fk_id_asiMierco',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
                                 'class'=>'selectpicker form-control',
@@ -201,7 +201,7 @@
         
                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Jueves</label>
+                            <label for="form_control_1">Day 4</label>
         
                             {!!Form::select('i_fk_id_asiJueves',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
                                 'class'=>'selectpicker form-control',
@@ -215,12 +215,27 @@
         
                     <div class="col-md-4">
                         <div class="form-group form-md-line-input has-success"> 
-                            <label for="form_control_1">Viernes</label>
+                            <label for="form_control_1">Day 5</label>
         
                             {!!Form::select('i_fk_id_asiViernes',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
                                 'class'=>'selectpicker form-control',
                                 'data-live-search'=>'true',
                                 'id'=>'i_fk_id_asiViernes',                                
+                                'data-live-search'=>'true',
+                                'required'=>'true',
+                                'placeholder'=>'Seleccione Asignatura'])!!}
+                        </div>
+                    </div>
+
+
+                    <div class="col-md-4">
+                        <div class="form-group form-md-line-input has-success"> 
+                            <label for="form_control_1">Day 6</label>
+        
+                            {!!Form::select('i_fk_id_day6',$asignaturas,(isset($concepto))?$concepto->i_grado:null,[
+                                'class'=>'selectpicker form-control',
+                                'data-live-search'=>'true',
+                                'id'=>'i_fk_id_asiVDay6',                                
                                 'data-live-search'=>'true',
                                 'required'=>'true',
                                 'placeholder'=>'Seleccione Asignatura'])!!}
@@ -285,11 +300,12 @@
                             <th class="text-center">Grupo</th>
                             {{-- <th class="text-center">Hora Inicio</th>
                             <th class="text-center">Hora Finalización</th> --}}
-                            <th class="text-center">Lunes</th>
-                            <th class="text-center">Martes</th>
-                            <th class="text-center">Miercoles</th>
-                            <th class="text-center">Jueves</th>
-                            <th class="text-center">Viernes</th>
+                            <th class="text-center">1</th>
+                            <th class="text-center">2</th>
+                            <th class="text-center">3</th>
+                            <th class="text-center">4</th>
+                            <th class="text-center">5</th>
+                            <th class="text-center">6</th>
                             <th class="text-center">Eliminar</th>
                             <th class="text-center">Editar</th>
                         </tr>
@@ -302,11 +318,12 @@
                             <th class="text-center">Grupo</th>
                             {{-- <th class="text-center">Hora Inicio</th>
                             <th class="text-center">Hora Finalización</th> --}}
-                            <th class="text-center">Lunes</th>
-                            <th class="text-center">Martes</th>
-                            <th class="text-center">Miercoles</th>
-                            <th class="text-center">Jueves</th>
-                            <th class="text-center">Viernes</th>
+                            <th class="text-center">1</th>
+                            <th class="text-center">2</th>
+                            <th class="text-center">3</th>
+                            <th class="text-center">4</th>
+                            <th class="text-center">5</th>
+                            <th class="text-center">6</th>
                             <th class="text-center">Eliminar</th>
                             <th class="text-center">Editar</th>
                         </tr>
@@ -434,6 +451,7 @@
                         {data: 'i_fk_id_asiMierco', name: 'i_fk_id_asiMierco'},
                         {data: 'i_fk_id_asiJueves', name: 'i_fk_id_asiJueves'},
                         {data: 'i_fk_id_asiViernes', name: 'i_fk_id_asiViernes'},
+                        {data: 'i_fk_id_asignatura_day6', name: 'i_fk_id_asiVDay6'},
                         {data: 'eliminar', name: 'eliminar', orderable: false, searchable: false},
                         {data: 'editar', name: 'editar'},
                     ],
