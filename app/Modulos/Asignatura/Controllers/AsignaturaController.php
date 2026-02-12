@@ -534,7 +534,9 @@ class AsignaturaController extends Controller
                 ];
 
                 $columnas = [];
-
+                $columnas  [] = [
+                    "data" => "Estudiante"
+                ];
                 $SERpromedioPonderado = Configuracion::SER_PONDERADO;
                 $SAHpromedioPonderado = Configuracion::SAH_PONDERADO;
                 $SABpromedioPonderado = Configuracion::SAB_PONDERADO;
