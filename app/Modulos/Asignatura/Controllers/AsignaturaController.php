@@ -1232,8 +1232,10 @@ class AsignaturaController extends Controller
 
             public function data_contenidos(Request $request)
             {
-
-                $contenidos = Desarrollo::where('i_fk_id_grupo', $request->id_grupo)->get();
+                $year = date('Y');
+                $contenidos = Desarrollo::where('i_fk_id_grupo', $request->id_grupo)
+                ->whereYear('created_at', $year)
+                ->get();
 
                 return Datatables::of($contenidos->sortByDesc('i_pk_id'))
                 ->addColumn('id', function ($row) {
