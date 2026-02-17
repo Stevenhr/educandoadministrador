@@ -45,15 +45,11 @@ class ComunicadoController extends Controller
     public function index(){
 
         $id_usuario = auth()->user()->id;
-        $vigencia = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->first();
+        $vigencia = Carbon::now()->year;
         $docentes = $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
-        
-        if($vigencia != NULL){
-            
-            $grupos = GrupoAcademico::where('i_fk_id_user_director', $id_usuario)->where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
-            $vigencia = $vigencia->vc_year;
+        $grupos = GrupoAcademico::where('deleted_at' , null)->where('vc_year', $vigencia )->pluck('vc_descripcion', 'i_pk_id')->toArray();
 
-            $data =[
+           $data =[
                 'docente' => $id_usuario,
                 'grupos'=> $grupos,
                 'vigencia'=> $vigencia,
@@ -61,21 +57,7 @@ class ComunicadoController extends Controller
                 'docentes' => $docentes,
             ];
 
-        }else{
-
-           $grupos = GrupoAcademico::where('deleted_at' , null)->pluck('vc_descripcion', 'i_pk_id')->toArray();
-           $vigencia = GrupoAcademico::where('deleted_at' , null)->first();
-           $vigencia = $vigencia->vc_year;
-
-           $data =[
-            'docente' => $id_usuario,
-            'grupos'=> $grupos,
-            'vigencia'=> $vigencia,
-            'remitente' => $id_usuario,
-            'docentes' => $docentes,
-        ];
-
-        }
+   
 
         return view("material.sections.comunicado.index_comunicado", $data);
     }
