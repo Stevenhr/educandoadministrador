@@ -380,7 +380,7 @@ class AsignaturaController extends Controller
             'periodos' => ParametroDetalles::with('modulos')->find($numperiodo),
         ];
         
-        // dd($asignaturadocentegrupo);
+         dd($asignaturadocentegrupo);
     
        
         return view("material.sections.asignatura.misAsignaturas.inicio_mis_asignaturas",$data );
