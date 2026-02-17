@@ -47,7 +47,7 @@ class ComunicadoController extends Controller
         $id_usuario = auth()->user()->id;
         $vigencia = Carbon::now()->year;
         $docentes = $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
-        $grupos = GrupoAcademico::where('deleted_at' , null)->where('vc_year', Configuracion::get_vigencia($vigencia))->pluck('vc_descripcion', 'i_pk_id')->toArray();
+        $grupos = GrupoAcademico::where('deleted_at' , null)->where('vc_year', Configuracion::get_vigencia($vigencia))->orderBy('i_pk_id')->pluck('vc_descripcion', 'i_pk_id')->toArray();
 
            $data =[
                 'docente' => $id_usuario,
