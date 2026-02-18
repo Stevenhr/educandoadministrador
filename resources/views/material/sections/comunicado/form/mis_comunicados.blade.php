@@ -38,11 +38,12 @@
             <div class="tabbable-line">
                 <ul class="nav nav-tabs ">
                     <li class="active">
-                        <a href="#portlet_tab1" data-toggle="tab">Recibidos</a>
+                        <a href="#portlet_tab1" data-toggle="tab">Adelántate</a>
                     </li>
+                    <!--
                     <li class="">
                         <a href="#portlet_tab2" data-toggle="tab">Enviados</a>
-                    </li>
+                    </li>-->
                 </ul>
                 <div class="tab-content">
                     <div class="tab-pane active" id="portlet_tab1">
