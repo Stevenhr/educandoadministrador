@@ -27,12 +27,12 @@
 
 @endpush
 
-@section('page-title', 'Mis Comunicados')
+@section('page-title', 'Adelantate')
 
 @section('content')
     <div class="col-md-12">
 
-@component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Comunicados', 'color' => 'purple'])
+@component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Adelantate', 'color' => 'purple'])
     <div class="row">
         <div class="col-md-12">
             <div class="tabbable-line">
