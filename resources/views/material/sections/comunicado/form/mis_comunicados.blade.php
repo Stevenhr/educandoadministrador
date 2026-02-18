@@ -75,7 +75,9 @@
                                                     <div class="col-md-6">
                                                         <div class="form-group form-md-line-input has-success"> 
                                                             <label for="form_control_1">Comunicado</label><br>
-                                                            <span> {!! $comunicado['vc_comunicado'] !!} </span>
+                                                            <div style="line-height:1.6;">
+                                                                {!! str_replace('</span><span>', '</span><br><br><span>', $comunicado['vc_comunicado']) !!}
+                                                            </div>
                                                         </div>
                                                     </div>                     
                                             {{ Form::close() }}
