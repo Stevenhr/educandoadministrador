@@ -134,6 +134,7 @@
                             </div>
                         </div>
                     </div>
+                    <!-- 
                     <div class="col-md-2">
                         <div class="mt-card-avatar " style="width: 17rem;">
                             <img src="{{asset('assets/global/img/observador-01.jpg') }}" class="card-img-top" width="100%" alt="...">
@@ -144,6 +145,8 @@
                             </div>
                         </div>
                     </div>
+                    -->
+                    <!-- 
                     <div class="col-md-2">
                         <div class="mt-card-avatar " style="width: 17rem;">
                             <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
@@ -155,6 +158,7 @@
                             </div>
                         </div>
                     </div>
+                    -->
                     <div class="col-md-2">
                         <div class="mt-card-avatar " style="width: 17rem;">
                             <img src="{{asset('assets/global/img/grades.jpeg') }}" class="card-img-top" width="93%" alt="">
@@ -164,6 +168,7 @@
                             </div>
                         </div>
                     </div>
+                    <!-- 
                     <div class="col-md-2">
                         <div class="mt-card-avatar " style="width: 19rem;">
                             <img src="{{asset('assets/global/img/icono_planeacion.png') }}" class="card-img-top" width="93%" alt="">
@@ -173,6 +178,9 @@
                             </div>
                         </div>
                     </div>
+                    -->
+                    <!-- comentarea este div -->
+                    <!-- 
                     <div class="col-xs-2">
                         <div class="mt-card-avatar " style="width: 19rem;">
                             <img src="{{asset('assets/global/img/99.jpg') }}" class="card-img-top" width="93%" alt="99px">
@@ -182,6 +190,7 @@
                             </div>
                         </div>
                     </div>
+                    -->
                 </div>
             
             @endcomponent  
