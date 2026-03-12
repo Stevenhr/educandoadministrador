@@ -122,79 +122,80 @@
         
         
             <div class="col-md-12 ">
-                @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Tablero de control'])
-                    <div class="row hide" >                                                  
-                        <div class="col-md-2 hide">
-                            <div class="mt-card-content " style="width: 18rem;">
-                                <img src="{{asset('assets/global/img/misAsignaturas.jpg') }}" class="card-img-top" width="100%" alt="...">
-                                <div class="mt-card-btn ">
-                                    <h3 class="pmd-card-title-text ">MIS GRUPOS</h3>
-                                    <h6 class="pmd-card-subtitle-text">Gestione sus tareas y notas</h5>
-                                    <a href="http://finlandesjp.educandoparaunfuturo.com/docente/index" class="btn btn-danger ">Creación de trabajos</a>
+                <div class="col-md-12 hide">
+                    @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-user', 'title' => 'Tablero de control'])
+                        <div class="row hide" >                                                  
+                            <div class="col-md-2 hide">
+                                <div class="mt-card-content " style="width: 18rem;">
+                                    <img src="{{asset('assets/global/img/misAsignaturas.jpg') }}" class="card-img-top" width="100%" alt="...">
+                                    <div class="mt-card-btn ">
+                                        <h3 class="pmd-card-title-text ">MIS GRUPOS</h3>
+                                        <h6 class="pmd-card-subtitle-text">Gestione sus tareas y notas</h5>
+                                        <a href="http://finlandesjp.educandoparaunfuturo.com/docente/index" class="btn btn-danger ">Creación de trabajos</a>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <!-- 
-                        <div class="col-md-2">
-                            <div class="mt-card-avatar " style="width: 17rem;">
-                                <img src="{{asset('assets/global/img/observador-01.jpg') }}" class="card-img-top" width="100%" alt="...">
-                                <div class="mt-card-btn ">
-                                <h3 class=" ">OBSERVACIONES</h3>
-                                <h6 class="pmd-card-subtitle-text">Positivas y Reportes</h5>
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/observador/anotaciones" class="btn btn-info">Observador</a>  
+                            <!-- 
+                            <div class="col-md-2">
+                                <div class="mt-card-avatar " style="width: 17rem;">
+                                    <img src="{{asset('assets/global/img/observador-01.jpg') }}" class="card-img-top" width="100%" alt="...">
+                                    <div class="mt-card-btn ">
+                                    <h3 class=" ">OBSERVACIONES</h3>
+                                    <h6 class="pmd-card-subtitle-text">Positivas y Reportes</h5>
+                                    <a href="http://finlandesjp.educandoparaunfuturo.com/observador/anotaciones" class="btn btn-info">Observador</a>  
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        -->
-                        <!-- 
-                        <div class="col-md-2">
-                            <div class="mt-card-avatar " style="width: 17rem;">
-                                <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
-                                <div class="mt-card-btn ">
-                                <h3 class=" ">ADELANTATE</h3>
-                                <h6 class="pmd-card-subtitle-text">Documentación y enlances</h5>
-                                                        
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/docente/desarrolloAcademico" class="btn btn-success">Cargar </a>  
+                            -->
+                            <!-- 
+                            <div class="col-md-2">
+                                <div class="mt-card-avatar " style="width: 17rem;">
+                                    <img src="{{asset('assets/global/img/actividades.jpg') }}" class="card-img-top" width="86%" alt="">
+                                    <div class="mt-card-btn ">
+                                    <h3 class=" ">ADELANTATE</h3>
+                                    <h6 class="pmd-card-subtitle-text">Documentación y enlances</h5>
+                                                            
+                                    <a href="http://finlandesjp.educandoparaunfuturo.com/docente/desarrolloAcademico" class="btn btn-success">Cargar </a>  
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        -->
-                        <div class="col-md-2">
-                            <div class="mt-card-avatar " style="width: 17rem;">
-                                <img src="{{asset('assets/global/img/grades.jpeg') }}" class="card-img-top" width="93%" alt="">
-                                <div class="mt-card-btn ">
-                                <h3 class=" bg-after-green-meadow  ">SABANAS DE NOTAS</h3>
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/reporte/notas/reporte-notas-periodo" class="btn btn-warning">Consultas </a>  
+                            -->
+                            <div class="col-md-2">
+                                <div class="mt-card-avatar " style="width: 17rem;">
+                                    <img src="{{asset('assets/global/img/grades.jpeg') }}" class="card-img-top" width="93%" alt="">
+                                    <div class="mt-card-btn ">
+                                    <h3 class=" bg-after-green-meadow  ">SABANAS DE NOTAS</h3>
+                                    <a href="http://finlandesjp.educandoparaunfuturo.com/reporte/notas/reporte-notas-periodo" class="btn btn-warning">Consultas </a>  
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        <!-- 
-                        <div class="col-md-2">
-                            <div class="mt-card-avatar " style="width: 19rem;">
-                                <img src="{{asset('assets/global/img/icono_planeacion.png') }}" class="card-img-top" width="93%" alt="">
-                                <div class="mt-card-btn ">
-                                <h3 class=" bg-after-green-meadow  ">GESTIÓN DE LOGROS</h3>
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/logro/inicio-logros" class="form-control btn green-meadow">Registrar</a>  
+                            <!-- 
+                            <div class="col-md-2">
+                                <div class="mt-card-avatar " style="width: 19rem;">
+                                    <img src="{{asset('assets/global/img/icono_planeacion.png') }}" class="card-img-top" width="93%" alt="">
+                                    <div class="mt-card-btn ">
+                                    <h3 class=" bg-after-green-meadow  ">GESTIÓN DE LOGROS</h3>
+                                    <a href="http://finlandesjp.educandoparaunfuturo.com/logro/inicio-logros" class="form-control btn green-meadow">Registrar</a>  
+                                    </div>
                                 </div>
                             </div>
-                        </div>
-                        -->
-                        <!-- comentarea este div -->
-                        <!-- 
-                        <div class="col-xs-2">
-                            <div class="mt-card-avatar " style="width: 19rem;">
-                                <img src="{{asset('assets/global/img/99.jpg') }}" class="card-img-top" width="93%" alt="99px">
-                                <div class="mt-card-btn ">
-                                <h3 class=" bg-after-green-meadow  ">REGISTRO DE INASISTENCIA</h3>
-                                <a href="http://finlandesjp.educandoparaunfuturo.com/asistencia/asistencia-clase" class="form-control btn dark">Reporte</a>  
+                            -->
+                            <!-- comentarea este div -->
+                            <!-- 
+                            <div class="col-xs-2">
+                                <div class="mt-card-avatar " style="width: 19rem;">
+                                    <img src="{{asset('assets/global/img/99.jpg') }}" class="card-img-top" width="93%" alt="99px">
+                                    <div class="mt-card-btn ">
+                                    <h3 class=" bg-after-green-meadow  ">REGISTRO DE INASISTENCIA</h3>
+                                    <a href="http://finlandesjp.educandoparaunfuturo.com/asistencia/asistencia-clase" class="form-control btn dark">Reporte</a>  
+                                    </div>
                                 </div>
                             </div>
+                            -->
                         </div>
-                        -->
-                    </div>
-                
-                @endcomponent  
-
+                    
+                    @endcomponent  
+                </div>
                 <div class="col-12">
                     @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-calendar', 'title' => 'Calendario Academico'])
                 
