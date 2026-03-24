@@ -42,7 +42,10 @@ class SabanaRepository implements SabanaInterface
             ];
         }
 
-        $modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get()->pluck('i_pk_id')->toArray();
+        
+
+        $modperiodos = ParametroDetalles::where('i_fk_id_padre',$periodo)->get()->pluck('i_pk_id')->toArray(); 
+        sort($modperiodos);
 	
          return Datatables::of($grupo_asig_docente)
             ->addColumn('grupo', function ($row) {

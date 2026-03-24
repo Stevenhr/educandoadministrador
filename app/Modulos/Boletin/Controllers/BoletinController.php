@@ -1005,7 +1005,7 @@ class BoletinController extends Controller
                                     'ser' =>($SERpromedioNota>0) ? $SERpromedioNota : "N/A",
                                     'saber' =>($SABpromedioNota>0) ? $SABpromedioNota : "N/A",
                                     'saberh' =>($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A",
-                                    'ihs' =>$ihs->pivot->i_ihs,
+                                    'ihs' => (isset($ihs->pivot->i_ihs)) ? $ihs->pivot->i_ihs : "N/A", #controlar que no de error si no tiene docente asignado.
                                     'ina' =>$ina,
                                 ];
 
