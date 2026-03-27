@@ -806,6 +806,20 @@ class AsignaturaController extends Controller
 
                 $notas = $this->notaRepository->get_notas_por_grupo($request->grupo, $request->asignatura, $request->modulo, $request->estudiante);
                 $notasPorUsuario = $notas->groupBy('i_fk_id_usu_estudiante');
+
+                $listaModulos = array (
+                                        2526 =>	"Módulo 2",
+                                        2527 =>	"Módulo 3",
+                                        2528 =>	"Módulo 4",
+                                        2529 =>	"Módulo 5",
+                                        2530 =>	"Módulo 6",
+                                        2531 =>	"Módulo 7", 
+                                        2532 =>	"Módulo 8",
+                                        2533 =>	"Módulo 9",
+                                        2534 =>	"Módulo 10",
+                                        2535 =>	"Módulo 11",
+                                        2536 =>	"Módulo 12"                                 
+                                );
                 
                 foreach ($datas  as $key => $estudiante) {
 
@@ -1050,8 +1064,12 @@ class AsignaturaController extends Controller
 
                                 // Total final
                                 $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
-                                #imprimir sin afectar el proceso              
-                                $convenhtml .= 'Modulo '.$moduloId.' - Promedio: '.number_format($promedioNota, 2).' - % SSer: '.number_format($porcentajeSSer, 2).' - % SSa: '.number_format($porcentajeSSab, 2).' - % SH: '.number_format($porcentajeSah, 2).' - Total: '.number_format($porcentajeTotal, 2).'<br>';
+                                #imprimir sin afectar el proceso  
+                                #CONVIERTE EN UN ARRAY Y BUSCA EL MODULOID: 2525	Módulo 1
+
+                                
+                                
+                                $convenhtml .= 'Modulo '. $listaModulos[$moduloId].' - Promedio: '.number_format($promedioNota, 2).' - % SSer: '.number_format($porcentajeSSer, 2).' - % SSa: '.number_format($porcentajeSSab, 2).' - % SH: '.number_format($porcentajeSah, 2).' - Total: '.number_format($porcentajeTotal, 2).'<br>';
                                 $sumatoriaMod++;
                                 $porcentajeTotalPeriodo += $porcentajeTotal;
 
