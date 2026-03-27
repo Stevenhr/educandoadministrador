@@ -771,7 +771,7 @@ class BoletinController extends Controller
             
             if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
 
-                foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
+                foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at', $request->vigencia)->get()->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
@@ -1660,8 +1660,9 @@ class BoletinController extends Controller
                 $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',Configuracion::VIGENCIA_ACTUAL_NEW)->first();
             
                 if( $matriculaVigencia   &&  isset($matriculaVigencia->grados)){ 
-        
-                    foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
+                    
+                    
+                    foreach($matriculaVigencia->grados->asignaturasPorAnio(Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
 
 
                         //if($asignatura->vc_nombre !="Comportamiento"){
@@ -3215,7 +3216,7 @@ class BoletinController extends Controller
                     
                     if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
         
-                        foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
+                        foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at', Configuracion::VIGENCIA_ACTUAL_NEW)->get()->where('i_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_estado','>=',1) as $asignatura){ 
                             //if($asignatura->vc_nombre !="Comportamiento"){
         
                                         $sumaNota = 0;

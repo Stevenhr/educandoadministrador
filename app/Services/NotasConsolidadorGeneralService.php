@@ -34,8 +34,9 @@ class NotasConsolidadorGeneralService
             $grado_id = $matriculaVigencia->vc_grado;
 
             if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
+    
 
-                foreach($matriculaVigencia->grados->asignaturas->where('i_vigencia',$vigencia_id)->where('i_estado','>=',1) as $asignatura){ 
+                foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at', date('Y'))->get()->where('i_vigencia',$vigencia_id)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
