@@ -1050,8 +1050,15 @@ class AsignaturaController extends Controller
 
                                 // Total final
                                 $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
-                                #imprimir sin afectar el proceso              
-                                $convenhtml .= 'Modulo '.$moduloId.' - % SSer: '.number_format($porcentajeSSer, 2).' - % SSa: '.number_format($porcentajeSSab, 2).' - % SH: '.number_format($porcentajeSah, 2).' - Total: '.number_format($porcentajeTotal, 2).'<br>';
+                                #imprimir sin afectar el proceso     
+                                $nomMod="";
+                                if($moduloId==2525)
+                                    $nomMod="1";
+                                else if($moduloId==2526)
+                                    $nomMod="2";
+
+
+                                $convenhtml .= 'Modulo '.$nomMod.' - % SSer: '.number_format($porcentajeSSer, 2).' - % SSa: '.number_format($porcentajeSSab, 2).' - % SH: '.number_format($porcentajeSah, 2).' - Total: '.number_format($porcentajeTotal, 2).'<br>';
                                 $sumatoriaMod++;
                                 $porcentajeTotalPeriodo += $porcentajeTotal;
 
