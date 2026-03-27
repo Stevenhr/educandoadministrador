@@ -261,7 +261,9 @@ class NotasConsolidadorGeneralService
                                 }
                                 //if(!isset($ihs->pivot))
                             
-                              
+                                if (!$ihs) {
+                                    \Log::warning("No hay docente para asignatura {$asignatura->i_pk_id} en grupo {$idgrupo}");
+                                }
                                 
                                 $array_promedios[] = [
                                     'id_asignatura' =>$asignatura->i_pk_id,
@@ -270,7 +272,7 @@ class NotasConsolidadorGeneralService
                                     'ser' =>($SERpromedioNota>0) ? $SERpromedioNota : "N/A",
                                     'saber' =>($SABpromedioNota>0) ? $SABpromedioNota : "N/A",
                                     'saberh' =>($SAHpromedioNota>0) ? $SAHpromedioNota : "N/A",
-                                    'ihs' =>$ihs->pivot->i_ihs,
+                                    'ihs' => $ihs && $ihs->pivot ? $ihs->pivot->i_ihs : 1,
                                     'ina' =>$ina,
                                 ];
 
