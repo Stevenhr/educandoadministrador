@@ -1050,12 +1050,17 @@ class AsignaturaController extends Controller
 
                                 // Total final
                                 $porcentajeTotal = $porcentajeSSer + $porcentajeSSab + $porcentajeSah;
+                                #imprimir sin afectar el proceso              
+                                $convenhtml .= 'Modulo '.$moduloId.' - Promedio: '.number_format($promedioNota, 2).' - % SSer: '.number_format($porcentajeSSer, 2).' - % SSa: '.number_format($porcentajeSSab, 2).' - % SH: '.number_format($porcentajeSah, 2).' - Total: '.number_format($porcentajeTotal, 2).'<br>';
                                 $sumatoriaMod++;
                                 $porcentajeTotalPeriodo += $porcentajeTotal;
 
                             }
                             
                             $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
+                            #imprimir sin afectar el proceso $sumatoriaMod
+                            $convenhtml .= 'Sumatoria Mod: '.$sumatoriaMod.'<br>';
+
                             $porcentajeTotal = number_format($porcentajeTotal, 2);
                             $arra[] = $porcentajeTotal;
                         }
@@ -1170,7 +1175,7 @@ class AsignaturaController extends Controller
                     $colorClase = $porcentajeTotal < 3.5 ? 'font-red' : 'font-green-jungle'; // Seleccionar clase según la nota
 
                     $estdian['Nota Final'] = '<span style="color: ' . ($porcentajeTotal < 3 ? 'red' : 'green') . ';" class="' . $colorClase . '">' . $porcentajeTotal.'</span>';
-                    
+                    $convenhtml .= 'Nota Final: '.number_format($porcentajeTotal, 2).'<br>';
                     $estdiantes [] =$estdian;
                 }
 
