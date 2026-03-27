@@ -1059,7 +1059,7 @@ class AsignaturaController extends Controller
                             
                             $porcentajeTotal = ($sumatoriaMod>0) ? $porcentajeTotalPeriodo/$sumatoriaMod : 0;
                             #imprimir sin afectar el proceso $sumatoriaMod
-                            $convenhtml .= 'Sumatoria Mod: '.$sumatoriaMod.'<br>';
+                            
 
                             $porcentajeTotal = number_format($porcentajeTotal, 2);
                             $arra[] = $porcentajeTotal;
@@ -1176,6 +1176,8 @@ class AsignaturaController extends Controller
 
                     $estdian['Nota Final'] = '<span style="color: ' . ($porcentajeTotal < 3 ? 'red' : 'green') . ';" class="' . $colorClase . '">' . $porcentajeTotal.'</span>';
                     $convenhtml .= 'Nota Final: '.number_format($porcentajeTotal, 2).'<br>';
+                    # imprimir tmabien los datos del estudiante y la nota final
+                    $convenhtml .= 'Estudiante: '.$estudiante->FullApellidos.' - Nota Final: '.number_format($porcentajeTotal, 2).'<br><br>';
                     $estdiantes [] =$estdian;
                 }
 
