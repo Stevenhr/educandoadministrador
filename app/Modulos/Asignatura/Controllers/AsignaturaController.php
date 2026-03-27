@@ -808,6 +808,7 @@ class AsignaturaController extends Controller
                 $notasPorUsuario = $notas->groupBy('i_fk_id_usu_estudiante');
 
                 $listaModulos = array (
+                                        2525 =>	"Módulo 1",
                                         2526 =>	"Módulo 2",
                                         2527 =>	"Módulo 3",
                                         2528 =>	"Módulo 4",
