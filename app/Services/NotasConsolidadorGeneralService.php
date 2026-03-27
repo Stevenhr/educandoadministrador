@@ -16,9 +16,9 @@ class NotasConsolidadorGeneralService
         
         $estudiantes =[];
         $estudianteId = $estudianteId;
-        $idgrupo = $idgrupo; 
-        $vigencia_id = 2673; 
-        $periodo_id = 2524; //Periodo cuatro 2524, tres 2523, dos 2522, uno 2521
+        $idgrupo = $idgrupo;
+        $vigencia_id = 2674; 
+        $periodo_id = 2521; //Periodo cuatro 2524, tres 2523, dos 2522, uno 2521
         
         $periodo = ParametroDetalles::with('modulos')->find($periodo_id);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();

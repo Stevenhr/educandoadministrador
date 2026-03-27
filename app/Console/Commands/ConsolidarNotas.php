@@ -22,7 +22,7 @@ class ConsolidarNotas extends Command
         $this->info("Iniciando consolidación de notas...");
 
         // Usamos chunk para evitar sobrecargar la memoria
-        GrupoAcademico::where('vc_year', 2673)
+        GrupoAcademico::where('vc_year', 2674)
         //>where('i_pk_id', 147)
         ->where('i_estado', 1)
         ->get()
