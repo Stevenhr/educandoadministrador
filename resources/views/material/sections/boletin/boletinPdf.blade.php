@@ -481,7 +481,7 @@
 
                           
                           
-                          @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_fk_id_vigencia',Configuracion::VIGENCIA_ACTUAL)->where('i_tipo',$estudiante->i_tipo_inclucion)->sortBy('i_fk_id_modulo')  as $key =>  $logro)
+                          @foreach($asignatura['asignatura']->logros->where('i_fk_id_grado',$matricula->grados->i_pk_id)->where('i_fk_id_vigencia',Configuracion::VIGENCIA_ACTUAL_NEW)->where('i_tipo',$estudiante->i_tipo_inclucion)->sortBy('i_fk_id_modulo')  as $key =>  $logro)
                             <tr class="bordered">
 
                               <td Colspan="9" style="text-align: left;">
