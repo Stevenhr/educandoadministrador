@@ -770,8 +770,9 @@ class BoletinController extends Controller
             $matriculaVigencia = $estudiante->matriculaEstudiante()->where('vc_year',$request->vigencia)->first();
             
             if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
-
-                foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at', $request->vigencia)->get()->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
+                
+                foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at',  Configuracion::get_anio_vigencia($request->vigencia))->get()->where('i_vigencia',$request->vigencia)->where('i_estado','>=',1) as $asignatura){ 
+                    
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;
