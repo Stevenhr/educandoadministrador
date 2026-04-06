@@ -406,12 +406,10 @@ class AsignaturaRepository implements AsignaturaInterface{
     
                 })
                 ->addColumn('vigencia', function ($row) {
-                    $vigencia='';
-                    if($row->i_vigencia === 2471){
-                        $vigencia= '2022';
-                    }else{
-                        $vigencia='N/A'; 
-                    }
+
+                    $vigencia = Configuracion::get_anio_vigencia($row->i_vigencia);
+                    
+
                     return $vigencia;
                 })
                 ->addColumn('ser', function ($row) {
