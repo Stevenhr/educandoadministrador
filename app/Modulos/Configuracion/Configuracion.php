@@ -63,6 +63,8 @@ class Configuracion
     // Tipo
     const DIRECTOR_USER = 6;
     const COORDINADOR_USER = 1660;
+    const COORDINADOR_USER_PRIM = 1660;
+    const COORDINADOR_USER_BACHI = 4451;
     const RECTOR_USER = 7;
 
     //IDS
