@@ -151,14 +151,17 @@ class ComunicadoController extends Controller
 
         $idUser=auth()->user()->id;
         //dd($idUser);
+        //ordenar por fecha de creación
         $comunicados = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona','acudiente.tiposPersona')
                                     ->where('i_fk_id_estudiante',$idUser)
                                     ->where('deleted_at' , null)
+                                    ->orderBy('created_at', 'desc')
                                     ->get();
        //dd($comunicados);
         $comunicadosSend = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona', 'acudiente.tiposPersona')
                             ->where('i_fk_id_docente',$idUser)
                             ->where('deleted_at' , null)
+                            ->orderBy('created_at', 'desc')
                             ->get();
         
         //$comunicados = $comunicados->merge($comunicadosUser);
