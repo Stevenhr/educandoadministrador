@@ -43,11 +43,15 @@
             
 
                           {{ Form::open(['role' => 'form','id' => 'guardar', 'class'=> 'm-portlet', 'method' => 'POST'  ]) }}           
-                           @include('material.sections.permisos-inasistencias.form.form_gestion_permisos')
+                         {{--  @include('material.sections.permisos-inasistencias.form.form_gestion_permisos') --}}
 
 
 
                             {{ Form::close() }}
+
+                        <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                           src="https://www.canva.com/design/DAHGK-m39lU/_xQivofmSsi-0I51HdnXIQ/watch?embed"  allowfullscreen="allowfullscreen" allow="fullscreen">
+                         </iframe>
 
                                 
                      
