@@ -35,41 +35,23 @@
 
 @section('content')
 <div class="col-md-12"  id="main" data-url="{{URL::to('/')}}">
-  @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Gestion de permisos', 'color' => 'green'])
-             <div class="row">
-            <div class="col-md-12">
-                
-                    
-            
 
-                          {{ Form::open(['role' => 'form','id' => 'guardar', 'class'=> 'm-portlet', 'method' => 'POST'  ]) }}           
-                         {{--  @include('material.sections.permisos-inasistencias.form.form_gestion_permisos') --}}
+        <div class="row">
 
 
+                    {{ Form::open(['role' => 'form','id' => 'guardar', 'class'=> 'm-portlet', 'method' => 'POST'  ]) }}           
+                        {{--  @include('material.sections.permisos-inasistencias.form.form_gestion_permisos') --}}
+                    {{ Form::close() }}
 
-                            {{ Form::close() }}
-
-                        <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
-                           src="https://canva.link/nrpwkr0v2cjqegw"  allowfullscreen="allowfullscreen" allow="fullscreen">
-                         </iframe>
+                <iframe loading="lazy" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: none; padding: 0;margin: 0;"
+                    src="https://www.canva.com/design/DAHGK-m39lU/_xQivofmSsi-0I51HdnXIQ/watch?embed"  allowfullscreen="allowfullscreen" allow="fullscreen">
+                </iframe>
 
                                 
                      
-            </div>
+      
         </div>
-            <hr>
-           
-
-           
-
-            
-        @endcomponent
-
-
-   
- 
-   
-       
+    
 </div>
 @endsection
 
