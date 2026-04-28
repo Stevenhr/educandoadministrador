@@ -165,6 +165,22 @@
 
                         {{ Form::close() }}
                     </form>
+
+                    <div class="row" style="margin-top: 30px;">
+                        <div class="col-md-12">
+                            <div class="portlet light bordered">
+                                <div class="portlet-title">
+                                    <div class="caption">
+                                        <i class="icon-bubbles font-dark"></i>
+                                        <span class="caption-subject font-dark sbold uppercase">Mis comunicados</span>
+                                    </div>
+                                </div>
+                                <div class="portlet-body">
+                                    @include('material.sections.comunicado.form.listado_comunicados')
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         @endcomponent
@@ -383,6 +399,89 @@
             }            
         );        
 
+    });
+
+    $(document).on('click', '.eliminar-comunicado', function(e) {
+        e.preventDefault();
+        var idEliminar = $(this).data('id');
+
+        swal({
+            title: "¿Seguro de eliminar este comunicado?",
+            type: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#E11414",
+            cancelButtonText: "Cancelar",
+            confirmButtonText: "Eliminar"
+        }, function(isConfirm) {
+            if (isConfirm) {
+                $.get("{{ url('/comunicado/eliminarComunicado') }}/" + idEliminar)
+                    .done(function(data) {
+                        swal({
+                            title: data.title,
+                            text: data.message,
+                            buttonsStyling: false,
+                            confirmButtonClass: "btn btn-success",
+                            type: data.type,
+                        }, function() {
+                            if (data.type === 'success') {
+                                location.reload();
+                            }
+                        });
+                    });
+            }
+        });
+    });
+
+    $(document).on('click', '.editar-comunicado', function(e) {
+        e.preventDefault();
+        var idEditar = $(this).data('id');
+
+        $('.editar-comunicado-panel').hide();
+        $('#editar-comunicado-' + idEditar).show(300);
+    });
+
+    $(document).on('click', '.cancelar-edicion-comunicado', function(e) {
+        e.preventDefault();
+        var idEditar = $(this).data('id');
+
+        $('#editar-comunicado-' + idEditar).hide(300);
+    });
+
+    $(document).on('click', '.guardar-comunicado', function(e) {
+        e.preventDefault();
+        var idEditar = $(this).data('id');
+        var panel = $('#editar-comunicado-' + idEditar);
+        var comunicado = panel.find('.editar-comunicado-texto').val();
+
+        if (!comunicado || $.trim(comunicado) === '') {
+            swal("Error", "El comunicado no puede estar vacio", "error");
+            return;
+        }
+
+        $.post("{{ url('/comunicado/actualizarComunicado') }}/" + idEditar, {
+            '_token': "{{ csrf_token() }}",
+            'comunicado': comunicado
+        }).done(function(data) {
+            swal({
+                title: data.title,
+                text: data.message,
+                buttonsStyling: false,
+                confirmButtonClass: "btn btn-success",
+                type: data.type,
+            }, function() {
+                if (data.type === 'success') {
+                    location.reload();
+                }
+            });
+        }).fail(function(xhr) {
+            var mensaje = "No fue posible actualizar el comunicado";
+
+            if (xhr && xhr.responseJSON && xhr.responseJSON.message) {
+                mensaje = xhr.responseJSON.message;
+            }
+
+            swal("Error", mensaje, "error");
+        });
     });
        
 });

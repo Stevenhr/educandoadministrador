@@ -44,4 +44,14 @@ Route::group(['prefix' => 'comunicado', 'middleware' => 'auth'], function(){
         'as' => 'mis_comunicados'
     ]);
 
+    Route::get('/eliminarComunicado/{id}', [
+        'uses' => $controller.'ComunicadoController@eliminar',
+        'as' => 'eliminar_comunicado'
+    ]);
+
+    Route::post('/actualizarComunicado/{id}', [
+        'uses' => $controller.'ComunicadoController@update',
+        'as' => 'actualizar_comunicado'
+    ]);
+
 }); 

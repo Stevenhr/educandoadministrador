@@ -48,6 +48,7 @@ class ComunicadoController extends Controller
         $vigencia = Carbon::now()->year;
         $docentes = $this->usuarioRepository->obtenerPorTipoUsuario(Configuracion::TIPO_DOCENTE)->pluck('full_name','id')->toArray();
         $grupos = GrupoAcademico::where('deleted_at' , null)->where('vc_year', Configuracion::get_vigencia($vigencia))->orderBy('i_pk_id')->pluck('vc_descripcion', 'i_pk_id')->toArray();
+        $comunicadosData = $this->obtenerComunicadosUsuario($id_usuario);
 
            $data =[
                 'docente' => $id_usuario,
@@ -55,6 +56,9 @@ class ComunicadoController extends Controller
                 'vigencia'=> $vigencia,
                 'remitente' => $id_usuario,
                 'docentes' => $docentes,
+                'comunicados' => $comunicadosData['comunicados'],
+                'comunicadosSend' => $comunicadosData['comunicadosSend'],
+             'permitirEdicionComunicado' => true,
             ];
 
    
@@ -74,11 +78,15 @@ class ComunicadoController extends Controller
 
     public function edit($id){}
 
-    public function update(Request $request, $id){}
+    public function update(Request $request, $id){
+        return response()->json($this->comunicadoRepository->actualizar($request->all(), $id));
+    }
 
     public function destroy($id){}
 
-    public function eliminar($id){}
+    public function eliminar($id){
+        return $this->comunicadoRepository->eliminar($id);
+    }
 
     public function api_estudiantes(Request $request)
     {
@@ -150,28 +158,36 @@ class ComunicadoController extends Controller
     public function mis_comunicados(){
 
         $idUser=auth()->user()->id;
-        //dd($idUser);
-        //ordenar por fecha de creación
+        $comunicadosData = $this->obtenerComunicadosUsuario($idUser);
+
+       $data =[
+            'comunicados' => $comunicadosData['comunicados'],
+            'comunicadosSend' => $comunicadosData['comunicadosSend'],
+       ];
+
+        return view('material.sections.comunicado.form.mis_comunicados', $data);
+    }
+
+    protected function obtenerComunicadosUsuario($idUser)
+    {
         $comunicados = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona','acudiente.tiposPersona')
-                                    ->where('i_fk_id_estudiante',$idUser)
-                                    ->where('deleted_at' , null)
-                                    ->orderBy('created_at', 'desc')
-                                    ->get();
-       //dd($comunicados);
+                            ->where('i_fk_id_estudiante',$idUser)
+                            ->where('deleted_at' , null)
+                            ->orderBy('created_at', 'desc')
+                            ->take(20)
+                            ->get();
+
         $comunicadosSend = Comunicado::with('estudiante.tiposPersona','docente.tiposPersona', 'acudiente.tiposPersona')
                             ->where('i_fk_id_docente',$idUser)
                             ->where('deleted_at' , null)
                             ->orderBy('created_at', 'desc')
+                            ->take(20)
                             ->get();
-        
-        //$comunicados = $comunicados->merge($comunicadosUser);
 
-       $data =[
+        return [
             'comunicados' => $comunicados,
             'comunicadosSend' => $comunicadosSend,
-       ];
-
-        return view('material.sections.comunicado.form.mis_comunicados', $data);
+        ];
     }
 
 }

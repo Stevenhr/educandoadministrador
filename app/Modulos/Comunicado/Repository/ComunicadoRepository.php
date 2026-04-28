@@ -20,11 +20,86 @@ class ComunicadoRepository implements ComunicadoInterface{
 		return $this->procesar($comunicado, $data);
 	}
 
-	public function actualizar($request, $id){}
+	public function actualizar($request, $id){
+
+		$contenido = isset($request['comunicado']) ? trim($request['comunicado']) : '';
+
+		if ($contenido === '') {
+			return [
+				'message' => 'El comunicado no puede estar vacio',
+				'title' => 'Lo sentimos',
+				'type' => 'error'
+			];
+		}
+
+		$comunicado = Comunicado::where('i_pk_id', $id)
+								->where(function($query) {
+									$query->where('i_remitente', Auth::id())
+										  ->orWhere('i_fk_id_docente', Auth::id());
+								})
+								->first();
+
+		if (!$comunicado) {
+			return [
+				'message' => 'No se encontro el comunicado o no tienes permisos para editarlo',
+				'title' => 'Lo sentimos',
+				'type' => 'error'
+			];
+		}
+
+		$comunicado->vc_comunicado = $contenido;
+
+		if ($comunicado->save()) {
+			return [
+				'message' => 'Comunicado actualizado correctamente',
+				'title' => 'Exito en la operacion',
+				'type' => 'success'
+			];
+		}
+
+		return [
+			'message' => 'Ocurrio un problema al actualizar el comunicado',
+			'title' => 'Lo sentimos',
+			'type' => 'error'
+		];
+	}
 
     public function obtener($id, $relaciones = []){}
     
-	public function eliminar($id){}
+	public function eliminar($id){
+
+		$idUser = Auth::id();
+		$comunicado = Comunicado::where('i_pk_id', $id)
+								->where(function($query) use ($idUser) {
+									$query->where('i_fk_id_docente', $idUser)
+										  ->orWhere('i_fk_id_estudiante', $idUser)
+										  ->orWhere('i_fk_id_acudiente', $idUser)
+										  ->orWhere('i_remitente', $idUser);
+								})
+								->first();
+
+		if (!$comunicado) {
+			return [
+				'message' => 'No se encontro el comunicado o no tienes permisos para eliminarlo',
+				'title' => 'Lo sentimos',
+				'type' => 'error'
+			];
+		}
+
+		if ($comunicado->delete()) {
+			return [
+				'message' => 'Comunicado eliminado correctamente',
+				'title' => 'Exito en la operacion',
+				'type' => 'success'
+			];
+		}
+
+		return [
+			'message' => 'Ocurrio un problema al eliminar el comunicado',
+			'title' => 'Lo sentimos',
+			'type' => 'error'
+		];
+	}
 
 	public function obtenerTodo($relaciones = []){}
 
