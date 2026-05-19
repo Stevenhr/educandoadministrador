@@ -233,7 +233,7 @@ class ReporteController extends Controller
         
        if($grupo->asignaturas->where('i_vigencia',$request['vigencia'])->count()){
         
-        foreach ($grupo->asignaturas->where('i_vigencia',$request['vigencia'])->where('i_pk_id',$request['asignatura'])  as $key => $asignatura) {
+        foreach ($grupo->asignaturas->where('i_vigencia',$request['vigencia'])->whereIn('i_pk_id',$request['asignatura'])  as $key => $asignatura) {
             $datos_reporte[] = [
                 'grupo'=>$grupo->vc_grupo,
                 'idgrupo'=>$grupo->i_pk_id,

@@ -147,14 +147,14 @@
                                                 <label for="form_control_1">Asignatura (*)</label>
                                                
 
-                                                {!!Form::select('asignatura',[],null,[
+                                                {!!Form::select('asignatura[]',[],null,[
                                                     'class'=>'selectpicker form-control',
                                                     'data-live-search'=>'true',
                                                     'id'=>'asignatura', 
-                                                    'title'=>'Seleccione asignatura',                               
+                                                    'title'=>'Seleccione asignaturas',                               
                                                     'data-live-search'=>'true',
                                                     'required'=>'true',
-                                                 
+                                                    'multiple'=>'true',
                                                     ])!!}
                                             </div>
                         
