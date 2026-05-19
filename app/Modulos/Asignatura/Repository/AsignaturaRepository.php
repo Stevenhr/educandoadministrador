@@ -101,6 +101,7 @@ class AsignaturaRepository implements AsignaturaInterface{
     public function obtenerAsignaturasGrupo($gradoId){
 
         $asignaturas = Asignatura::where('i_estado', 1)
+        ->where('i_vigencia', Configuracion::VIGENCIA_ACTUAL_NEW)
         ->whereHas('grados', function ($q) use ($gradoId) {
             $q->where('tbl_parametros_detalles.i_pk_id', $gradoId);
         })->get();
