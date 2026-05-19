@@ -12,6 +12,7 @@ use App\Modulos\Sabana\Interfaces\SabanaInterface;
 use App\Modulos\GruposAcademicos\Repository\GruposAcademicosInterface;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
 use App\Modulos\Nota\Interfaces\NotaInterface;
+use App\Modulos\Nota\Nota;
 use App\Modulos\Trabajo\Interfaces\TrabajoInterface;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Modulos\Usuario\User;
@@ -305,291 +306,114 @@ class ReporteController extends Controller
               $cell->setValue($nombreDocente);                
              });
 
-
-            $estudiantesGrupo =GrupoAcademico::where('vc_year',$vigencia)->with(
+            $estudiantesGrupo = GrupoAcademico::where('vc_year', $vigencia)->with(
                 [
                     'usuarios' => function($query) {
-                        $query->select('id', 'name', 'vc_segundo_nombre' , 'vc_primer_apellido', 'vc_segundo_apellido');
+                        $query->select('id', 'name', 'vc_segundo_nombre', 'vc_primer_apellido', 'vc_segundo_apellido');
                     }
                 ]
-                )->find($data['idgrupo']);
+            )->find($data['idgrupo']);
 
-            $row =8;
-             
-
-            foreach ($estudiantesGrupo->usuarios->sortBy('vc_primer_apellido') as $key => $estudiante) {
-                $sheet->cell('C'.$row, function($cell) use ($estudiante){
-                   $nombreEstudiante=
-                  trim($estudiante->vc_primer_apellido).' '.trim($estudiante->vc_segundo_apellido).
-                  ' '.trim($estudiante->name).' '.trim($estudiante->vc_segundo_nombre) ;
-                
-                  $cell->setValue($nombreEstudiante);                 
-                 
-                 });
-
-                    $promedioModulo1= 0.0;
-                    $contadorPromedio1=0;
-                    $promedioModulo2 =0.0;
-                    $contadorPromedio2=0;
-                    $promedioModulo3 = 0.0;
-                    $contadorPromedio3=0;
-                    $promedioTotal =0.0;
-                    $contador =0;
-
-                foreach ($data['modulos'] as $key => $moduloPeriodo) {
-                if($contador == 0){
-                        $trabajosModulo1 =[];
-                        foreach ($data['trabajos'] as $key => $modulo) {
-                          if($modulo->i_pk_id == $moduloPeriodo->i_pk_id){
-                            foreach ($modulo->trabajos as $key => $trabajo) {
-
-                            array_push($trabajosModulo1, $trabajo);
-                            
-                            }
-                          }
-                        }
-                        
-                        foreach ($trabajosModulo1 as $key => $trabajo) {
-
-                            
-                            switch ($key) {
-                                case 0:
-                                  $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'D',$trabajo,$row, $estudiante);
-                                  $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-
-                                case 1:
-                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'E',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 2:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'F',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 3:
-                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'G',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 4:
-                                    $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'H',$trabajo,$row, $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 5:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'I',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 6:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'J',$trabajo,$row, $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 7:
-                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'K',$trabajo,$row, $estudiante);
-                                   $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 8:
-                                    $promedioModulo1 =$promedioModulo1 +$this->llenar_notas_trabajos($sheet,'L',$trabajo,$row, $estudiante);
-                                    $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                case 9:
-                                   $promedioModulo1 =$promedioModulo1 + $this->llenar_notas_trabajos($sheet,'M',$trabajo,$row,  $estudiante);
-                                   $contadorPromedio1=$contadorPromedio1+1;
-                                    break;
-                                
-                                default:
-                                    # code...
-                                    break;
-                            }
-
-                            
-                        }
-
-                    }
-                    if ($contador  ==1) {
-                       $trabajosModulo2 =[];
-                         foreach ($data['trabajos'] as $key => $modulo) {
-                          if($modulo->i_pk_id == $moduloPeriodo->i_pk_id){
-                            foreach ($modulo->trabajos as $key => $trabajo) {
-
-                            array_push($trabajosModulo2, $trabajo);
-                            
-                            }
-                          }
-                        }
-
-                        foreach ($trabajosModulo2 as $key => $trabajo) {
-
-                            
-                            switch ($key) {
-                                case 0:
-                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'O',$trabajo,$row, $estudiante);
-                                   $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-
-                                case 1:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'P',$trabajo,$row, $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 2:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'Q',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 3:
-                                    $promedioModulo2 =$promedioModulo2 + $this->llenar_notas_trabajos($sheet,'R',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 4:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'S',$trabajo,$row, $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 5:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'T',$trabajo,$row, $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 6:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'U',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 7:
-                                   $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'V',$trabajo,$row, $estudiante);
-                                   $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 8:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'W',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                case 9:
-                                    $promedioModulo2 =$promedioModulo2 +$this->llenar_notas_trabajos($sheet,'X',$trabajo,$row,$estudiante);
-                                    $contadorPromedio2=$contadorPromedio2+1;
-                                    break;
-                                
-                                default:
-                                    # code...
-                                    break;
-                            }
-
-                            
-                        }
-                    }
-
-                    if ($contador  == 2) {
-                        $trabajosModulo3 =[];
-                        foreach ($data['trabajos'] as $key => $modulo) {
-                          if($modulo->i_pk_id == $moduloPeriodo->i_pk_id){
-                             foreach ($modulo->trabajos as $key => $trabajo) {
-
-                                array_push($trabajosModulo3, $trabajo);
-                            
-                             }
-                          }
-                        }
-                       
-
-                        foreach ($trabajosModulo3 as $key => $trabajo) {
-
-                            
-                            switch ($key) {
-                                case 0:
-                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'Z',$trabajo,$row,  $estudiante);
-                                   $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-
-                                case 1:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AA',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 2:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AB',$trabajo,$row,  $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 3:
-                                     $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AC',$trabajo,$row, $estudiante);
-                                     $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 4:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AD',$trabajo,$row, $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 5:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AE',$trabajo,$row, $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 6:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AF',$trabajo,$row, $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 7:
-                                   $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AG',$trabajo,$row,$estudiante);
-                                   $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 8:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AH',$trabajo,$row, $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                case 9:
-                                    $promedioModulo3 =$promedioModulo3 +$this->llenar_notas_trabajos($sheet,'AI',$trabajo,$row, $estudiante);
-                                    $contadorPromedio3=$contadorPromedio3+1;
-                                    break;
-                                
-                                default:
-                                    # code...
-                                    break;
-                            }
-
-                            
-                        }
-                    }
-
-                    $contador =$contador+1;
-
-
+            // ── PRE-CARGA BULK: recopilar IDs de todos los trabajos ────────────────
+            $allWorkIds = [];
+            foreach ($data['trabajos'] as $moduloItem) {
+                foreach ($moduloItem->trabajos as $trabajo) {
+                    $allWorkIds[] = $trabajo->i_pk_id;
                 }
-               
-            
-            $sheet->cell('N'.$row, function($cell) use ($promedioModulo1 ,$contadorPromedio1 ){
-                  $promedioTemp =0;
-                  if($promedioModulo1!=0 && $contadorPromedio1!=0 ){
-                     $cell->setValue($promedioModulo1/$contadorPromedio1);
-                  }else{
-                     $cell->setValue(0); 
-                  }
-                                 
-                 
-                 });
-
-            $sheet->cell('Y'.$row, function($cell) use ($promedioModulo2 ,$contadorPromedio2 ){
-                    if($promedioModulo2!=0 && $contadorPromedio2!=0 ){
-                        $cell->setValue($promedioModulo2/$contadorPromedio2);
-                        $promedioModulo2 =$promedioModulo2/$contadorPromedio2;
-                    }else{
-                      $cell->setValue(0);   
-                    }
-                                   
-                 
-                 });
-            $sheet->cell('AJ'.$row, function($cell) use ($promedioModulo3 ,$contadorPromedio3 ){
-                    if($promedioModulo3!=0 && $contadorPromedio3!=0 ){
-                        $cell->setValue($promedioModulo3/$contadorPromedio3); 
-                        $promedioModulo3 =$promedioModulo3/$contadorPromedio3;
-                    }else{
-                      $cell->setValue(0);   
-                    }
-                                  
-                 
-                 });
-            $sheet->cell('AK'.$row, function($cell) use ($promedioModulo1 , $contadorPromedio1 ,$promedioModulo2 , $contadorPromedio2,$promedioModulo3 ,$contadorPromedio3 ){
-             
-                 $suma =$this->validacionPromedios($promedioModulo1 ,$contadorPromedio1)+
-                 $this->validacionPromedios($promedioModulo2 ,$contadorPromedio2)+
-                 $this->validacionPromedios($promedioModulo3 ,$contadorPromedio3);
-
-                 $operacion = $suma / 3;
-                  $cell->setValue($operacion);                 
-                 
-                 });
-            $row++;
-
             }
 
+            $studentIds = $estudiantesGrupo->usuarios->pluck('id')->all();
+
+            // Una sola query para todas las notas del grupo+asignatura
+            $notasRaw = Nota::whereIn('i_fk_id_trabajo', $allWorkIds)
+                            ->whereIn('i_fk_id_usu_estudiante', $studentIds)
+                            ->get(['i_pk_id', 'i_fk_id_trabajo', 'i_fk_id_usu_estudiante', 'i_calificacion']);
+
+            // Índice bidimensional: $notasIndex[workId][studentId] = nota
+            $notasIndex = [];
+            foreach ($notasRaw as $nota) {
+                $notasIndex[$nota->i_fk_id_trabajo][$nota->i_fk_id_usu_estudiante] = $nota;
+            }
+
+            // Una sola query para todos los tipos de trabajo
+            $allTipoIds = array_values(array_unique(array_filter(
+                collect($data['trabajos'])
+                    ->flatMap(function($m) { return $m->trabajos->pluck('i_fk_id_tipo'); })
+                    ->all()
+            )));
+            $tiposIndex = ParametroDetalles::whereIn('i_pk_id', $allTipoIds)
+                            ->get(['i_pk_id', 'vc_parametro_detalle', 'vc_codigo_interno'])
+                            ->keyBy('i_pk_id');
+
+            // Mapas de columnas por posición de módulo (0, 1, 2)
+            $columnasModulo = [
+                0 => ['D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M'],
+                1 => ['O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X'],
+                2 => ['Z', 'AA', 'AB', 'AC', 'AD', 'AE', 'AF', 'AG', 'AH', 'AI'],
+            ];
+            $columnasPromedio = [0 => 'N', 1 => 'Y', 2 => 'AJ'];
+
+            // Pre-indexar trabajos por posición de módulo: [pos => [trabajo, ...]]
+            $trabajosPorPosicion = [];
+            $posModulo = 0;
+            foreach ($data['modulos'] as $moduloPeriodo) {
+                $trabajosDelModulo = [];
+                foreach ($data['trabajos'] as $moduloItem) {
+                    if ($moduloItem->i_pk_id == $moduloPeriodo->i_pk_id) {
+                        $trabajosDelModulo = $moduloItem->trabajos->values()->all();
+                        break;
+                    }
+                }
+                $trabajosPorPosicion[$posModulo] = $trabajosDelModulo;
+                $posModulo++;
+            }
+            // ─────────────────────────────────────────────────────────────────────
+
+            $row = 8;
+
+            foreach ($estudiantesGrupo->usuarios->sortBy('vc_primer_apellido') as $estudiante) {
+
+                $sheet->cell('C'.$row, function($cell) use ($estudiante) {
+                    $nombreEstudiante =
+                        trim($estudiante->vc_primer_apellido).' '.trim($estudiante->vc_segundo_apellido).
+                        ' '.trim($estudiante->name).' '.trim($estudiante->vc_segundo_nombre);
+                    $cell->setValue($nombreEstudiante);
+                });
+
+                $promedios  = [0 => 0.0, 1 => 0.0, 2 => 0.0];
+                $contadores = [0 => 0,   1 => 0,   2 => 0];
+
+                for ($pos = 0; $pos <= 2; $pos++) {
+                    if (empty($trabajosPorPosicion[$pos])) continue;
+                    foreach ($trabajosPorPosicion[$pos] as $idx => $trabajo) {
+                        if ($idx > 9) break; // máximo 10 trabajos por módulo
+                        $celda = $columnasModulo[$pos][$idx];
+                        $promedios[$pos]  += $this->llenar_notas_trabajos_optimizado(
+                            $sheet, $celda, $trabajo, $row, $estudiante, $notasIndex, $tiposIndex
+                        );
+                        $contadores[$pos]++;
+                    }
+                }
+
+                // Promedios por módulo
+                foreach ($columnasPromedio as $pos => $colPromedio) {
+                    $p = $promedios[$pos];
+                    $c = $contadores[$pos];
+                    $sheet->cell($colPromedio.$row, function($cell) use ($p, $c) {
+                        $cell->setValue(($p != 0 && $c != 0) ? $p / $c : 0);
+                    });
+                }
+
+                // Promedio total del periodo
+                $sheet->cell('AK'.$row, function($cell) use ($promedios, $contadores) {
+                    $suma = $this->validacionPromedios($promedios[0], $contadores[0])
+                          + $this->validacionPromedios($promedios[1], $contadores[1])
+                          + $this->validacionPromedios($promedios[2], $contadores[2]);
+                    $cell->setValue($suma / 3);
+                });
+
+                $row++;
+            }
      }
 
      public function validacionPromedios($promedio , $contador ){
@@ -599,6 +423,37 @@ class ReporteController extends Controller
                     }
             
            return $promedioTemp;
+     }
+
+     public function llenar_notas_trabajos_optimizado($sheet, $celda, $trabajo, $row, $estudiante, array $notasIndex, $tiposIndex)
+     {
+                    $notaParaPromedio = 0.0;
+
+                    $sheet->cell($celda.'7', function($cell) use ($trabajo) {
+                        $cell->setValue($trabajo->i_pk_id);
+                    });
+
+                    $sheet->cell($celda.'6', function($cell) use ($trabajo, $tiposIndex) {
+                        $tipo = $tiposIndex->get($trabajo->i_fk_id_tipo);
+                        $cell->setValue($tipo ? $tipo->vc_parametro_detalle : '');
+                    });
+
+                    $nota = $notasIndex[$trabajo->i_pk_id][$estudiante->id] ?? null;
+
+                    if ($nota && $nota->i_calificacion !== null && $nota->i_calificacion !== 0 && $nota->i_calificacion !== '') {
+                        $sheet->cell($celda.$row, function($cell) use ($nota) {
+                            $cell->setValue($nota->i_calificacion);
+                        });
+                        $notaParaPromedio = $nota->i_calificacion;
+                    } else {
+                        $sheet->cell($celda.$row, function($cell) {
+                            $cell->setFontColor('#DE1714');
+                            $cell->setValue('null');
+                        });
+                        $notaParaPromedio = 2.0;
+                    }
+
+                    return $notaParaPromedio;
      }
 
      public function llenar_notas_trabajos($sheet , $celda , $trabajo , $row  ,$estudiante){
