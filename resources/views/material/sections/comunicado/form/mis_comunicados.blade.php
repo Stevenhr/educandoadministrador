@@ -103,7 +103,7 @@
                                         </div>
                                         @if($item->vc_adjunto)
                                             <div style="margin-bottom:12px;">
-                                                <a href="{{ Storage::disk('public')->url($item->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
+                                                <a href="{{ asset('storage/' . $item->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
                                                     <i class="fa fa-paperclip"></i> Ver archivo adjunto
                                                 </a>
                                             </div>
@@ -183,7 +183,7 @@
                                         </div>
                                         @if($item->vc_adjunto)
                                             <div style="margin-bottom:12px;">
-                                                <a href="{{ Storage::disk('public')->url($item->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
+                                                <a href="{{ asset('storage/' . $item->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
                                                     <i class="fa fa-paperclip"></i> Ver archivo adjunto
                                                 </a>
                                             </div>
