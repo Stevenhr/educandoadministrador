@@ -52,7 +52,7 @@
         @component('themes.bootstrap.components.portlet', ['icon' => 'fa fa-building-o', 'title' => 'Comunicados', 'color' => 'purple'])
             <div class="row">
                 <div class="col-md-8 col-md-offset-2">
-                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST' ]) }}           
+                        {{ Form::open(['role' => 'form','id' => 'buscar', 'class'=> 'm-portlet', 'method' => 'POST', 'files' => true]) }}           
                             <div class="form-body">
                                 @if($vigencia != NULL)
                                     
@@ -85,6 +85,7 @@
                                         </div>
                                     </div>
 
+                                    <div class="row" style="margin-top: 5px;">
                                         <div class="col-md-4" id="div_grupo">
                                             <div class="form-group form-md-line-input has-info"> 
                                                 <label for="form_control_1">Grupo (*)</label>
@@ -112,48 +113,87 @@
                                                 ])!!}
                                             </div>
                                         </div>
+                                    </div>
 
-                                        <div class="row">
+                                        <div class="row" style="margin-top: 18px;">
                                             <div class="col-md-12">
-                                                <!-- BEGIN EXTRAS PORTLET-->
-                                                <div class="portlet light form-fit bordered">
-                                                    <div class="portlet-title">
+                                                <div class="portlet light bordered" style="border-top: 3px solid #8E44AD; border-radius: 4px; margin-bottom: 0;">
+                                                    <div class="portlet-title" style="padding: 12px 20px;">
                                                         <div class="caption">
-                                                            <i class="icon-settings font-dark"></i>
-                                                            <span class="caption-subject font-dark sbold uppercase">Escribe tu comunicado</span>
+                                                            <i class="fa fa-pencil-square-o font-purple"></i>
+                                                            <span class="caption-subject font-purple sbold uppercase">Nuevo comunicado</span>
                                                         </div>
                                                     </div>
-                                                    <div class="portlet-body form">
-                                                        <!-- BEGIN FORM-->
-                                                        <form action="#" class="form-horizontal form-bordered">
-                                                            <div class="form-body">
-                                                                <div class="form-group">
-                                                                    <div class="col-md-10">
-                                                                        <textarea class="wysihtml5 form-control" id = "vc_comunicado" rows="4"></textarea>
-                                                                        <br>
+                                                    <div class="portlet-body" style="padding: 20px 25px 10px;">
+                                                        <form action="#" class="form-horizontal">
+
+                                                            {{-- Fila: Tipo + Título --}}
+                                                            <div class="row">
+                                                                <div class="col-md-4">
+                                                                    <div class="form-group">
+                                                                        <label class="control-label">Tipo <span class="text-danger">*</span></label>
+                                                                        <select name="vc_tipo" id="vc_tipo" class="selectpicker form-control" required>
+                                                                            <option value="1">Comunicado</option>
+                                                                            <option value="2">Adélántate</option>
+                                                                        </select>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-8">
+                                                                    <div class="form-group">
+                                                                        <label class="control-label">Título</label>
+                                                                        <input type="text" class="form-control" id="vc_titulo" name="vc_titulo"
+                                                                               placeholder="Ej: Reunión de padres de familia">
                                                                     </div>
                                                                 </div>
                                                             </div>
-                                                            <div class="form-actions">
-                                                                <div class="row">
-                                                                    <div class="col-md-offset-2 col-md-10">
-                                                                        <button type="submit" class="btn dark">
-                                                                            <i class="fa fa-check"></i> Enviar</button>
-                                                                        <button type="button" class="btn grey-salsa btn-outline">Cancelar</button>
+
+                                                            {{-- Fila: Mensaje --}}
+                                                            <div class="row" style="margin-top: 5px;">
+                                                                <div class="col-md-12">
+                                                                    <div class="form-group">
+                                                                        <label class="control-label">Mensaje <span class="text-danger">*</span></label>
+                                                                        <textarea class="wysihtml5 form-control" id="vc_comunicado" rows="5"></textarea>
                                                                     </div>
                                                                 </div>
                                                             </div>
+
+                                                            {{-- Fila: Adjunto --}}
+                                                            <div class="row" style="margin-top: 5px;">
+                                                                <div class="col-md-12">
+                                                                    <div class="form-group">
+                                                                        <label class="control-label">
+                                                                            <i class="fa fa-paperclip"></i> Archivo adjunto
+                                                                            <small class="text-muted">(opcional)</small>
+                                                                        </label>
+                                                                        <div style="margin-top: 6px;">
+                                                                            <input type="file" id="vc_adjunto" name="vc_adjunto">
+                                                                        </div>
+                                                                        <p class="help-block" style="font-size: 11px; margin-top: 4px;">
+                                                                            Formatos: PDF, DOC, DOCX, JPG, PNG &mdash; máx. 5 MB
+                                                                        </p>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            {{-- Acciones --}}
+                                                            <div class="row" style="padding-top: 14px; border-top: 1px solid #f0f0f0; margin-top: 4px;">
+                                                                <div class="col-md-12">
+                                                                    <button type="submit" class="btn btn-success">
+                                                                        <i class="fa fa-paper-plane-o"></i> Enviar comunicado
+                                                                    </button>
+                                                                    <button type="button" class="btn btn-default" style="margin-left: 6px;">
+                                                                        <i class="fa fa-times"></i> Cancelar
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+
                                                         </form>
-                                                        <!-- END FORM-->
                                                     </div>
                                                 </div>
-                                                <!-- END EXTRAS PORTLET-->
                                             </div>
                                         </div>
 
-                                        <div id="timeline">
-                                            
-                                        </div>
+                                        <div id="timeline" style="display:none;"></div>
 
                                     </div>
                                 @else
@@ -312,33 +352,39 @@
     $('#buscar').on('submit', function (e) {
         e.preventDefault();
 
-        var grupo = $("#grupo").val();
-        var estudiante = $("#estudiante").val();
-        var comunicado = $("#vc_comunicado").val();
-        var vigencia = $("#vigencia").val();
-        var docente = $("#docente").val(); 
-        var docente_rece = $("#docenteRec").val();
-        var remitente = $("#remitente").val();
-        
-                    $.ajax({
-                        url: '{{ route('crear_comunicado') }}',
-                        type: 'POST',
-                        data: {
-                            'vigencia':vigencia, 
-                            'docente':docente, 
-                            'grupo':grupo,
-                            'estudiante':estudiante,
-                            'comunicado':comunicado,
-                            'remitente':remitente,
-                            'docente_rece':docente_rece,
-                        },
-                        dataType: "json",
-                        success: function (data) {
-                            swal("Buen trabajo!", "Mensaje enviado con éxito!", "success")
-                            $('#timeline').html(data.html);
-                        }
-                    });
-                     
+        var formData = new FormData();
+        formData.append('vigencia', $("#vigencia").val());
+        formData.append('docente',  $("#docente").val());
+        formData.append('grupo',    $("#grupo").val());
+        formData.append('comunicado', $("#vc_comunicado").val());
+        formData.append('remitente',  $("#remitente").val());
+        formData.append('vc_tipo',    $("#vc_tipo").val());
+        formData.append('vc_titulo',  $("#vc_titulo").val());
+
+        $.each($("#estudiante").val() || [], function(i, val) {
+            formData.append('estudiante[]', val);
+        });
+        $.each($("#docenteRec").val() || [], function(i, val) {
+            formData.append('docente_rece[]', val);
+        });
+
+        var adjunto = $("#vc_adjunto")[0].files[0];
+        if (adjunto) {
+            formData.append('vc_adjunto', adjunto);
+        }
+
+        $.ajax({
+            url: '{{ route('crear_comunicado') }}',
+            type: 'POST',
+            data: formData,
+            dataType: "json",
+            processData: false,
+            contentType: false,
+            success: function (data) {
+                swal("Buen trabajo!", "Mensaje enviado con éxito!", "success");
+                $('#timeline').html(data.html);
+            }
+        });
     });
 
     $(document).on("change", "#estudiante", function(event) {

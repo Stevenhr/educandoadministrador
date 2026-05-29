@@ -13,6 +13,7 @@ use Yajra\DataTables\DataTables;
 use educando\usuario\ParametroDetalles;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Storage;
 use educando\usuario\Repository\ParametroDetalleRepository;
 use App\Modulos\Estado\Estado;
 use App\Modulos\GruposAcademicos\GrupoAcademico;
@@ -69,8 +70,15 @@ class ComunicadoController extends Controller
     public function create(){}
 
     public function store(Request $request){
-        
-       return $modelo = $this->comunicadoRepository->crear($request->all());
+
+        $data = $request->all();
+
+        if ($request->hasFile('vc_adjunto')) {
+            $data['vc_adjunto'] = $request->file('vc_adjunto')
+                ->store('comunicados', 'public');
+        }
+
+        return $this->comunicadoRepository->crear($data);
 
     }
 
@@ -157,13 +165,19 @@ class ComunicadoController extends Controller
 
     public function mis_comunicados(){
 
-        $idUser=auth()->user()->id;
+        $idUser = auth()->user()->id;
         $comunicadosData = $this->obtenerComunicadosUsuario($idUser);
 
-       $data =[
-            'comunicados' => $comunicadosData['comunicados'],
-            'comunicadosSend' => $comunicadosData['comunicadosSend'],
-       ];
+        $todos = $comunicadosData['comunicados']
+                    ->merge($comunicadosData['comunicadosSend'])
+                    ->unique('i_pk_id')
+                    ->sortByDesc('created_at');
+
+        $data = [
+            'adelantate'          => $todos->filter(function($c) { return $c->vc_tipo != 1; })->values(),
+            'comunicados_normales' => $todos->filter(function($c) { return $c->vc_tipo == 1; })->values(),
+            'permitirEdicionComunicado' => true,
+        ];
 
         return view('material.sections.comunicado.form.mis_comunicados', $data);
     }

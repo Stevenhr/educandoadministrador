@@ -107,7 +107,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 
     public function procesar($comunicado, $data){
 		
-		if($data['docente_rece']!= NULL){
+		if(!empty($data['docente_rece'])){
 			
 			foreach ($data['docente_rece'] as $key => $docenteRec) {
 				
@@ -140,6 +140,9 @@ class ComunicadoRepository implements ComunicadoInterface{
 				$comunicado->vc_comunicado = $data['comunicado'];
 				$comunicado->i_vigencia = $data['vigencia'];
 				$comunicado->i_remitente = Auth::user()->id;
+				$comunicado->vc_tipo = $data['vc_tipo'] ?? null;
+				$comunicado->vc_titulo = $data['vc_titulo'] ?? null;
+				$comunicado->vc_adjunto = $data['vc_adjunto'] ?? null;
 				
 				$comunicado->save();
 		
@@ -186,7 +189,7 @@ class ComunicadoRepository implements ComunicadoInterface{
 			
 				}
 		
-				if($data['estudiante'] == NULL && $data['docente_rece'] != NULL){
+			if(empty($data['estudiante']) && !empty($data['docente_rece'])){
 					$comunicado->i_fk_id_estudiante = $data['docente_rece'];
 				}else{
 					$comunicado->i_fk_id_estudiante = $estudiante;
@@ -196,6 +199,9 @@ class ComunicadoRepository implements ComunicadoInterface{
 				$comunicado->i_vigencia = $data['vigencia'];
 				$comunicado->i_fk_id_estudiante = $estudiante;
 				$comunicado->i_remitente = Auth::user()->id;
+				$comunicado->vc_tipo = $data['vc_tipo'] ?? null;
+				$comunicado->vc_titulo = $data['vc_titulo'] ?? null;
+				$comunicado->vc_adjunto = $data['vc_adjunto'] ?? null;
 				
 				$comunicado->save();
 				

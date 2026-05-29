@@ -18,7 +18,10 @@ class Comunicado extends Model
         'i_fk_id_grupo',
         'vc_comunicado',
         'i_vigencia',
-        'i_remitente'
+        'i_remitente',
+        'vc_tipo',
+        'vc_titulo',
+        'vc_adjunto',
     ];
     public $timestamps = true;
     
