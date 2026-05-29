@@ -70,7 +70,7 @@
                                             {{-- Adjunto --}}
                                             @if($comunicado->vc_adjunto)
                                                 <div style="margin-bottom: 12px;">
-                                                    <a href="{{ Storage::disk('public')->url($comunicado->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
+                                                    <a href="{{ asset('storage/' . $comunicado->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
                                                         <i class="fa fa-paperclip"></i> Ver archivo adjunto
                                                     </a>
                                                 </div>
@@ -167,7 +167,7 @@
                                             {{-- Adjunto --}}
                                             @if($send->vc_adjunto)
                                                 <div style="margin-bottom: 12px;">
-                                                    <a href="{{ Storage::disk('public')->url($send->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
+                                                    <a href="{{ asset('storage/' . $send->vc_adjunto) }}" target="_blank" class="btn btn-default btn-sm">
                                                         <i class="fa fa-paperclip"></i> Ver archivo adjunto
                                                     </a>
                                                 </div>
