@@ -47,11 +47,21 @@ class Kernel extends ConsoleKernel
        //$schedule->command('notas:consolidar-especifico --vigencia=2673 --periodo=2522') // PERIODO DOS
            //  ->dailyAt('23:10')  // todos los días a las 11:00 pm
              //->appendOutputTo(storage_path('logs/consolidado-notas.log'));
+//puedo enviar en el  command variables vigencia y periodo para que el comando sea mas dinamico y no tenga que crear un comando por cada periodo o vigencia.
+        $schedule->command('notas:consolidar-especifico --vigencia=2674 --periodo=2521')
+            ->dailyAt('23:20')
+            ->withoutOverlapping()
+            ->runInBackground();
 
-        $schedule->command('notas:consolidar')
-             ->dailyAt('22:00') // Cambia la hora según lo necesites
-             ->withoutOverlapping()
-             ->runInBackground();
+        $schedule->command('notas:consolidar-especifico --vigencia=2674 --periodo=2522')
+            ->dailyAt('04:00')
+            ->withoutOverlapping()
+            ->runInBackground();
+
+        //$schedule->command('notas:consolidar')
+             //->dailyAt('22:00') // Cambia la hora según lo necesites
+             //->withoutOverlapping()
+             //->runInBackground();
 
         //$schedule->command('notas:consolidar')
              //->dailyAt('04:00') // Cambia la hora según lo necesites

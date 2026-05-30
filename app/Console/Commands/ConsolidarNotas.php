@@ -13,30 +13,32 @@ use App\Services\NotasConsolidadorGeneralService;
 
 class ConsolidarNotas extends Command
 {
-    protected $signature = 'notas:consolidar';
+    protected $signature = 'notas:consolidar {--vigencia=2674} {--periodo=2521}';
 
     protected $description = 'Consolida las notas de todos los estudiantes por grupo.';
 
     public function handle()
     {
-        $this->info("Iniciando consolidación de notas...");
+        $vigencia = (int) $this->option('vigencia');
+        $periodo = (int) $this->option('periodo');
+        $this->info("Iniciando consolidación de notas para vigencia $vigencia y periodo $periodo...");
 
         // Usamos chunk para evitar sobrecargar la memoria
-        GrupoAcademico::where('vc_year', 2674)
+        GrupoAcademico::where('vc_year', $vigencia)
         //>where('i_pk_id', 147)
         ->where('i_estado', 1)
         ->get()
-        ->each(function ($grupo) {
+        ->each(function ($grupo) use ($vigencia, $periodo) {
             $this->info("Procesando grupo: {$grupo->i_pk_id} - {$grupo->vc_grupo}");
 
             // Procesamos los estudiantes en chunks de 100
-            $grupo->usuarios()->chunk(40, function ($usuarios) use ($grupo) {
+            $grupo->usuarios()->chunk(40, function ($usuarios) use ($grupo, $vigencia, $periodo) {
                 foreach ($usuarios as $usuario) {
                     try {
                         $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
                         //ajustar parametros del metodo actualizarNotasEstudiante para que reciba el id del estudiante y el id del grupo.
                         $resultado = app(NotasConsolidadorGeneralService::class)
-                            ->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id, 2674, 2521);
+                            ->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id, $vigencia, $periodo);
 
                         $this->info("   ✔ {$resultado}");
                     } catch (\Exception $e) {
