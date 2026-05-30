@@ -754,6 +754,17 @@ class BoletinController extends Controller
     }
 
     public function actualizar_notas_estudiante(Request $request) {
+        $service = new \App\Services\NotasConsolidadorGeneralService();
+        $service->actualizarNotasEstudiante(
+            (int) $request->estudiante,
+            (int) $request->grupo,
+            (int) $request->vigencia,
+            (int) $request->periodo
+        );
+        return response()->json(['success' => true]);
+    }
+
+    public function actualizar_notas_estudiante_LEGACY(Request $request) {
         
         $estudiantes =[];
         

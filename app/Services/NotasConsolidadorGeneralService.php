@@ -12,13 +12,9 @@ use App\Modulos\Nota\ConsolidadoNotas;
 
 class NotasConsolidadorGeneralService
 {
-    public function actualizarNotasEstudiante(int $estudianteId, int $idgrupo) {
+    public function actualizarNotasEstudiante(int $estudianteId, int $idgrupo, int $vigencia_id, int $periodo_id) {
         
         $estudiantes =[];
-        $estudianteId = $estudianteId;
-        $idgrupo = $idgrupo;
-        $vigencia_id = 2674; 
-        $periodo_id = 2521; //Periodo cuatro 2524, tres 2523, dos 2522, uno 2521
         
         $periodo = ParametroDetalles::with('modulos')->find($periodo_id);
         $modulos = $periodo->modulos->pluck('i_pk_id')->toArray();
@@ -36,7 +32,7 @@ class NotasConsolidadorGeneralService
             if($matriculaVigencia && isset($matriculaVigencia->grados)){ 
     
 
-                foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at', date('Y'))->get()->where('i_vigencia',$vigencia_id)->where('i_estado','>=',1) as $asignatura){ 
+                foreach($matriculaVigencia->grados->asignaturas()->whereYear('tbl_grados_asignatura.created_at', Configuracion::get_anio_vigencia($vigencia_id))->get()->where('i_vigencia',$vigencia_id)->where('i_estado','>=',1) as $asignatura){ 
                     //if($asignatura->vc_nombre !="Comportamiento"){
 
                                 $sumaNota = 0;

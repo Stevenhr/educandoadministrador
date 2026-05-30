@@ -34,9 +34,9 @@ class ConsolidarNotas extends Command
                 foreach ($usuarios as $usuario) {
                     try {
                         $this->line(" - Procesando estudiante: {$usuario->name} (ID: {$usuario->id})");
-
+                        //ajustar parametros del metodo actualizarNotasEstudiante para que reciba el id del estudiante y el id del grupo.
                         $resultado = app(NotasConsolidadorGeneralService::class)
-                            ->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id);
+                            ->actualizarNotasEstudiante($usuario->id, $grupo->i_pk_id, 2674, 2521);
 
                         $this->info("   ✔ {$resultado}");
                     } catch (\Exception $e) {
