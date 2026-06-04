@@ -115,6 +115,8 @@
                 <br><h3 class="uppercase" style="color: {{$asignatura->vc_color}};"> <b>LISTADO DE NOTAS </b>  {{$asignatura->vc_nombre}} </h3><br><br>
                 <div id="loading{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}"></div>
                 
+                <div id="convencionTablaTrabajo_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}"></div>
+
                 
                 <table class="table cell-border compact stripe" width="100%"  id='tablaNotas{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}'>
                 </table>
@@ -129,7 +131,7 @@
                 
                
 
-                <div id="convencionTablaTrabajo_{{$asignatura->i_pk_id}}_{{$periodo->i_pk_id}}"></div>
+               
               
 
             </div>
