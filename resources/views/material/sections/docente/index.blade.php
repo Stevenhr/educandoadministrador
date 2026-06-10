@@ -461,6 +461,7 @@ $(document).ready(function() {
                                 if(data!="Error"){
                                     $('#contador_'+id_asignatura).html(Number(contador)-1);
                                     //enviar el periodo para
+                                    console.log("actualizar tabla con periodo "+id_periodo + " " + id_grupo + " " + id_asignatura);
                                     actualizarTabla(id_grupo,id_asignatura,id_periodo)
                                     $('#modal_informacion_grupo_asignatura').modal('show');
                                 }else{
