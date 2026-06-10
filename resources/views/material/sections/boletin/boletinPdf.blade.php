@@ -504,15 +504,14 @@
 
                                 @if($periodo->vc_codigo_interno=='2')
                                     @if($logro->i_fk_id_modulo==2528)
-                                    MÓDULO CUATRO: - {{  $logro->tx_logro }} <br>
+                                    MÓDULO TRES: - {{  $logro->tx_logro }} <br>
                                     @endif
                                   
                                     @if($logro->i_fk_id_modulo==2529)
-                                    MÓDULO CINCO: - {{  $logro->tx_logro }} <br>
+                                    MÓDULO CUATRO: - {{  $logro->tx_logro }} <br>
                                     @endif
                                   
                                     @if($logro->i_fk_id_modulo==2530)
-                                    MÓDULO SEIS: - {{  $logro->tx_logro }} <br>
                                     @endif
                                 @endif
 
