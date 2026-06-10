@@ -437,6 +437,7 @@ $(document).ready(function() {
                 var id_trabajo = $(this).data('id');
                 var id_grupo = $(this).data('grupo');
                 var id_asignatura = $(this).data('asignatura');
+                var id_periodo = $(this).data('periodo');
                 var contador = $('#contador_'+id_asignatura).html();
 
                 swal({
@@ -449,7 +450,7 @@ $(document).ready(function() {
                     closeOnConfirm: true
                     },
                 function(isConfirm){
-                    if (isConfirm) {
+                    if (isConfirm) {        
                         var url = '{{ route("delete_trabajo", ":id") }}';
                         url = url.replace(':id', id_trabajo);
                         $.get(
@@ -459,7 +460,8 @@ $(document).ready(function() {
                                 
                                 if(data!="Error"){
                                     $('#contador_'+id_asignatura).html(Number(contador)-1);
-                                    actualizarTabla(id_grupo,id_asignatura)
+                                    //enviar el periodo para
+                                    actualizarTabla(id_grupo,id_asignatura,id_periodo)
                                     $('#modal_informacion_grupo_asignatura').modal('show');
                                 }else{
                                     swal("Cancelado", "El trabajo no ha sido eliminado, tiene tareas registradas. ", "error");
