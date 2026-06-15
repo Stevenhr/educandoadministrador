@@ -118,7 +118,8 @@ class LogroRepository implements LogroInterface{
 
 	public function obtenerAsignaturas($idGrado , $idVigencia){
 
-		$asignaturasGrado=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado',$idGrado)->where('deleted_at' , null)->get();
+        //where don create se de año actuañl
+		$asignaturasGrado=DB::table('tbl_grados_asignatura')->where('i_fk_id_grado',$idGrado)->whereYear('created_at', date('Y'))->where('deleted_at' , null)->get();
     	$asignaturas = collect([]);
     	foreach ($asignaturasGrado as $key => $asignaturaGrado) {
     		$asignaturas->push(Asignatura::where('i_pk_id' ,$asignaturaGrado->i_fk_id_asignatura )->where('i_vigencia',$idVigencia)->first());
